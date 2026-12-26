@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Effects | Modern CSS Garden</title>
+  <meta name="description" content="Original effects in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Effects</h1>
+    <p>Click, tap or press Enter to try them.</p>
+  </header>
+
+  <main class="garden">
+
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/002-juice-blast/index.html" title="Live demo: Juice blast" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Juice blast</h2>
+          <p>Press the top, a side or the middle: the drops fly that way, then flow back in. An SVG filter melts the shapes, CSS keyframes move them, and <code>:has()</code> switches the colors.</p>
+          <p>Inspired by <a href="https://www.youtube.com/watch?v=JsKK4W8JhD4">Liquid Blast Effects</a> by Online Tutorials.</p>
+          <button type="button" popovertarget="code-002">View code<span class="visually-hidden"> for Juice blast</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-002" popover aria-labelledby="code-002-title">
+        <header>
+          <h2 id="code-002-title">Juice blast code</h2>
+          <button type="button" popovertarget="code-002" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;button class="blast" type="button"&gt;
+  &lt;span class="liquid" aria-hidden="true"&gt;&lt;span class="orb"&gt;&lt;/span&gt;&lt;/span&gt;
+  &lt;span class="label"&gt;Blast&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;fieldset class="colors"&gt;
+  &lt;legend&gt;Color&lt;/legend&gt;
+  &lt;input class="juice" type="radio" name="color" aria-label="Mango and pink" checked&gt;
+  &lt;input class="blue" type="radio" name="color" aria-label="Blue"&gt;
+  &lt;input class="green" type="radio" name="color" aria-label="Green"&gt;
+  &lt;input class="purple" type="radio" name="color" aria-label="Purple"&gt;
+  &lt;input class="gold" type="radio" name="color" aria-label="Gold"&gt;
+  &lt;input class="silver" type="radio" name="color" aria-label="Silver"&gt;
+  &lt;input class="white" type="radio" name="color" aria-label="White"&gt;
+  &lt;input class="black" type="radio" name="color" aria-label="Black"&gt;
+&lt;/fieldset&gt;
+
+&lt;!-- The liquid filter: blur everything, then make the soft edges sharp again --&gt;
+&lt;svg width="0" height="0" aria-hidden="true"&gt;
+  &lt;filter id="goo" color-interpolation-filters="sRGB"&gt;
+    &lt;feGaussianBlur stdDeviation="6" /&gt;
+    &lt;feColorMatrix values="1 0 0 0 0
+                           0 1 0 0 0
+                           0 0 1 0 0
+                           0 0 0 24 -10" /&gt;
+  &lt;/filter&gt;
+&lt;/svg&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/002-juice-blast/style.css" title="CSS code: Juice blast" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/002-juice-blast/script.js" title="JavaScript code: Juice blast" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/002-juice-blast">Open on GitHub</a>
+      </dialog>
+    </article>
+
+  </main>
+</body>
+</html>

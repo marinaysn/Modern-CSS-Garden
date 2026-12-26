@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juice blast | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <button class="blast" type="button">
+    <span class="liquid" aria-hidden="true"><span class="orb"></span></span>
+    <span class="label">Blast</span>
+  </button>
+
+  <fieldset class="colors">
+    <legend>Color</legend>
+    <input class="juice" type="radio" name="color" aria-label="Mango and pink" checked>
+    <input class="blue" type="radio" name="color" aria-label="Blue">
+    <input class="green" type="radio" name="color" aria-label="Green">
+    <input class="purple" type="radio" name="color" aria-label="Purple">
+    <input class="gold" type="radio" name="color" aria-label="Gold">
+    <input class="silver" type="radio" name="color" aria-label="Silver">
+    <input class="white" type="radio" name="color" aria-label="White">
+    <input class="black" type="radio" name="color" aria-label="Black">
+  </fieldset>
+
+  <!-- The liquid filter: blur everything, then make the soft edges sharp again -->
+  <svg width="0" height="0" aria-hidden="true">
+    <filter id="goo" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="6" />
+      <feColorMatrix values="1 0 0 0 0
+                             0 1 0 0 0
+                             0 0 1 0 0
+                             0 0 0 24 -10" />
+    </filter>
+  </svg>
+</body>
+</html>

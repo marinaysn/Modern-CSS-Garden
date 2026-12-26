@@ -180,6 +180,15 @@ iframe {
   }
 }
 
+/* For a demo that needs more room */
+.tall {
+  height: 24rem;
+
+  @container (min-width: 44rem) {
+    height: 28rem;
+  }
+}
+
 .label {
   padding: 1.5rem;
 
@@ -193,13 +202,17 @@ iframe {
     margin: 0 0 1rem;
     color: var(--ink-soft);
   }
+
+  p a {
+    color: var(--leaf);
+  }
 }
 
 /* "View code", and the button and link inside the popup */
 .label button,
 .code button,
 .code a {
-  justify-self: start;
+  align-self: start;
   padding: 0.4rem 0;
   border: 0;
   border-radius: 0.2rem;
@@ -232,8 +245,8 @@ iframe {
   color: var(--ink);
 
   &:popover-open {
-    display: grid;
-    grid-template-rows: auto auto auto auto 1fr auto;
+    display: flex;
+    flex-direction: column;
     gap: 0.5rem;
   }
 
@@ -270,14 +283,16 @@ iframe {
   }
 
   pre {
+    flex-shrink: 0;
     padding: 0.75rem;
+    max-height: 18rem;
+    overflow: auto;
     font-size: 0.875rem;
     white-space: pre-wrap;
   }
 
   iframe {
-    height: 100%;
-    min-height: 8rem;
+    flex: 1 0 14rem;
   }
 }
 

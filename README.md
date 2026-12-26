@@ -1,6 +1,6 @@
 # Modern CSS Garden
 
-A small, growing collection of original designs in plain HTML and modern CSS. No framework, no build step. The designs use no JavaScript; the only script is the small dark / light button (`theme.js`).
+A small, growing collection of original designs in plain HTML and modern CSS. No framework, no build step. JavaScript is only used where CSS alone can't do the job.
 
 **Live:** https://marinaysn.github.io/Modern-CSS-Garden/
 
@@ -11,6 +11,9 @@ The front page lists the sections: buttons, cards, images, areas, inputs, menus,
 | # | Section | Design | Main technique |
 |---|---|---|---|
 | 001 | Buttons | [Daybreak button](designs/001-daybreak-button) | `@property`, layered gradients, CSS nesting |
+| 002 | Effects | [Juice blast](designs/002-juice-blast) | SVG filter, `@keyframes` with random custom properties, `:has()` colors, small script |
+
+Juice blast is inspired by [Liquid Blast Effects](https://www.youtube.com/watch?v=JsKK4W8JhD4) by Online Tutorials, with its own code and design.
 
 Designs work by keyboard and touch, and respect `prefers-reduced-motion`. Each one supports dark and light mode through `color-scheme` and `light-dark()`.
 
@@ -20,7 +23,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/002-name/` with its own `index.html` and `style.css`.
+1. Create `designs/003-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `buttons/index.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 
