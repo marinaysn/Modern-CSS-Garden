@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prism Portal | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <button class="launch" type="button" popovertarget="portal">Open the portal</button>
+
+  <div class="portal" id="portal" popover aria-label="Prism portal">
+    <button class="close" type="button" popovertarget="portal" popovertargetaction="hide">Close</button>
+    <div class="prism" aria-hidden="true">
+      <span class="beam" style="--turn: 0deg"></span>
+      <span class="beam" style="--turn: 60deg"></span>
+      <span class="beam" style="--turn: 120deg"></span>
+      <span class="beam" style="--turn: 180deg"></span>
+      <span class="beam" style="--turn: 240deg"></span>
+      <span class="beam" style="--turn: 300deg"></span>
+      <span class="heart"></span>
+    </div>
+  </div>
+</body>
+</html>
