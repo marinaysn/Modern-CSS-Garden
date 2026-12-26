@@ -1,0 +1,170 @@
+/* marina */
+/*
+  Neon Buttons
+  A single conic gradient carries light around each button's perimeter.
+  The muted reflection is decorative and requires no extra HTML.
+*/
+
+@property --neon-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0.75rem;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+}
+
+.neon-demo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2.25rem 0.65rem;
+  width: min(100%, 36rem);
+  padding: 1.75rem 0.65rem 2.75rem;
+  border-radius: 0.75rem;
+  background: radial-gradient(ellipse at 50% 80%, #16232f, #090d16 75%);
+}
+
+.neon {
+  --neon: #62e8ff;
+  --neon-angle: 30deg;
+  --surface: #101726;
+  --line: color-mix(in srgb, var(--neon) 28%, #263542);
+
+  position: relative;
+  min-inline-size: 4.75rem;
+  min-block-size: 2.75rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid transparent;
+  border-radius: 0.55rem;
+  color: var(--neon);
+  font: 650 0.85rem/1.2 system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+
+  /* The solid inner layer hides the center of the gradient border. */
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    conic-gradient(from var(--neon-angle),
+      var(--line) 0deg 245deg,
+      var(--neon) 330deg,
+      #fff 350deg,
+      var(--line) 360deg) border-box;
+  box-shadow: 0 0 0 transparent;
+  transition: color 180ms, box-shadow 220ms;
+
+  /* Reflection: a soft strip of colored light fading into the stage. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% + 0.35rem);
+    height: 1.35rem;
+    border-radius: inherit;
+    background: var(--neon);
+    mask-image: linear-gradient(#000, transparent);
+    opacity: 0.08;
+    transform: perspective(90px) rotateX(28deg);
+    transform-origin: top;
+    pointer-events: none;
+    transition: opacity 220ms;
+  }
+
+  &:is(:hover, :focus-visible, :active) {
+    --surface: color-mix(in srgb, var(--neon) 20%, #101726);
+    color: #fff;
+    box-shadow:
+      0 0 0.6rem color-mix(in srgb, var(--neon) 55%, transparent),
+      0 0 1.6rem color-mix(in srgb, var(--neon) 32%, transparent);
+    animation: neon-orbit 1.5s linear infinite;
+
+    &::after {
+      opacity: 0.35;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+  }
+
+  &:active {
+    --surface: color-mix(in srgb, var(--neon) 32%, #101726);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &::after {
+      transition: none;
+    }
+
+    &:is(:hover, :focus-visible, :active) {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    border-color: ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+
+    &:is(:hover, :focus-visible, :active) {
+      animation: none;
+      box-shadow: none;
+      background: Highlight;
+      color: HighlightText;
+    }
+
+    &:focus-visible {
+      outline-color: Highlight;
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+}
+
+/* marina */
+.neon--azure {
+  min-inline-size: 10rem;
+  min-block-size: 4.25rem;
+  font-size: 1.15rem;
+}
+/* end marina */
+
+.neon--mint {
+  --neon: #70ffb2;
+  /* marina */
+  min-inline-size: 7.5rem;
+  min-block-size: 3.5rem;
+  font-size: 1rem;
+  /* end marina */
+}
+
+.neon--orchid {
+  --neon: #e3a4ff;
+}
+
+@keyframes neon-orbit {
+  from { --neon-angle: 30deg; }
+  to { --neon-angle: 390deg; }
+}
+/* end marina */
