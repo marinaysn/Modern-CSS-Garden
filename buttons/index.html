@@ -73,6 +73,40 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe src="../designs/006-fill-buttons/index.html" title="Live demo: Fill buttons" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Fill buttons</h2>
+          <p>Four ways to fill with color, using <code>clip-path</code>. The text changes color exactly where the fill passes.</p>
+          <button type="button" popovertarget="code-006">View code<span class="visually-hidden"> for Fill buttons</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-006" popover aria-labelledby="code-006-title">
+        <header>
+          <h2 id="code-006-title">Fill buttons code</h2>
+          <button type="button" popovertarget="code-006" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;div class="tools"&gt;
+  &lt;button class="fill plant" type="button" data-text="Plant"&gt;Plant&lt;/button&gt;
+  &lt;button class="fill water" type="button" data-text="Water"&gt;Water&lt;/button&gt;
+  &lt;button class="fill shine" type="button" data-text="Shine"&gt;Shine&lt;/button&gt;
+  &lt;button class="fill pick" type="button" data-text="Pick"&gt;Pick&lt;/button&gt;
+
+  &lt;!-- Same four fills, brand colors --&gt;
+  &lt;button class="fill plant facebook" type="button" data-text="Facebook"&gt;Facebook&lt;/button&gt;
+  &lt;button class="fill water youtube" type="button" data-text="YouTube"&gt;YouTube&lt;/button&gt;
+  &lt;button class="fill shine pinterest" type="button" data-text="Pinterest"&gt;Pinterest&lt;/button&gt;
+  &lt;button class="fill pick linkedin" type="button" data-text="LinkedIn"&gt;LinkedIn&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/006-fill-buttons/style.css" title="CSS code: Fill buttons" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/006-fill-buttons">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

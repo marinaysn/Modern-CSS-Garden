@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menus | Modern CSS Garden</title>
+  <meta name="description" content="Original menu designs in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Menus</h1>
+    <p>Hover, tab or tap to try them.</p>
+  </header>
+
+  <main class="garden">
+
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/007-firefly-menu/index.html" title="Live demo: Firefly menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Firefly menu</h2>
+          <p>A firefly flies to the link you point at, then goes home to the current page. CSS anchor positioning shows it the way, in a column or a row.</p>
+          <button type="button" popovertarget="code-007">View code<span class="visually-hidden"> for Firefly menu</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-007" popover aria-labelledby="code-007-title">
+        <header>
+          <h2 id="code-007-title">Firefly menu code</h2>
+          <button type="button" popovertarget="code-007" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;nav class="menu" aria-label="Night garden"&gt;
+  &lt;a href="#roses" aria-current="page"&gt;Roses&lt;/a&gt;
+  &lt;a href="#herbs"&gt;Wild herbs&lt;/a&gt;
+  &lt;a href="#moss"&gt;Moss&lt;/a&gt;
+  &lt;a href="#orchids"&gt;Night orchids&lt;/a&gt;
+  &lt;a href="#pond"&gt;Pond&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;fieldset class="layout"&gt;
+  &lt;legend&gt;Menu layout&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="radio" name="layout" checked&gt; Vertical&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="layout" id="horizontal"&gt; Horizontal&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/007-firefly-menu/style.css" title="CSS code: Firefly menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/007-firefly-menu/script.js" title="JavaScript code: Firefly menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/007-firefly-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,137 @@
+/*
+  Fill buttons
+  Each button has a second, colored copy of itself on top (::after).
+  clip-path hides that copy, then opens it on hover, each time in another shape.
+  The copy has its own text, so the letters change color exactly at the edge.
+*/
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  width: min(19rem, 100% - 2rem);
+}
+
+.fill {
+  position: relative;
+  min-height: 3rem;
+  border: 2px solid var(--color);
+  border-radius: 0.9rem;
+  background: #14231d;
+  color: var(--label, var(--color));
+  font: 650 1.05rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  transition: scale 150ms;
+
+  /* The colored copy: same size, same text, other colors */
+  &::after {
+    content: attr(data-text);
+    content: attr(data-text) / ""; /* screen readers skip the copy */
+    position: absolute;
+    inset: -2px; /* also covers the border */
+    display: grid;
+    place-items: center;
+    border-radius: inherit;
+    background: var(--color);
+    color: var(--filled-text);
+    clip-path: var(--closed);
+    transition: clip-path 450ms cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+
+  &:is(:hover, :focus-visible)::after {
+    clip-path: var(--open);
+  }
+
+  &:focus-visible {
+    outline: 3px solid light-dark(#14291f, #fff);
+    outline-offset: 3px;
+  }
+
+  &:active {
+    scale: 0.95;
+  }
+}
+
+/*
+  Every button only says: my colors, my closed shape, my open shape.
+  Both shapes must be the same type, so the browser can move between them.
+*/
+
+/* Opens from the middle, like a seed splitting */
+.plant {
+  --color: #5fd68a;
+  --filled-text: #062414;
+  --closed: inset(0 50%);
+  --open: inset(0 0);
+}
+
+/* Rises from the bottom with a round top */
+.water {
+  --color: #63b8ff;
+  --filled-text: #04122e;
+  --closed: ellipse(120% 0% at 50% 100%);
+  --open: ellipse(120% 120% at 50% 100%);
+}
+
+/* Grows as a circle, like the sun */
+.shine {
+  --color: #ffc93c;
+  --filled-text: #2e1c00;
+  --closed: circle(0% at 50% 50%);
+  --open: circle(75% at 50% 50%);
+}
+
+/* A slanted cut from left to right */
+.pick {
+  --color: #ff7ba5;
+  --filled-text: #33071a;
+  --closed: polygon(-80% 0, 0 0, -40% 100%, -80% 100%);
+  --open: polygon(-80% 0, 140% 0, 100% 100%, -80% 100%);
+}
+
+/* Social buttons keep a fill shape from above and only change the colors */
+.facebook { --color: #1668d9; }
+.youtube { --color: #d90000; }
+.pinterest { --color: #bd081c; }
+.linkedin { --color: #0a66c2; }
+
+.facebook,
+.youtube,
+.pinterest,
+.linkedin {
+  --label: #fff;
+  --filled-text: #fff;
+}
+
+/* The color still changes, but at once */
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .fill::after {
+    transition: none;
+  }
+
+  .fill:active {
+    scale: none;
+  }
+}
+
+/* High contrast mode uses its own colors, so the copy is not needed */
+@media (forced-colors: active) {
+  .fill::after {
+    display: none;
+  }
+}

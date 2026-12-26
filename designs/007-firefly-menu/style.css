@@ -1,0 +1,175 @@
+/*
+  Firefly menu
+  A firefly and its light fly to the link you point at, then go home
+  to the current page. CSS anchor positioning tells them where to go:
+  no measuring in JavaScript.
+*/
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  display: grid;
+  grid-template-rows: 1fr auto; /* the switch stays at the bottom */
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0.75rem;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+}
+
+.menu {
+  --light: #ffe88a;
+
+  position: relative;
+  display: grid;
+  justify-items: start;
+  box-sizing: border-box;
+  width: min(17rem, 100%);
+  padding: 0.9rem 1.25rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(#0a1b2b, #123834);
+  font: 600 1.2rem/1.2 system-ui, sans-serif;
+
+  a {
+    position: relative;
+    z-index: 1; /* text stays above the light */
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.6rem;
+    color: #9db8b4;
+    text-decoration: none;
+    transition: color 300ms;
+  }
+
+  /* The lit link: the one you point at or, if none, the current page */
+  &:not(:has(a:is(:hover, :focus-visible))) a[aria-current],
+  a:is(:hover, :focus-visible) {
+    anchor-name: --lit;
+    color: var(--light);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--light);
+  }
+}
+
+/* Older browsers: no firefly, the lit link is underlined instead */
+@supports not (anchor-name: --lit) {
+  .menu {
+    &:not(:has(a:is(:hover, :focus-visible))) a[aria-current],
+    a:is(:hover, :focus-visible) {
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+  }
+}
+
+@supports (anchor-name: --lit) {
+  /* Both are pinned to the link that has the name --lit */
+  .menu::before,
+  .menu::after {
+    content: "";
+    position: absolute;
+    position-anchor: --lit;
+    pointer-events: none;
+  }
+
+  /* The light: as big as the link, and a little more */
+  .menu::before {
+    top: anchor(top);
+    right: anchor(right);
+    bottom: anchor(bottom);
+    left: anchor(left);
+    margin: -0.4rem -1.1rem;
+    background: radial-gradient(closest-side, rgb(255 226 110 / 0.34), transparent);
+    transition: inset 550ms 60ms ease-out; /* a little later than the firefly */
+  }
+
+  /* The firefly: sits at the end of the word */
+  .menu::after {
+    top: anchor(center);
+    left: anchor(right);
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-top: -0.25rem;
+    border-radius: 50%;
+    background: #fffbe0;
+    box-shadow:
+      0 0 0.4rem 0.15rem var(--light),
+      0 0 1.4rem 0.5rem rgb(255 214 70 / 0.55);
+
+    /* Down and sideways at different speeds, so it flies in a curve */
+    transition:
+      top 550ms cubic-bezier(0.5, 0, 0.2, 1),
+      left 550ms cubic-bezier(0.3, 1.9, 0.6, 1);
+    animation:
+      hover-about 2.6s ease-in-out infinite,
+      blink 3.4s ease-in-out infinite;
+  }
+}
+
+/* Horizontal: the links stand in a row, and wrap on a small screen.
+   The firefly needs no new code for flying, only a new place to sit. */
+body:has(#horizontal:checked) .menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.5rem;
+  width: auto;
+  padding-block: 1.25rem 0.9rem;
+
+  &::after {
+    top: anchor(top);
+    left: anchor(center);
+    margin-left: -0.25rem;
+  }
+}
+
+/* The switch, only for the demo */
+.layout {
+  display: flex;
+  gap: 1.25rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border: 0;
+  color: #12291f;
+  color: light-dark(#12291f, #e6f2ea);
+  font: 1rem/1.5 system-ui, sans-serif;
+  accent-color: light-dark(#1f6b45, #8fe0b0);
+
+  legend {
+    position: absolute;
+    clip-path: inset(50%); /* hidden, but screen readers still read it */
+  }
+
+  label {
+    padding-block: 0.25rem;
+    cursor: pointer;
+  }
+}
+
+/* Tiny circles in the air */
+@keyframes hover-about {
+  25% { transform: translate(0.3rem, -0.25rem); }
+  50% { transform: translate(0.05rem, -0.4rem); }
+  75% { transform: translate(-0.2rem, -0.1rem); }
+}
+
+@keyframes blink {
+  45%, 60% { opacity: 1; }
+  52% { opacity: 0.45; }
+}
+
+/* The firefly is simply there: no flying, no blinking */
+@media (prefers-reduced-motion: reduce) {
+  .menu a,
+  .menu::before,
+  .menu::after {
+    transition: none;
+    animation: none;
+  }
+}

@@ -15,6 +15,8 @@ The front page lists the sections: buttons, cards, images, areas, inputs, menus,
 | 003 | Cards | [Seed packet](designs/003-seed-packet) | `:has()` with a checkbox, SVG line drawing, `linear()` spring easing |
 | 004 | Buttons | [Neon Buttons](designs/004-neon-buttons) | `@property`, `conic-gradient()`, `mask-image` |
 | 005 | Effects | [Prism Portal](designs/005-prism-portal) | Popover API, `@starting-style`, `clip-path` |
+| 006 | Buttons | [Fill buttons](designs/006-fill-buttons) | `clip-path` shapes, a second text layer with `attr()` |
+| 007 | Menus | [Firefly menu](designs/007-firefly-menu) | CSS anchor positioning, `:has()`, `aria-current` |
 
 Neon Buttons is inspired by [CSS Animation & Hover Effects](https://www.youtube.com/watch?v=qXj-KdVtPRA) by Online Tutorials, with its own code and design.
 
@@ -28,7 +30,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/006-name/` with its own `index.html` and `style.css`.
+1. Create `designs/008-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `buttons/index.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 
