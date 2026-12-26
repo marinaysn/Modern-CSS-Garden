@@ -226,9 +226,9 @@ iframe {
   width: min(48rem, 100% - 2rem);
   height: min(44rem, 100% - 2rem);
   padding: clamp(1rem, 3vw, 1.75rem);
-  border: 0;
+  border: 2px solid light-dark(#456053, #7d9c8b);
   border-radius: 1rem;
-  background: var(--surface);
+  background: light-dark(#fff, #1e3027);
   color: var(--ink);
 
   &:popover-open {
@@ -238,7 +238,7 @@ iframe {
   }
 
   &::backdrop {
-    background: rgb(20 41 31 / 0.55);
+    background: light-dark(rgb(20 41 31 / 0.55), rgb(0 0 0 / 0.65));
   }
 
   header {
