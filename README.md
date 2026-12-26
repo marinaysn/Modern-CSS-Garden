@@ -27,9 +27,6 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-<!-- marina - deleted - update next example number
-1. Create `designs/004-name/` with its own `index.html` and `style.css`.
- marina - end delete -->
 1. Create `designs/005-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `buttons/index.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.

@@ -1,4 +1,3 @@
-/* marina */
 /*
   Neon Buttons
   A single conic gradient carries light around each button's perimeter.
@@ -142,21 +141,17 @@ body {
   }
 }
 
-/* marina */
 .neon--azure {
   min-inline-size: 10rem;
   min-block-size: 4.25rem;
   font-size: 1.15rem;
 }
-/* end marina */
 
 .neon--mint {
   --neon: #70ffb2;
-  /* marina */
   min-inline-size: 7.5rem;
   min-block-size: 3.5rem;
   font-size: 1rem;
-  /* end marina */
 }
 
 .neon--orchid {
@@ -167,4 +162,3 @@ body {
   from { --neon-angle: 30deg; }
   to { --neon-angle: 390deg; }
 }
-/* end marina */
