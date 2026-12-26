@@ -1,0 +1,277 @@
+/*
+  Password plant
+  The script only counts the rules and sets --level (0 to 5).
+  CSS turns that one number into everything you see: the stem, leaves,
+  flower, sun and sky. Animating the number animates the whole picture.
+*/
+
+/* A registered number can be animated, a normal custom property can't */
+@property --grow {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* 0 = healthy, 1 = wilted */
+@property --wilt {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+  --panel: light-dark(#fff, #1b2433);
+  --ink: light-dark(#1d2a3f, #e8eef8);
+  --field: light-dark(#73839c, #8494ad);
+  --good: light-dark(#1d7a3e, #7fe0a0);
+  --bad: light-dark(#b3261e, #ffb1a8);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0.75rem;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+.planter {
+  --level: 0;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: min(22rem, 100%);
+  overflow: clip;
+  border-radius: 1.1rem;
+  background: var(--panel);
+}
+
+.scene {
+  --grow: var(--level);
+  --wilt: 0;
+  --clear: clamp(0, var(--grow) / 5 - var(--wilt), 1); /* 0 = grey sky, 1 = blue sky */
+  --green: color-mix(in oklab, #a08a4a calc(var(--wilt) * 100%), #3fa34d);
+
+  display: block;
+  width: 100%;
+  height: 14.5rem;
+  background: color-mix(in oklab, light-dark(#7cc8f5, #1f5f96) calc(var(--clear) * 100%), light-dark(#c3cad0, #3b444f));
+  transition: --grow 1s cubic-bezier(0.3, 1.35, 0.5, 1), --wilt 1.2s ease-in-out;
+
+  .wilted & {
+    --wilt: 1;
+  }
+}
+
+.sun {
+  fill: #ffd84d;
+  translate: 0 calc((1 - var(--clear)) * 180px); /* rises from behind the hill */
+}
+
+.hill {
+  fill: light-dark(#8fc79a, #2c6048);
+}
+
+.pot {
+  fill: #d9643a;
+}
+
+.rim {
+  fill: #ec7a4c;
+}
+
+/* A wilted plant leans over, from the soil up */
+.plant {
+  transform-origin: 100px 174px;
+  rotate: calc(var(--wilt) * 24deg);
+}
+
+/* The dash is as long as the stem, and slides into view */
+.stem {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 5;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: calc(1 - clamp(0, var(--grow) / 5, 1));
+}
+
+/* Each leaf waits for its turn: 0 until --grow passes --at, then up to 1 */
+.leaf {
+  fill: var(--green);
+  scale: clamp(0, var(--grow) - var(--at), 1);
+  rotate: calc(var(--wilt) * -30deg);
+}
+
+/* Rides on the end of the stem */
+.tip {
+  offset-path: path("M100 174 C92 146 108 112 100 66");
+  offset-distance: calc(clamp(0, var(--grow) / 5, 1) * 100%);
+  offset-rotate: 0deg;
+}
+
+.bud {
+  fill: color-mix(in oklab, #ffc93c clamp(0%, (var(--grow) - 4) * 100%, 100%), var(--green));
+  scale: clamp(0, var(--grow), 1);
+}
+
+.petals {
+  fill: color-mix(in oklab, #a58a72 calc(var(--wilt) * 100%), #e8488a);
+  scale: clamp(0, var(--grow) - 4, 1);
+  rotate: calc((5 - var(--grow)) * -90deg);
+}
+
+/* The reward: a butterfly flies in, lands on the flower and rests */
+.butterfly {
+  opacity: 0;
+  offset-path: path("M-60 30 C-10 -10 20 110 60 60 S120 -10 150 40 S130 70 100 63");
+  offset-rotate: 0deg;
+
+  .wing {
+    fill: #7b5cff;
+  }
+
+  .body {
+    stroke: #2b2140;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+
+  .bloomed & {
+    opacity: 1;
+    offset-distance: 100%;
+    animation: fly 3.2s 700ms ease-in-out backwards;
+
+    .wing {
+      animation: flap 200ms 20 alternate ease-in-out;
+    }
+  }
+}
+
+@keyframes fly {
+  from { offset-distance: 0%; }
+}
+
+@keyframes flap {
+  to { scale: 0.25 1; }
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* the input may shrink on a phone */
+  align-content: center;
+  gap: 0.4rem;
+  padding: 1rem 1.25rem;
+
+  label {
+    font-weight: 650;
+  }
+
+  p,
+  ul {
+    margin: 0;
+  }
+}
+
+.field {
+  display: flex;
+  gap: 0.5rem;
+
+  input,
+  button {
+    min-width: 0;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid var(--field);
+    border-radius: 0.5rem;
+    background: none;
+    color: inherit;
+    font: inherit;
+  }
+
+  input {
+    flex: 1;
+  }
+
+  button {
+    width: 4.25rem; /* same size for Show and Hide */
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--good);
+    outline-offset: 2px;
+  }
+}
+
+.status {
+  min-height: 2.8em; /* room for two lines, so nothing jumps */
+  font-weight: 600;
+
+  .bloomed & {
+    color: var(--good);
+  }
+
+  .wilted & {
+    color: var(--bad);
+  }
+}
+
+#rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+
+  li::before {
+    content: "○ " / "";
+  }
+
+  li.done {
+    color: var(--good);
+
+    &::before {
+      content: "✓ " / "";
+    }
+  }
+}
+
+.note {
+  font-size: 0.875rem;
+}
+
+/* Enough room: the plant stands next to the form */
+@media (width >= 34rem) {
+  .planter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(42rem, 100%);
+  }
+
+  .scene {
+    height: 100%;
+    min-height: 22rem;
+  }
+}
+
+/* The plant changes at once, and the butterfly is already there */
+@media (prefers-reduced-motion: reduce) {
+  .scene {
+    transition: none;
+  }
+
+  .bloomed .butterfly,
+  .bloomed .butterfly .wing {
+    animation: none;
+  }
+}

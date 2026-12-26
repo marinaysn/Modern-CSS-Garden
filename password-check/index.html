@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password Check | Modern CSS Garden</title>
+  <meta name="description" content="Original password check designs in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Password Check</h1>
+    <p>Type a made-up password to try them. Nothing you type is sent anywhere.</p>
+  </header>
+
+  <main class="garden">
+
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/009-password-plant/index.html" title="Live demo: Password plant" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Password plant</h2>
+          <p>The stronger the password, the bigger the flower. One animated number, made with <code>@property</code>, moves the whole picture. Now try <code>Password123!</code></p>
+          <button type="button" popovertarget="code-009">View code<span class="visually-hidden"> for Password plant</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-009" popover aria-labelledby="code-009-title">
+        <header>
+          <h2 id="code-009-title">Password plant code</h2>
+          <button type="button" popovertarget="code-009" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;form class="planter" method="dialog"&gt;
+  &lt;svg class="scene" viewBox="0 0 200 220" preserveAspectRatio="xMidYMax" aria-hidden="true"&gt;
+    &lt;circle class="sun" cx="160" cy="42" r="17"/&gt;
+    &lt;path class="hill" d="M-200 190 Q-60 150 60 180 T400 165 V240 H-200Z"/&gt;
+
+    &lt;g class="plant"&gt;
+      &lt;path class="stem" pathLength="1" d="M100 174 C92 146 108 112 100 66"/&gt;
+      &lt;g transform="translate(98 156) rotate(-25)"&gt;&lt;path class="leaf" style="--at: 1" d="M0 0 Q-16 -15 -34 -3 Q-17 9 0 0"/&gt;&lt;/g&gt;
+      &lt;g transform="translate(100 134) rotate(22)"&gt;&lt;path class="leaf" style="--at: 2" d="M0 0 Q16 -15 34 -3 Q17 9 0 0"/&gt;&lt;/g&gt;
+      &lt;g transform="translate(102 112) rotate(-20)"&gt;&lt;path class="leaf" style="--at: 3" d="M0 0 Q-14 -13 -29 -3 Q-14 8 0 0"/&gt;&lt;/g&gt;
+      &lt;g class="tip"&gt;
+        &lt;g class="petals"&gt;
+          &lt;ellipse cy="-17" rx="8" ry="14"/&gt;
+          &lt;ellipse cy="-17" rx="8" ry="14" transform="rotate(45)"/&gt;
+          &lt;ellipse cy="-17" rx="8" ry="14" transform="rotate(90)"/&gt;
+          &lt;ellipse cy="-17" rx="8" ry="14" transform="rotate(135)"/&gt;
+          &lt;ellipse cy="-17" rx="8" ry="14" transform="rotate(180)"/&gt;
+          &lt;ellipse cy="-17" rx="8" ry="14" transform="rotate(225)"/&gt;
+          &lt;ellipse cy="-17" rx="8" ry="14" transform="rotate(270)"/&gt;
+          &lt;ellipse cy="-17" rx="8" ry="14" transform="rotate(315)"/&gt;
+        &lt;/g&gt;
+        &lt;circle class="bud" r="7"/&gt;
+      &lt;/g&gt;
+    &lt;/g&gt;
+
+    &lt;path class="pot" d="M72 178 H128 L121 216 H79Z"/&gt;
+    &lt;rect class="rim" x="67" y="170" width="66" height="12" rx="3"/&gt;
+
+    &lt;g class="butterfly"&gt;
+      &lt;path class="wing" d="M0 0 C-4 -16 -19 -15 -16 -4 C-14 3 -5 3 0 0 C-10 3 -12 12 -5 11 C-1 10 0 4 0 0"/&gt;
+      &lt;path class="wing" d="M0 0 C4 -16 19 -15 16 -4 C14 3 5 3 0 0 C10 3 12 12 5 11 C1 10 0 4 0 0"/&gt;
+      &lt;path class="body" d="M0 -6 V8"/&gt;
+    &lt;/g&gt;
+  &lt;/svg&gt;
+
+  &lt;div class="fields"&gt;
+    &lt;label for="password"&gt;New password&lt;/label&gt;
+    &lt;div class="field"&gt;
+      &lt;input id="password" type="password" autocomplete="new-password" aria-describedby="rules"&gt;
+      &lt;button type="button"&gt;Show&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="status" role="status"&gt;Just a seed. Start typing.&lt;/p&gt;
+    &lt;ul id="rules"&gt;
+      &lt;li&gt;8 characters&lt;/li&gt;
+      &lt;li&gt;12 characters&lt;/li&gt;
+      &lt;li&gt;Small and CAPITAL&lt;/li&gt;
+      &lt;li&gt;A number&lt;/li&gt;
+      &lt;li&gt;A symbol&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p class="note"&gt;Nothing is sent or saved. Make one up.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/009-password-plant/style.css" title="CSS code: Password plant" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/009-password-plant/script.js" title="JavaScript code: Password plant" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/009-password-plant">Open on GitHub</a>
+      </dialog>
+    </article>
+
+  </main>
+</body>
+</html>

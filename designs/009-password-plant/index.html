@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Password plant | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- method="dialog" sends nothing: this is only a demo -->
+  <form class="planter" method="dialog">
+    <svg class="scene" viewBox="0 0 200 220" preserveAspectRatio="xMidYMax" aria-hidden="true">
+      <circle class="sun" cx="160" cy="42" r="17"/>
+      <path class="hill" d="M-200 190 Q-60 150 60 180 T400 165 V240 H-200Z"/>
+
+      <g class="plant">
+        <path class="stem" pathLength="1" d="M100 174 C92 146 108 112 100 66"/>
+        <g transform="translate(98 156) rotate(-25)"><path class="leaf" style="--at: 1" d="M0 0 Q-16 -15 -34 -3 Q-17 9 0 0"/></g>
+        <g transform="translate(100 134) rotate(22)"><path class="leaf" style="--at: 2" d="M0 0 Q16 -15 34 -3 Q17 9 0 0"/></g>
+        <g transform="translate(102 112) rotate(-20)"><path class="leaf" style="--at: 3" d="M0 0 Q-14 -13 -29 -3 Q-14 8 0 0"/></g>
+        <g class="tip">
+          <g class="petals">
+            <ellipse cy="-17" rx="8" ry="14"/>
+            <ellipse cy="-17" rx="8" ry="14" transform="rotate(45)"/>
+            <ellipse cy="-17" rx="8" ry="14" transform="rotate(90)"/>
+            <ellipse cy="-17" rx="8" ry="14" transform="rotate(135)"/>
+            <ellipse cy="-17" rx="8" ry="14" transform="rotate(180)"/>
+            <ellipse cy="-17" rx="8" ry="14" transform="rotate(225)"/>
+            <ellipse cy="-17" rx="8" ry="14" transform="rotate(270)"/>
+            <ellipse cy="-17" rx="8" ry="14" transform="rotate(315)"/>
+          </g>
+          <circle class="bud" r="7"/>
+        </g>
+      </g>
+
+      <path class="pot" d="M72 178 H128 L121 216 H79Z"/>
+      <rect class="rim" x="67" y="170" width="66" height="12" rx="3"/>
+
+      <g class="butterfly">
+        <path class="wing" d="M0 0 C-4 -16 -19 -15 -16 -4 C-14 3 -5 3 0 0 C-10 3 -12 12 -5 11 C-1 10 0 4 0 0"/>
+        <path class="wing" d="M0 0 C4 -16 19 -15 16 -4 C14 3 5 3 0 0 C10 3 12 12 5 11 C1 10 0 4 0 0"/>
+        <path class="body" d="M0 -6 V8"/>
+      </g>
+    </svg>
+
+    <div class="fields">
+      <label for="password">New password</label>
+      <div class="field">
+        <input id="password" type="password" autocomplete="new-password" aria-describedby="rules">
+        <button type="button">Show</button>
+      </div>
+      <p class="status" role="status">Just a seed. Start typing.</p>
+      <ul id="rules">
+        <li>8 characters</li>
+        <li>12 characters</li>
+        <li>Small and CAPITAL</li>
+        <li>A number</li>
+        <li>A symbol</li>
+      </ul>
+      <p class="note">Nothing is sent or saved. Make one up.</p>
+    </div>
+  </form>
+</body>
+</html>
