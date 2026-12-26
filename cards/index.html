@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cards | Modern CSS Garden</title>
+  <meta name="description" content="Original card designs in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Cards</h1>
+    <p>Click, tap or press Space to try them.</p>
+  </header>
+
+  <main class="garden">
+
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/003-seed-packet/index.html" title="Live demo: Seed packet" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Seed packet</h2>
+          <p>Press the packet and flowers grow out. No JavaScript: a checkbox and <code>:has()</code> open it, dashed SVG lines draw the stems and petals, and <code>linear()</code> adds the spring.</p>
+          <button type="button" popovertarget="code-003">View code<span class="visually-hidden"> for Seed packet</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-003" popover aria-labelledby="code-003-title">
+        <header>
+          <h2 id="code-003-title">Seed packet code</h2>
+          <button type="button" popovertarget="code-003" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;label class="packet"&gt;
+  &lt;input type="checkbox"&gt;
+  &lt;span class="flap"&gt;&lt;/span&gt;
+
+  &lt;svg viewBox="0 0 240 200" aria-hidden="true"&gt;
+    &lt;g class="flower coral" style="--wait: 250ms"&gt;
+      &lt;path class="stem" pathLength="1" d="M104 200 C104 150 92 120 62 84" /&gt;
+      &lt;path class="leaf" style="transform-origin: 99px 142px" d="M99 142 C82 138 72 148 66 158 C82 162 96 158 99 142Z" /&gt;
+      &lt;circle class="petals" pathLength="6" cx="62" cy="84" r="15" /&gt;
+      &lt;circle class="eye" cx="62" cy="84" r="9" /&gt;
+    &lt;/g&gt;
+    &lt;g class="flower lilac" style="--wait: 450ms"&gt;
+      &lt;path class="stem" pathLength="1" d="M136 200 C136 155 150 130 180 98" /&gt;
+      &lt;path class="leaf" style="transform-origin: 141px 148px" d="M141 148 C158 142 168 150 176 160 C160 166 146 162 141 148Z" /&gt;
+      &lt;circle class="petals" pathLength="6" cx="180" cy="98" r="15" /&gt;
+      &lt;circle class="eye" cx="180" cy="98" r="9" /&gt;
+    &lt;/g&gt;
+    &lt;g class="flower sunny" style="--wait: 100ms"&gt;
+      &lt;path class="stem" pathLength="1" d="M120 200 C118 140 126 100 120 50" /&gt;
+      &lt;path class="leaf" style="transform-origin: 121px 124px" d="M121 124 C130 104 146 102 158 106 C152 122 138 130 121 124Z" /&gt;
+      &lt;circle class="petals" pathLength="8" cx="120" cy="50" r="20" /&gt;
+      &lt;circle class="eye" cx="120" cy="50" r="13" /&gt;
+    &lt;/g&gt;
+  &lt;/svg&gt;
+
+  &lt;span class="front"&gt;
+    &lt;strong&gt;Sunny mix&lt;/strong&gt;
+    &lt;span class="grow"&gt;Press to grow&lt;/span&gt;
+    &lt;span class="pick"&gt;Press to pack away&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/label&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/003-seed-packet/style.css" title="CSS code: Seed packet" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/003-seed-packet">Open on GitHub</a>
+      </dialog>
+    </article>
+
+  </main>
+</body>
+</html>

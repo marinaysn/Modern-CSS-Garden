@@ -1,0 +1,223 @@
+/*
+  Seed packet
+  Press the packet: the top flips open and three flowers grow out.
+  No JavaScript: a hidden checkbox remembers open or closed, :has() reacts to it.
+*/
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+}
+
+.packet {
+  --paper: #2c49b4;
+  --paper-dark: #1d3180;
+  --cream: #fff4d6;
+
+  /* A springy easing: goes past the end, comes back, settles */
+  --spring: ease-out;
+  @supports (transition-timing-function: linear(0, 1)) {
+    --spring: linear(0, 0.22 6%, 0.74 16%, 1.08 26%, 1.17 33%, 1.12 42%, 0.99 54%, 0.96 62%, 0.99 74%, 1.01 84%, 1);
+  }
+
+  position: relative;
+  width: 11rem;
+  height: 21rem;
+  font-family: system-ui, sans-serif;
+  cursor: pointer;
+  user-select: none;
+
+  /* The back of the packet, behind the flowers */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 11.4rem;
+    border-radius: 0.3rem;
+    background: var(--paper-dark);
+  }
+}
+
+/* Hidden, but still works with the keyboard and screen readers */
+input {
+  position: absolute;
+  opacity: 0;
+}
+
+/* The top of the packet, with a zigzag edge cut by a mask */
+.flap {
+  position: absolute;
+  inset: auto 0 11rem;
+  height: 1.7rem;
+  background: linear-gradient(var(--paper) 60%, var(--cream) 60% 72%, var(--paper) 72%);
+  mask: conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 1rem 100%;
+  transform: perspective(20rem) rotateX(0deg);
+  transform-origin: bottom;
+}
+
+svg {
+  position: absolute;
+  bottom: 9rem;
+  left: 50%;
+  width: 15rem;
+  translate: -50%;
+  overflow: visible;
+}
+
+.front {
+  position: absolute;
+  inset: auto 0 0;
+  box-sizing: border-box;
+  height: 11rem;
+  padding: 1.1rem 1rem;
+  border-radius: 0 0 0.4rem 0.4rem;
+  color: var(--cream);
+  text-align: center;
+
+  /* Garden rows at the bottom of the packet */
+  background:
+    repeating-radial-gradient(ellipse 75% 60% at 50% 125%, #0000 0 0.45rem, #ffc93c 0.5rem 0.75rem, #0000 0.8rem 1rem)
+      bottom / 100% 45% no-repeat,
+    var(--paper);
+  box-shadow: 0 0.8rem 1.4rem -0.8rem rgb(0 0 0 / 0.6);
+
+  strong {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 1.65rem;
+    line-height: 1.1;
+  }
+
+  span {
+    font-size: 0.95rem;
+  }
+}
+
+.stem {
+  fill: none;
+  stroke: #37a45f;
+  stroke-width: 5;
+  /* One dash as long as the stem, then a gap. Moving it draws the line. */
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+}
+
+.leaf {
+  fill: #37a45f;
+  scale: 0;
+}
+
+/* The petals are one circle: a dashed line whose dashes are round dots */
+.petals {
+  fill: none;
+  stroke: var(--petal);
+  stroke-width: 0;
+  stroke-dasharray: 0.001 0.999;
+  stroke-linecap: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  rotate: -90deg;
+}
+
+.eye {
+  fill: var(--center);
+  transform-box: fill-box;
+  transform-origin: center;
+  scale: 0;
+}
+
+.coral { --petal: #ff6b57; --center: #ffe08a; --size: 19; }
+.lilac { --petal: #c39bff; --center: #5a2ea6; --size: 19; }
+.sunny { --petal: #ffc93c; --center: #8a3b12; --size: 21; }
+
+.pick {
+  display: none;
+}
+
+/* Closing: everything goes back quickly, together */
+.flap,
+.stem,
+.leaf,
+.petals,
+.eye {
+  transition: all 350ms ease-in;
+}
+
+.flap {
+  transition-delay: 250ms;
+}
+
+/* Open: each part waits for its turn. --wait is different for each flower. */
+.packet:has(:checked) {
+  .flap {
+    transform: perspective(20rem) rotateX(180deg);
+    transition: transform 400ms ease-in-out;
+  }
+
+  .stem {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 900ms ease-out calc(var(--wait) + 200ms);
+  }
+
+  .leaf {
+    scale: 1;
+    transition: scale 900ms var(--spring) calc(var(--wait) + 600ms);
+  }
+
+  .petals {
+    stroke-width: var(--size);
+    rotate: 0deg;
+    transition: all 1100ms var(--spring) calc(var(--wait) + 900ms);
+  }
+
+  .eye {
+    scale: 1;
+    transition: scale 900ms var(--spring) calc(var(--wait) + 1050ms);
+  }
+
+  .flower {
+    animation: sway 3.5s ease-in-out calc(var(--wait) * -9) infinite alternate;
+  }
+
+  .grow {
+    display: none;
+  }
+
+  .pick {
+    display: inline;
+  }
+}
+
+/* A light breeze: the flowers turn around the point where they leave the packet */
+.flower {
+  transform-origin: 120px 200px;
+}
+
+@keyframes sway {
+  from { rotate: -1.8deg; }
+  to { rotate: 1.8deg; }
+}
+
+.packet:has(:focus-visible) .front {
+  outline: 3px solid light-dark(#14291f, #fff);
+  outline-offset: 4px;
+}
+
+/* The flowers are simply there or not: no growing, no breeze */
+@media (prefers-reduced-motion: reduce) {
+  .packet *,
+  .packet:has(:checked) * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
