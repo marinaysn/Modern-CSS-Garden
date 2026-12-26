@@ -1,0 +1,9 @@
+# Editor and tool settings
+.vscode/
+.vs/
+.idea/
+.claude/
+
+# System files
+.DS_Store
+Thumbs.db

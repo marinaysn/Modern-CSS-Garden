@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buttons | Modern CSS Garden</title>
+  <meta name="description" content="Original button designs in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Buttons</h1>
+    <p>Hover, tab or tap to try them.</p>
+  </header>
+
+  <main class="garden">
+
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe src="../designs/001-daybreak-button/index.html" title="Live demo: Daybreak button" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Daybreak button</h2>
+          <p>The sun rises through layered gradients, animated with registered custom properties (<code>@property</code>).</p>
+          <button type="button" popovertarget="code-001">View code<span class="visually-hidden"> for Daybreak button</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-001" popover aria-labelledby="code-001-title">
+        <header>
+          <h2 id="code-001-title">Daybreak button code</h2>
+          <button type="button" popovertarget="code-001" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;button class="daybreak" type="button"&gt;Start the day&lt;/button&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/001-daybreak-button/style.css" title="CSS code: Daybreak button" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/001-daybreak-button">Open on GitHub</a>
+      </dialog>
+    </article>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,291 @@
+/* Front page and section pages. Each design keeps its own CSS in its own folder. */
+
+/* light-dark() picks the first colour in light mode and the second in dark mode */
+:root {
+  color-scheme: light dark; /* follow the system until the visitor chooses */
+  --page: light-dark(#f3f7f4, #0e1913);
+  --surface: light-dark(#fff, #16241c);
+  --ink: light-dark(#14291f, #e6f0ea);
+  --ink-soft: light-dark(#456053, #a3b9ac);
+  --leaf: light-dark(#1c6b43, #7fd0a0);
+  --on-leaf: light-dark(#fff, #0e1913);
+  --line: light-dark(#b4c7ba, #40584b);
+  --plot: light-dark(#dce7df, #2a4035);
+
+  &[data-theme="light"] {
+    color-scheme: light;
+  }
+
+  &[data-theme="dark"] {
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vw, 4rem) clamp(1rem, 4vw, 2.5rem);
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+
+.intro {
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(2rem, 6vw, 3.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    max-width: 46rem;
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 1.125rem;
+    text-wrap: balance;
+  }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.theme {
+  margin-left: auto;
+  padding: 0.4rem 0.9rem;
+  border: 2px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--leaf);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--leaf);
+    outline-offset: 3px;
+  }
+}
+
+.back {
+  padding-block: 0.4rem;
+  border-radius: 0.2rem;
+  color: var(--leaf);
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+
+  &:focus-visible {
+    outline: 3px solid var(--leaf);
+    outline-offset: 3px;
+  }
+}
+
+/* Front page: 3 columns on a desktop, 2 on a phone */
+.sections {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(8rem, 28%), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  /* An empty plot: outlined, not clickable */
+  a,
+  div {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    min-height: clamp(7rem, 14vw, 10rem);
+    padding: clamp(0.9rem, 2vw, 1.5rem);
+    border: 2px dashed var(--line);
+    border-radius: 1rem;
+    color: var(--ink-soft);
+  }
+
+  strong {
+    font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+    line-height: 1.25;
+  }
+
+  /* A planted plot: solid, and a link */
+  a {
+    border: 2px solid var(--leaf);
+    background: var(--leaf);
+    color: var(--on-leaf);
+    text-decoration: none;
+    transition: background-color 200ms;
+
+    &:hover {
+      background: var(--ink);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+  }
+}
+
+/* Section pages: as many equal columns as fit, never wider than the screen */
+.garden {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem;
+}
+
+/* Each plot is a container, so a card reacts to its own width, not the screen's */
+.plot {
+  container-type: inline-size;
+}
+
+.card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+
+  @container (min-width: 44rem) {
+    grid-template: auto / 3fr 2fr;
+    align-items: center;
+  }
+}
+
+iframe {
+  display: block;
+  width: 100%;
+  height: 16rem;
+  border: 0;
+  background: var(--plot);
+
+  @container (min-width: 44rem) {
+    height: 22rem;
+  }
+}
+
+.label {
+  padding: 1.5rem;
+
+  h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.375rem;
+    line-height: 1.25;
+  }
+
+  p {
+    margin: 0 0 1rem;
+    color: var(--ink-soft);
+  }
+}
+
+/* "View code", and the button and link inside the popup */
+.label button,
+.code button,
+.code a {
+  justify-self: start;
+  padding: 0.4rem 0;
+  border: 0;
+  border-radius: 0.2rem;
+  background: none;
+  color: var(--leaf);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--leaf);
+    outline-offset: 3px;
+  }
+}
+
+/* Code popup: opened and closed by the HTML popover attribute, no JavaScript */
+.code {
+  width: min(48rem, 100% - 2rem);
+  height: min(44rem, 100% - 2rem);
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 0;
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+
+  &:popover-open {
+    display: grid;
+    grid-template-rows: auto auto auto auto 1fr auto;
+    gap: 0.5rem;
+  }
+
+  &::backdrop {
+    background: rgb(20 41 31 / 0.55);
+  }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  h2,
+  h3,
+  pre {
+    margin: 0;
+  }
+
+  h2 {
+    font-size: 1.375rem;
+    line-height: 1.25;
+  }
+
+  h3 {
+    font-size: 1rem;
+  }
+
+  pre,
+  iframe {
+    border-radius: 0.5rem;
+    background: var(--page);
+  }
+
+  pre {
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    white-space: pre-wrap;
+  }
+
+  iframe {
+    height: 100%;
+    min-height: 8rem;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

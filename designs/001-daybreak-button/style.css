@@ -1,0 +1,133 @@
+/*
+  Daybreak button
+  Night at rest. On hover or keyboard focus the sun rises from behind the hills.
+  One <button>, no extra elements: the whole scene is layered gradients.
+*/
+
+/*
+  Registering a custom property gives it a type, so the browser can animate it.
+  Without @property the scene still changes, it just switches instantly.
+*/
+@property --sun-x {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 30%;
+}
+
+@property --sun-y {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 135%;
+}
+
+@property --stars {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --sky-top {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0f1838;
+}
+
+@property --sky-low {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #35366f;
+}
+
+@property --hill {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0a2427;
+}
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+}
+
+.daybreak {
+  /* The night scene */
+  --sun-x: 30%;
+  --sun-y: 135%;
+  --stars: 1;
+  --sky-top: #0f1838;
+  --sky-low: #35366f;
+  --hill: #0a2427;
+  --star: rgb(255 255 255 / var(--stars));
+
+  padding: 1.35em 3em 1.65em;
+  border: 2px solid transparent; /* becomes visible in high contrast mode */
+  border-radius: 1.4em;
+  color: #fff;
+  font: 650 1.25rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+
+  /* First layer is on top: hills, then sun, then stars, then sky */
+  background:
+    radial-gradient(75% 40% at 18% 112%, var(--hill) 97%, transparent),
+    radial-gradient(85% 34% at 82% 114%, var(--hill) 97%, transparent),
+    radial-gradient(circle at var(--sun-x) var(--sun-y),
+      #fff6c9 0.72em, rgb(255 226 140 / 0.75) 0.8em, transparent 3.4em),
+    radial-gradient(circle at 12% 30%, var(--star) 1px, transparent 1.8px),
+    radial-gradient(circle at 27% 16%, var(--star) 0.7px, transparent 1.5px),
+    radial-gradient(circle at 55% 13%, var(--star) 1px, transparent 1.8px),
+    radial-gradient(circle at 76% 20%, var(--star) 0.7px, transparent 1.5px),
+    radial-gradient(circle at 90% 42%, var(--star) 1.1px, transparent 1.9px),
+    linear-gradient(var(--sky-top), var(--sky-low));
+  background-origin: border-box;
+  box-shadow: 0 0.5em 1.2em -0.5em rgb(15 24 56 / 0.6);
+
+  /* x and y use different easings, so the sun travels in an arc */
+  transition:
+    --sun-x 900ms linear,
+    --sun-y 900ms cubic-bezier(0.15, 0.75, 0.3, 1),
+    --stars 350ms,
+    --sky-top 700ms,
+    --sky-low 700ms,
+    --hill 700ms,
+    color 350ms 100ms,
+    translate 150ms;
+
+  /* The morning scene */
+  &:is(:hover, :focus-visible) {
+    --sun-x: 86%;
+    --sun-y: 32%;
+    --stars: 0;
+    --sky-top: #8fd0ea;
+    --sky-low: #ffd3a8;
+    --hill: #4f9a5b;
+    color: #10203a;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #10203a;
+    outline-color: light-dark(#10203a, #fff);
+    outline-offset: 4px;
+  }
+
+  &:active {
+    translate: 0 3px;
+  }
+
+  /* Same two scenes, but nothing travels: only a jump between them */
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:active {
+      translate: none;
+    }
+  }
+}

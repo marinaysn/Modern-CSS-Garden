@@ -1,0 +1,30 @@
+# Modern CSS Garden
+
+A small, growing collection of original designs in plain HTML and modern CSS. No framework, no build step. The designs use no JavaScript; the only script is the small dark / light button (`theme.js`).
+
+**Live:** https://marinaysn.github.io/Modern-CSS-Garden/
+
+## Designs
+
+The front page lists the sections: buttons, cards, images, areas, inputs, menus, lists, textareas, text effects and effects. Click a section to see its designs.
+
+| # | Section | Design | Main technique |
+|---|---|---|---|
+| 001 | Buttons | [Daybreak button](designs/001-daybreak-button) | `@property`, layered gradients, CSS nesting |
+
+Designs work by keyboard and touch, and respect `prefers-reduced-motion`. Each one supports dark and light mode through `color-scheme` and `light-dark()`.
+
+## Run it
+
+Open `index.html` in a browser. Each design also opens on its own from its folder.
+
+## Add a design
+
+1. Create `designs/002-name/` with its own `index.html` and `style.css`.
+2. In the section page (for example `buttons/index.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
+3. Update the design count on the front page, and add a row to the table above.
+
+## Open a new section
+
+1. Copy the `buttons` folder, rename it (for example `cards`), and change its title, heading and designs.
+2. In the main `index.html`, replace that section's `<div>` with a link, like Buttons.
