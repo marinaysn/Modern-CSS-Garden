@@ -189,6 +189,14 @@ iframe {
   }
 }
 
+.taller {
+  height: 36rem;
+
+  @container (min-width: 44rem) {
+    height: 28rem;
+  }
+}
+
 .label {
   padding: 1.5rem;
 

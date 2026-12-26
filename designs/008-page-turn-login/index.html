@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page turn login | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="book">
+    <!-- method="dialog" sends nothing: this is only a demo -->
+    <form class="page login" method="dialog">
+      <h2 tabindex="-1">Log in</h2>
+      <label>Email <input type="email" autocomplete="username" required></label>
+      <label>Password <input type="password" autocomplete="current-password" required></label>
+      <button type="submit">Log in</button>
+      <p role="status">Demo only. Make up a password.</p>
+    </form>
+
+    <form class="page signup" method="dialog" inert>
+      <h2 tabindex="-1">Sign up</h2>
+      <label>Name <input type="text" autocomplete="name" required></label>
+      <label>Email <input type="email" autocomplete="username" required></label>
+      <label>Password <input type="password" autocomplete="new-password" required></label>
+      <button type="submit">Sign up</button>
+      <p role="status">Demo only. Make up a password.</p>
+    </form>
+
+    <!-- One sheet of paper with two sides -->
+    <div class="leaf">
+      <div class="side night">
+        <strong>New here?</strong>
+        <p>Turn the page and start your story.</p>
+        <button type="button">Sign up</button>
+      </div>
+      <div class="side morning" inert>
+        <strong>Welcome back!</strong>
+        <p>Your story is waiting where you left it.</p>
+        <button type="button">Log in</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

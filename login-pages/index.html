@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login Pages | Modern CSS Garden</title>
+  <meta name="description" content="Original login page designs in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Login Pages</h1>
+    <p>Click, tap or use the keyboard to try them. Nothing you type is sent anywhere.</p>
+  </header>
+
+  <main class="garden">
+
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/008-page-turn-login/index.html" title="Live demo: Page turn login" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Page turn login</h2>
+          <p>Log in and sign up in one book. The page turns in 3D with <code>preserve-3d</code>: night on one side, morning on the other.</p>
+          <button type="button" popovertarget="code-008">View code<span class="visually-hidden"> for Page turn login</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-008" popover aria-labelledby="code-008-title">
+        <header>
+          <h2 id="code-008-title">Page turn login code</h2>
+          <button type="button" popovertarget="code-008" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="book"&gt;
+  &lt;!-- method="dialog" sends nothing: this is only a demo --&gt;
+  &lt;form class="page login" method="dialog"&gt;
+    &lt;h2 tabindex="-1"&gt;Log in&lt;/h2&gt;
+    &lt;label&gt;Email &lt;input type="email" autocomplete="username" required&gt;&lt;/label&gt;
+    &lt;label&gt;Password &lt;input type="password" autocomplete="current-password" required&gt;&lt;/label&gt;
+    &lt;button type="submit"&gt;Log in&lt;/button&gt;
+    &lt;p role="status"&gt;Demo only. Make up a password.&lt;/p&gt;
+  &lt;/form&gt;
+
+  &lt;form class="page signup" method="dialog" inert&gt;
+    &lt;h2 tabindex="-1"&gt;Sign up&lt;/h2&gt;
+    &lt;label&gt;Name &lt;input type="text" autocomplete="name" required&gt;&lt;/label&gt;
+    &lt;label&gt;Email &lt;input type="email" autocomplete="username" required&gt;&lt;/label&gt;
+    &lt;label&gt;Password &lt;input type="password" autocomplete="new-password" required&gt;&lt;/label&gt;
+    &lt;button type="submit"&gt;Sign up&lt;/button&gt;
+    &lt;p role="status"&gt;Demo only. Make up a password.&lt;/p&gt;
+  &lt;/form&gt;
+
+  &lt;!-- One sheet of paper with two sides --&gt;
+  &lt;div class="leaf"&gt;
+    &lt;div class="side night"&gt;
+      &lt;strong&gt;New here?&lt;/strong&gt;
+      &lt;p&gt;Turn the page and start your story.&lt;/p&gt;
+      &lt;button type="button"&gt;Sign up&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="side morning" inert&gt;
+      &lt;strong&gt;Welcome back!&lt;/strong&gt;
+      &lt;p&gt;Your story is waiting where you left it.&lt;/p&gt;
+      &lt;button type="button"&gt;Log in&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/008-page-turn-login/style.css" title="CSS code: Page turn login" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/008-page-turn-login/script.js" title="JavaScript code: Page turn login" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/008-page-turn-login">Open on GitHub</a>
+      </dialog>
+    </article>
+
+  </main>
+</body>
+</html>

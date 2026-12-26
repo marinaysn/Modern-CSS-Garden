@@ -6,7 +6,7 @@ A small, growing collection of original designs in plain HTML and modern CSS. No
 
 ## Designs
 
-The front page lists the sections: buttons, cards, images, areas, inputs, menus, lists, textareas, text effects and effects. Click a section to see its designs.
+The front page lists the sections: buttons, cards, images, areas, inputs, menus, lists, textareas, text effects, effects, login pages and password check. Click a section to see its designs.
 
 | # | Section | Design | Main technique |
 |---|---|---|---|
@@ -17,6 +17,7 @@ The front page lists the sections: buttons, cards, images, areas, inputs, menus,
 | 005 | Effects | [Prism Portal](designs/005-prism-portal) | Popover API, `@starting-style`, `clip-path` |
 | 006 | Buttons | [Fill buttons](designs/006-fill-buttons) | `clip-path` shapes, a second text layer with `attr()` |
 | 007 | Menus | [Firefly menu](designs/007-firefly-menu) | CSS anchor positioning, `:has()`, `aria-current` |
+| 008 | Login Pages | [Page turn login](designs/008-page-turn-login) | 3D transforms, `backface-visibility`, `inert`, small script |
 
 Neon Buttons is inspired by [CSS Animation & Hover Effects](https://www.youtube.com/watch?v=qXj-KdVtPRA) by Online Tutorials, with its own code and design.
 
@@ -30,7 +31,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/008-name/` with its own `index.html` and `style.css`.
+1. Create `designs/009-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `buttons/index.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

@@ -1,0 +1,228 @@
+/*
+  Page turn login
+  Two forms lie side by side like an open book. A sheet with two sides
+  covers one of them, and turns in 3D to cover the other one.
+  On a small screen the book opens upwards, like a wall calendar.
+*/
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fff, #221f3a);
+  --ink: light-dark(#241d45, #eeebff);
+  --field: light-dark(#837ba6, #8d86b8);
+  --accent: light-dark(#4b35a8, #c3b5ff);
+  --on-accent: light-dark(#fff, #1c1638);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0.75rem;
+  overflow-x: clip; /* the turning sheet comes closer and looks bigger */
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+.book {
+  display: grid;
+  grid-template: 21rem / repeat(2, minmax(0, 1fr));
+  width: min(44rem, 100%);
+  perspective: 110rem; /* smaller = stronger 3D */
+}
+
+.page {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  background: var(--paper);
+
+  &.login {
+    border-radius: 1.1rem 0 0 1.1rem;
+  }
+
+  &.signup {
+    grid-column: 2; /* under the sheet */
+    border-radius: 0 1.1rem 1.1rem 0;
+  }
+
+  h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    outline: none; /* gets focus from the script, only to be read aloud */
+  }
+
+  label {
+    display: grid;
+    grid-template-columns: 4.75rem 1fr;
+    align-items: center;
+  }
+
+  input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--field);
+    border-radius: 0.5rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+  }
+
+  button {
+    margin-top: 0.25rem;
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+  }
+}
+
+button {
+  padding: 0.5rem 1.4rem;
+  border: 2px solid currentColor;
+  border-radius: 0.6rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+:is(input, button):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The sheet lies on the right and is attached at the middle of the book */
+.leaf {
+  --turn: rotateY(-180deg);
+  --back: rotateY(180deg);
+
+  position: relative;
+  grid-area: 1 / 2;
+  transform-origin: left;
+  transform-style: preserve-3d; /* both sides live in the same 3D space */
+  transition: transform 900ms cubic-bezier(0.45, 0.05, 0.25, 1);
+
+  .book.turned & {
+    transform: var(--turn);
+  }
+}
+
+.side {
+  --sky: 27%; /* height of the moon and the sun */
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  backface-visibility: hidden; /* a side is invisible from behind */
+
+  strong {
+    font-size: 1.6rem;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0 0 0.5rem;
+    text-wrap: balance;
+  }
+
+  button:focus-visible {
+    outline-color: currentColor;
+  }
+}
+
+/* Front: a moon and a few stars */
+.night {
+  border-radius: 0 1.1rem 1.1rem 0;
+  background:
+    radial-gradient(circle at 50% var(--sky), #fff3cf 2.1rem, rgb(255 243 207 / 0.22) 2.2rem, transparent 5rem),
+    radial-gradient(circle at 16% 16%, #fff 0.09rem, transparent 0.13rem),
+    radial-gradient(circle at 80% 11%, #fff 0.12rem, transparent 0.16rem),
+    radial-gradient(circle at 87% 38%, #fff 0.08rem, transparent 0.12rem),
+    radial-gradient(circle at 22% 42%, #fff 0.11rem, transparent 0.15rem),
+    linear-gradient(#17113d, #4a2f8f);
+  color: #fff;
+}
+
+/* Back: already turned around, so it reads correctly after the page turns */
+.morning {
+  transform: var(--back);
+  border-radius: 1.1rem 0 0 1.1rem;
+  background:
+    radial-gradient(circle at 50% var(--sky), #fff7d6 2.6rem, rgb(255 240 180 / 0.55) 2.7rem, transparent 7rem),
+    linear-gradient(#ff9f8a, #ffd38a);
+  color: #3a1530;
+}
+
+/* Small screen: one form above the other, and the sheet turns up */
+@media (width < 34rem) {
+  .book {
+    grid-template: repeat(2, minmax(16.5rem, 1fr)) / minmax(0, 1fr);
+    width: min(22rem, 100%);
+  }
+
+  .page {
+    gap: 0.45rem;
+    padding-block: 0.75rem;
+
+    &.login {
+      border-radius: 1.1rem 1.1rem 0 0;
+    }
+
+    &.signup {
+      grid-area: 2 / 1;
+      border-radius: 0 0 1.1rem 1.1rem;
+    }
+  }
+
+  .leaf {
+    --turn: rotateX(180deg);
+    --back: rotateX(180deg);
+
+    grid-area: 2 / 1;
+    transform-origin: top;
+  }
+
+  .side {
+    --sky: 17%;
+  }
+
+  .night {
+    border-radius: 0 0 1.1rem 1.1rem;
+  }
+
+  .morning {
+    border-radius: 1.1rem 1.1rem 0 0;
+  }
+}
+
+/* The page changes at once, without turning */
+@media (prefers-reduced-motion: reduce) {
+  .leaf {
+    transition: none;
+  }
+}
