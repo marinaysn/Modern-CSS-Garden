@@ -24,130 +24,6 @@
     <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
     <article class="plot">
       <div class="card">
-        <iframe class="tall" src="../designs/007-firefly-menu/index.html" title="Live demo: Firefly menu" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Firefly menu</h2>
-          <p>A firefly flies to the link you point at, then goes home to the current page. CSS anchor positioning shows it the way, in a column or a row.</p>
-          <button type="button" popovertarget="code-007">View code<span class="visually-hidden"> for Firefly menu</span></button>
-        </div>
-      </div>
-
-      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
-      <dialog class="code" id="code-007" popover aria-labelledby="code-007-title">
-        <header>
-          <h2 id="code-007-title">Firefly menu code</h2>
-          <button type="button" popovertarget="code-007" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>&lt;nav class="menu" aria-label="Night garden"&gt;
-  &lt;a href="#roses" aria-current="page"&gt;Roses&lt;/a&gt;
-  &lt;a href="#herbs"&gt;Wild herbs&lt;/a&gt;
-  &lt;a href="#moss"&gt;Moss&lt;/a&gt;
-  &lt;a href="#orchids"&gt;Night orchids&lt;/a&gt;
-  &lt;a href="#pond"&gt;Pond&lt;/a&gt;
-&lt;/nav&gt;
-
-&lt;fieldset class="layout"&gt;
-  &lt;legend&gt;Menu layout&lt;/legend&gt;
-  &lt;label&gt;&lt;input type="radio" name="layout" checked&gt; Vertical&lt;/label&gt;
-  &lt;label&gt;&lt;input type="radio" name="layout" id="horizontal"&gt; Horizontal&lt;/label&gt;
-&lt;/fieldset&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/007-firefly-menu/style.css" title="CSS code: Firefly menu" loading="lazy"></iframe>
-        <h3>JavaScript</h3>
-        <iframe src="../designs/007-firefly-menu/script.js" title="JavaScript code: Firefly menu" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/007-firefly-menu">Open on GitHub</a>
-      </dialog>
-    </article>
-
-    <article class="plot">
-      <div class="card">
-        <iframe class="tall" src="../designs/030-flower-menu/index.html" title="Live demo: Flower menu" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Flower menu</h2>
-          <p>Open the bud and every petal is a link. A bee flies to the one you point at, with <code>sin()</code> and <code>cos()</code>. It is a native popover, so Esc and a click outside close it.</p>
-          <button type="button" popovertarget="code-030">View code<span class="visually-hidden"> for Flower menu</span></button>
-        </div>
-      </div>
-
-      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
-      <dialog class="code" id="code-030" popover aria-labelledby="code-030-title">
-        <header>
-          <h2 id="code-030-title">Flower menu code</h2>
-          <button type="button" popovertarget="code-030" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>&lt;main&gt;
-  &lt;p class="place" aria-live="polite"&gt;You are here: &lt;strong&gt;Home&lt;/strong&gt;&lt;/p&gt;
-
-  &lt;div class="stem" aria-hidden="true"&gt;&lt;/div&gt;
-  &lt;button class="bud" type="button" popovertarget="menu"&gt;Menu&lt;/button&gt;
-
-  &lt;nav id="menu" popover aria-label="Garden"&gt;
-    &lt;button class="bud close" type="button" popovertarget="menu" popovertargetaction="hide"&gt;Close&lt;/button&gt;
-    &lt;ul role="list"&gt;
-      &lt;li style="--i: 0"&gt;&lt;a href="#home" aria-current="page"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /&gt;&lt;/svg&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-      &lt;li style="--i: 1"&gt;&lt;a href="#water"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" /&gt;&lt;/svg&gt;Water&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-      &lt;li style="--i: 2"&gt;&lt;a href="#sun"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5" /&gt;&lt;/svg&gt;Sun&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-      &lt;li style="--i: 3"&gt;&lt;a href="#night"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10z" /&gt;&lt;/svg&gt;Night&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-      &lt;li style="--i: 4"&gt;&lt;a href="#saved"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 20C5 15 3 12 3 9a4.5 4.5 0 0 1 9-1.5A4.5 4.5 0 0 1 21 9c0 3-2 6-9 11z" /&gt;&lt;/svg&gt;Saved&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-      &lt;li style="--i: 5"&gt;&lt;a href="#ideas"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.4l6.1-.8z" /&gt;&lt;/svg&gt;Ideas&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-    &lt;div class="bee" aria-hidden="true"&gt;
-      &lt;svg viewBox="0 0 32 28"&gt;
-        &lt;g class="wings"&gt;&lt;ellipse cx="12" cy="8" rx="5" ry="7" /&gt;&lt;ellipse cx="20" cy="8" rx="5" ry="7" /&gt;&lt;/g&gt;
-        &lt;ellipse class="body" cx="16" cy="18" rx="11" ry="8" /&gt;
-        &lt;path class="stripes" d="M12 11v14M17 10.5v15M22 12v12" /&gt;
-        &lt;circle cx="7.5" cy="16.5" r="1.2" /&gt;
-      &lt;/svg&gt;
-    &lt;/div&gt;
-  &lt;/nav&gt;
-&lt;/main&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/030-flower-menu/style.css" title="CSS code: Flower menu" loading="lazy"></iframe>
-        <h3>JavaScript</h3>
-        <iframe src="../designs/030-flower-menu/script.js" title="JavaScript code: Flower menu" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/030-flower-menu">Open on GitHub</a>
-      </dialog>
-    </article>
-
-    <article class="plot">
-      <div class="card">
-        <iframe class="tall" src="../designs/041-glow-menu/index.html" title="Live demo: Glow menu" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Glow menu</h2>
-          <p>Outlined links light up with a glowing border and text. Hover or tab to try it, then click or tap to keep your chosen link lit.</p>
-          <button type="button" popovertarget="code-041">View code<span class="visually-hidden"> for Glow menu</span></button>
-        </div>
-      </div>
-
-      <dialog class="code" id="code-041" popover aria-labelledby="code-041-title">
-        <header>
-          <h2 id="code-041-title">Glow menu code</h2>
-          <button type="button" popovertarget="code-041" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>&lt;main&gt;
-  &lt;nav class="menu" aria-label="Glow menu"&gt;
-    &lt;a href="#home" aria-current="page"&gt;Home&lt;/a&gt;
-    &lt;a href="#about"&gt;About&lt;/a&gt;
-    &lt;a href="#portfolio"&gt;Portfolio&lt;/a&gt;
-    &lt;a href="#services"&gt;Services&lt;/a&gt;
-    &lt;a href="#contact"&gt;Contact&lt;/a&gt;
-  &lt;/nav&gt;
-  &lt;p class="place" aria-live="polite"&gt;You are here: &lt;strong&gt;Home&lt;/strong&gt;&lt;/p&gt;
-  &lt;p class="hint"&gt;Hover or tab to glow. Click or tap to keep it lit.&lt;/p&gt;
-&lt;/main&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/041-glow-menu/style.css" title="CSS code: Glow menu" loading="lazy"></iframe>
-        <h3>JavaScript</h3>
-        <iframe src="../designs/041-glow-menu/script.js" title="JavaScript code: Glow menu" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/041-glow-menu">Open on GitHub</a>
-      </dialog>
-    </article>
-
-    <article class="plot">
-      <div class="card">
         <iframe class="tall" src="../designs/045-dropdown-menu/index.html" title="Live demo: Dropdown menu" loading="lazy"></iframe>
         <div class="label">
           <h2>Dropdown menu</h2>
@@ -192,39 +68,6 @@
         <h3>JavaScript</h3>
         <iframe src="../designs/045-dropdown-menu/script.js" title="JavaScript code: Dropdown menu" loading="lazy"></iframe>
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/045-dropdown-menu">Open on GitHub</a>
-      </dialog>
-    </article>
-
-    <article class="plot">
-      <div class="card">
-        <iframe class="tall" src="../designs/046-gelato-menu/index.html" title="Live demo: Gelato menu" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Gelato menu</h2>
-          <p>Every link is a flavor. Point at one: the page takes its color, ice cream melts from the top, and a giant word closes its letters together. Look away and the page is plain again. No JavaScript.</p>
-          <button type="button" popovertarget="code-046">View code<span class="visually-hidden"> for Gelato menu</span></button>
-        </div>
-      </div>
-
-      <dialog class="code" id="code-046" popover aria-labelledby="code-046-title">
-        <header>
-          <h2 id="code-046-title">Gelato menu code</h2>
-          <button type="button" popovertarget="code-046" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>&lt;main&gt;
-  &lt;!-- data-word is the giant word, --n is how many letters it has --&gt;
-  &lt;nav class="menu" aria-label="Gelato flavors"&gt;
-    &lt;a href="#vanilla" data-word="Vanilla" style="--n: 7"&gt;Vanilla&lt;/a&gt;
-    &lt;a href="#mint" data-word="Mint" style="--n: 4"&gt;Mint&lt;/a&gt;
-    &lt;a href="#plum" data-word="Plum" style="--n: 4"&gt;Plum&lt;/a&gt;
-    &lt;a href="#peach" data-word="Peach" style="--n: 5"&gt;Peach&lt;/a&gt;
-    &lt;a href="#cherry" data-word="Cherry" style="--n: 6"&gt;Cherry&lt;/a&gt;
-    &lt;a href="#cocoa" data-word="Cocoa" style="--n: 5"&gt;Cocoa&lt;/a&gt;
-  &lt;/nav&gt;
-&lt;/main&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/046-gelato-menu/style.css" title="CSS code: Gelato menu" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/046-gelato-menu">Open on GitHub</a>
       </dialog>
     </article>
 
@@ -319,6 +162,163 @@
         <h3>JavaScript</h3>
         <iframe src="../designs/051-perspective-menu/script.js" title="JavaScript code: Perspective menu" loading="lazy"></iframe>
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/051-perspective-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/046-gelato-menu/index.html" title="Live demo: Gelato menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Gelato menu</h2>
+          <p>Every link is a flavor. Point at one: the page takes its color, ice cream melts from the top, and a giant word closes its letters together. Look away and the page is plain again. No JavaScript.</p>
+          <button type="button" popovertarget="code-046">View code<span class="visually-hidden"> for Gelato menu</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-046" popover aria-labelledby="code-046-title">
+        <header>
+          <h2 id="code-046-title">Gelato menu code</h2>
+          <button type="button" popovertarget="code-046" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;!-- data-word is the giant word, --n is how many letters it has --&gt;
+  &lt;nav class="menu" aria-label="Gelato flavors"&gt;
+    &lt;a href="#vanilla" data-word="Vanilla" style="--n: 7"&gt;Vanilla&lt;/a&gt;
+    &lt;a href="#mint" data-word="Mint" style="--n: 4"&gt;Mint&lt;/a&gt;
+    &lt;a href="#plum" data-word="Plum" style="--n: 4"&gt;Plum&lt;/a&gt;
+    &lt;a href="#peach" data-word="Peach" style="--n: 5"&gt;Peach&lt;/a&gt;
+    &lt;a href="#cherry" data-word="Cherry" style="--n: 6"&gt;Cherry&lt;/a&gt;
+    &lt;a href="#cocoa" data-word="Cocoa" style="--n: 5"&gt;Cocoa&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/046-gelato-menu/style.css" title="CSS code: Gelato menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/046-gelato-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/041-glow-menu/index.html" title="Live demo: Glow menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Glow menu</h2>
+          <p>Outlined links light up with a glowing border and text. Hover or tab to try it, then click or tap to keep your chosen link lit.</p>
+          <button type="button" popovertarget="code-041">View code<span class="visually-hidden"> for Glow menu</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-041" popover aria-labelledby="code-041-title">
+        <header>
+          <h2 id="code-041-title">Glow menu code</h2>
+          <button type="button" popovertarget="code-041" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;nav class="menu" aria-label="Glow menu"&gt;
+    &lt;a href="#home" aria-current="page"&gt;Home&lt;/a&gt;
+    &lt;a href="#about"&gt;About&lt;/a&gt;
+    &lt;a href="#portfolio"&gt;Portfolio&lt;/a&gt;
+    &lt;a href="#services"&gt;Services&lt;/a&gt;
+    &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;p class="place" aria-live="polite"&gt;You are here: &lt;strong&gt;Home&lt;/strong&gt;&lt;/p&gt;
+  &lt;p class="hint"&gt;Hover or tab to glow. Click or tap to keep it lit.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/041-glow-menu/style.css" title="CSS code: Glow menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/041-glow-menu/script.js" title="JavaScript code: Glow menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/041-glow-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/007-firefly-menu/index.html" title="Live demo: Firefly menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Firefly menu</h2>
+          <p>A firefly flies to the link you point at, then goes home to the current page. CSS anchor positioning shows it the way, in a column or a row.</p>
+          <button type="button" popovertarget="code-007">View code<span class="visually-hidden"> for Firefly menu</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-007" popover aria-labelledby="code-007-title">
+        <header>
+          <h2 id="code-007-title">Firefly menu code</h2>
+          <button type="button" popovertarget="code-007" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;nav class="menu" aria-label="Night garden"&gt;
+  &lt;a href="#roses" aria-current="page"&gt;Roses&lt;/a&gt;
+  &lt;a href="#herbs"&gt;Wild herbs&lt;/a&gt;
+  &lt;a href="#moss"&gt;Moss&lt;/a&gt;
+  &lt;a href="#orchids"&gt;Night orchids&lt;/a&gt;
+  &lt;a href="#pond"&gt;Pond&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;fieldset class="layout"&gt;
+  &lt;legend&gt;Menu layout&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="radio" name="layout" checked&gt; Vertical&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="layout" id="horizontal"&gt; Horizontal&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/007-firefly-menu/style.css" title="CSS code: Firefly menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/007-firefly-menu/script.js" title="JavaScript code: Firefly menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/007-firefly-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/030-flower-menu/index.html" title="Live demo: Flower menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Flower menu</h2>
+          <p>Open the bud and every petal is a link. A bee flies to the one you point at, with <code>sin()</code> and <code>cos()</code>. It is a native popover, so Esc and a click outside close it.</p>
+          <button type="button" popovertarget="code-030">View code<span class="visually-hidden"> for Flower menu</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-030" popover aria-labelledby="code-030-title">
+        <header>
+          <h2 id="code-030-title">Flower menu code</h2>
+          <button type="button" popovertarget="code-030" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;p class="place" aria-live="polite"&gt;You are here: &lt;strong&gt;Home&lt;/strong&gt;&lt;/p&gt;
+
+  &lt;div class="stem" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;button class="bud" type="button" popovertarget="menu"&gt;Menu&lt;/button&gt;
+
+  &lt;nav id="menu" popover aria-label="Garden"&gt;
+    &lt;button class="bud close" type="button" popovertarget="menu" popovertargetaction="hide"&gt;Close&lt;/button&gt;
+    &lt;ul role="list"&gt;
+      &lt;li style="--i: 0"&gt;&lt;a href="#home" aria-current="page"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /&gt;&lt;/svg&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li style="--i: 1"&gt;&lt;a href="#water"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" /&gt;&lt;/svg&gt;Water&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li style="--i: 2"&gt;&lt;a href="#sun"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5" /&gt;&lt;/svg&gt;Sun&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li style="--i: 3"&gt;&lt;a href="#night"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10z" /&gt;&lt;/svg&gt;Night&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li style="--i: 4"&gt;&lt;a href="#saved"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 20C5 15 3 12 3 9a4.5 4.5 0 0 1 9-1.5A4.5 4.5 0 0 1 21 9c0 3-2 6-9 11z" /&gt;&lt;/svg&gt;Saved&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li style="--i: 5"&gt;&lt;a href="#ideas"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.4l6.1-.8z" /&gt;&lt;/svg&gt;Ideas&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;div class="bee" aria-hidden="true"&gt;
+      &lt;svg viewBox="0 0 32 28"&gt;
+        &lt;g class="wings"&gt;&lt;ellipse cx="12" cy="8" rx="5" ry="7" /&gt;&lt;ellipse cx="20" cy="8" rx="5" ry="7" /&gt;&lt;/g&gt;
+        &lt;ellipse class="body" cx="16" cy="18" rx="11" ry="8" /&gt;
+        &lt;path class="stripes" d="M12 11v14M17 10.5v15M22 12v12" /&gt;
+        &lt;circle cx="7.5" cy="16.5" r="1.2" /&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/030-flower-menu/style.css" title="CSS code: Flower menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/030-flower-menu/script.js" title="JavaScript code: Flower menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/030-flower-menu">Open on GitHub</a>
       </dialog>
     </article>
 
