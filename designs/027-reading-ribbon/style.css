@@ -1,0 +1,89 @@
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#1b342d, #ebf7f1);
+  --surface: light-dark(#fffefa, #17241f);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1rem;
+  background: light-dark(#dce7df, #2a4035);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.reader {
+  position: relative;
+  width: min(100%, 28rem);
+  height: min(21rem, calc(100vh - 2rem));
+  min-height: 13rem;
+  overflow: hidden;
+  border: 1px solid light-dark(#a9c7bd, #3e5a56);
+  border-radius: 1rem;
+  background: var(--surface);
+  box-shadow: 0 0.65rem 1.4rem rgb(15 40 40 / 0.15);
+  timeline-scope: --reading;
+}
+
+.story {
+  height: 100%;
+  overflow-y: auto;
+  padding: 1rem 2.2rem 1rem 1.2rem;
+  scroll-timeline: --reading block;
+}
+
+.story:focus-visible {
+  outline: 2px solid #238eac;
+  outline-offset: -3px;
+}
+
+h1 {
+  margin: 0 0 0.65rem;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 1.3rem 0 0.3rem;
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0 0 0.9rem;
+}
+
+.ribbon {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.9rem;
+  bottom: 0.75rem;
+  width: 0.5rem;
+  overflow: hidden;
+  border-radius: 99px;
+  background: light-dark(#d6e2da, #3a5145);
+  pointer-events: none;
+}
+
+.ribbon span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(#23bad1, #5987dc 35%, #bd5bcc 68%, #f4ac45);
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: reveal linear both;
+  animation-timeline: --reading;
+  animation-range: 0% 100%;
+}
+
+@keyframes reveal {
+  to { transform: scaleY(1); }
+}

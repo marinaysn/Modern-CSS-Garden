@@ -1,0 +1,156 @@
+/*
+  Day and night scrollbar
+  A real browser scrollbar with new clothes, so dragging, the wheel, touch and
+  the keyboard all work by themselves. No JavaScript.
+  The sun, the sky and the stars are colors in custom properties. A CSS
+  animation changes them, and the scroll position plays it instead of time.
+*/
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#22342c, #eaf2ed);
+  --surface: light-dark(#fffdf7, #1b2a23);
+  --focus: light-dark(#1f7a4a, #a8cec2);
+}
+
+/* The browser can only blend these when it knows that they are colors */
+@property --sky {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #a5daf5;
+}
+
+@property --orb {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffcf33;
+}
+
+@property --stars {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1rem;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+  color: var(--ink);
+  font: 1rem/1.45 system-ui, sans-serif;
+}
+
+main {
+  width: min(100%, 26rem);
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+/* ---------- The part that scrolls ---------- */
+
+.sky {
+  overflow-y: scroll;
+  height: min(18rem, 100vh - 5.5rem);
+  min-height: 12rem;
+  padding: 1rem;
+  border-radius: 1.2rem;
+  background:
+    radial-gradient(circle at 20% 15%, var(--stars) 1px, transparent 2px) 0 0 / 5rem 4rem,
+    radial-gradient(circle at 70% 60%, var(--stars) 1.5px, transparent 2.5px) 0 0 / 7rem 6rem,
+    var(--sky);
+  box-shadow: 0 0.6rem 1.6rem rgb(20 45 30 / 0.22);
+
+  &:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+section {
+  padding: 0.8rem 1rem;
+  border-radius: 0.8rem;
+  background: var(--surface);
+
+  & + & {
+    margin-top: 2.5rem;
+  }
+}
+
+h2, p {
+  margin: 0;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+/* ---------- The scrollbar ---------- */
+
+.sky::-webkit-scrollbar {
+  width: 1.75rem;
+}
+
+.sky::-webkit-scrollbar-track {
+  margin: 0.8rem 0; /* keeps the ends away from the round corners */
+  border: 0.35rem solid transparent;
+  border-radius: 2rem;
+  background: rgb(15 30 60 / 0.35) padding-box;
+}
+
+/* The see-through border makes the thumb look thinner but easy to grab */
+.sky::-webkit-scrollbar-thumb {
+  border: 0.35rem solid transparent;
+  border-radius: 2rem;
+  background: var(--orb) padding-box;
+
+  &:hover, &:active {
+    border-width: 0.2rem;
+  }
+}
+
+/* Firefox has no ::-webkit-scrollbar, but it can color its own */
+@supports not selector(::-webkit-scrollbar) {
+  .sky {
+    scrollbar-color: #b86a00 #dff1fa;
+  }
+}
+
+/* ---------- The day goes by ---------- */
+
+@supports (animation-timeline: scroll()) {
+  .sky {
+    animation: day linear both;
+    animation-timeline: scroll(self); /* its own scroll position is the clock */
+  }
+}
+
+@keyframes day {
+  0% { --sky: #ffd3b0; --orb: #ff9d4d; }
+  30%, 50% { --sky: #a5daf5; --orb: #ffd94a; }
+  72% { --sky: #f39a6b; --orb: #ffe08a; --stars: transparent; }
+  100% { --sky: #1c2850; --orb: #f1f4ff; --stars: #fff; }
+}
+
+/* High contrast mode has its own colors */
+@media (forced-colors: active) {
+  .sky {
+    border: 1px solid;
+  }
+
+  .sky::-webkit-scrollbar-thumb {
+    background: ButtonText padding-box;
+  }
+}

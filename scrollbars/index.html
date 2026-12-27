@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scrollbars | Modern CSS Garden</title>
+  <meta name="description" content="Original scrollbar designs in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Scrollbars</h1>
+    <p>Scroll, drag the scrollbar, or use the arrow keys.</p>
+  </header>
+
+  <main class="garden roomy">
+
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/024-day-and-night-scrollbar/index.html" title="Live demo: Day and night scrollbar" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Day and night scrollbar</h2>
+          <p>Scroll from sunrise to midnight: the thumb is the sun, then the moon. It is the real browser scrollbar with <code>::-webkit-scrollbar</code>, and a scroll-driven animation changes the colors.</p>
+          <button type="button" popovertarget="code-024">View code<span class="visually-hidden"> for Day and night scrollbar</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-024" popover aria-labelledby="code-024-title">
+        <header>
+          <h2 id="code-024-title">Day and night scrollbar code</h2>
+          <button type="button" popovertarget="code-024" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1 id="title"&gt;A day in the garden&lt;/h1&gt;
+  &lt;div class="sky" tabindex="0" role="region" aria-labelledby="title"&gt;
+    &lt;section&gt;&lt;h2&gt;6:00&lt;/h2&gt;&lt;p&gt;The first light. Every leaf has a drop of water on it.&lt;/p&gt;&lt;/section&gt;
+    &lt;section&gt;&lt;h2&gt;9:00&lt;/h2&gt;&lt;p&gt;The bees are up, and they already have a plan.&lt;/p&gt;&lt;/section&gt;
+    &lt;section&gt;&lt;h2&gt;12:00&lt;/h2&gt;&lt;p&gt;The sun is high. Even the cat looks for some shade.&lt;/p&gt;&lt;/section&gt;
+    &lt;section&gt;&lt;h2&gt;15:00&lt;/h2&gt;&lt;p&gt;A ladybug walks all the way around a flower pot. Twice.&lt;/p&gt;&lt;/section&gt;
+    &lt;section&gt;&lt;h2&gt;18:00&lt;/h2&gt;&lt;p&gt;Time to water the tomatoes. The sky turns orange.&lt;/p&gt;&lt;/section&gt;
+    &lt;section&gt;&lt;h2&gt;21:00&lt;/h2&gt;&lt;p&gt;The flowers close, one after another.&lt;/p&gt;&lt;/section&gt;
+    &lt;section&gt;&lt;h2&gt;24:00&lt;/h2&gt;&lt;p&gt;Only the moon and one hedgehog are awake. Good night!&lt;/p&gt;&lt;/section&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/024-day-and-night-scrollbar/style.css" title="CSS code: Day and night scrollbar" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/024-day-and-night-scrollbar">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/025-ladybug-vine/index.html" title="Live demo: Ladybug vine" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Ladybug vine</h2>
+          <p>Scroll down and a vine grows under the ladybug, or drag it. The real scrollbar lies see-through on top of the drawing, and <code>scroll-timeline</code> moves the rest. No JavaScript.</p>
+          <button type="button" popovertarget="code-025">View code<span class="visually-hidden"> for Ladybug vine</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-025" popover aria-labelledby="code-025-title">
+        <header>
+          <h2 id="code-025-title">Ladybug vine code</h2>
+          <button type="button" popovertarget="code-025" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="page"&gt;
+    &lt;div class="vine" aria-hidden="true"&gt;
+      &lt;div class="stem"&gt;&lt;/div&gt;
+      &lt;i class="leaf" style="--at: 0.14"&gt;&lt;/i&gt;
+      &lt;i class="leaf left" style="--at: 0.28"&gt;&lt;/i&gt;
+      &lt;i class="leaf" style="--at: 0.42"&gt;&lt;/i&gt;
+      &lt;i class="leaf left" style="--at: 0.56"&gt;&lt;/i&gt;
+      &lt;i class="leaf" style="--at: 0.7"&gt;&lt;/i&gt;
+      &lt;i class="leaf left" style="--at: 0.82"&gt;&lt;/i&gt;
+      &lt;svg class="bug" viewBox="0 0 48 48"&gt;
+        &lt;path class="legs" d="M12 16 5 12M10 25H3M12 34l-7 5M36 16l7-4M38 25h7M36 34l7 5" /&gt;
+        &lt;circle class="dark" cx="24" cy="36" r="8" /&gt;
+        &lt;path class="legs" d="M21 42q-1 4-5 4M27 42q1 4 5 4" /&gt;
+        &lt;ellipse class="shell" cx="24" cy="22" rx="14" ry="16" /&gt;
+        &lt;path class="line" d="M24 6v32" /&gt;
+        &lt;g class="dark"&gt;&lt;circle cx="17" cy="15" r="2.6" /&gt;&lt;circle cx="31" cy="15" r="2.6" /&gt;&lt;circle cx="16" cy="25" r="2.6" /&gt;&lt;circle cx="32" cy="25" r="2.6" /&gt;&lt;circle cx="24" cy="33" r="2.6" /&gt;&lt;/g&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+
+    &lt;div class="scroller" tabindex="0" role="region" aria-labelledby="title"&gt;
+      &lt;div class="text"&gt;
+        &lt;h1 id="title"&gt;The long way down&lt;/h1&gt;
+        &lt;p&gt;Dot the ladybug lives at the top of a very young vine.&lt;/p&gt;
+        &lt;p&gt;One morning she looked over the edge. It was a long way down, and there was nothing to walk on.&lt;/p&gt;
+        &lt;p&gt;So she took one small step. And the vine grew, just as far as her feet.&lt;/p&gt;
+        &lt;p&gt;She took another step. A leaf opened behind her.&lt;/p&gt;
+        &lt;p&gt;“Are you following me?” asked Dot.&lt;/p&gt;
+        &lt;p&gt;The vine said nothing, because it was a vine. But it grew a little more.&lt;/p&gt;
+        &lt;p&gt;She stopped, and it stopped. She went back up, and it rolled itself in again.&lt;/p&gt;
+        &lt;p&gt;“All right,” said Dot. “We go together.”&lt;/p&gt;
+        &lt;p&gt;Halfway down they met a snail on his way up.&lt;/p&gt;
+        &lt;p&gt;“How long did it take you?” asked Dot.&lt;/p&gt;
+        &lt;p&gt;“What day is it?” asked the snail.&lt;/p&gt;
+        &lt;p&gt;A little further the wind came by, and the whole vine moved like a swing. Dot held on with all six feet.&lt;/p&gt;
+        &lt;p&gt;Then it was quiet again. She could already smell the grass.&lt;/p&gt;
+        &lt;p&gt;And that is how they got to the end of the page: one step, one leaf, one line at a time.&lt;/p&gt;
+        &lt;p&gt;&lt;strong&gt;The end.&lt;/strong&gt; Now scroll back up and help her home.&lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/025-ladybug-vine/style.css" title="CSS code: Ladybug vine" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/025-ladybug-vine">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/026-cyan-scrollbar/index.html" title="Live demo: Cyan scrollbar" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Cyan scrollbar</h2>
+          <p>A bright thumb and dark track style the real browser scrollbar. Try scrolling with the wheel, keyboard, touch or the thumb.</p>
+          <button type="button" popovertarget="code-026">View code<span class="visually-hidden"> for Cyan scrollbar</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-026" popover aria-labelledby="code-026-title">
+        <header>
+          <h2 id="code-026-title">Cyan scrollbar code</h2>
+          <button type="button" popovertarget="code-026" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1 id="title"&gt;Notes from the greenhouse&lt;/h1&gt;
+  &lt;div class="scroller" tabindex="0" role="region" aria-labelledby="title"&gt;
+    &lt;p&gt;&lt;strong&gt;1. First light&lt;/strong&gt; The glass holds the cool of the night while the seedlings lean toward the sun.&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;2. A little water&lt;/strong&gt; A narrow stream runs along each row and disappears into the soil.&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;3. New leaves&lt;/strong&gt; The smallest pots have started to show a second pair of leaves.&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;4. Open windows&lt;/strong&gt; Fresh air slips between the stems and carries the scent of mint.&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;5. Afternoon&lt;/strong&gt; The light turns the watering can into a bright blue shape on the shelf.&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;6. One more look&lt;/strong&gt; Before closing up, I check every pot for a new green surprise.&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;7. Tomorrow&lt;/strong&gt; There is room on the bench for a few more seeds.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/026-cyan-scrollbar/style.css" title="CSS code: Cyan scrollbar" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/026-cyan-scrollbar">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/027-reading-ribbon/index.html" title="Live demo: Reading ribbon" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Reading ribbon</h2>
+          <p>Scroll the story and a gradient ribbon grows beside it to show how far you have read. A CSS scroll timeline drives the fill.</p>
+          <button type="button" popovertarget="code-027">View code<span class="visually-hidden"> for Reading ribbon</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-027" popover aria-labelledby="code-027-title">
+        <header>
+          <h2 id="code-027-title">Reading ribbon code</h2>
+          <button type="button" popovertarget="code-027" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="reader"&gt;
+  &lt;div class="story" tabindex="0" role="region" aria-labelledby="title"&gt;
+    &lt;h1 id="title"&gt;A walk through color&lt;/h1&gt;
+    &lt;p&gt;Start at the top and follow the bright line as you read.&lt;/p&gt;
+    &lt;h2&gt;Blue&lt;/h2&gt;
+    &lt;p&gt;Morning settles on the pond. The water catches little pieces of sky between the reeds.&lt;/p&gt;
+    &lt;p&gt;A dragonfly passes so quickly that its reflection arrives a moment late.&lt;/p&gt;
+    &lt;h2&gt;Green&lt;/h2&gt;
+    &lt;p&gt;Beyond the pond, a path winds under leaves. Ferns turn toward every patch of sunlight.&lt;/p&gt;
+    &lt;p&gt;The garden feels taller here, and the air is cool enough to slow your steps.&lt;/p&gt;
+    &lt;h2&gt;Gold&lt;/h2&gt;
+    &lt;p&gt;At the far end, afternoon light pours over the grass and the last flowers of the season.&lt;/p&gt;
+    &lt;p&gt;You reach the gate just as the sky begins to change again.&lt;/p&gt;
+    &lt;p&gt;&lt;strong&gt;The end.&lt;/strong&gt; Follow the ribbon back to the beginning.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="ribbon" aria-hidden="true"&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/027-reading-ribbon/style.css" title="CSS code: Reading ribbon" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/027-reading-ribbon">Open on GitHub</a>
+      </dialog>
+    </article>
+
+  </main>
+</body>
+</html>

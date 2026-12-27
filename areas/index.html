@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Areas | Modern CSS Garden</title>
+  <meta name="description" content="Original area designs in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Areas</h1>
+    <p>Whole parts of a page. Scroll inside them.</p>
+  </header>
+
+  <main class="garden">
+
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/028-into-the-forest/index.html" title="Live demo: Into the forest" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Into the forest</h2>
+          <p>Scroll, and the forest fades away behind the text: into white fog by day, into the dark with fireflies at night. A scroll-driven animation does it, without JavaScript.</p>
+          <p>Inspired by <a href="https://www.youtube.com/watch?v=BmO4NvsmU6s">Fullscreen Video Background Fadeout</a> by Online Tutorials.</p>
+          <button type="button" popovertarget="code-028">View code<span class="visually-hidden"> for Into the forest</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-028" popover aria-labelledby="code-028-title">
+        <header>
+          <h2 id="code-028-title">Into the forest code</h2>
+          <button type="button" popovertarget="code-028" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;div class="scene"&gt;
+  &lt;img src="images/forest.webp" width="755" height="540" alt="Four people walking into a tall, misty forest"&gt;
+  &lt;div class="fog"&gt;&lt;/div&gt;
+  &lt;div class="fog slow"&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="fireflies" aria-hidden="true"&gt;
+  &lt;i style="--x: 8; --y: 22; --wait: 0"&gt;&lt;/i&gt;
+  &lt;i style="--x: 24; --y: 78; --wait: 1.7"&gt;&lt;/i&gt;
+  &lt;i style="--x: 41; --y: 12; --wait: 3.1"&gt;&lt;/i&gt;
+  &lt;i style="--x: 58; --y: 88; --wait: 0.8"&gt;&lt;/i&gt;
+  &lt;i style="--x: 73; --y: 30; --wait: 2.4"&gt;&lt;/i&gt;
+  &lt;i style="--x: 92; --y: 62; --wait: 1.2"&gt;&lt;/i&gt;
+  &lt;i style="--x: 5; --y: 58; --wait: 3.6"&gt;&lt;/i&gt;
+  &lt;i style="--x: 95; --y: 14; --wait: 2"&gt;&lt;/i&gt;
+  &lt;i style="--x: 84; --y: 90; --wait: 0.4"&gt;&lt;/i&gt;
+&lt;/div&gt;
+
+&lt;main&gt;
+  &lt;header class="hero"&gt;
+    &lt;h1&gt;Into the forest&lt;/h1&gt;
+    &lt;p&gt;A short walk in the fog&lt;/p&gt;
+    &lt;a href="#story"&gt;Start walking&lt;/a&gt;
+  &lt;/header&gt;
+
+  &lt;article class="story" id="story"&gt;
+    &lt;h2&gt;First you see the trees&lt;/h2&gt;
+    &lt;p&gt;They are taller than you remember. The fog moves between them, slowly, as if it lives here.&lt;/p&gt;
+    &lt;p&gt;Your friends walk ahead. You can hear them long after you stop seeing them.&lt;/p&gt;
+    &lt;h2&gt;Then you see only the fog&lt;/h2&gt;
+    &lt;p&gt;The path is still there. You feel it under your shoes, soft and full of old leaves.&lt;/p&gt;
+    &lt;h2&gt;And then, a small light&lt;/h2&gt;
+    &lt;p&gt;And one more. They were here all the time. They were only waiting for the forest to go quiet.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/028-into-the-forest/style.css" title="CSS code: Into the forest" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/028-into-the-forest">Open on GitHub</a>
+      </dialog>
+    </article>
+
+  </main>
+</body>
+</html>

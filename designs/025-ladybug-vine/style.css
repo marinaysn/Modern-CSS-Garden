@@ -1,0 +1,182 @@
+/*
+  Ladybug vine
+  The real scrollbar is still there, but it is see-through and lies on top of
+  the drawing. So you can drag the ladybug, and the browser does all the work.
+  The vine and the bug are CSS animations that follow the scroll position.
+  No JavaScript.
+*/
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#22342c, #eaf2ed);
+  --surface: light-dark(#fffdf7, #1b2a23);
+  --focus: light-dark(#1f7a4a, #a8cec2);
+  --bar: 3.5rem;
+  --bug: 2.75rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1rem;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  width: min(100%, 26rem);
+}
+
+.page {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  height: min(21rem, 100vh - 2rem);
+  min-height: 14rem;
+  border-radius: 1.2rem;
+  background: var(--surface);
+  box-shadow: 0 0.6rem 1.6rem rgb(20 45 30 / 0.22);
+  timeline-scope: --reading; /* lets the vine see the scroller next to it */
+
+  &:has(.scroller:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- The part that scrolls ---------- */
+
+.scroller {
+  position: absolute;
+  inset: 0;
+  overflow-y: scroll;
+  outline: none; /* the page around it shows the focus */
+  scroll-timeline: --reading;
+}
+
+.text {
+  width: calc(100cqw - var(--bar)); /* never under the vine */
+  padding: 1.25rem 0.75rem 1.25rem 1.5rem;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+/* A long text gives a short scrollbar thumb, so the bug stays near the mouse */
+p {
+  margin: 0 0 2.25rem;
+  font-size: 1.125rem;
+
+  &:last-child {
+    margin: 0;
+  }
+}
+
+/* ---------- The vine ---------- */
+
+.vine {
+  display: none;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: var(--bar);
+  background: light-dark(#e9f2e6, #22372c);
+}
+
+/* One wave, repeated all the way down */
+.stem {
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 80'%3E%3Cpath d='M28 -1V0C36 20 36 20 28 40S20 60 28 80V81' fill='none' stroke='%234f9d5d' stroke-width='4'/%3E%3C/svg%3E") top / 100% auto;
+  animation: grow linear both;
+}
+
+.leaf {
+  position: absolute;
+  top: calc(var(--at) * 100%);
+  left: 50%;
+  width: 1.15rem;
+  height: 0.8rem;
+  border-radius: 0 100%;
+  background: light-dark(#5fb06d, #58a566);
+  transform-origin: 0 0;
+  animation: sprout linear both;
+  /* each leaf opens just after the bug has passed it */
+  animation-range: calc(var(--at) * 100% + 4%) calc(var(--at) * 100% + 14%);
+
+  &.left {
+    rotate: 90deg;
+  }
+}
+
+.bug {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--bug) / 2);
+  width: var(--bug);
+  height: var(--bug);
+  animation: walk linear both;
+}
+
+.shell { fill: #e0402f; }
+.dark { fill: #26201f; }
+.legs, .line { fill: none; stroke: #26201f; stroke-width: 2; stroke-linecap: round; }
+.legs { stroke: light-dark(#26201f, #a9bcb0); }
+
+/* Only the last bit of the stem stays hidden under the bug */
+@keyframes grow {
+  from { clip-path: inset(0 0 calc(100% - var(--bug) / 2)); }
+  to { clip-path: inset(0 0 calc(var(--bug) / 2)); }
+}
+
+@keyframes sprout {
+  from { scale: 0; }
+}
+
+@keyframes walk {
+  to { top: calc(100% - var(--bug)); }
+}
+
+/* ---------- Swap the scrollbar for the vine ---------- */
+
+/* Only where the browser can do both parts. Others keep a normal scrollbar. */
+@supports (animation-timeline: scroll()) and selector(::-webkit-scrollbar) {
+  .vine {
+    display: block;
+  }
+
+  .stem, .leaf, .bug {
+    animation-timeline: --reading;
+  }
+
+  .scroller::-webkit-scrollbar {
+    width: var(--bar);
+    background: none;
+  }
+
+  /* See-through, but it is what you really drag */
+  .scroller::-webkit-scrollbar-thumb {
+    border: 0.25rem solid transparent;
+    border-radius: 2rem;
+    background: transparent padding-box;
+
+    &:hover {
+      background-color: light-dark(rgb(31 122 74 / 0.14), rgb(168 206 194 / 0.16));
+    }
+
+    &:active {
+      background-color: light-dark(rgb(31 122 74 / 0.24), rgb(168 206 194 / 0.28));
+    }
+  }
+}

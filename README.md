@@ -33,6 +33,13 @@ The front page lists the sections: buttons, cards, images, areas, inputs, slider
 | 021 | Sliders | [Car showroom](designs/021-car-showroom) | `clip-path` opening from a column, radio buttons with `:has()`, delayed transitions, `color-mix()` |
 | 022 | Images | [Foggy window](designs/022-foggy-window) | `backdrop-filter`, `mask-image`, container units (`cqw`, `cqh`) in `background-position`, SVG noise, small script |
 | 023 | Progress Bar | [Garden progress](designs/023-garden-progress) | SVG `pathLength`, animated `stroke-dashoffset`, range inputs, small script |
+| 024 | Scrollbars | [Day and night scrollbar](designs/024-day-and-night-scrollbar) | `::-webkit-scrollbar`, `animation-timeline: scroll()`, `@property` colors |
+| 025 | Scrollbars | [Ladybug vine](designs/025-ladybug-vine) | `scroll-timeline`, `timeline-scope`, `animation-range`, a see-through native scrollbar |
+| 026 | Scrollbars | [Cyan scrollbar](designs/026-cyan-scrollbar) | `::-webkit-scrollbar` thumb and track, `scrollbar-color` fallback |
+| 027 | Scrollbars | [Reading ribbon](designs/027-reading-ribbon) | `scroll-timeline`, `timeline-scope`, gradient reading progress |
+| 028 | Areas | [Into the forest](designs/028-into-the-forest) | `animation-timeline: scroll()`, `animation-range`, fixed background, moving fog and fireflies |
+
+Into the forest is inspired by [Fullscreen Video Background Fadeout On Scroll](https://www.youtube.com/watch?v=BmO4NvsmU6s) by Online Tutorials, with its own code and design.
 
 Pop-up trips is inspired by [CSS Responsive Card Hover Effects](https://www.youtube.com/watch?v=8b2mTq0Xrtw) by Online Tutorials, with its own code and design.
 
@@ -58,7 +65,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/024-name/` with its own `index.html` and `style.css`.
+1. Create `designs/029-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `buttons/index.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 
