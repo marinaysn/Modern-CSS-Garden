@@ -57,6 +57,7 @@ body {
 }
 
 .flip-back {
+  color: #2a1020;
   background: linear-gradient(110deg, #dc456f, #ffca51);
   transform: rotateX(180deg);
 }
@@ -70,7 +71,7 @@ body {
 }
 
 .flip:focus-visible {
-  outline: 3px solid #1a2940;
+  outline: 3px solid light-dark(#1a2940, #fff);
   outline-offset: 5px;
 }
 
