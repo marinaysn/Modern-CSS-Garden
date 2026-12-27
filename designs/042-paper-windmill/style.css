@@ -20,7 +20,7 @@ main {
   align-content: center;
   gap: 0.75rem;
   min-height: 100vh;
-  padding: 1.5rem;
+  padding: 1rem 1.5rem;
   overflow: hidden;
 }
 
@@ -49,10 +49,10 @@ h1 {
 
 .rotor {
   position: absolute;
-  top: 0;
-  left: calc(50% - 5rem);
-  width: 10rem;
-  height: 10rem;
+  top: 1rem;
+  left: calc(50% - 4rem);
+  width: 8rem;
+  height: 8rem;
   rotate: var(--turn, 0deg);
   filter: drop-shadow(0.15rem 0.3rem 0.15rem rgb(0 0 0 / 0.18));
 }
@@ -60,7 +60,7 @@ h1 {
 .blade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(45deg, var(--fold) 49.5%, var(--paper) 50%);
+  background: linear-gradient(90deg, var(--paper) 50%, var(--fold) 50%);
   clip-path: polygon(50% 50%, 0 0, 50% 0, 75% 25%);
   rotate: calc(var(--i) * 90deg);
 }

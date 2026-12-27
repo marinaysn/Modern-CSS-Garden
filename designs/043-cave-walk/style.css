@@ -9,8 +9,9 @@
 :root {
   color-scheme: light dark;
   scroll-behavior: smooth;
-  --page: light-dark(#f6f8fb, #171c25);
-  --ink: light-dark(#1d2733, #e9eef5);
+  /* Outside it is always light, in dark mode only softer */
+  --page: light-dark(#f8fafc, #b4bfcc);
+  --ink: #1b2430;
   --dark: #060606; /* the dark of the cave */
 }
 
@@ -200,10 +201,44 @@ h1 {
 
 main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
   gap: 1rem;
-  min-height: 80vh;
-  padding: 3rem max(1.5rem, calc((100vw - 42rem) / 2));
+  overflow: clip;
+  min-height: 100vh;
+  padding: 1rem max(1.5rem, calc((100vw - 42rem) / 2)) 3rem;
+
+  /* multiply makes the white sky of the photo disappear into the page */
+  img {
+    justify-self: center;
+    width: min(100vw, 125vh);
+    height: auto;
+    aspect-ratio: 2;
+    object-fit: cover;
+    mix-blend-mode: multiply;
+    mask:
+      linear-gradient(90deg, transparent, #000 9% 91%, transparent) intersect,
+      linear-gradient(transparent, #000 12% 70%, transparent);
+  }
+}
+
+/* After the dark cave everything is too bright, until your eyes get used to it */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main img {
+      animation: see-again linear both;
+      animation-timeline: view();
+      animation-range: entry 45% cover 48%;
+    }
+  }
+}
+
+@keyframes see-again {
+  from {
+    opacity: 0;
+    filter: brightness(1.5) blur(6px);
+    scale: 1.1;
+  }
 }
 
 h2,
