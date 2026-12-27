@@ -107,6 +107,37 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe src="../designs/010-flip-button/index.html" title="Live demo: Flip button" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Flip button</h2>
+          <p>Hover to preview the 3D flip, or click to keep the back face showing. <code>backface-visibility</code> hides the face turned away.</p>
+          <p>Inspired by <a href="https://www.youtube.com/watch?v=vVtIucu6EfQ&amp;t=12s">CSS 3D Flip on Hover</a> by Online Tutorials.</p>
+          <button type="button" popovertarget="code-010">View code<span class="visually-hidden"> for Flip button</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-010" popover aria-labelledby="code-010-title">
+        <header>
+          <h2 id="code-010-title">Flip button code</h2>
+          <button type="button" popovertarget="code-010" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;button class="flip" type="button" aria-label="Explore the garden" aria-pressed="false"&gt;
+  &lt;span class="flip-inner" aria-hidden="true"&gt;
+    &lt;span class="flip-face flip-front"&gt;Open&lt;/span&gt;
+    &lt;span class="flip-face flip-back"&gt;Explore&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/button&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/010-flip-button/style.css" title="CSS code: Flip button" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/010-flip-button/script.js" title="JavaScript code: Flip button" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/010-flip-button">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

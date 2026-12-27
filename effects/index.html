@@ -110,6 +110,62 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/011-pond-clock/index.html" title="Live demo: Pond clock" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Pond clock</h2>
+          <p>The real time, standing on water. Every second makes a ring, and <code>sin()</code> and <code>cos()</code> move the sun. Drag the slider to see the whole day.</p>
+          <button type="button" popovertarget="code-011">View code<span class="visually-hidden"> for Pond clock</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-011" popover aria-labelledby="code-011-title">
+        <header>
+          <h2 id="code-011-title">Pond clock code</h2>
+          <button type="button" popovertarget="code-011" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;time class="visually-hidden"&gt;&lt;/time&gt;
+
+  &lt;div class="pond" aria-hidden="true"&gt;
+    &lt;div class="air"&gt;
+      &lt;i class="sun"&gt;&lt;/i&gt;
+      &lt;i class="moon"&gt;&lt;/i&gt;
+      &lt;div class="clock"&gt;
+        &lt;div class="tile"&gt;&lt;b&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/b&gt; &lt;small&gt;Hours&lt;/small&gt;&lt;/div&gt;
+        &lt;div class="tile"&gt;&lt;b&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/b&gt; &lt;small&gt;Minutes&lt;/small&gt;&lt;/div&gt;
+        &lt;div class="tile seconds"&gt;&lt;b&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/b&gt; &lt;small&gt;Seconds&lt;/small&gt;&lt;/div&gt;
+        &lt;div class="half"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="water"&gt;&lt;/div&gt; &lt;!-- the script puts a copy of the clock here --&gt;
+  &lt;/div&gt;
+
+  &lt;div class="controls"&gt;
+    &lt;label for="travel"&gt;Travel in time&lt;/label&gt;
+    &lt;input id="travel" type="range" min="0" max="1425" step="15"&gt;
+    &lt;button type="button"&gt;Now&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/main&gt;
+
+&lt;!-- Bends the reflection a little, like calm water --&gt;
+&lt;svg width="0" height="0" aria-hidden="true"&gt;
+  &lt;filter id="waves"&gt;
+    &lt;feTurbulence baseFrequency="0.004 0.09" numOctaves="1" seed="4"/&gt;
+    &lt;feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R"/&gt;
+    &lt;feGaussianBlur stdDeviation="0.5"/&gt;
+  &lt;/filter&gt;
+&lt;/svg&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/011-pond-clock/style.css" title="CSS code: Pond clock" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/011-pond-clock/script.js" title="JavaScript code: Pond clock" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/011-pond-clock">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

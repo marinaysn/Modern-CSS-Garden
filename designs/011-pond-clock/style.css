@@ -1,0 +1,293 @@
+/*
+  Pond clock
+  Real time, standing on water. The script gives CSS the hour and the
+  digits; CSS moves the sun with cos() and sin(), blends the sky colors,
+  lets the old digits sink, and draws the reflection.
+*/
+
+/* Registered, so the browser can animate them */
+@property --hour {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 12;
+}
+
+@property --high {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #3fa4ea;
+}
+
+@property --low {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #c9ecfb;
+}
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#14291f, #e6f0ea);
+  --accent: light-dark(#1c6b43, #7fd0a0);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0.75rem;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  width: min(29rem, 100%);
+}
+
+/* A container: everything inside is sized in cqi, 1% of its width */
+.pond {
+  container-type: inline-size;
+  overflow: clip;
+  border-radius: 1.1rem;
+  transition: --hour 900ms ease-out, --high 1.2s, --low 1.2s;
+
+  &[data-sky="dawn"] {
+    --high: #5d64c4;
+    --low: #ffc7a1;
+  }
+
+  &[data-sky="dusk"] {
+    --high: #3a2a80;
+    --low: #ff8f63;
+  }
+
+  &[data-sky="night"] {
+    --high: #060a28;
+    --low: #2b4694;
+  }
+}
+
+.air {
+  position: relative;
+  display: grid;
+  align-items: end;
+  height: 46cqi;
+  overflow: clip; /* the sun goes down behind the water */
+  background: linear-gradient(var(--high), var(--low));
+
+  /* Stars */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 12% 18%, #fff 0.09rem, transparent 0.13rem),
+      radial-gradient(circle at 31% 9%, #fff 0.07rem, transparent 0.11rem),
+      radial-gradient(circle at 47% 27%, #fff 0.08rem, transparent 0.12rem),
+      radial-gradient(circle at 66% 12%, #fff 0.1rem, transparent 0.14rem),
+      radial-gradient(circle at 83% 30%, #fff 0.08rem, transparent 0.12rem),
+      radial-gradient(circle at 93% 10%, #fff 0.09rem, transparent 0.13rem);
+    opacity: 0;
+    transition: opacity 1.2s;
+  }
+
+  [data-sky="night"] &::before {
+    opacity: 1;
+  }
+}
+
+/* 24 hours are one full circle: 15 degrees an hour, sunrise at 6 */
+.sun,
+.moon {
+  --angle: calc((var(--hour) - 6) * 15deg);
+
+  position: absolute;
+  left: calc(50% - cos(var(--angle)) * 43.5%); /* beside the clock at sunrise and sunset */
+  bottom: calc(sin(var(--angle)) * 37cqi);
+  width: 11cqi;
+  aspect-ratio: 1;
+  translate: -50% 50%;
+  border-radius: 50%;
+  background: #ffdf5e;
+  box-shadow: 0 0 5cqi #ffdf5e;
+}
+
+/* Always on the other side of the circle: it rises when the sun sets */
+.moon {
+  --angle: calc((var(--hour) + 6) * 15deg);
+
+  width: 8cqi;
+  background: #f4f1e4;
+  box-shadow: 0 0 4cqi rgb(244 241 228 / 0.6);
+}
+
+.clock {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 2cqi;
+}
+
+.tile {
+  width: 19cqi;
+  overflow: clip;
+  border-radius: 1.5cqi 1.5cqi 0 0;
+  background: #fff;
+  color: #14213d;
+  text-align: center;
+
+  &.seconds {
+    background: #ffd23f;
+  }
+
+  /* Below the digits, so they and their reflection keep their distance */
+  small {
+    display: block;
+    background: rgb(20 33 61 / 0.1);
+    font-size: max(0.7rem, 2.7cqi);
+    line-height: 2;
+  }
+
+  /* One row of two digits */
+  b {
+    display: flex;
+    justify-content: center;
+    overflow: clip; /* an old digit sinks behind the label */
+    font-size: 14cqi;
+    font-weight: 300;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  i {
+    display: grid;
+    font-style: normal;
+  }
+
+  /* Old and new digit share one place */
+  span {
+    grid-area: 1 / 1;
+    animation: arrive 450ms 120ms cubic-bezier(0.2, 1.2, 0.5, 1) backwards;
+
+    &.old {
+      animation: fall 380ms ease-in forwards;
+    }
+  }
+}
+
+.half {
+  width: 11cqi;
+  padding-block: 1cqi;
+  border-radius: 1.5cqi 1.5cqi 0 0;
+  background: #14213d;
+  color: #fff;
+  font-size: 4.5cqi;
+  line-height: 1.2;
+  text-align: center;
+}
+
+@keyframes fall {
+  to { translate: 0 110%; }
+}
+
+@keyframes arrive {
+  from { translate: 0 -110%; }
+}
+
+.water {
+  position: relative;
+  height: 27cqi;
+  overflow: clip;
+  background: linear-gradient(
+    color-mix(in oklab, var(--low), #0b2f45 22%),
+    color-mix(in oklab, var(--high), #0b2f45 45%)
+  );
+
+  /* The copy, upside down, a little wavy, and fading with depth */
+  .clock {
+    top: 0.7cqi;
+    transform: scaleY(-1);
+    opacity: 0.4;
+    filter: url(#waves);
+    mask-image: linear-gradient(transparent 10%, #000);
+  }
+}
+
+/* A ring on the water, under the seconds */
+.ring {
+  position: absolute;
+  top: 0;
+  left: 64.5cqi;
+  width: 24cqi;
+  height: 5cqi;
+  translate: -50% -50%;
+  border: 0.3cqi solid #fff;
+  border-radius: 50%;
+  opacity: 0;
+  animation: ring 900ms 250ms ease-out;
+}
+
+@keyframes ring {
+  from { scale: 0.3; opacity: 0.9; }
+  to { scale: 1.5; opacity: 0; }
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+
+  input {
+    width: 100%;
+    min-width: 0;
+    accent-color: var(--accent);
+  }
+
+  button {
+    padding: 0.35rem 0.9rem;
+    border: 2px solid var(--accent);
+    border-radius: 0.6rem;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+}
+
+/* The digits and the sky change at once, and the water is still */
+@media (prefers-reduced-motion: reduce) {
+  .pond,
+  .air::before {
+    transition: none;
+  }
+
+  .tile span {
+    animation: none;
+  }
+
+  .tile .old,
+  .ring {
+    display: none;
+  }
+}

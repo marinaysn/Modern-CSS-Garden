@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pond clock | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <time class="visually-hidden"></time>
+
+    <div class="pond" aria-hidden="true">
+      <div class="air">
+        <i class="sun"></i>
+        <i class="moon"></i>
+        <div class="clock">
+          <div class="tile"><b><i></i><i></i></b> <small>Hours</small></div>
+          <div class="tile"><b><i></i><i></i></b> <small>Minutes</small></div>
+          <div class="tile seconds"><b><i></i><i></i></b> <small>Seconds</small></div>
+          <div class="half"></div>
+        </div>
+      </div>
+      <div class="water"></div> <!-- the script puts a copy of the clock here -->
+    </div>
+
+    <div class="controls">
+      <label for="travel">Travel in time</label>
+      <input id="travel" type="range" min="0" max="1425" step="15">
+      <button type="button">Now</button>
+    </div>
+  </main>
+
+  <!-- Bends the reflection a little, like calm water -->
+  <svg width="0" height="0" aria-hidden="true">
+    <filter id="waves">
+      <feTurbulence baseFrequency="0.004 0.09" numOctaves="1" seed="4"/>
+      <feDisplacementMap in="SourceGraphic" scale="3" xChannelSelector="R"/>
+      <feGaussianBlur stdDeviation="0.5"/>
+    </filter>
+  </svg>
+</body>
+</html>
