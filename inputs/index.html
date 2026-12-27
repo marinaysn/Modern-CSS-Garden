@@ -84,6 +84,51 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/037-departure-board/index.html" title="Live demo: Departure board" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Departure board</h2>
+          <p>Type where you want to go, and the flaps rattle through the alphabet until they spell it. CSS turns every flap with <code>rotateX()</code>, and after each turn the <code>animationiteration</code> event asks for the next letter.</p>
+          <button type="button" popovertarget="code-037">View code<span class="visually-hidden"> for Departure board</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-037" popover aria-labelledby="code-037-title">
+        <header>
+          <h2 id="code-037-title">Departure board code</h2>
+          <button type="button" popovertarget="code-037" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;!-- The script fills every .flaps with small cells --&gt;
+  &lt;div class="board" aria-hidden="true"&gt;
+    &lt;div class="small"&gt;
+      &lt;span&gt;Time&lt;/span&gt; &lt;div class="flaps" data-cells="5" id="time"&gt;&lt;/div&gt;
+      &lt;span&gt;Gate&lt;/span&gt; &lt;div class="flaps" data-cells="2" id="gate"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="flaps" data-cells="12" id="place"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="window"&gt;
+    &lt;label for="to"&gt;Where to in 2027?&lt;/label&gt;
+    &lt;input id="to" type="text" value="Paris" maxlength="12" autocomplete="off" spellcheck="false"&gt;
+    &lt;div class="ideas"&gt;
+      &lt;button type="button"&gt;Tokyo&lt;/button&gt;
+      &lt;button type="button"&gt;The beach&lt;/button&gt;
+      &lt;button type="button"&gt;The moon&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/037-departure-board/style.css" title="CSS code: Departure board" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/037-departure-board/script.js" title="JavaScript code: Departure board" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/037-departure-board">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

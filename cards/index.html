@@ -24,162 +24,55 @@
     <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
     <article class="plot">
       <div class="card">
-        <iframe class="tall" src="../designs/003-seed-packet/index.html" title="Live demo: Seed packet" loading="lazy"></iframe>
+        <iframe class="taller" src="../designs/038-quiet-places/index.html" title="Live demo: Quiet places" loading="lazy"></iframe>
         <div class="label">
-          <h2>Seed packet</h2>
-          <p>Press the packet and flowers grow out. No JavaScript: a checkbox and <code>:has()</code> open it, dashed SVG lines draw the stems and petals, and <code>linear()</code> adds the spring.</p>
-          <button type="button" popovertarget="code-003">View code<span class="visually-hidden"> for Seed packet</span></button>
+          <h2>Quiet places</h2>
+          <p>Hover over a photo, or click to keep it open. Three sheets slide over it, one after the other, while the photo moves away more slowly. Each card has only one color, and <code>color-mix()</code> makes the shades. No JavaScript.</p>
+          <button type="button" popovertarget="code-038">View code<span class="visually-hidden"> for Quiet places</span></button>
         </div>
       </div>
 
-      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
-      <dialog class="code" id="code-003" popover aria-labelledby="code-003-title">
+      <dialog class="code" id="code-038" popover aria-labelledby="code-038-title">
         <header>
-          <h2 id="code-003-title">Seed packet code</h2>
-          <button type="button" popovertarget="code-003" popovertargetaction="hide" autofocus>Close</button>
+          <h2 id="code-038-title">Quiet places code</h2>
+          <button type="button" popovertarget="code-038" popovertargetaction="hide" autofocus>Close</button>
         </header>
         <h3>HTML</h3>
-        <pre><code>&lt;label class="packet"&gt;
-  &lt;input type="checkbox"&gt;
-  &lt;span class="flap"&gt;&lt;/span&gt;
-
-  &lt;svg viewBox="0 0 240 200" aria-hidden="true"&gt;
-    &lt;g class="flower coral" style="--wait: 250ms"&gt;
-      &lt;path class="stem" pathLength="1" d="M104 200 C104 150 92 120 62 84" /&gt;
-      &lt;path class="leaf" style="transform-origin: 99px 142px" d="M99 142 C82 138 72 148 66 158 C82 162 96 158 99 142Z" /&gt;
-      &lt;circle class="petals" pathLength="6" cx="62" cy="84" r="15" /&gt;
-      &lt;circle class="eye" cx="62" cy="84" r="9" /&gt;
-    &lt;/g&gt;
-    &lt;g class="flower lilac" style="--wait: 450ms"&gt;
-      &lt;path class="stem" pathLength="1" d="M136 200 C136 155 150 130 180 98" /&gt;
-      &lt;path class="leaf" style="transform-origin: 141px 148px" d="M141 148 C158 142 168 150 176 160 C160 166 146 162 141 148Z" /&gt;
-      &lt;circle class="petals" pathLength="6" cx="180" cy="98" r="15" /&gt;
-      &lt;circle class="eye" cx="180" cy="98" r="9" /&gt;
-    &lt;/g&gt;
-    &lt;g class="flower sunny" style="--wait: 100ms"&gt;
-      &lt;path class="stem" pathLength="1" d="M120 200 C118 140 126 100 120 50" /&gt;
-      &lt;path class="leaf" style="transform-origin: 121px 124px" d="M121 124 C130 104 146 102 158 106 C152 122 138 130 121 124Z" /&gt;
-      &lt;circle class="petals" pathLength="8" cx="120" cy="50" r="20" /&gt;
-      &lt;circle class="eye" cx="120" cy="50" r="13" /&gt;
-    &lt;/g&gt;
-  &lt;/svg&gt;
-
-  &lt;span class="front"&gt;
-    &lt;strong&gt;Sunny mix&lt;/strong&gt;
-    &lt;span class="grow"&gt;Press to grow&lt;/span&gt;
-    &lt;span class="pick"&gt;Press to pack away&lt;/span&gt;
-  &lt;/span&gt;
-&lt;/label&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/003-seed-packet/style.css" title="CSS code: Seed packet" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/003-seed-packet">Open on GitHub</a>
-      </dialog>
-    </article>
-
-    <article class="plot">
-      <div class="card">
-        <iframe class="taller" src="../designs/016-soft-glow-cards/index.html" title="Live demo: Soft glow cards" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Soft glow cards</h2>
-          <p>Hover to gather a faint mist around a card, or click to keep it glowing. When it leaves, the color spreads, blurs and fades away.</p>
-          <p>Inspired by <a href="https://www.youtube.com/watch?v=ZCk8jhbAF1I">Pure CSS Glowing Effect on Hover</a> by Divinector.</p>
-          <button type="button" popovertarget="code-016">View code<span class="visually-hidden"> for Soft glow cards</span></button>
-        </div>
-      </div>
-
-      <dialog class="code" id="code-016" popover aria-labelledby="code-016-title">
-        <header>
-          <h2 id="code-016-title">Soft glow cards code</h2>
-          <button type="button" popovertarget="code-016" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>&lt;main class="mist-gallery" aria-label="Soft glow cards"&gt;
-  &lt;button class="mist-card" type="button" aria-pressed="false" style="--mist-one: #8bc5e6; --mist-two: #b8a4dc"&gt;
-    &lt;span class="mist-title"&gt;Blue hour&lt;/span&gt;
-    &lt;span class="mist-rule" aria-hidden="true"&gt;&lt;/span&gt;
-    &lt;span class="mist-copy"&gt;A quiet pause between daylight and the first stars.&lt;/span&gt;
-  &lt;/button&gt;
-  &lt;button class="mist-card" type="button" aria-pressed="false" style="--mist-one: #a7cfae; --mist-two: #e3c58e"&gt;
-    &lt;span class="mist-title"&gt;Moss path&lt;/span&gt;
-    &lt;span class="mist-rule" aria-hidden="true"&gt;&lt;/span&gt;
-    &lt;span class="mist-copy"&gt;The garden keeps a softer route for wandering feet.&lt;/span&gt;
-  &lt;/button&gt;
-  &lt;button class="mist-card" type="button" aria-pressed="false" style="--mist-one: #d6a5bd; --mist-two: #a6b6df"&gt;
-    &lt;span class="mist-title"&gt;After rain&lt;/span&gt;
-    &lt;span class="mist-rule" aria-hidden="true"&gt;&lt;/span&gt;
-    &lt;span class="mist-copy"&gt;Little pools hold the colors the clouds left behind.&lt;/span&gt;
-  &lt;/button&gt;
+        <pre><code>&lt;main&gt;
+  &lt;h1&gt;Quiet places&lt;/h1&gt;
+  &lt;ul role="list"&gt;
+    &lt;li&gt;
+      &lt;label&gt;
+        &lt;input type="checkbox" autocomplete="off"&gt;
+        &lt;span class="card"&gt;
+          &lt;img src="images/boat.webp" alt="" width="640" height="640"&gt;
+          &lt;span class="text"&gt;&lt;b&gt;Last boat&lt;/b&gt; The oars rest, and the sun pays for the light.&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;label&gt;
+        &lt;input type="checkbox" autocomplete="off"&gt;
+        &lt;span class="card"&gt;
+          &lt;img src="images/beach.webp" alt="" width="640" height="640"&gt;
+          &lt;span class="text"&gt;&lt;b&gt;Low tide&lt;/b&gt; Walk between the old posts before the sea comes back.&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;label&gt;
+        &lt;input type="checkbox" autocomplete="off"&gt;
+        &lt;span class="card"&gt;
+          &lt;img src="images/forest.webp" alt="" width="640" height="640"&gt;
+          &lt;span class="text"&gt;&lt;b&gt;Blue hour&lt;/b&gt; The trees talk softly here. No need to answer.&lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
 &lt;/main&gt;</code></pre>
         <h3>CSS</h3>
-        <iframe src="../designs/016-soft-glow-cards/style.css" title="CSS code: Soft glow cards" loading="lazy"></iframe>
-        <h3>JavaScript</h3>
-        <iframe src="../designs/016-soft-glow-cards/script.js" title="JavaScript code: Soft glow cards" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/016-soft-glow-cards">Open on GitHub</a>
-      </dialog>
-    </article>
-
-    <article class="plot">
-      <div class="card">
-        <iframe class="taller" src="../designs/017-pop-up-trips/index.html" title="Live demo: Pop-up trips" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Pop-up trips</h2>
-          <p>Like a pop-up book: each photo is two layers, so its hero can step out, and the text unfolds from <code>0fr</code> to <code>1fr</code>. Hover to peek, or choose a trip. No JavaScript.</p>
-          <p>Inspired by <a href="https://www.youtube.com/watch?v=8b2mTq0Xrtw">CSS Responsive Card Hover Effects</a> by Online Tutorials.</p>
-          <button type="button" popovertarget="code-017">View code<span class="visually-hidden"> for Pop-up trips</span></button>
-        </div>
-      </div>
-
-      <dialog class="code" id="code-017" popover aria-labelledby="code-017-title">
-        <header>
-          <h2 id="code-017-title">Pop-up trips code</h2>
-          <button type="button" popovertarget="code-017" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>&lt;fieldset&gt;
-  &lt;legend&gt;Where to next?&lt;/legend&gt;
-
-  &lt;!-- Each photo is two layers: the background, and the part that pops out --&gt;
-  &lt;div class="trips"&gt;
-    &lt;label class="trip rock"&gt;
-      &lt;input type="radio" name="trip" aria-labelledby="sunset" aria-describedby="sunset-more" autocomplete="off" checked&gt;
-      &lt;span class="photo"&gt;
-        &lt;img src="images/rock-back.webp" width="480" height="480" alt=""&gt;
-        &lt;img class="pop" src="images/rock-pop.webp" width="480" height="480" alt=""&gt;
-      &lt;/span&gt;
-      &lt;span class="words"&gt;
-        &lt;strong id="sunset"&gt;Sunset rock&lt;/strong&gt;
-        &lt;span class="more"&gt;&lt;span id="sunset-more"&gt;Bring a blanket and someone you like.&lt;/span&gt;&lt;/span&gt;
-      &lt;/span&gt;
-    &lt;/label&gt;
-
-    &lt;label class="trip arch"&gt;
-      &lt;input type="radio" name="trip" aria-labelledby="heart" aria-describedby="heart-more" autocomplete="off"&gt;
-      &lt;span class="photo"&gt;
-        &lt;img src="images/arch-back.webp" width="480" height="480" alt=""&gt;
-        &lt;img class="pop" src="images/arch-pop.webp" width="480" height="480" alt=""&gt;
-      &lt;/span&gt;
-      &lt;span class="words"&gt;
-        &lt;strong id="heart"&gt;Heart arch&lt;/strong&gt;
-        &lt;span class="more"&gt;&lt;span id="heart-more"&gt;A quiet hill with a very big heart.&lt;/span&gt;&lt;/span&gt;
-      &lt;/span&gt;
-    &lt;/label&gt;
-
-    &lt;label class="trip dune"&gt;
-      &lt;input type="radio" name="trip" aria-labelledby="dune" aria-describedby="dune-more" autocomplete="off"&gt;
-      &lt;span class="photo"&gt;
-        &lt;img src="images/dune-back.webp" width="480" height="480" alt=""&gt;
-        &lt;img class="pop" src="images/dune-pop.webp" width="480" height="480" alt=""&gt;
-      &lt;/span&gt;
-      &lt;span class="words"&gt;
-        &lt;strong id="dune"&gt;High dune&lt;/strong&gt;
-        &lt;span class="more"&gt;&lt;span id="dune-more"&gt;Warm sand, wide sky and a long walk home.&lt;/span&gt;&lt;/span&gt;
-      &lt;/span&gt;
-    &lt;/label&gt;
-  &lt;/div&gt;
-&lt;/fieldset&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/017-pop-up-trips/style.css" title="CSS code: Pop-up trips" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/017-pop-up-trips">Open on GitHub</a>
+        <iframe src="../designs/038-quiet-places/style.css" title="CSS code: Quiet places" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/038-quiet-places">Open on GitHub</a>
       </dialog>
     </article>
 
@@ -254,6 +147,167 @@
         <h3>CSS</h3>
         <iframe src="../designs/036-meet-the-team/style.css" title="CSS code: Meet the team" loading="lazy"></iframe>
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/036-meet-the-team">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/017-pop-up-trips/index.html" title="Live demo: Pop-up trips" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Pop-up trips</h2>
+          <p>Like a pop-up book: each photo is two layers, so its hero can step out, and the text unfolds from <code>0fr</code> to <code>1fr</code>. Hover to peek, or choose a trip. No JavaScript.</p>
+          <p>Inspired by <a href="https://www.youtube.com/watch?v=8b2mTq0Xrtw">CSS Responsive Card Hover Effects</a> by Online Tutorials.</p>
+          <button type="button" popovertarget="code-017">View code<span class="visually-hidden"> for Pop-up trips</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-017" popover aria-labelledby="code-017-title">
+        <header>
+          <h2 id="code-017-title">Pop-up trips code</h2>
+          <button type="button" popovertarget="code-017" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Where to next?&lt;/legend&gt;
+
+  &lt;!-- Each photo is two layers: the background, and the part that pops out --&gt;
+  &lt;div class="trips"&gt;
+    &lt;label class="trip rock"&gt;
+      &lt;input type="radio" name="trip" aria-labelledby="sunset" aria-describedby="sunset-more" autocomplete="off" checked&gt;
+      &lt;span class="photo"&gt;
+        &lt;img src="images/rock-back.webp" width="480" height="480" alt=""&gt;
+        &lt;img class="pop" src="images/rock-pop.webp" width="480" height="480" alt=""&gt;
+      &lt;/span&gt;
+      &lt;span class="words"&gt;
+        &lt;strong id="sunset"&gt;Sunset rock&lt;/strong&gt;
+        &lt;span class="more"&gt;&lt;span id="sunset-more"&gt;Bring a blanket and someone you like.&lt;/span&gt;&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/label&gt;
+
+    &lt;label class="trip arch"&gt;
+      &lt;input type="radio" name="trip" aria-labelledby="heart" aria-describedby="heart-more" autocomplete="off"&gt;
+      &lt;span class="photo"&gt;
+        &lt;img src="images/arch-back.webp" width="480" height="480" alt=""&gt;
+        &lt;img class="pop" src="images/arch-pop.webp" width="480" height="480" alt=""&gt;
+      &lt;/span&gt;
+      &lt;span class="words"&gt;
+        &lt;strong id="heart"&gt;Heart arch&lt;/strong&gt;
+        &lt;span class="more"&gt;&lt;span id="heart-more"&gt;A quiet hill with a very big heart.&lt;/span&gt;&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/label&gt;
+
+    &lt;label class="trip dune"&gt;
+      &lt;input type="radio" name="trip" aria-labelledby="dune" aria-describedby="dune-more" autocomplete="off"&gt;
+      &lt;span class="photo"&gt;
+        &lt;img src="images/dune-back.webp" width="480" height="480" alt=""&gt;
+        &lt;img class="pop" src="images/dune-pop.webp" width="480" height="480" alt=""&gt;
+      &lt;/span&gt;
+      &lt;span class="words"&gt;
+        &lt;strong id="dune"&gt;High dune&lt;/strong&gt;
+        &lt;span class="more"&gt;&lt;span id="dune-more"&gt;Warm sand, wide sky and a long walk home.&lt;/span&gt;&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/017-pop-up-trips/style.css" title="CSS code: Pop-up trips" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/017-pop-up-trips">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/016-soft-glow-cards/index.html" title="Live demo: Soft glow cards" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Soft glow cards</h2>
+          <p>Hover to gather a faint mist around a card, or click to keep it glowing. When it leaves, the color spreads, blurs and fades away.</p>
+          <p>Inspired by <a href="https://www.youtube.com/watch?v=ZCk8jhbAF1I">Pure CSS Glowing Effect on Hover</a> by Divinector.</p>
+          <button type="button" popovertarget="code-016">View code<span class="visually-hidden"> for Soft glow cards</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-016" popover aria-labelledby="code-016-title">
+        <header>
+          <h2 id="code-016-title">Soft glow cards code</h2>
+          <button type="button" popovertarget="code-016" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="mist-gallery" aria-label="Soft glow cards"&gt;
+  &lt;button class="mist-card" type="button" aria-pressed="false" style="--mist-one: #8bc5e6; --mist-two: #b8a4dc"&gt;
+    &lt;span class="mist-title"&gt;Blue hour&lt;/span&gt;
+    &lt;span class="mist-rule" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="mist-copy"&gt;A quiet pause between daylight and the first stars.&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button class="mist-card" type="button" aria-pressed="false" style="--mist-one: #a7cfae; --mist-two: #e3c58e"&gt;
+    &lt;span class="mist-title"&gt;Moss path&lt;/span&gt;
+    &lt;span class="mist-rule" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="mist-copy"&gt;The garden keeps a softer route for wandering feet.&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;button class="mist-card" type="button" aria-pressed="false" style="--mist-one: #d6a5bd; --mist-two: #a6b6df"&gt;
+    &lt;span class="mist-title"&gt;After rain&lt;/span&gt;
+    &lt;span class="mist-rule" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="mist-copy"&gt;Little pools hold the colors the clouds left behind.&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/016-soft-glow-cards/style.css" title="CSS code: Soft glow cards" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/016-soft-glow-cards/script.js" title="JavaScript code: Soft glow cards" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/016-soft-glow-cards">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/003-seed-packet/index.html" title="Live demo: Seed packet" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Seed packet</h2>
+          <p>Press the packet and flowers grow out. No JavaScript: a checkbox and <code>:has()</code> open it, dashed SVG lines draw the stems and petals, and <code>linear()</code> adds the spring.</p>
+          <button type="button" popovertarget="code-003">View code<span class="visually-hidden"> for Seed packet</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-003" popover aria-labelledby="code-003-title">
+        <header>
+          <h2 id="code-003-title">Seed packet code</h2>
+          <button type="button" popovertarget="code-003" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;label class="packet"&gt;
+  &lt;input type="checkbox"&gt;
+  &lt;span class="flap"&gt;&lt;/span&gt;
+
+  &lt;svg viewBox="0 0 240 200" aria-hidden="true"&gt;
+    &lt;g class="flower coral" style="--wait: 250ms"&gt;
+      &lt;path class="stem" pathLength="1" d="M104 200 C104 150 92 120 62 84" /&gt;
+      &lt;path class="leaf" style="transform-origin: 99px 142px" d="M99 142 C82 138 72 148 66 158 C82 162 96 158 99 142Z" /&gt;
+      &lt;circle class="petals" pathLength="6" cx="62" cy="84" r="15" /&gt;
+      &lt;circle class="eye" cx="62" cy="84" r="9" /&gt;
+    &lt;/g&gt;
+    &lt;g class="flower lilac" style="--wait: 450ms"&gt;
+      &lt;path class="stem" pathLength="1" d="M136 200 C136 155 150 130 180 98" /&gt;
+      &lt;path class="leaf" style="transform-origin: 141px 148px" d="M141 148 C158 142 168 150 176 160 C160 166 146 162 141 148Z" /&gt;
+      &lt;circle class="petals" pathLength="6" cx="180" cy="98" r="15" /&gt;
+      &lt;circle class="eye" cx="180" cy="98" r="9" /&gt;
+    &lt;/g&gt;
+    &lt;g class="flower sunny" style="--wait: 100ms"&gt;
+      &lt;path class="stem" pathLength="1" d="M120 200 C118 140 126 100 120 50" /&gt;
+      &lt;path class="leaf" style="transform-origin: 121px 124px" d="M121 124 C130 104 146 102 158 106 C152 122 138 130 121 124Z" /&gt;
+      &lt;circle class="petals" pathLength="8" cx="120" cy="50" r="20" /&gt;
+      &lt;circle class="eye" cx="120" cy="50" r="13" /&gt;
+    &lt;/g&gt;
+  &lt;/svg&gt;
+
+  &lt;span class="front"&gt;
+    &lt;strong&gt;Sunny mix&lt;/strong&gt;
+    &lt;span class="grow"&gt;Press to grow&lt;/span&gt;
+    &lt;span class="pick"&gt;Press to pack away&lt;/span&gt;
+  &lt;/span&gt;
+&lt;/label&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/003-seed-packet/style.css" title="CSS code: Seed packet" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/003-seed-packet">Open on GitHub</a>
       </dialog>
     </article>
 

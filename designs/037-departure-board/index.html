@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Departure board | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <!-- The script fills every .flaps with small cells -->
+    <div class="board" aria-hidden="true">
+      <div class="small">
+        <span>Time</span> <div class="flaps" data-cells="5" id="time"></div>
+        <span>Gate</span> <div class="flaps" data-cells="2" id="gate"></div>
+      </div>
+      <div class="flaps" data-cells="12" id="place"></div>
+    </div>
+
+    <div class="window">
+      <label for="to">Where to in 2027?</label>
+      <input id="to" type="text" value="Paris" maxlength="12" autocomplete="off" spellcheck="false">
+      <div class="ideas">
+        <button type="button">Tokyo</button>
+        <button type="button">The beach</button>
+        <button type="button">The moon</button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

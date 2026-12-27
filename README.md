@@ -46,6 +46,8 @@ The front page lists the sections: buttons, cards, images, areas, inputs, slider
 | 034 | Areas | [Split view](designs/034-split-view) | `clip-path: polygon()`, duplicate color layers, pointer and keyboard movement, small script |
 | 035 | Lists | [New Year's list](designs/035-new-year-list) | `:has()` starts the fireworks, `stroke-dasharray` and `stroke-dashoffset`, SVG `<use>`, `clip-path` stars |
 | 036 | Cards | [Meet the team](designs/036-meet-the-team) | `perspective`, `preserve-3d`, `translateZ()` layers, `backface-visibility`, `object-position` |
+| 037 | Inputs | [Departure board](designs/037-departure-board) | split flaps with `rotateX()` and four halves, `content: var()`, `animationiteration`, container units, script |
+| 038 | Cards | [Quiet places](designs/038-quiet-places) | one color per card with `color-mix()`, `translate` with a 0 / 1 variable, staggered delays, no JavaScript |
 
 Pop-up trips is inspired by [CSS Responsive Card Hover Effects](https://www.youtube.com/watch?v=8b2mTq0Xrtw) by Online Tutorials, with its own code and design.
 
@@ -71,7 +73,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/037-name/` with its own `index.html` and `style.css`.
+1. Create `designs/039-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `buttons/index.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

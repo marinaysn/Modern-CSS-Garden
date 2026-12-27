@@ -1,0 +1,186 @@
+/*
+  Quiet places
+  Three sheets of paper slide over a photo, one after the other. Every card has
+  only one color, taken from its photo. color-mix() makes the three shades.
+  Hover to look, click or press Space to keep it open. No JavaScript.
+*/
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f3f0ea, #16181c);
+  --ink: light-dark(#26282c, #ece9e2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  max-width: 64rem;
+  min-height: 100vh;
+  margin: auto;
+  padding: 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+ul {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One color for each card */
+li {
+  --color: #c2601c;
+  height: 9.5rem;
+
+  &:nth-child(2) { --color: #8b7d68; }
+  &:nth-child(3) { --color: #4a72a8; }
+}
+
+/* ---------- The card ---------- */
+
+label {
+  display: block;
+  height: 100%;
+  cursor: pointer;
+}
+
+input {
+  position: absolute;
+  opacity: 0;
+}
+
+.card {
+  --open: 0; /* 0 = photo, 1 = text */
+  position: relative;
+  isolation: isolate; /* the z-index values stay inside the card */
+  display: block;
+  overflow: hidden;
+  height: 100%;
+  border-radius: 1rem;
+
+  /* The three sheets: ::before, ::after and the text */
+  &::before,
+  &::after,
+  .text {
+    position: absolute;
+    inset: 0;
+    /* Closed, a thin edge of every sheet shows at the bottom */
+    translate: 0 calc((1 - var(--open)) * (100% - var(--edge)));
+    transition: translate 600ms cubic-bezier(0.6, 0, 0.2, 1) var(--wait);
+  }
+
+  &::before {
+    --edge: 0.9rem;
+    --wait: calc((1 - var(--open)) * 200ms); /* first to come, last to go */
+    content: "";
+    background: color-mix(in oklab, var(--color), white 60%);
+  }
+
+  &::after {
+    --edge: 0.6rem;
+    --wait: 100ms;
+    content: "";
+    background: var(--color);
+  }
+
+  .text {
+    --edge: 0.3rem;
+    --wait: calc(var(--open) * 200ms); /* last to come, first to go */
+    z-index: 1;
+    padding: 1.1rem;
+    background: color-mix(in oklab, var(--color), black 45%);
+    color: #fff;
+  }
+}
+
+/* The photo goes the same way, but slower: that is the parallax */
+img {
+  position: relative;
+  z-index: -1; /* under all three sheets */
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  translate: 0 calc(var(--open) * -25%);
+  transition: translate 800ms cubic-bezier(0.6, 0, 0.2, 1);
+}
+
+b {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+/* ---------- Open it ---------- */
+
+:checked + .card {
+  --open: 1;
+}
+
+@media (hover: hover) {
+  label:hover .card {
+    --open: 1;
+  }
+}
+
+:focus-visible + .card {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Room for three in a row: tall cards */
+@media (min-width: 30rem) {
+  ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.75rem, 2.5vw, 1.5rem);
+  }
+
+  li {
+    height: min(26rem, 70vh);
+  }
+}
+
+@media (min-width: 44rem) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .card .text {
+    padding: 1.75rem;
+    font-size: 1.2rem;
+  }
+
+  b {
+    font-size: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  img,
+  .card .text,
+  .card::before,
+  .card::after {
+    transition: none;
+  }
+}
