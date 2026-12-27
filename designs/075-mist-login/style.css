@@ -1,0 +1,185 @@
+/*
+  Mist login
+  The photo starts in mist. Every correct field clears it a little.
+  CSS reads the form with :has() and :valid. The script only shows the password.
+*/
+
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#33180c, #fff3e8);
+  --glass: light-dark(#fff4eac7, #1f0e0a99);
+  --field: light-dark(#ffffffb3, #0000004d);
+  --line: light-dark(#8a5a41, #d9ab90);
+  --edge: light-dark(#ffffffb3, #ffffff40);
+  --sun: #ff9d42;
+  --error: light-dark(#b3201a, #ffa79c);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0b0410; /* like the top of the photo */
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+/* ---------- The mist ---------- */
+
+main {
+  --mist: 1;
+
+  position: relative;
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  min-height: 100vh;
+  padding: 1.25rem;
+  overflow: clip;
+
+  /* One field is correct: half of the mist is gone. Both: a clear view. */
+  &:has(#email:valid), &:has(#password:valid) { --mist: 0.45; }
+  &:has(#email:valid):has(#password:valid) { --mist: 0; }
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 50%;
+  translate: 0 27%; /* small screens: the boat is below the form */
+  mask: linear-gradient(#0000, #000 20%);
+  scale: calc(1.02 + var(--mist) * 0.1); /* larger, so the blur has no soft edges */
+  filter: blur(calc(var(--mist) * 14px)) brightness(calc(1 + var(--mist) * 0.25)) saturate(calc(1 - var(--mist) * 0.25));
+  transition: filter 1.2s ease-out, scale 1.2s ease-out;
+}
+
+/* ---------- The glass ---------- */
+
+.glass {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  width: min(100%, 20rem);
+  padding: 1.5rem;
+  border: 1px solid var(--edge);
+  border-radius: 1.25rem;
+  background: var(--glass);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: 0 1.5rem 3rem #0006;
+}
+
+/* Enough space: move to the side, so the boat is free */
+@media (min-width: 40rem) {
+  main { align-items: center; justify-items: start; padding-left: 7%; }
+  .photo { object-position: 100% 50%; translate: none; mask: none; }
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+/* ---------- The fields ---------- */
+
+.field {
+  position: relative;
+
+  input {
+    width: 100%;
+    height: 3.25rem;
+    padding: 1.2rem 0.9rem 0.2rem;
+    border: 1px solid var(--line);
+    border-radius: 0.7rem;
+    background: var(--field);
+    color: inherit;
+    font: inherit;
+  }
+
+  /* The label sits in the field, and moves up when there is text or focus */
+  span, label {
+    position: absolute;
+    top: 0.95rem;
+    left: 0.95rem;
+    transform-origin: 0 0;
+    transition: transform 0.2s ease-out;
+    pointer-events: none;
+  }
+
+  input:focus ~ :is(span, label),
+  input:not(:placeholder-shown) ~ :is(span, label) {
+    transform: translateY(-0.7rem) scale(0.75);
+  }
+
+  /* :user-invalid waits until the person has left the field */
+  input:user-invalid { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+  input:user-invalid ~ :is(span, label) { color: var(--error); }
+
+  &:has(.show) input { padding-right: 4rem; }
+}
+
+.show {
+  position: absolute;
+  inset: 0.25rem 0.25rem 0.25rem auto;
+  width: 3.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: inherit;
+  font: 600 0.8rem system-ui, sans-serif;
+  cursor: pointer;
+
+  &[aria-pressed="true"] { text-decoration: underline 2px; text-underline-offset: 4px; }
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  min-height: 1.75rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+
+  input { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--sun); }
+}
+
+.login {
+  height: 2.9rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: var(--sun);
+  color: #2b1206;
+  font: 700 1rem system-ui, sans-serif;
+  cursor: pointer;
+  transition: box-shadow 0.6s, background 0.2s;
+
+  &:hover { background: #ffb066; }
+
+  /* The view is clear, so the button shines like the sun */
+  form:valid & { box-shadow: 0 0 1.6rem #ff9d42b3; }
+}
+
+:is(input, button):focus-visible {
+  outline: 3px solid light-dark(#8f3f00, #ffc187);
+  outline-offset: 2px;
+}
+
+#hint {
+  min-height: 2.8em;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+/* ---------- For people who asked for it ---------- */
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: light-dark(#fff4ea, #2a1610); backdrop-filter: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, .photo { transition: none; }
+}

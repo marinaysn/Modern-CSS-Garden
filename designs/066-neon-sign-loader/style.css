@@ -1,0 +1,112 @@
+/*
+  Neon sign loader
+  The letters light up one by one, stay on, and go out in the same order.
+  The wall and the blue tube are only CSS. No JavaScript.
+*/
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#e9d6cc, #1d1218);
+  --ink: light-dark(#5b3a35, #e3c6cf);
+  --off: light-dark(#b08a86, #6b4553);  /* a glass tube without light */
+  --on: light-dark(#e0115f, #ffd9ea);
+  --glow: light-dark(#ff4f9a, #ff2f8a);
+  --tube: light-dark(#0a86c9, #9fe4ff);
+  --tube-glow: light-dark(#3db4f2, #17a7f5);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 100vh;
+  padding: 1.25rem;
+  overflow: clip;
+}
+
+/* The bricks: one small tile, repeated. Transparent lines fit both modes. */
+main {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='40'%3E%3Cpath d='M0 1h56M0 21h56M1 0v20M29 20v20' stroke='%23000' stroke-opacity='.16' stroke-width='2'/%3E%3C/svg%3E") center;
+}
+
+.sign {
+  display: flex;
+  margin-bottom: 1.5rem;
+  padding: 0.9rem 1.4rem 1.1rem;
+  border: 3px solid var(--tube);
+  border-radius: 1.4rem;
+  box-shadow:
+    0 0 0.5rem var(--tube-glow), 0 0 1.8rem var(--tube-glow),
+    inset 0 0 0.5rem var(--tube-glow), inset 0 0 1.4rem color-mix(in srgb, var(--tube-glow) 50%, transparent);
+  font: 400 clamp(1.9rem, 11vw, 3.2rem)/1.1 ui-rounded, "Segoe UI", system-ui, sans-serif;
+}
+
+.sign i {
+  color: var(--off);
+  font-style: normal;
+  animation: light 4s linear infinite;
+  animation-delay: calc(var(--i) * 0.12s - 4s);
+}
+
+/* Slow on and off: a real neon flicker is not good for everybody */
+@keyframes light {
+  0%, 58%, 100% { color: var(--off); text-shadow: 0 0 0 #0000, 0 0 0 #0000; }
+  8%, 50% { color: var(--on); text-shadow: 0 0 0.35rem var(--glow), 0 0 1.4rem var(--glow); }
+}
+
+/* ---------- Text and pause ---------- */
+
+.pause {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding-inline: 0.9rem;
+  border-radius: 0.6rem;
+  background: var(--page); /* a quiet place on the bricks */
+  font-size: 0.8rem;
+  cursor: pointer;
+
+  input {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--glow);
+    cursor: pointer;
+  }
+
+  input:focus-visible {
+    outline: 2px solid var(--glow);
+    outline-offset: 4px;
+  }
+}
+
+main:has(#pause:checked) .sign i { animation-play-state: paused; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Reduced motion: the sign is simply on */
+@media (prefers-reduced-motion: reduce) {
+  .sign i {
+    color: var(--on);
+    text-shadow: 0 0 0.35rem var(--glow), 0 0 1.4rem var(--glow);
+    animation: none;
+  }
+  .pause { display: none; }
+}

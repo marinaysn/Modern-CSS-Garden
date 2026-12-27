@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mist login | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <img class="photo" src="sunset.webp" alt="">
+
+    <!-- method="dialog" sends nothing: this is only a demo -->
+    <form class="glass" method="dialog">
+      <h1>Welcome back</h1>
+
+      <label class="field">
+        <input id="email" type="email" placeholder=" " autocomplete="username" required>
+        <span>Email</span>
+      </label>
+
+      <div class="field">
+        <input id="password" type="password" placeholder=" " autocomplete="current-password" minlength="6" aria-describedby="hint" required>
+        <label for="password">Password</label>
+        <button class="show" type="button" aria-pressed="false" aria-label="Show password">Show</button>
+      </div>
+
+      <label class="remember"><input type="checkbox"> Remember me</label>
+
+      <button class="login" type="submit">Log in</button>
+      <p id="hint" role="status">Demo only. Make up a password with 6 letters or more.</p>
+    </form>
+  </main>
+</body>
+</html>

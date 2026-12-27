@@ -80,6 +80,54 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/075-mist-login/index.html" title="Live demo: Mist login" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Mist login</h2>
+          <p>A glass form in front of a sunset in mist. Every correct field clears the view a little, until you see the boat. CSS reads the form with <code>:has()</code> and <code>:valid</code>.</p>
+          <button type="button" popovertarget="code-075">View code<span class="visually-hidden"> for Mist login</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-075" popover aria-labelledby="code-075-title">
+        <header>
+          <h2 id="code-075-title">Mist login code</h2>
+          <button type="button" popovertarget="code-075" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;img class="photo" src="sunset.webp" alt=""&gt;
+
+  &lt;!-- method="dialog" sends nothing: this is only a demo --&gt;
+  &lt;form class="glass" method="dialog"&gt;
+    &lt;h1&gt;Welcome back&lt;/h1&gt;
+
+    &lt;label class="field"&gt;
+      &lt;input id="email" type="email" placeholder=" " autocomplete="username" required&gt;
+      &lt;span&gt;Email&lt;/span&gt;
+    &lt;/label&gt;
+
+    &lt;div class="field"&gt;
+      &lt;input id="password" type="password" placeholder=" " autocomplete="current-password" minlength="6" aria-describedby="hint" required&gt;
+      &lt;label for="password"&gt;Password&lt;/label&gt;
+      &lt;button class="show" type="button" aria-pressed="false" aria-label="Show password"&gt;Show&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;label class="remember"&gt;&lt;input type="checkbox"&gt; Remember me&lt;/label&gt;
+
+    &lt;button class="login" type="submit"&gt;Log in&lt;/button&gt;
+    &lt;p id="hint" role="status"&gt;Demo only. Make up a password with 6 letters or more.&lt;/p&gt;
+  &lt;/form&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/075-mist-login/style.css" title="CSS code: Mist login" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/075-mist-login/script.js" title="JavaScript code: Mist login" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/075-mist-login">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

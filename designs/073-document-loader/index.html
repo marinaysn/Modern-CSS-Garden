@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document loader | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="loader" role="status">
+      <div class="document" aria-hidden="true">
+        <svg viewBox="0 0 96 120">
+          <defs><clipPath id="page"><path d="M16 4h42l22 22v82a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8Z" /></clipPath></defs>
+          <path class="sheet" d="M16 4h42l22 22v82a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8Z" />
+          <path class="fold" d="M58 4v16a6 6 0 0 0 6 6h16" />
+          <g class="lines"><path d="M23 52h42" /><path d="M23 66h42" /><path d="M23 80h28" /></g>
+          <g class="writing"><path d="M23 52h42" pathLength="1" style="--i: 0" /><path d="M23 66h42" pathLength="1" style="--i: 1" /><path d="M23 80h28" pathLength="1" style="--i: 2" /></g>
+          <g clip-path="url(#page)"><path class="scan" d="M8 0h72" /></g>
+        </svg>
+        <span class="seal"><svg viewBox="0 0 20 20"><path d="m4 10 4 4 8-8" /></svg></span>
+      </div>
+      <h1>Preparing your document</h1>
+      <p>A few finishing touches.</p>
+    </div>
+    <label class="pause"><input id="pause" type="checkbox"> Pause animation</label>
+    <p class="motion-note">Reduced motion: a still document.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folding loader | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="loader" role="status">
+      <!-- pathLength="4": the outline is 4 long, so one side is 1 -->
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <rect class="path" width="100" height="100" />
+        <rect class="piece" width="100" height="100" pathLength="4" />
+        <rect class="piece second" width="100" height="100" pathLength="4" />
+      </svg>
+      <p>Loading</p>
+    </div>
+    <div class="options">
+      <label><input id="trick" type="checkbox"> Show the trick</label>
+      <label class="pause"><input id="pause" type="checkbox"> Pause animation</label>
+    </div>
+  </main>
+</body>
+</html>

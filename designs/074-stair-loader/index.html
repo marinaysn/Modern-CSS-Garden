@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stair loader | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="loader" role="status">
+      <span class="visually-hidden">Loading</span>
+      <div class="stairs" aria-hidden="true">
+        <span style="--i: 0">L</span>
+        <span style="--i: 1">O</span>
+        <span style="--i: 2">A</span>
+        <span style="--i: 3">D</span>
+        <span style="--i: 4">I</span>
+        <span style="--i: 5">N</span>
+        <span style="--i: 6">G</span>
+      </div>
+      <p class="caption" aria-hidden="true">Please wait</p>
+    </div>
+    <label class="pause"><input id="pause" type="checkbox"> Pause animation</label>
+    <p class="motion-note">Reduced motion: still steps.</p>
+  </main>
+</body>
+</html>

@@ -69,6 +69,28 @@ The front page lists the sections alphabetically: areas, buttons, cards, effects
 | 057 | Loaders | [Liquid loader](designs/057-liquid-loader) | SVG blur and alpha matrix, `@property` distance, central percentage, pause with `:has()`, simulated progress and restart script |
 | 058 | Loaders | [Equalizer loader](designs/058-equalizer-loader) | animated `clip-path: inset()` with `round`, negative `animation-delay`, `steps()` dots, pause with `:has()`, no JavaScript |
 | 059 | Loaders | [Signal loader](designs/059-signal-loader) | `@property` light per column, `oklch()` hue steps, `color-mix()`, negative `animation-delay`, pause with `:has()`, no JavaScript |
+| 060 | Loaders | [Snake border loader](designs/060-snake-border-loader) | SVG `pathLength`, thick `stroke-dasharray`, animated `stroke-dashoffset`, pause with `:has()`, no JavaScript |
+| 061 | Loaders | [Coming soon loader](designs/061-coming-soon-loader) | cylindrical letters with `rotateY()` and `translateZ()`, `preserve-3d`, horizontal rings, pause with `:has()`, no JavaScript |
+| 062 | Loaders | [Folding loader](designs/062-folding-loader) | SVG `pathLength`, `stroke-dasharray` and `stroke-dashoffset` on a very thick stroke, `:has()` to show the trick and to pause, no JavaScript |
+| 063 | Loaders | [Paper wave loader](designs/063-paper-wave-loader) | `box-shadow` as the only visible part, animated `z-index` and `scale`, negative `animation-delay`, no JavaScript |
+| 064 | Loaders | [Comet loader](designs/064-comet-loader) | `conic-gradient()` tails, radial `mask`, mirrored `scale`, `animation-direction: reverse`, no JavaScript |
+| 065 | Loaders | [Ring wheel loader](designs/065-ring-wheel-loader) | `perspective`, `rotateX()` and `translateZ()` wheel with a counter turn, `oklch()` hues, negative `animation-delay`, no JavaScript |
+| 066 | Loaders | [Neon sign loader](designs/066-neon-sign-loader) | layered `text-shadow` and `box-shadow` glow, SVG brick tile, one keyframe with a delay per letter, no JavaScript |
+| 067 | Loaders | [Ripple loader](designs/067-ripple-loader) | `transform-style: preserve-3d`, `translateZ()` on a tilted plane, rings from `inset` and `calc()`, `oklch()` hues, no JavaScript |
+| 068 | Loaders | [Rainbow pencil loader](designs/068-pencil-loader) | `@property` angle, two masks with `mask-composite: intersect`, `conic-gradient()` rainbow, inline SVG, no JavaScript |
+| 069 | Loaders | [Snake loader](designs/069-snake-loader) | `stroke-dashoffset` body, `offset-path` head, SVG `pathLength`, keyframes timed to the path, no JavaScript |
+| 070 | Loaders | [Cat and yarn loader](designs/070-cat-yarn-loader) | one `@property` number for the ball, the thread and the eyes, `stroke-dashoffset`, easing per keyframe, inline SVG, no JavaScript |
+| 071 | Loaders | [Segmented loader](designs/071-segmented-loader) | SVG segments, one `@property` progress value, clamped `color-mix()`, simulated percentage and restart script |
+| 072 | Loaders | [Sweep loader](designs/072-sweep-loader) | clipped gradient sweep, independent `translate` and `scale`, eased keyframes, pause with `:has()`, no JavaScript |
+| 073 | Loaders | [Document loader](designs/073-document-loader) | SVG `pathLength` line drawing, clipped scan, staggered delays, timed checkmark, pause with `:has()`, no JavaScript |
+| 074 | Loaders | [Stair loader](designs/074-stair-loader) | shared wave keyframes, negative `animation-delay`, pale step edges, pause with `:has()`, no JavaScript |
+| 075 | Login Pages | [Mist login](designs/075-mist-login) | `:has()` with `:valid`, `filter: blur()` and `backdrop-filter`, `:user-invalid`, floating labels, small script |
+
+Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
+
+Coming soon loader is inspired by [CSS Loading Animation](https://www.youtube.com/watch?v=reziB_uiegg) by Amazing Techno Tutorials, with its own code and design.
+
+Snake border loader is inspired by [CSS3 Snake Border Loading Animation Effects 2](https://www.youtube.com/watch?v=jt4dOkrtaxw) by Online Tutorials, with its own code and design.
 
 Liquid loader is inspired by [Liquid Loader Animation Effects Using CSS & SVG](https://www.youtube.com/watch?v=v3VDVbVdP0w&t=16s) by Online Tutorials, with its own code and design.
 
@@ -91,7 +113,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/060-name/` with its own `index.html` and `style.css`.
+1. Create `designs/076-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

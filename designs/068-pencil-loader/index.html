@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rainbow pencil loader | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="loader" role="status">
+      <div class="drawing" aria-hidden="true">
+        <span class="line"></span>
+        <svg class="pencil" viewBox="0 0 16 150">
+          <path fill="#f2c79b" d="M8 0l8 22H0z" />
+          <path fill="#3a3540" d="M8 0l3 8H5z" />
+          <path fill="#ffc53d" d="M0 22h16v104H0z" />
+          <path fill="#f0a21c" d="M0 22h5v104H0z" />
+          <path fill="#c3cad6" d="M0 126h16v9H0z" />
+          <path fill="#f27d8d" d="M0 135h16v10q0 5-5 5H5q-5 0-5-5z" />
+        </svg>
+      </div>
+      <p>Loading</p>
+    </div>
+    <label class="pause"><input id="pause" type="checkbox"> Pause animation</label>
+  </main>
+</body>
+</html>

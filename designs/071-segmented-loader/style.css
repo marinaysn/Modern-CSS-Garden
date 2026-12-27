@@ -1,0 +1,43 @@
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#edf1f5, #121923);
+  --surface: light-dark(#fff, #1c2532);
+  --ink: light-dark(#223246, #edf2f8);
+  --muted: light-dark(#627287, #a0aec0);
+  --accent: light-dark(#245fc4, #87b4ff);
+  --track: light-dark(#dae2ec, #3a495e);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+main { display: grid; place-items: center; min-height: 100vh; padding: 1rem; transition: --p 120ms linear; }
+.panel { width: min(100%, 22rem); padding: 0.75rem 1.25rem; border: 1px solid var(--track); border-radius: 1rem; background: var(--surface); text-align: center; }
+.eyebrow { margin: 0; color: var(--muted); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.ring { position: relative; width: 7rem; height: 7rem; margin: 0.5rem auto; }
+.ring svg { width: 100%; height: 100%; }
+
+/* A clamped 0–1 value lights each segment when the shared progress reaches it. */
+.ring rect {
+  --lit: clamp(0, calc(var(--p) * 0.12 - var(--i)), 1);
+  fill: color-mix(in srgb, var(--accent) calc(var(--lit) * 100%), var(--track));
+  transform-origin: 80px 80px;
+  rotate: calc(var(--i) * 30deg);
+}
+
+.percent { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.1rem; font-size: 2rem; font-weight: 550; font-variant-numeric: tabular-nums; letter-spacing: -0.06em; }
+.percent span { align-self: center; color: var(--muted); font-size: 0.8rem; letter-spacing: 0; }
+h1 { margin: 0; font-size: 1rem; font-weight: 600; letter-spacing: -0.02em; }
+.status { min-height: 1.5em; margin: 0.3rem 0 0.6rem; color: var(--muted); font-size: 0.75rem; }
+.controls { display: flex; justify-content: center; gap: 1.5rem; border-top: 1px solid var(--track); padding-top: 0.4rem; }
+.controls label { display: flex; align-items: center; gap: 0.4rem; min-height: 2.25rem; font-size: 0.7rem; cursor: pointer; }
+input { width: 0.9rem; height: 0.9rem; margin: 0; accent-color: var(--accent); }
+button { padding: 0.25rem; border: 0; background: none; color: var(--accent); font: 600 0.7rem/1.5 system-ui, sans-serif; cursor: pointer; }
+button:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+:is(input, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { main { transition: none; } }

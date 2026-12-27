@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cat and yarn loader | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="loader" role="status">
+      <svg class="scene" viewBox="0 0 320 170" aria-hidden="true">
+        <rect class="rug" x="8" y="150" width="304" height="9" rx="4.5" />
+
+        <g class="cat">
+          <path class="tail" d="M40 142C6 146 4 112 20 98" />
+          <path class="fur" d="M34 150C30 108 46 88 68 88S102 108 98 150Z" />
+          <path class="stripe" d="M37 122h12M35 133h13" />
+          <path class="fur" d="M44 60 46 28 64 42H76L94 28 96 60Z" />
+          <path class="ear" d="M50 45 50.5 36 57 41ZM90 45 89.5 36 83 41Z" />
+          <ellipse class="fur" cx="70" cy="64" rx="31" ry="26" />
+          <path class="stripe" d="M70 40v10M61 42v6M79 42v6" />
+          <g class="eyes">
+            <ellipse cx="59" cy="62" rx="7.5" ry="8" />
+            <ellipse cx="83" cy="62" rx="7.5" ry="8" />
+            <g class="pupils">
+              <circle cx="59" cy="62" r="4.5" />
+              <circle cx="83" cy="62" r="4.5" />
+            </g>
+          </g>
+          <path class="nose" d="M68 72h6l-3 3.5Z" />
+          <path class="mouth" d="M71 75.5q-1 5-6 4M71 75.5q1 5 6 4M50 74l-15-2M50 78l-14 3M92 74l15-2M92 78l14 3" />
+          <path class="paw" d="M62 116V144" />
+        </g>
+
+        <path class="thread" pathLength="192" d="M88 149q6-4 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0" />
+        <path class="paw reach" d="M86 114 106 144" />
+
+        <g class="ball">
+          <circle r="16" />
+          <path d="M-13-8Q0-2 6 14M-8-13Q6-6 12 9M-15 2Q-5 4-1 15M2-15Q-4-4-14-3M9-12Q3 0 8 13" />
+        </g>
+      </svg>
+      <p>Loading</p>
+    </div>
+    <label class="pause"><input id="pause" type="checkbox"> Pause animation</label>
+  </main>
+</body>
+</html>

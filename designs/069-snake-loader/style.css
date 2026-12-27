@@ -1,0 +1,150 @@
+/*
+  Snake loader
+  A snake runs around its board and eats the apple in every round.
+  The body is a moving dash, the head follows the same path. No JavaScript.
+*/
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#e4f6d8, #10220f);
+  --ink: light-dark(#2f5a24, #c0e6ae);
+  --frame: light-dark(#b9dfa4, #1e3f1b);
+  --dot: light-dark(#a0cf87, #2c5a27);
+  --snake: light-dark(#2e8b3d, #6fdc6a);
+  --spot: light-dark(#d9f26a, #1f7a33);
+  --time: 4s;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 100vh;
+  padding: 1.25rem;
+  overflow: clip;
+}
+
+.board {
+  display: block;
+  width: 13rem;
+  height: 13rem;
+  overflow: visible;
+  animation: turn 32s linear infinite; /* the board turns slowly the other way */
+}
+
+@keyframes turn {
+  to { rotate: -1turn; }
+}
+
+.frame, .dots, .snake, .spots {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.frame { stroke: var(--frame); stroke-width: 26; }
+.dots { stroke: var(--dot); stroke-width: 5; stroke-dasharray: 0 4; }
+
+/* pathLength is 100. The dash is the last 26, so it ends where the head starts. */
+.snake {
+  stroke: var(--snake);
+  stroke-width: 15;
+  stroke-dasharray: 0 74 26 0;
+}
+
+.spots {
+  stroke: var(--spot);
+  stroke-width: 5;
+  stroke-dasharray: 0 76 0 4 0 4 0 4 0 4 0 8;
+}
+
+.snake, .spots { animation: crawl var(--time) linear infinite; }
+
+@keyframes crawl {
+  to { stroke-dashoffset: -100; }
+}
+
+/* ---------- The head follows the same path ---------- */
+
+.head {
+  offset-path: path("M44 20H156A24 24 0 0 1 180 44V156A24 24 0 0 1 156 180H44A24 24 0 0 1 20 156V44A24 24 0 0 1 44 20Z");
+  animation: follow var(--time) linear infinite;
+
+  ellipse { fill: var(--snake); }
+  .eye { fill: #fff; stroke: #14240f; stroke-width: 2.5; }
+}
+
+@keyframes follow {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+.tongue {
+  fill: none;
+  stroke: #e5484d;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* ---------- The apple: eaten when the head is there, at 59% ---------- */
+
+.apple {
+  translate: 100px 180px;
+  animation: eaten var(--time) linear infinite;
+
+  circle { fill: #e5484d; }
+  path { fill: none; stroke: #7a4a24; stroke-width: 2.5; stroke-linecap: round; }
+}
+
+@keyframes eaten {
+  0%, 56% { scale: 1; }
+  59%, 90% { scale: 0; }
+  97% { scale: 1.2; }
+}
+
+/* ---------- Text and pause ---------- */
+
+p {
+  margin: 1.25rem 0 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.pause {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+
+  input {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--snake);
+    cursor: pointer;
+  }
+
+  input:focus-visible {
+    outline: 2px solid var(--snake);
+    outline-offset: 4px;
+  }
+}
+
+main:has(#pause:checked) :is(.board, .snake, .spots, .head, .apple) { animation-play-state: paused; }
+
+/* Reduced motion: the snake waits, and the apple is safe */
+@media (prefers-reduced-motion: reduce) {
+  .board, .snake, .spots, .head, .apple { animation: none; }
+  .pause { display: none; }
+}

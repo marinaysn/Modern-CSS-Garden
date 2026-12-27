@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snake border loader | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="loader" role="status">
+      <svg class="square" viewBox="0 0 120 120" aria-hidden="true">
+        <rect class="track" width="120" height="120" />
+        <rect class="snake" x="15" y="15" width="90" height="90" pathLength="100" />
+      </svg>
+      <p>Loading<span class="dots" aria-hidden="true">…</span></p>
+    </div>
+    <label class="pause"><input id="pause" type="checkbox"> Pause animation</label>
+    <p class="motion-note">Reduced motion: a still border.</p>
+  </main>
+</body>
+</html>

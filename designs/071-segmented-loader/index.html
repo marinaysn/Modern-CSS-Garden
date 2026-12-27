@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Segmented loader | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="panel">
+      <p class="eyebrow">Transfer / Progress preview</p>
+      <div class="ring" role="progressbar" aria-label="Transfer preview" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <rect x="76" y="7" width="8" height="20" rx="4" style="--i: 0" />
+          <rect x="76" y="7" width="8" height="20" rx="4" style="--i: 1" />
+          <rect x="76" y="7" width="8" height="20" rx="4" style="--i: 2" />
+          <rect x="76" y="7" width="8" height="20" rx="4" style="--i: 3" />
+          <rect x="76" y="7" width="8" height="20" rx="4" style="--i: 4" />
+          <rect x="76" y="7" width="8" height="20" rx="4" style="--i: 5" />
+          <rect x="76" y="7" width="8" height="20" rx="4" style="--i: 6" />
+          <rect x="76" y="7" width="8" height="20" rx="4" style="--i: 7" />
+          <rect x="76" y="7" width="8" height="20" rx="4" style="--i: 8" />
+          <rect x="76" y="7" width="8" height="20" rx="4" style="--i: 9" />
+          <rect x="76" y="7" width="8" height="20" rx="4" style="--i: 10" />
+          <rect x="76" y="7" width="8" height="20" rx="4" style="--i: 11" />
+        </svg>
+        <span class="percent" aria-hidden="true">0<span>%</span></span>
+      </div>
+      <h1>Moving things forward.</h1>
+      <p class="status" role="status">Preparing transfer</p>
+      <div class="controls">
+        <label><input id="pause" type="checkbox"> Pause</label>
+        <button type="button">Restart <span aria-hidden="true">↻</span></button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -54,6 +54,85 @@
 
     <article class="plot">
       <div class="card">
+        <iframe class="tall" src="../designs/061-coming-soon-loader/index.html" title="Live demo: Coming soon loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Coming soon loader</h2>
+          <p>Pink rings and Coming soon lettering rotate around an invisible cylinder. Each letter has its own angle and the same depth. Pause with the checkbox; reduced motion keeps both words facing forward.</p>
+          <button type="button" popovertarget="code-061-coming-soon">View code<span class="visually-hidden"> for Coming soon loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-061-coming-soon" popover aria-labelledby="code-061-coming-soon-title">
+        <header>
+          <h2 id="code-061-coming-soon-title">Coming soon loader code</h2>
+          <button type="button" popovertarget="code-061-coming-soon" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;div class="loader" role="status"&gt;
+      &lt;div class="scene" aria-hidden="true"&gt;
+        &lt;div class="cylinder"&gt;
+          &lt;div class="band coming"&gt;
+            &lt;span style="--i: 0"&gt;C&lt;/span&gt;&lt;span style="--i: 1"&gt;O&lt;/span&gt;&lt;span style="--i: 2"&gt;M&lt;/span&gt;&lt;span style="--i: 3"&gt;I&lt;/span&gt;&lt;span style="--i: 4"&gt;N&lt;/span&gt;&lt;span style="--i: 5"&gt;G&lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div class="band soon"&gt;
+            &lt;span style="--i: 0"&gt;S&lt;/span&gt;&lt;span style="--i: 1"&gt;O&lt;/span&gt;&lt;span style="--i: 2"&gt;O&lt;/span&gt;&lt;span style="--i: 3"&gt;N&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;p class="caption"&gt;Loading &lt;span aria-hidden="true"&gt;/&lt;/span&gt; Coming soon&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+    &lt;p class="motion-note"&gt;Reduced motion: still rings.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/061-coming-soon-loader/style.css" title="CSS code: Coming soon loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/061-coming-soon-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/059-signal-loader/index.html" title="Live demo: Signal loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Signal loader</h2>
+          <p>A wave of light passes through eight rising bars and the word under them, from cyan to violet. Each column has one registered number, <code>--light</code>, and the bar, the letter and the glow all read it.</p>
+          <button type="button" popovertarget="code-059">View code<span class="visually-hidden"> for Signal loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-059" popover aria-labelledby="code-059-title">
+        <header>
+          <h2 id="code-059-title">Signal loader code</h2>
+          <button type="button" popovertarget="code-059" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+
+    &lt;!-- One column = one bar and the letter under it --&gt;
+    &lt;div class="signal" aria-hidden="true"&gt;
+      &lt;span style="--i: 0"&gt;&lt;i&gt;&lt;/i&gt;L&lt;/span&gt;
+      &lt;span style="--i: 1"&gt;&lt;i&gt;&lt;/i&gt;o&lt;/span&gt;
+      &lt;span style="--i: 2"&gt;&lt;i&gt;&lt;/i&gt;a&lt;/span&gt;
+      &lt;span style="--i: 3"&gt;&lt;i&gt;&lt;/i&gt;d&lt;/span&gt;
+      &lt;span style="--i: 4"&gt;&lt;i&gt;&lt;/i&gt;i&lt;/span&gt;
+      &lt;span style="--i: 5"&gt;&lt;i&gt;&lt;/i&gt;n&lt;/span&gt;
+      &lt;span style="--i: 6"&gt;&lt;i&gt;&lt;/i&gt;g&lt;/span&gt;
+      &lt;span style="--i: 7"&gt;&lt;i&gt;&lt;/i&gt;.&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/059-signal-loader/style.css" title="CSS code: Signal loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/059-signal-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
         <iframe class="tall" src="../designs/057-liquid-loader/index.html" title="Live demo: Liquid loader" loading="lazy"></iframe>
         <div class="label">
           <h2>Liquid loader</h2>
@@ -139,41 +218,543 @@
 
     <article class="plot">
       <div class="card">
-        <iframe class="tall" src="../designs/059-signal-loader/index.html" title="Live demo: Signal loader" loading="lazy"></iframe>
+        <iframe class="tall" src="../designs/060-snake-border-loader/index.html" title="Live demo: Snake border loader" loading="lazy"></iframe>
         <div class="label">
-          <h2>Signal loader</h2>
-          <p>A wave of light passes through eight rising bars and the word under them, from cyan to violet. Each column has one registered number, <code>--light</code>, and the bar, the letter and the glow all read it.</p>
-          <button type="button" popovertarget="code-059">View code<span class="visually-hidden"> for Signal loader</span></button>
+          <h2>Snake border loader</h2>
+          <p>A bold white segment chases its tail around a blue square. One SVG dash covers a quarter of the border; animating its offset carries it around all four corners. Pause with the checkbox; reduced motion keeps it still.</p>
+          <button type="button" popovertarget="code-060">View code<span class="visually-hidden"> for Snake border loader</span></button>
         </div>
       </div>
 
-      <dialog class="code" id="code-059" popover aria-labelledby="code-059-title">
+      <dialog class="code" id="code-060" popover aria-labelledby="code-060-title">
         <header>
-          <h2 id="code-059-title">Signal loader code</h2>
-          <button type="button" popovertarget="code-059" popovertargetaction="hide" autofocus>Close</button>
+          <h2 id="code-060-title">Snake border loader code</h2>
+          <button type="button" popovertarget="code-060" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;div class="loader" role="status"&gt;
+      &lt;svg class="square" viewBox="0 0 120 120" aria-hidden="true"&gt;
+        &lt;rect class="track" width="120" height="120" /&gt;
+        &lt;rect class="snake" x="15" y="15" width="90" height="90" pathLength="100" /&gt;
+      &lt;/svg&gt;
+      &lt;p&gt;Loading&lt;span class="dots" aria-hidden="true"&gt;…&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+    &lt;p class="motion-note"&gt;Reduced motion: a still border.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/060-snake-border-loader/style.css" title="CSS code: Snake border loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/060-snake-border-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/062-folding-loader/index.html" title="Live demo: Folding loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Folding loader</h2>
+          <p>Two green pieces fold around each other and close into a square. They are really two dashes on a very thick outline, moved with <code>stroke-dashoffset</code>. Turn on "Show the trick" to see the thin line.</p>
+          <button type="button" popovertarget="code-062">View code<span class="visually-hidden"> for Folding loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-062" popover aria-labelledby="code-062-title">
+        <header>
+          <h2 id="code-062-title">Folding loader code</h2>
+          <button type="button" popovertarget="code-062" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;!-- pathLength="4": the outline is 4 long, so one side is 1 --&gt;
+    &lt;svg viewBox="0 0 100 100" aria-hidden="true"&gt;
+      &lt;rect class="path" width="100" height="100" /&gt;
+      &lt;rect class="piece" width="100" height="100" pathLength="4" /&gt;
+      &lt;rect class="piece second" width="100" height="100" pathLength="4" /&gt;
+    &lt;/svg&gt;
+    &lt;p&gt;Loading&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="options"&gt;
+    &lt;label&gt;&lt;input id="trick" type="checkbox"&gt; Show the trick&lt;/label&gt;
+    &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/062-folding-loader/style.css" title="CSS code: Folding loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/062-folding-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/063-paper-wave-loader/index.html" title="Live demo: Paper wave loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Paper wave loader</h2>
+          <p>Ten paper strips lift one after another and settle again. They have exactly the same color as the page, so only the shadow shows that they are there.</p>
+          <button type="button" popovertarget="code-063">View code<span class="visually-hidden"> for Paper wave loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-063" popover aria-labelledby="code-063-title">
+        <header>
+          <h2 id="code-063-title">Paper wave loader code</h2>
+          <button type="button" popovertarget="code-063" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;div class="paper" aria-hidden="true"&gt;
+      &lt;i style="--i: 0"&gt;&lt;/i&gt;&lt;i style="--i: 1"&gt;&lt;/i&gt;&lt;i style="--i: 2"&gt;&lt;/i&gt;&lt;i style="--i: 3"&gt;&lt;/i&gt;&lt;i style="--i: 4"&gt;&lt;/i&gt;
+      &lt;i style="--i: 5"&gt;&lt;/i&gt;&lt;i style="--i: 6"&gt;&lt;/i&gt;&lt;i style="--i: 7"&gt;&lt;/i&gt;&lt;i style="--i: 8"&gt;&lt;/i&gt;&lt;i style="--i: 9"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Loading&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/063-paper-wave-loader/style.css" title="CSS code: Paper wave loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/063-paper-wave-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/064-comet-loader/index.html" title="Live demo: Comet loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Comet loader</h2>
+          <p>A gold and a blue comet fly around a small sun in opposite directions. A conic gradient draws the tail, and a mirrored <code>scale</code> turns it around for the comet that flies backwards.</p>
+          <button type="button" popovertarget="code-064">View code<span class="visually-hidden"> for Comet loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-064" popover aria-labelledby="code-064-title">
+        <header>
+          <h2 id="code-064-title">Comet loader code</h2>
+          <button type="button" popovertarget="code-064" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;div class="sky" aria-hidden="true"&gt;
+      &lt;span class="orbit gold"&gt;&lt;/span&gt;
+      &lt;span class="orbit ice"&gt;&lt;/span&gt;
+      &lt;span class="sun"&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Loading&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/064-comet-loader/style.css" title="CSS code: Comet loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/064-comet-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/065-ring-wheel-loader/index.html" title="Live demo: Ring wheel loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Ring wheel loader</h2>
+          <p>Four colored rings ride on an invisible wheel, like cabins on a Ferris wheel. They grow when they come close and shrink when they move away. Turning back by the same angle keeps their tilt.</p>
+          <button type="button" popovertarget="code-065">View code<span class="visually-hidden"> for Ring wheel loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-065" popover aria-labelledby="code-065-title">
+        <header>
+          <h2 id="code-065-title">Ring wheel loader code</h2>
+          <button type="button" popovertarget="code-065" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;div class="scene" aria-hidden="true"&gt;
+      &lt;i style="--i: 0"&gt;&lt;/i&gt;&lt;i style="--i: 1"&gt;&lt;/i&gt;&lt;i style="--i: 2"&gt;&lt;/i&gt;&lt;i style="--i: 3"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Loading&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/065-ring-wheel-loader/style.css" title="CSS code: Ring wheel loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/065-ring-wheel-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/066-neon-sign-loader/index.html" title="Live demo: Neon sign loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Neon sign loader</h2>
+          <p>A neon sign on a brick wall. The pink letters light up one by one, stay on, and go out in the same order. There is no fast flicker, because flashing light is not good for everybody.</p>
+          <button type="button" popovertarget="code-066">View code<span class="visually-hidden"> for Neon sign loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-066" popover aria-labelledby="code-066-title">
+        <header>
+          <h2 id="code-066-title">Neon sign loader code</h2>
+          <button type="button" popovertarget="code-066" popovertargetaction="hide" autofocus>Close</button>
         </header>
         <h3>HTML</h3>
         <pre><code>&lt;main&gt;
   &lt;div class="loader" role="status"&gt;
     &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
-
-    &lt;!-- One column = one bar and the letter under it --&gt;
-    &lt;div class="signal" aria-hidden="true"&gt;
-      &lt;span style="--i: 0"&gt;&lt;i&gt;&lt;/i&gt;L&lt;/span&gt;
-      &lt;span style="--i: 1"&gt;&lt;i&gt;&lt;/i&gt;o&lt;/span&gt;
-      &lt;span style="--i: 2"&gt;&lt;i&gt;&lt;/i&gt;a&lt;/span&gt;
-      &lt;span style="--i: 3"&gt;&lt;i&gt;&lt;/i&gt;d&lt;/span&gt;
-      &lt;span style="--i: 4"&gt;&lt;i&gt;&lt;/i&gt;i&lt;/span&gt;
-      &lt;span style="--i: 5"&gt;&lt;i&gt;&lt;/i&gt;n&lt;/span&gt;
-      &lt;span style="--i: 6"&gt;&lt;i&gt;&lt;/i&gt;g&lt;/span&gt;
-      &lt;span style="--i: 7"&gt;&lt;i&gt;&lt;/i&gt;.&lt;/span&gt;
+    &lt;div class="sign" aria-hidden="true"&gt;
+      &lt;i style="--i: 0"&gt;L&lt;/i&gt;&lt;i style="--i: 1"&gt;o&lt;/i&gt;&lt;i style="--i: 2"&gt;a&lt;/i&gt;&lt;i style="--i: 3"&gt;d&lt;/i&gt;&lt;i style="--i: 4"&gt;i&lt;/i&gt;
+      &lt;i style="--i: 5"&gt;n&lt;/i&gt;&lt;i style="--i: 6"&gt;g&lt;/i&gt;&lt;i style="--i: 7"&gt;.&lt;/i&gt;&lt;i style="--i: 8"&gt;.&lt;/i&gt;&lt;i style="--i: 9"&gt;.&lt;/i&gt;
     &lt;/div&gt;
   &lt;/div&gt;
   &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
 &lt;/main&gt;</code></pre>
         <h3>CSS</h3>
-        <iframe src="../designs/059-signal-loader/style.css" title="CSS code: Signal loader" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/059-signal-loader">Open on GitHub</a>
+        <iframe src="../designs/066-neon-sign-loader/style.css" title="CSS code: Neon sign loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/066-neon-sign-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/067-ripple-loader/index.html" title="Live demo: Ripple loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Ripple loader</h2>
+          <p>Fourteen flat rings move up and down on a tilted plane, each a little later than the one around it. Together they look like a wave in water, from a cone to a bowl and back.</p>
+          <button type="button" popovertarget="code-067">View code<span class="visually-hidden"> for Ripple loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-067" popover aria-labelledby="code-067-title">
+        <header>
+          <h2 id="code-067-title">Ripple loader code</h2>
+          <button type="button" popovertarget="code-067" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;div class="water" aria-hidden="true"&gt;
+      &lt;i style="--i: 0"&gt;&lt;/i&gt;&lt;i style="--i: 1"&gt;&lt;/i&gt;&lt;i style="--i: 2"&gt;&lt;/i&gt;&lt;i style="--i: 3"&gt;&lt;/i&gt;&lt;i style="--i: 4"&gt;&lt;/i&gt;&lt;i style="--i: 5"&gt;&lt;/i&gt;&lt;i style="--i: 6"&gt;&lt;/i&gt;
+      &lt;i style="--i: 7"&gt;&lt;/i&gt;&lt;i style="--i: 8"&gt;&lt;/i&gt;&lt;i style="--i: 9"&gt;&lt;/i&gt;&lt;i style="--i: 10"&gt;&lt;/i&gt;&lt;i style="--i: 11"&gt;&lt;/i&gt;&lt;i style="--i: 12"&gt;&lt;/i&gt;&lt;i style="--i: 13"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Loading&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/067-ripple-loader/style.css" title="CSS code: Ripple loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/067-ripple-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/068-pencil-loader/index.html" title="Live demo: Rainbow pencil loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Rainbow pencil loader</h2>
+          <p>A pencil draws a rainbow circle and its own eraser takes it away again. The colors stay in place on the paper: one registered angle turns the pencil and the <code>mask</code> that uncovers the line.</p>
+          <button type="button" popovertarget="code-068">View code<span class="visually-hidden"> for Rainbow pencil loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-068" popover aria-labelledby="code-068-title">
+        <header>
+          <h2 id="code-068-title">Rainbow pencil loader code</h2>
+          <button type="button" popovertarget="code-068" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;div class="drawing" aria-hidden="true"&gt;
+      &lt;span class="line"&gt;&lt;/span&gt;
+      &lt;svg class="pencil" viewBox="0 0 16 150"&gt;
+        &lt;path fill="#f2c79b" d="M8 0l8 22H0z" /&gt;
+        &lt;path fill="#3a3540" d="M8 0l3 8H5z" /&gt;
+        &lt;path fill="#ffc53d" d="M0 22h16v104H0z" /&gt;
+        &lt;path fill="#f0a21c" d="M0 22h5v104H0z" /&gt;
+        &lt;path fill="#c3cad6" d="M0 126h16v9H0z" /&gt;
+        &lt;path fill="#f27d8d" d="M0 135h16v10q0 5-5 5H5q-5 0-5-5z" /&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Loading&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/068-pencil-loader/style.css" title="CSS code: Rainbow pencil loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/068-pencil-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/069-snake-loader/index.html" title="Live demo: Snake loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Snake loader</h2>
+          <p>A green snake runs around its board and eats the apple in every round, while the board turns slowly the other way. The body is a moving dash, and the head follows the same path with <code>offset-path</code>.</p>
+          <button type="button" popovertarget="code-069">View code<span class="visually-hidden"> for Snake loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-069" popover aria-labelledby="code-069-title">
+        <header>
+          <h2 id="code-069-title">Snake loader code</h2>
+          <button type="button" popovertarget="code-069" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;svg class="board" viewBox="0 0 200 200" aria-hidden="true"&gt;
+      &lt;path class="frame" d="M44 20H156A24 24 0 0 1 180 44V156A24 24 0 0 1 156 180H44A24 24 0 0 1 20 156V44A24 24 0 0 1 44 20Z" /&gt;
+      &lt;path class="dots" pathLength="100" d="M44 20H156A24 24 0 0 1 180 44V156A24 24 0 0 1 156 180H44A24 24 0 0 1 20 156V44A24 24 0 0 1 44 20Z" /&gt;
+
+      &lt;g class="apple"&gt;
+        &lt;circle r="7" /&gt;
+        &lt;path d="M0-6q1-6 6-7" /&gt;
+      &lt;/g&gt;
+
+      &lt;path class="snake" pathLength="100" d="M44 20H156A24 24 0 0 1 180 44V156A24 24 0 0 1 156 180H44A24 24 0 0 1 20 156V44A24 24 0 0 1 44 20Z" /&gt;
+      &lt;path class="spots" pathLength="100" d="M44 20H156A24 24 0 0 1 180 44V156A24 24 0 0 1 156 180H44A24 24 0 0 1 20 156V44A24 24 0 0 1 44 20Z" /&gt;
+
+      &lt;g class="head"&gt;
+        &lt;path class="tongue" d="M10 0h9m0 0 4-3m-4 3 4 3" /&gt;
+        &lt;ellipse rx="13" ry="10" /&gt;
+        &lt;circle class="eye" cx="4" cy="-5" r="3" /&gt;
+        &lt;circle class="eye" cx="4" cy="5" r="3" /&gt;
+      &lt;/g&gt;
+    &lt;/svg&gt;
+    &lt;p&gt;Loading&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/069-snake-loader/style.css" title="CSS code: Snake loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/069-snake-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/070-cat-yarn-loader/index.html" title="Live demo: Cat and yarn loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Cat and yarn loader</h2>
+          <p>A cat hits a ball of yarn, looks after it, and pulls the thread to get it back. One registered number, <code>--roll</code>, moves the ball, the thread and the eyes together.</p>
+          <button type="button" popovertarget="code-070">View code<span class="visually-hidden"> for Cat and yarn loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-070" popover aria-labelledby="code-070-title">
+        <header>
+          <h2 id="code-070-title">Cat and yarn loader code</h2>
+          <button type="button" popovertarget="code-070" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;svg class="scene" viewBox="0 0 320 170" aria-hidden="true"&gt;
+      &lt;rect class="rug" x="8" y="150" width="304" height="9" rx="4.5" /&gt;
+
+      &lt;g class="cat"&gt;
+        &lt;path class="tail" d="M40 142C6 146 4 112 20 98" /&gt;
+        &lt;path class="fur" d="M34 150C30 108 46 88 68 88S102 108 98 150Z" /&gt;
+        &lt;path class="stripe" d="M37 122h12M35 133h13" /&gt;
+        &lt;path class="fur" d="M44 60 46 28 64 42H76L94 28 96 60Z" /&gt;
+        &lt;path class="ear" d="M50 45 50.5 36 57 41ZM90 45 89.5 36 83 41Z" /&gt;
+        &lt;ellipse class="fur" cx="70" cy="64" rx="31" ry="26" /&gt;
+        &lt;path class="stripe" d="M70 40v10M61 42v6M79 42v6" /&gt;
+        &lt;g class="eyes"&gt;
+          &lt;ellipse cx="59" cy="62" rx="7.5" ry="8" /&gt;
+          &lt;ellipse cx="83" cy="62" rx="7.5" ry="8" /&gt;
+          &lt;g class="pupils"&gt;
+            &lt;circle cx="59" cy="62" r="4.5" /&gt;
+            &lt;circle cx="83" cy="62" r="4.5" /&gt;
+          &lt;/g&gt;
+        &lt;/g&gt;
+        &lt;path class="nose" d="M68 72h6l-3 3.5Z" /&gt;
+        &lt;path class="mouth" d="M71 75.5q-1 5-6 4M71 75.5q1 5 6 4M50 74l-15-2M50 78l-14 3M92 74l15-2M92 78l14 3" /&gt;
+        &lt;path class="paw" d="M62 116V144" /&gt;
+      &lt;/g&gt;
+
+      &lt;path class="thread" pathLength="192" d="M88 149q6-4 12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0t12 0" /&gt;
+      &lt;path class="paw reach" d="M86 114 106 144" /&gt;
+
+      &lt;g class="ball"&gt;
+        &lt;circle r="16" /&gt;
+        &lt;path d="M-13-8Q0-2 6 14M-8-13Q6-6 12 9M-15 2Q-5 4-1 15M2-15Q-4-4-14-3M9-12Q3 0 8 13" /&gt;
+      &lt;/g&gt;
+    &lt;/svg&gt;
+    &lt;p&gt;Loading&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/070-cat-yarn-loader/style.css" title="CSS code: Cat and yarn loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/070-cat-yarn-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/071-segmented-loader/index.html" title="Live demo: Segmented loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Segmented loader</h2>
+          <p>Twelve quiet segments light up around a central percentage. A simulated transfer counts to 100, with Pause and Restart controls. One shared progress value determines how much of each segment is lit.</p>
+          <button type="button" popovertarget="code-071">View code<span class="visually-hidden"> for Segmented loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-071" popover aria-labelledby="code-071-title">
+        <header>
+          <h2 id="code-071-title">Segmented loader code</h2>
+          <button type="button" popovertarget="code-071" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;div class="panel"&gt;
+      &lt;p class="eyebrow"&gt;Transfer / Progress preview&lt;/p&gt;
+      &lt;div class="ring" role="progressbar" aria-label="Transfer preview" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"&gt;
+        &lt;svg viewBox="0 0 160 160" aria-hidden="true"&gt;
+          &lt;rect x="76" y="7" width="8" height="20" rx="4" style="--i: 0" /&gt;
+          &lt;rect x="76" y="7" width="8" height="20" rx="4" style="--i: 1" /&gt;
+          &lt;rect x="76" y="7" width="8" height="20" rx="4" style="--i: 2" /&gt;
+          &lt;rect x="76" y="7" width="8" height="20" rx="4" style="--i: 3" /&gt;
+          &lt;rect x="76" y="7" width="8" height="20" rx="4" style="--i: 4" /&gt;
+          &lt;rect x="76" y="7" width="8" height="20" rx="4" style="--i: 5" /&gt;
+          &lt;rect x="76" y="7" width="8" height="20" rx="4" style="--i: 6" /&gt;
+          &lt;rect x="76" y="7" width="8" height="20" rx="4" style="--i: 7" /&gt;
+          &lt;rect x="76" y="7" width="8" height="20" rx="4" style="--i: 8" /&gt;
+          &lt;rect x="76" y="7" width="8" height="20" rx="4" style="--i: 9" /&gt;
+          &lt;rect x="76" y="7" width="8" height="20" rx="4" style="--i: 10" /&gt;
+          &lt;rect x="76" y="7" width="8" height="20" rx="4" style="--i: 11" /&gt;
+        &lt;/svg&gt;
+        &lt;span class="percent" aria-hidden="true"&gt;0&lt;span&gt;%&lt;/span&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;h1&gt;Moving things forward.&lt;/h1&gt;
+      &lt;p class="status" role="status"&gt;Preparing transfer&lt;/p&gt;
+      &lt;div class="controls"&gt;
+        &lt;label&gt;&lt;input id="pause" type="checkbox"&gt; Pause&lt;/label&gt;
+        &lt;button type="button"&gt;Restart &lt;span aria-hidden="true"&gt;↻&lt;/span&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/071-segmented-loader/style.css" title="CSS code: Segmented loader" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/071-segmented-loader/script.js" title="JavaScript code: Segmented loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/071-segmented-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/072-sweep-loader/index.html" title="Live demo: Sweep loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Sweep loader</h2>
+          <p>A precise green sweep moves along a slim rail while two workspace tiles gently align. A restrained synchronization indicator with a pause control and a still version for reduced motion.</p>
+          <button type="button" popovertarget="code-072">View code<span class="visually-hidden"> for Sweep loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-072" popover aria-labelledby="code-072-title">
+        <header>
+          <h2 id="code-072-title">Sweep loader code</h2>
+          <button type="button" popovertarget="code-072" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;div class="workspace" role="status"&gt;
+      &lt;p class="eyebrow"&gt;Workspace / Synchronization&lt;/p&gt;
+      &lt;div class="symbol" aria-hidden="true"&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;h1&gt;Bringing everything together.&lt;/h1&gt;
+      &lt;p class="subtitle"&gt;Syncing your workspace&lt;/p&gt;
+      &lt;div class="rail" aria-hidden="true"&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="metadata" aria-hidden="true"&gt;&lt;span&gt;Cloud sync&lt;/span&gt;&lt;span class="activity"&gt;In progress&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+    &lt;p class="motion-note"&gt;Reduced motion: a still indicator.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/072-sweep-loader/style.css" title="CSS code: Sweep loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/072-sweep-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/073-document-loader/index.html" title="Live demo: Document loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Document loader</h2>
+          <p>A document writes its own lines, passes under a soft scan and receives a small checkmark. Staggered SVG strokes and a timed confirmation make the processing cycle easy to follow.</p>
+          <button type="button" popovertarget="code-073">View code<span class="visually-hidden"> for Document loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-073" popover aria-labelledby="code-073-title">
+        <header>
+          <h2 id="code-073-title">Document loader code</h2>
+          <button type="button" popovertarget="code-073" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;div class="loader" role="status"&gt;
+      &lt;div class="document" aria-hidden="true"&gt;
+        &lt;svg viewBox="0 0 96 120"&gt;
+          &lt;defs&gt;&lt;clipPath id="page"&gt;&lt;path d="M16 4h42l22 22v82a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8Z" /&gt;&lt;/clipPath&gt;&lt;/defs&gt;
+          &lt;path class="sheet" d="M16 4h42l22 22v82a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8V12a8 8 0 0 1 8-8Z" /&gt;
+          &lt;path class="fold" d="M58 4v16a6 6 0 0 0 6 6h16" /&gt;
+          &lt;g class="lines"&gt;&lt;path d="M23 52h42" /&gt;&lt;path d="M23 66h42" /&gt;&lt;path d="M23 80h28" /&gt;&lt;/g&gt;
+          &lt;g class="writing"&gt;&lt;path d="M23 52h42" pathLength="1" style="--i: 0" /&gt;&lt;path d="M23 66h42" pathLength="1" style="--i: 1" /&gt;&lt;path d="M23 80h28" pathLength="1" style="--i: 2" /&gt;&lt;/g&gt;
+          &lt;g clip-path="url(#page)"&gt;&lt;path class="scan" d="M8 0h72" /&gt;&lt;/g&gt;
+        &lt;/svg&gt;
+        &lt;span class="seal"&gt;&lt;svg viewBox="0 0 20 20"&gt;&lt;path d="m4 10 4 4 8-8" /&gt;&lt;/svg&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;h1&gt;Preparing your document&lt;/h1&gt;
+      &lt;p&gt;A few finishing touches.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+    &lt;p class="motion-note"&gt;Reduced motion: a still document.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/073-document-loader/style.css" title="CSS code: Document loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/073-document-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/074-stair-loader/index.html" title="Live demo: Stair loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Stair loader</h2>
+          <p>Loading letters ride seven black steps on a warm orange background. One wave with a negative delay per tile creates the rolling staircase, while pale bottom edges give each step depth. Pause with the checkbox; reduced motion keeps a still staircase.</p>
+          <button type="button" popovertarget="code-074">View code<span class="visually-hidden"> for Stair loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-074" popover aria-labelledby="code-074-title">
+        <header>
+          <h2 id="code-074-title">Stair loader code</h2>
+          <button type="button" popovertarget="code-074" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;div class="loader" role="status"&gt;
+      &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+      &lt;div class="stairs" aria-hidden="true"&gt;
+        &lt;span style="--i: 0"&gt;L&lt;/span&gt;
+        &lt;span style="--i: 1"&gt;O&lt;/span&gt;
+        &lt;span style="--i: 2"&gt;A&lt;/span&gt;
+        &lt;span style="--i: 3"&gt;D&lt;/span&gt;
+        &lt;span style="--i: 4"&gt;I&lt;/span&gt;
+        &lt;span style="--i: 5"&gt;N&lt;/span&gt;
+        &lt;span style="--i: 6"&gt;G&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;p class="caption" aria-hidden="true"&gt;Please wait&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+    &lt;p class="motion-note"&gt;Reduced motion: still steps.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/074-stair-loader/style.css" title="CSS code: Stair loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/074-stair-loader">Open on GitHub</a>
       </dialog>
     </article>
   </main>
