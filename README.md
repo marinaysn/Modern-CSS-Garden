@@ -59,28 +59,8 @@ The front page lists the sections: buttons, cards, images, areas, inputs, slider
 | 047 | Progress Bar | [Tea time](designs/047-tea-time) | one `@property` number, `color-mix()`, CSS glass and steam, `requestAnimationFrame`, range input |
 | 048 | Lists | [Long cat](designs/048-long-cat) | `<details name>`, `::details-content`, `interpolate-size`, `linear()` spring easing, `:has()`, inline SVG |
 | 049 | Areas | [Sunset navigation](designs/049-sunset-navigation) | fixed navigation, sliding pseudo-element, `IntersectionObserver`, SVG landscape |
-
-Sunset navigation is inspired by [Navbar Fixed Top after Scrolling using AOS plugin](https://www.youtube.com/watch?v=QBdEv99m5Xw&t=8s) by Divinector, with its own code and design.
-
-Gelato menu is inspired by [Pure CSS Creative Menu Hover Effects](https://www.youtube.com/watch?v=hW0EVM12b5g&t=11s) by Online Tutorials, with its own code and design.
-
-Dropdown menu is inspired by [How to Create a Dropdown Menu using HTML CSS](https://www.youtube.com/watch?v=YKAzmVA6vqY) by Divinector, with its own code and design.
-
-Pop-up trips is inspired by [CSS Responsive Card Hover Effects](https://www.youtube.com/watch?v=8b2mTq0Xrtw) by Online Tutorials, with its own code and design.
-
-Garden progress is inspired by [Circle Progress Bar Using Html CSS and SVG](https://www.youtube.com/watch?v=t7eHSAXW718) by Online Tutorials, with its own code and design.
-
-Soft glow cards is inspired by [Pure CSS Glowing Effect on Hover](https://www.youtube.com/watch?v=ZCk8jhbAF1I) by Divinector, with its own code and design.
-
-Cocoa popup is inspired by [Popup with blurred background](https://www.youtube.com/watch?v=snhpoxtLugU) by Online Tutorials, with its own code and design.
-
-Flip button is inspired by [CSS 3D Flip on Hover](https://www.youtube.com/watch?v=vVtIucu6EfQ&t=12s) by Online Tutorials, with its own code and design.
-
-Pond clock is inspired by [Digital Clock UI Design](https://www.youtube.com/watch?v=fSYG0xZIc8A) by Online Tutorials, with its own code and design.
-
-Neon Buttons is inspired by [CSS Animation & Hover Effects](https://www.youtube.com/watch?v=qXj-KdVtPRA) by Online Tutorials, with its own code and design.
-
-Juice blast is inspired by [Liquid Blast Effects](https://www.youtube.com/watch?v=JsKK4W8JhD4) by Online Tutorials, with its own code and design.
+| 050 | Menus | [Trail signs](designs/050-trail-signs) | `perspective`, `rotateY()` around a `transform-origin` hinge, `preserve-3d` layers, `clip-path` arrows, `linear()` easing, `:has()`, small script |
+| 051 | Menus | [Perspective menu](designs/051-perspective-menu) | alternating `rotateY()`, per-row `perspective`, gradient panels, radio palettes with `:has()`, small script |
 
 Designs work by keyboard and touch, and respect `prefers-reduced-motion`. Each one supports dark and light mode through `color-scheme` and `light-dark()`.
 
@@ -97,7 +77,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/049-name/` with its own `index.html` and `style.css`.
+1. Create `designs/052-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

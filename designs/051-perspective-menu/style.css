@@ -1,0 +1,183 @@
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#284032, #e8f2df);
+  --muted: light-dark(#48604e, #b5c5b2);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 1rem/1.5 system-ui, sans-serif;
+  color: var(--ink);
+}
+
+main {
+  --bright: #2344ff;
+  --deep: #03052d;
+  --page: light-dark(#9cdea0, #172d24);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  overflow: clip;
+  background: radial-gradient(ellipse at 50% 40%, #ffffff14, transparent 65%), var(--page);
+  transition: background-color 300ms;
+}
+
+/* Native radios select a palette; the menu inherits its colours. */
+main:has([value="violet"]:checked) {
+  --bright: #9b43df;
+  --deep: #21042f;
+  --page: light-dark(#ddc8eb, #2a1c32);
+  --ink: light-dark(#422c50, #f1e6fa);
+  --muted: light-dark(#675473, #cbb7d6);
+}
+
+main:has([value="coral"]:checked) {
+  --bright: #dd4c4b;
+  --deep: #350b20;
+  --page: light-dark(#f2d0bd, #321f26);
+  --ink: light-dark(#592e30, #ffe9dc);
+  --muted: light-dark(#7c5351, #d5b7b3);
+}
+
+main:has([value="forest"]:checked) {
+  --bright: #24845b;
+  --deep: #032a24;
+  --page: light-dark(#d8dfb9, #1b2b22);
+}
+
+.menu {
+  width: min(100%, 23rem);
+  padding: 1rem 2rem;
+}
+
+.menu ul {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Perspective belongs to each row so every panel has its own vanishing point. */
+.menu li {
+  position: relative;
+  perspective: 32rem;
+}
+
+.menu a {
+  --turn: 27deg;
+  --direction: 90deg;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 3.4rem;
+  padding: 0.65rem 1.6rem;
+  border: 1px solid #ffffff20;
+  border-radius: 0.65rem;
+  background: linear-gradient(var(--direction), var(--bright), var(--deep));
+  box-shadow: 0.3rem 0.6rem 1rem #0003;
+  color: #fff;
+  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  text-decoration: none;
+  transform: rotateY(var(--turn));
+  transform-origin: left center;
+  transition: transform 400ms cubic-bezier(.2, .8, .2, 1), box-shadow 400ms;
+}
+
+.menu li:nth-child(even) a {
+  --turn: -27deg;
+  --direction: -90deg;
+  justify-content: flex-end;
+  transform-origin: right center;
+}
+
+.menu li:has(a:is(:hover, :focus-visible)) { z-index: 2; }
+
+.menu a:is(:hover, :focus-visible) {
+  transform: rotateY(0deg) translateZ(1.5rem);
+  box-shadow: 0.4rem 1rem 1.4rem #0004;
+}
+
+.menu a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 5px;
+}
+
+.menu a[aria-current="page"] span::after {
+  content: "";
+  display: inline-block;
+  width: 0.35rem;
+  height: 0.35rem;
+  margin-left: 0.6rem;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: middle;
+}
+
+.colors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.7rem;
+  max-width: 24rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.colors legend {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.colors label {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2rem;
+  cursor: pointer;
+  font-size: 0.7rem;
+}
+
+.colors input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--swatch);
+  cursor: pointer;
+}
+
+.colors input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.colors label:has(:checked) span { font-weight: 750; }
+
+.place, .hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.hint { margin-top: -0.6rem; }
+
+@media (max-height: 30rem) {
+  main { gap: 0.7rem; padding-block: 0.75rem; }
+  .menu { padding-block: 0; }
+  .menu ul { gap: 0.5rem; }
+  .menu a { min-height: 2.75rem; font-size: 1.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main, .menu a { transition: none; }
+}

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perspective menu | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav class="menu" aria-label="Perspective menu">
+      <ul role="list">
+        <li><a href="#home"><span>Home</span></a></li>
+        <li><a href="#products"><span>Products</span></a></li>
+        <li><a href="#services"><span>Services</span></a></li>
+        <li><a href="#contact"><span>Contact</span></a></li>
+      </ul>
+    </nav>
+    <fieldset class="colors">
+      <legend>Choose a color</legend>
+      <label style="--swatch: #294bff"><input type="radio" name="color" value="blue" checked><span>Blue</span></label>
+      <label style="--swatch: #8b39c9"><input type="radio" name="color" value="violet"><span>Violet</span></label>
+      <label style="--swatch: #c73e40"><input type="radio" name="color" value="coral"><span>Coral</span></label>
+      <label style="--swatch: #24734f"><input type="radio" name="color" value="forest"><span>Forest</span></label>
+    </fieldset>
+    <p class="place" aria-live="polite">Hover or tab to bring a panel forward.</p>
+    <p class="hint">Click or tap for a little nudge.</p>
+  </main>
+</body>
+</html>

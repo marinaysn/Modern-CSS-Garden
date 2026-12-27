@@ -4,7 +4,6 @@
   The drops fly towards the side you pressed.
   JavaScript only picks random numbers for each drop. CSS does all the movement,
   and an SVG filter makes the shapes melt together like liquid.
-  Inspired by "Liquid Blast Effects" by Online Tutorials. Own code and design.
 */
 
 /* Follows the system, or the gallery's dark / light button */

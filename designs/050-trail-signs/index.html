@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trail signs | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <svg class="scenery" viewBox="0 0 800 450" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs><path id="fir" d="M0-70 15-44H8l14 23H11l16 25H4V14H-4V4h-23l16-25h-11l14-23h-7z" /></defs>
+      <path class="far" d="M0 300Q120 200 260 280T520 250T800 270V450H0Z" />
+      <g class="firs">
+        <use href="#fir" x="90" y="345" /><use href="#fir" x="145" y="355" /><use href="#fir" x="250" y="350" />
+        <use href="#fir" x="560" y="382" /><use href="#fir" x="650" y="386" /><use href="#fir" x="715" y="376" />
+      </g>
+      <path class="near" d="M0 350Q200 320 400 365T800 345V450H0Z" />
+    </svg>
+
+    <nav class="post" aria-label="Trails">
+      <svg class="bird" viewBox="0 0 48 40" aria-hidden="true">
+        <path class="legs" d="M22 30v10M28 30v10" />
+        <path class="feathers" d="M2 22 14 20C16 8 25 3 33 5c7 1 10 6 9 12-1 10-9 16-18 16-8 0-13-4-14-8z" />
+        <path class="chest" d="M42 17c-1 10-8 15-15 16-1-8 5-15 15-16z" />
+        <path class="beak" d="m41 10 7 3-7 3z" />
+        <circle cx="35" cy="11" r="1.8" />
+      </svg>
+      <ul role="list">
+        <li><a href="#lake"><span>Lake</span> <small>2 km</small></a></li>
+        <li><a href="#old-mill"><span>Old mill</span> <small>3 km</small></a></li>
+        <li><a href="#berry-hill"><span>Berry hill</span> <small>5 km</small></a></li>
+        <li><a href="#tea-house"><span>Tea house</span> <small>1 km</small></a></li>
+      </ul>
+    </nav>
+  </main>
+</body>
+</html>
