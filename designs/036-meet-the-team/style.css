@@ -1,0 +1,252 @@
+/*
+  Meet the team
+  A card that turns around, with depth: photo, name and text lie at different
+  distances (translateZ), so they move apart while the card turns.
+  Hover to look, click or press Space to keep it open. No JavaScript.
+*/
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f1ede4, #15181d);
+  --ink: light-dark(#23272e, #eeebe4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  overflow: hidden;
+  max-width: 64rem;
+  min-height: 100vh;
+  margin: auto;
+  padding: 1rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+ul {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Small screens: one below the other, a little left and right */
+li {
+  --color: #4b3fa0;
+  --person: 88%; /* where the face is in the photo */
+  width: min(100%, 21rem);
+  height: 9.5rem;
+
+  &:nth-child(2) {
+    --color: #0d6a70;
+    --person: 62%;
+    justify-self: end;
+  }
+
+  &:nth-child(3) {
+    --color: #a8431d;
+    --person: 82%;
+  }
+}
+
+/* Room for three in a row: tall cards */
+@media (min-width: 30rem) {
+  ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.75rem, 2.5vw, 1.5rem);
+  }
+
+  li:nth-child(n) {
+    justify-self: stretch;
+    width: auto;
+    height: min(26rem, 70vh);
+  }
+}
+
+/* ---------- The card ---------- */
+
+/* The label stands still and only its inside turns.
+   So the mouse never "loses" the card in the middle of the turn. */
+label {
+  display: block;
+  height: 100%;
+  perspective: 800px; /* how near the eye is: smaller means more depth */
+  cursor: pointer;
+}
+
+input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flip,
+.front,
+.back {
+  display: block;
+  transform-style: preserve-3d; /* the layers keep their depth */
+}
+
+.flip {
+  position: relative;
+  height: 100%;
+  border-radius: 1rem;
+  transition: rotate 1000ms cubic-bezier(0.5, 0, 0.3, 1.2);
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+}
+
+.back {
+  rotate: y 180deg;
+}
+
+/* Every layer hides its own back side */
+.front > *,
+.back > *,
+.back::before {
+  position: absolute;
+  backface-visibility: hidden;
+}
+
+/* Depth 0: the photo and the colored paper */
+img,
+.back::before {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 1rem;
+}
+
+img {
+  object-fit: cover;
+  object-position: var(--person) 50%;
+  transition: object-position 1000ms ease-in-out;
+}
+
+.back::before {
+  content: "";
+  background: radial-gradient(circle at 20% 0, rgb(255 255 255 / 0.22), transparent 60%) var(--color);
+}
+
+/* Depth 1: a big sign on the back */
+.sign {
+  right: 1.25rem;
+  bottom: 0.5rem;
+  color: rgb(255 255 255 / 0.28);
+  font: 800 3rem/1 ui-monospace, Consolas, monospace;
+  transform: translateZ(25px);
+}
+
+/* Depth 2: the words, nearest to you */
+.name,
+.text {
+  transform: translateZ(50px);
+}
+
+.name {
+  left: 1.6rem;
+  bottom: 1.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--color);
+  color: #fff;
+  font-size: 0.85rem;
+  box-shadow: 0 8px 16px rgb(0 0 0 / 0.35);
+
+  b {
+    display: block;
+    font-size: 1.15rem;
+    line-height: 1.15;
+  }
+}
+
+.text {
+  inset: 1.5rem 1.75rem auto;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+/* Tall cards, so smaller edges. Big screens get big letters. */
+@media (min-width: 30rem) {
+  .name {
+    left: 1rem;
+  }
+
+  .text {
+    inset-inline: 1.1rem;
+  }
+}
+
+@media (min-width: 44rem) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  .sign {
+    bottom: 1rem;
+    font-size: 6rem;
+  }
+
+  .text {
+    inset-inline: 1.75rem;
+    font-size: 1.3rem;
+  }
+}
+
+/* ---------- Turn it ---------- */
+
+:checked + .flip {
+  rotate: y 180deg;
+
+  img {
+    object-position: calc(var(--person) - 45%) 50%;
+  }
+}
+
+/* Only for a real mouse. On a phone, a tap ticks the box instead. */
+@media (hover: hover) {
+  label:hover .flip {
+    rotate: y 180deg;
+
+    img {
+      object-position: calc(var(--person) - 45%) 50%;
+    }
+  }
+}
+
+:focus-visible + .flip {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* The other side appears at once, without turning */
+@media (prefers-reduced-motion: reduce) {
+  .flip,
+  img {
+    transition: none;
+  }
+}

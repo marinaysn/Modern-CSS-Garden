@@ -183,6 +183,80 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/036-meet-the-team/index.html" title="Live demo: Meet the team" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Meet the team</h2>
+          <p>Hover to turn a card, or click to keep it open. The photo and the words lie at different depths with <code>translateZ()</code>, so they move apart while the card turns. No JavaScript.</p>
+          <button type="button" popovertarget="code-036">View code<span class="visually-hidden"> for Meet the team</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-036" popover aria-labelledby="code-036-title">
+        <header>
+          <h2 id="code-036-title">Meet the team code</h2>
+          <button type="button" popovertarget="code-036" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1&gt;Meet the team&lt;/h1&gt;
+
+  &lt;!-- Every direct child of .front and .back is one layer with its own depth --&gt;
+  &lt;ul role="list"&gt;
+    &lt;li&gt;
+      &lt;label&gt;
+        &lt;input type="checkbox" autocomplete="off"&gt;
+        &lt;span class="flip"&gt;
+          &lt;span class="front"&gt;
+            &lt;img src="images/robin.webp" width="900" height="532" alt=""&gt;
+            &lt;span class="name"&gt;&lt;b&gt;Robin&lt;/b&gt; Night coder&lt;/span&gt;
+          &lt;/span&gt;
+          &lt;span class="back"&gt;
+            &lt;span class="sign" aria-hidden="true"&gt;{}&lt;/span&gt;
+            &lt;span class="text"&gt;Finds the bug at midnight. Fixes it before the tea gets cold.&lt;/span&gt;
+          &lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;label&gt;
+        &lt;input type="checkbox" autocomplete="off"&gt;
+        &lt;span class="flip"&gt;
+          &lt;span class="front"&gt;
+            &lt;img src="images/alex.webp" width="900" height="532" alt=""&gt;
+            &lt;span class="name"&gt;&lt;b&gt;Alex&lt;/b&gt; Data gardener&lt;/span&gt;
+          &lt;/span&gt;
+          &lt;span class="back"&gt;
+            &lt;span class="sign" aria-hidden="true"&gt;&amp;gt;_&lt;/span&gt;
+            &lt;span class="text"&gt;Keeps every table clean and every query fast. Names all the servers.&lt;/span&gt;
+          &lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;label&gt;
+        &lt;input type="checkbox" autocomplete="off"&gt;
+        &lt;span class="flip"&gt;
+          &lt;span class="front"&gt;
+            &lt;img src="images/sam.webp" width="900" height="532" alt=""&gt;
+            &lt;span class="name"&gt;&lt;b&gt;Sam&lt;/b&gt; Robot teacher&lt;/span&gt;
+          &lt;/span&gt;
+          &lt;span class="back"&gt;
+            &lt;span class="sign" aria-hidden="true"&gt;01&lt;/span&gt;
+            &lt;span class="text"&gt;Taught a robot arm to wave. Now it waves at everybody.&lt;/span&gt;
+          &lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/036-meet-the-team/style.css" title="CSS code: Meet the team" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/036-meet-the-team">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>
