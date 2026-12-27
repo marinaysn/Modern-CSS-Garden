@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Action buttons | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Launch plan</h1>
+
+    <!-- Every button holds all its labels. data-state shows one of them. -->
+    <div class="row">
+      <p><strong>Changes</strong> <small>3 edits to save</small></p>
+      <button class="save" type="button" data-state="idle">
+        <span class="icons" aria-hidden="true">
+          <svg data-for="idle" viewBox="0 0 20 20"><path d="M10 13V4M6 8l4-4 4 4M4 16h12" /></svg>
+          <svg data-for="busy" viewBox="0 0 20 20"><circle class="track" cx="10" cy="10" r="7" /><circle class="spin" cx="10" cy="10" r="7" pathLength="100" /></svg>
+          <svg data-for="done" viewBox="0 0 20 20"><path class="check" d="m4 10.5 4 4 8-9" pathLength="100" /></svg>
+        </span>
+        <span class="label" data-for="idle"><span>Save changes</span></span>
+        <span class="label" data-for="busy"><span>Saving</span></span>
+        <span class="label" data-for="done"><span>Saved</span></span>
+      </button>
+    </div>
+
+    <div class="row">
+      <p><strong>Sharing</strong> <small>Anyone with the link</small></p>
+      <button class="copy" type="button" data-state="idle">
+        <span class="icons" aria-hidden="true">
+          <svg data-for="idle" viewBox="0 0 20 20"><rect x="7" y="7" width="9" height="9" rx="2" /><path d="M13 4H6a2 2 0 0 0-2 2v7" /></svg>
+          <svg data-for="done" viewBox="0 0 20 20"><path class="check" d="m4 10.5 4 4 8-9" pathLength="100" /></svg>
+          <svg data-for="error" viewBox="0 0 20 20"><path d="M10 5v6M10 14.5v.5" /></svg>
+        </span>
+        <span class="label" data-for="idle"><span>Copy link</span></span>
+        <span class="label" data-for="done"><span>Copied</span></span>
+        <span class="label" data-for="error"><span>Try again</span></span>
+      </button>
+    </div>
+
+    <div class="row">
+      <p><strong>Delete</strong> <small>This cannot be undone</small></p>
+      <button class="delete" type="button" data-state="idle">
+        <span class="icons" aria-hidden="true">
+          <svg data-for="idle" viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M6 6l.7 10h6.6L14 6" /></svg>
+          <svg data-for="done" viewBox="0 0 20 20"><path class="check" d="m4 10.5 4 4 8-9" pathLength="100" /></svg>
+        </span>
+        <span class="label" data-for="idle"><span>Hold to delete</span></span>
+        <span class="label" data-for="done"><span>Deleted</span></span>
+
+        <!-- The same face in red, uncovered from left to right while you hold -->
+        <span class="fill" aria-hidden="true">
+          <svg viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M6 6l.7 10h6.6L14 6" /></svg>
+          Hold to delete
+        </span>
+      </button>
+    </div>
+
+    <p class="note" role="status"></p>
+  </main>
+</body>
+</html>

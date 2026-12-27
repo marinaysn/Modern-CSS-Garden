@@ -61,6 +61,8 @@ The front page lists the sections: buttons, cards, images, areas, inputs, slider
 | 049 | Areas | [Sunset navigation](designs/049-sunset-navigation) | fixed navigation, sliding pseudo-element, `IntersectionObserver`, SVG landscape |
 | 050 | Menus | [Trail signs](designs/050-trail-signs) | `perspective`, `rotateY()` around a `transform-origin` hinge, `preserve-3d` layers, `clip-path` arrows, `linear()` easing, `:has()`, small script |
 | 051 | Menus | [Perspective menu](designs/051-perspective-menu) | alternating `rotateY()`, per-row `perspective`, gradient panels, radio palettes with `:has()`, small script |
+| 052 | Buttons | [Action buttons](designs/052-action-buttons) | `data-state`, `grid-template-columns` from `0fr` to `1fr`, `clip-path` hold to confirm, SVG `pathLength`, `transitionend`, small script |
+| 053 | Buttons | [Inquiry button](designs/053-inquiry-button) | SVG `pathLength`, traced border, `stroke-dashoffset` checkmark, state attributes, small script |
 
 Designs work by keyboard and touch, and respect `prefers-reduced-motion`. Each one supports dark and light mode through `color-scheme` and `light-dark()`.
 
@@ -77,7 +79,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/052-name/` with its own `index.html` and `style.css`.
+1. Create `designs/054-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

@@ -1,0 +1,242 @@
+/*
+  Action buttons
+  Three buttons that tell you what is happening: saving, copying, and a
+  delete you have to hold. The script only changes data-state.
+*/
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#eceef1, #0e1013);
+  --card: light-dark(#ffffff, #181b20);
+  --ink: light-dark(#15181d, #f2f4f7);
+  --muted: light-dark(#5b626d, #9aa3b0);
+  --line: light-dark(#dfe2e7, #2b3038);
+  --good: light-dark(#0b7a4b, #4fd69a);
+  --danger: #c62a2f;
+  --danger-text: light-dark(#b4232a, #ff9a9c);
+
+  --smooth: cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1rem;
+  background: var(--page);
+  color: var(--ink);
+  font: 0.9rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  width: min(26rem, 100%);
+  padding: 1.25rem 1.25rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: 0 1px 2px #0000000d, 0 1rem 2.5rem -1rem #00000026;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--line);
+
+  p { margin: 0; }
+  strong { display: block; font-weight: 600; }
+  small { color: var(--muted); font-size: 0.8rem; }
+}
+
+.note {
+  min-height: 1.4em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* ---------- The button ---------- */
+
+button {
+  position: relative;
+  display: inline-flex;
+  flex: none; /* never squeezed by the text beside it */
+  align-items: center;
+  height: 2.5rem;
+  padding: 0 0.95rem 0 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.65rem;
+  font: 600 0.875rem/1 system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: scale 150ms, background-color 200ms, border-color 200ms, color 200ms;
+
+  &:active { scale: 0.97; }
+
+  &:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+
+.save {
+  background: var(--ink);
+  color: var(--card);
+  box-shadow: 0 1px 2px #0003, inset 0 1px 0 #ffffff2e;
+
+  &:hover { background: color-mix(in srgb, var(--ink) 86%, var(--card)); }
+  &[data-state="busy"] { cursor: progress; }
+}
+
+.copy {
+  border-color: light-dark(#c9ced6, #3b424d);
+  background: var(--card);
+  color: var(--ink);
+
+  &:hover { background: light-dark(#f4f5f7, #22262d); }
+  &[data-state="done"] { color: var(--good); }
+}
+
+.delete {
+  overflow: clip;
+  background: color-mix(in srgb, var(--danger) 11%, var(--card));
+  color: var(--danger-text);
+  touch-action: none; /* a long press must not scroll or open a menu */
+  -webkit-touch-callout: none;
+
+  &:hover { background: color-mix(in srgb, var(--danger) 17%, var(--card)); }
+
+  &[data-state="done"] {
+    background: var(--danger);
+    color: #fff;
+  }
+}
+
+/* ---------- Icons: stacked in one cell ---------- */
+
+svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icons {
+  display: grid;
+  margin-right: 0.45rem;
+
+  svg {
+    grid-area: 1 / 1;
+    opacity: 0;
+    scale: 0.5;
+    transition: opacity 200ms, scale 300ms var(--smooth);
+  }
+}
+
+.track { opacity: 0.25; }
+
+.spin {
+  stroke-dasharray: 28 100;
+  transform-origin: center;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to { rotate: 1turn; }
+}
+
+/* pathLength is 100 in the HTML, so 100 hides the whole line */
+.check {
+  stroke-width: 2.2;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+/* ---------- Labels: side by side, only one is open ---------- */
+
+.label {
+  display: grid;
+  grid-template-columns: 0fr; /* 0fr to 1fr animates the real text width */
+  visibility: hidden; /* screen readers skip the closed ones */
+  transition: grid-template-columns 350ms var(--smooth), visibility 350ms;
+
+  span {
+    min-width: 0;
+    overflow: clip;
+    overflow-clip-margin: 0.2rem;
+    line-height: 1.4;
+    opacity: 0;
+    translate: 0 0.5rem;
+    filter: blur(3px);
+    transition: opacity 180ms, translate 350ms var(--smooth), filter 250ms;
+  }
+}
+
+/* The part that matches the state of its button */
+[data-state="idle"] [data-for="idle"],
+[data-state="busy"] [data-for="busy"],
+[data-state="done"] [data-for="done"],
+[data-state="error"] [data-for="error"] {
+  opacity: 1;
+  scale: 1;
+  visibility: visible;
+  grid-template-columns: 1fr;
+
+  span {
+    opacity: 1;
+    translate: 0;
+    filter: none;
+  }
+
+  .check {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 350ms 120ms ease-out;
+  }
+}
+
+/* ---------- Hold to delete ---------- */
+
+.fill {
+  position: absolute;
+  inset: -1px; /* covers the border too */
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-left: calc(0.75rem + 1px);
+  background: var(--danger);
+  color: #fff;
+  line-height: 1.4;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 250ms ease-out; /* let go: quickly back */
+
+  [data-holding] & {
+    clip-path: inset(0);
+    transition: clip-path 1200ms linear; /* hold: slowly forward */
+  }
+
+  [data-state="done"] & { visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button, .icons svg, .label, .label span, .check { transition: none !important; }
+  .spin { animation-duration: 3s; }
+  /* The hold keeps its fill: it is the only sign of how long to wait */
+}
