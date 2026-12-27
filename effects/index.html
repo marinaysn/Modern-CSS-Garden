@@ -166,6 +166,67 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/014-cocoa-popup/index.html" title="Live demo: Cocoa popup" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Cocoa popup</h2>
+          <p>Open the recipe and the lights melt into soft circles while frost grows on the glass. A real <code>&lt;dialog&gt;</code>, with <code>backdrop-filter</code> and <code>@starting-style</code>.</p>
+          <button type="button" popovertarget="code-014">View code<span class="visually-hidden"> for Cocoa popup</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-014" popover aria-labelledby="code-014-title">
+        <header>
+          <h2 id="code-014-title">Cocoa popup code</h2>
+          <button type="button" popovertarget="code-014" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;svg class="lights" viewBox="0 0 400 90" preserveAspectRatio="xMidYMin slice" aria-hidden="true"&gt;
+    &lt;path d="M-10 12 Q95 80 200 34 T410 26" /&gt;
+    &lt;circle cx="28" cy="40" r="8" /&gt;
+    &lt;circle cx="75" cy="58" r="8" /&gt;
+    &lt;circle cx="122" cy="62" r="8" /&gt;
+    &lt;circle cx="168" cy="53" r="8" /&gt;
+    &lt;circle cx="215" cy="35" r="8" /&gt;
+    &lt;circle cx="262" cy="24" r="8" /&gt;
+    &lt;circle cx="310" cy="18" r="8" /&gt;
+    &lt;circle cx="360" cy="24" r="8" /&gt;
+  &lt;/svg&gt;
+
+  &lt;svg class="mug" viewBox="0 0 160 150" aria-hidden="true"&gt;
+    &lt;path class="steam" d="M58 42 q-9 -10 0 -19 t0 -19 M80 42 q-9 -10 0 -19 t0 -19 M102 42 q-9 -10 0 -19 t0 -19" /&gt;
+    &lt;path class="handle" d="M118 75 h12 a18 18 0 0 1 0 38 h-14" /&gt;
+    &lt;path class="cup" d="M36 58 h88 v60 a24 24 0 0 1 -24 24 h-40 a24 24 0 0 1 -24 -24 z" /&gt;
+    &lt;ellipse class="cocoa" cx="80" cy="58" rx="44" ry="11" /&gt;
+    &lt;rect class="marshmallow" x="58" y="47" width="17" height="12" rx="4" /&gt;
+    &lt;rect class="marshmallow" x="82" y="50" width="17" height="12" rx="4" /&gt;
+    &lt;path class="heart" d="M80 118 l-15 -15 a9 9 0 0 1 15 -10 a9 9 0 0 1 15 10 z" /&gt;
+  &lt;/svg&gt;
+
+  &lt;button class="open" type="button"&gt;Get the recipe&lt;/button&gt;
+&lt;/main&gt;
+
+&lt;dialog aria-labelledby="title"&gt;
+  &lt;h1 id="title"&gt;Five-minute cocoa&lt;/h1&gt;
+  &lt;ol&gt;
+    &lt;li&gt;Warm a cup of milk.&lt;/li&gt;
+    &lt;li&gt;Stir in two spoons of cocoa and one of sugar.&lt;/li&gt;
+    &lt;li&gt;Add marshmallows. Then two more.&lt;/li&gt;
+  &lt;/ol&gt;
+  &lt;form method="dialog"&gt; &lt;!-- a button in here closes the popup, no script --&gt;
+    &lt;button&gt;Close&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/dialog&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/014-cocoa-popup/style.css" title="CSS code: Cocoa popup" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/014-cocoa-popup/script.js" title="JavaScript code: Cocoa popup" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/014-cocoa-popup">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>
