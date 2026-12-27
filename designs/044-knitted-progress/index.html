@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knitted progress | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main style="--p: 35">
+    <h1 id="name">A scarf for winter</h1>
+
+    <!-- The real progress bar, for screen readers. The knitting below is its picture. -->
+    <progress aria-labelledby="name" value="35" max="100"></progress>
+
+    <div class="knitting" aria-hidden="true">
+      <div class="yarn"></div>
+      <div class="ball"></div>
+      <div class="scarf"></div>
+      <div class="needles"><i></i><i></i></div>
+    </div>
+
+    <p class="percent" aria-hidden="true"></p>
+    <button type="button">Knit</button>
+    <p class="note" role="status"></p>
+  </main>
+</body>
+</html>

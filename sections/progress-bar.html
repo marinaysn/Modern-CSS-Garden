@@ -79,6 +79,47 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/023-garden-progress">Open on GitHub</a>
       </dialog>
     </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/044-knitted-progress/index.html" title="Live demo: Knitted progress" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Knitted progress</h2>
+          <p>A progress bar that knits a scarf. The more you knit, the smaller the ball of yarn gets. When the scarf is finished, you can unravel it and start again.</p>
+          <button type="button" popovertarget="code-044">View code<span class="visually-hidden"> for Knitted progress</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-044" popover aria-labelledby="code-044-title">
+        <header>
+          <h2 id="code-044-title">Knitted progress code</h2>
+          <button type="button" popovertarget="code-044" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main style="--p: 35"&gt;
+  &lt;h1 id="name"&gt;A scarf for winter&lt;/h1&gt;
+
+  &lt;!-- The real progress bar, for screen readers. The knitting below is its picture. --&gt;
+  &lt;progress aria-labelledby="name" value="35" max="100"&gt;&lt;/progress&gt;
+
+  &lt;div class="knitting" aria-hidden="true"&gt;
+    &lt;div class="yarn"&gt;&lt;/div&gt;
+    &lt;div class="ball"&gt;&lt;/div&gt;
+    &lt;div class="scarf"&gt;&lt;/div&gt;
+    &lt;div class="needles"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;p class="percent" aria-hidden="true"&gt;&lt;/p&gt;
+  &lt;button type="button"&gt;Knit&lt;/button&gt;
+  &lt;p class="note" role="status"&gt;&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/044-knitted-progress/style.css" title="CSS code: Knitted progress" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/044-knitted-progress/script.js" title="JavaScript code: Knitted progress" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/044-knitted-progress">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

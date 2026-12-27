@@ -53,6 +53,7 @@ The front page lists the sections: buttons, cards, images, areas, inputs, slider
 | 041 | Menus | [Glow menu](designs/041-glow-menu) | layered `box-shadow`, `text-shadow`, `color-mix()`, hover and focus glow, `aria-current`, small script |
 | 042 | Effects | [Paper windmill](designs/042-paper-windmill) | `clip-path` paper blades, CSS rotation, pointer capture, frame-rate-independent acceleration and coasting, small script |
 | 043 | Areas | [Cave walk](designs/043-cave-walk) | photo cut into layers, `view-timeline` with `position: sticky`, one `--grow` number per layer |
+| 044 | Progress Bar | [Knitted progress](designs/044-knitted-progress) | one `@property` number, `round()` for whole rows, `sqrt()` for the ball of yarn, `mask` stitches, CSS counter, small script |
 
 Pop-up trips is inspired by [CSS Responsive Card Hover Effects](https://www.youtube.com/watch?v=8b2mTq0Xrtw) by Online Tutorials, with its own code and design.
 
@@ -85,7 +86,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/044-name/` with its own `index.html` and `style.css`.
+1. Create `designs/045-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

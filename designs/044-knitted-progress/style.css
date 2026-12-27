@@ -1,0 +1,237 @@
+/* A registered number can change smoothly, so everything that uses it does too */
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f4ece2, #211c29);
+  --ink: light-dark(#43303a, #f3e8dd);
+  --muted: light-dark(#76606a, #bcabb5);
+  --berry: #c9475d;
+  --cream: #f2dcb8;
+  --pine: #35806f;
+  --honey: #dfa140;
+  --wood: #b98a58;
+  --row: 0.75rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.5rem;
+  min-height: 100vh;
+  padding: 1rem 1.5rem;
+  overflow: clip;
+  transition: --p 600ms linear;
+}
+
+/* Going back to 0 is one long pull on the yarn */
+main[data-unravel] {
+  transition: --p 1.8s ease-in-out;
+}
+
+h1 {
+  margin: 0;
+  font: italic 1.6rem/1.2 Georgia, serif;
+}
+
+progress {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.knitting {
+  position: relative;
+  container-type: inline-size;
+  width: min(100% - 2rem, 34rem);
+  height: 9rem;
+  margin-top: 0.5rem;
+
+  /* The area of a circle grows with r², so an even loss of yarn needs a square root */
+  --size: calc(4.25rem * sqrt(1 - var(--p) / 100));
+
+  /* Only full rows: the scarf grows stitch by stitch */
+  --edge: max(var(--row) * 2, round(down, 100cqw * var(--p) / 100, var(--row)));
+}
+
+.scarf {
+  --stripes: repeating-linear-gradient(90deg,
+    var(--berry) 0 calc(var(--row) * 4),
+    var(--cream) 0 calc(var(--row) * 6),
+    var(--pine) 0 calc(var(--row) * 10),
+    var(--honey) 0 calc(var(--row) * 12));
+  position: absolute;
+  top: 2.25rem;
+  left: 0;
+  width: var(--edge);
+  height: 4.5rem;
+  background: linear-gradient(rgb(40 10 30 / 0.34) 0 0), var(--stripes);
+  filter: drop-shadow(0 0.3rem 0.3rem rgb(40 10 30 / 0.2));
+
+  /* The same stripes again, seen through a mask in the shape of stitches */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--stripes);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cg stroke='%23000' stroke-width='4.9' stroke-linecap='round'%3E%3Cpath d='M-2 1.6 L4 4 M10 1.6 L16 4 M-2 10.4 L4 8 M10 10.4 L16 8 M-14 1.6 L-8 4'/%3E%3C/g%3E%3C/svg%3E") 0 0 / var(--row) var(--row);
+  }
+
+  /* Fringe on both ends. The right one comes when the scarf is finished. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 -1rem;
+    background:
+      repeating-linear-gradient(var(--berry) 0 0.22rem, transparent 0 0.375rem) left / 1rem 100% no-repeat,
+      repeating-linear-gradient(var(--berry) 0 0.22rem, transparent 0 0.375rem) right / var(--end, 0) 100% no-repeat;
+    transition: background-size 400ms ease-out;
+  }
+}
+
+.yarn {
+  position: absolute;
+  right: calc(var(--size) / 2);
+  bottom: 0.15rem;
+  left: calc(var(--edge) - 0.2rem);
+  height: 3rem;
+  border: solid var(--berry);
+  border-width: 0 0 0.2rem 0.2rem;
+  border-radius: 0 0 0 2.5rem;
+}
+
+.ball {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  overflow: clip;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle at 10% 110%, var(--berry) 0 6%, #a23349 7% 8%);
+  rotate: calc(var(--p) * 16deg);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-radial-gradient(circle at 110% 90%, var(--berry) 0 6%, #a23349 7% 8%);
+    clip-path: ellipse(38% 60% at 75% 30%);
+  }
+}
+
+.needles {
+  position: absolute;
+  top: 0;
+  left: var(--edge);
+  height: 8.5rem;
+  transition: opacity 300ms, translate 500ms ease-in;
+
+  i {
+    position: absolute;
+    left: -0.2rem;
+    width: 0.4rem;
+    height: 100%;
+    border-radius: 0.2rem 0.2rem 50% 50%;
+    background: linear-gradient(90deg, #d9b07c, var(--wood));
+    box-shadow: 0.1rem 0.15rem 0.2rem rgb(40 10 30 / 0.25);
+    rotate: var(--lean);
+  }
+
+  i::before {
+    content: "";
+    position: absolute;
+    top: -0.4rem;
+    left: -0.2rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--pine);
+  }
+
+  i:first-child { --lean: 16deg; }
+  i:last-child { --lean: -16deg; }
+}
+
+.percent {
+  margin: 0.25rem 0 0;
+  counter-reset: percent calc(var(--p));
+  font: 1.5rem/1.2 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+
+  &::before {
+    content: counter(percent) "%";
+  }
+}
+
+button {
+  min-width: 8.5rem;
+  padding: 0.6rem 1.4rem;
+  border: 0;
+  border-radius: 2rem;
+  background: light-dark(#a93349, #f0b7b9);
+  color: light-dark(#fff, #3a1520);
+  font: 600 0.95rem/1.4 system-ui, sans-serif;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--berry) 25%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+
+.note {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Finished: after the last row the needles slide out and the second fringe appears */
+main[data-done] {
+  .scarf { --end: 1rem; }
+  .scarf::after { transition-delay: 600ms; }
+  .needles { translate: 0 2rem; opacity: 0; transition-delay: 600ms; }
+  .yarn { opacity: 0; }
+}
+
+@keyframes knit {
+  50% { rotate: calc(var(--lean) * 0.35); translate: 0 0.25rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main[data-knitting] .needles i {
+    animation: knit 450ms ease-in-out infinite;
+  }
+
+  main[data-knitting] .needles i:last-child {
+    animation-delay: -225ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main, main[data-unravel], .needles, .scarf::after {
+    transition: none;
+  }
+}
