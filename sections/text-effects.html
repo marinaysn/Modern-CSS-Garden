@@ -107,6 +107,63 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/078-greetings-from/index.html" title="Live demo: Greetings from" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Greetings from</h2>
+          <p>An old big letter postcard. The letters are windows to a photo, made with <code>background-clip: text</code>. Pick a stamp, then step in: the paper opens around the letters.</p>
+          <button type="button" popovertarget="code-078">View code<span class="visually-hidden"> for Greetings from</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-078" popover aria-labelledby="code-078-title">
+        <header>
+          <h2 id="code-078-title">Greetings from code</h2>
+          <button type="button" popovertarget="code-078" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;fieldset class="postcard"&gt;
+    &lt;legend&gt;Choose a postcard&lt;/legend&gt;
+
+    &lt;div class="place peaks"&gt;
+      &lt;div class="scene"&gt;
+        &lt;div class="photo"&gt;&lt;/div&gt;
+        &lt;h2 class="word" data-word="PEAKS"&gt;PEAKS&lt;/h2&gt;
+        &lt;p class="hello"&gt;Greetings from the&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;label class="stamp"&gt;&lt;input type="radio" name="place" checked&gt;&lt;img src="images/peaks.webp" alt="Peaks"&gt;&lt;/label&gt;
+    &lt;/div&gt;
+
+    &lt;div class="place ocean"&gt;
+      &lt;div class="scene"&gt;
+        &lt;div class="photo"&gt;&lt;/div&gt;
+        &lt;h2 class="word" data-word="OCEAN"&gt;OCEAN&lt;/h2&gt;
+        &lt;p class="hello"&gt;Greetings from the&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;label class="stamp"&gt;&lt;input type="radio" name="place"&gt;&lt;img src="images/ocean.webp" alt="Ocean"&gt;&lt;/label&gt;
+    &lt;/div&gt;
+
+    &lt;div class="place woods"&gt;
+      &lt;div class="scene"&gt;
+        &lt;div class="photo"&gt;&lt;/div&gt;
+        &lt;h2 class="word" data-word="WOODS"&gt;WOODS&lt;/h2&gt;
+        &lt;p class="hello"&gt;Greetings from the&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;label class="stamp"&gt;&lt;input type="radio" name="place"&gt;&lt;img src="images/woods.webp" alt="Woods"&gt;&lt;/label&gt;
+    &lt;/div&gt;
+
+    &lt;label class="visit"&gt;&lt;input type="checkbox"&gt; Step in&lt;/label&gt;
+  &lt;/fieldset&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/078-greetings-from/style.css" title="CSS code: Greetings from" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/078-greetings-from">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

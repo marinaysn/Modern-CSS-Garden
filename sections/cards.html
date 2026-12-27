@@ -341,6 +341,66 @@
 
     <article class="plot">
       <div class="card">
+        <iframe class="taller" src="../designs/077-photo-stack-cards/index.html" title="Live demo: Photo stack cards" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Photo stack cards</h2>
+          <p>Five copies of each portrait spread diagonally into translucent layers. Hover or focus to reveal the stack, and click or tap to keep it open. Each layer uses its own index to calculate its offset and opacity.</p>
+          <button type="button" popovertarget="code-077">View code<span class="visually-hidden"> for Photo stack cards</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-077" popover aria-labelledby="code-077-title">
+        <header>
+          <h2 id="code-077-title">Photo stack cards code</h2>
+          <button type="button" popovertarget="code-077" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;header class="intro"&gt;&lt;p&gt;Little moments, layered.&lt;/p&gt;&lt;h1&gt;More than one impression.&lt;/h1&gt;&lt;/header&gt;
+    &lt;div class="collection"&gt;
+      &lt;article class="portrait"&gt;
+        &lt;button class="stack" type="button" aria-pressed="false" aria-label="Spread photo layers: A quiet morning"&gt;
+          &lt;img src="images/nora.webp" alt="" style="--i: 0"&gt;
+          &lt;img src="images/nora.webp" alt="" style="--i: 1"&gt;
+          &lt;img src="images/nora.webp" alt="" style="--i: 2"&gt;
+          &lt;img src="images/nora.webp" alt="" style="--i: 3"&gt;
+          &lt;img src="images/nora.webp" alt="" style="--i: 4"&gt;
+        &lt;/button&gt;
+        &lt;p class="number"&gt;01 / Stillness&lt;/p&gt;&lt;h2&gt;A quiet morning&lt;/h2&gt;
+      &lt;/article&gt;
+      &lt;article class="portrait"&gt;
+        &lt;button class="stack" type="button" aria-pressed="false" aria-label="Spread photo layers: The familiar place"&gt;
+          &lt;img src="images/elena.webp" alt="" style="--i: 0"&gt;
+          &lt;img src="images/elena.webp" alt="" style="--i: 1"&gt;
+          &lt;img src="images/elena.webp" alt="" style="--i: 2"&gt;
+          &lt;img src="images/elena.webp" alt="" style="--i: 3"&gt;
+          &lt;img src="images/elena.webp" alt="" style="--i: 4"&gt;
+        &lt;/button&gt;
+        &lt;p class="number"&gt;02 / Connection&lt;/p&gt;&lt;h2&gt;The familiar place&lt;/h2&gt;
+      &lt;/article&gt;
+      &lt;article class="portrait"&gt;
+        &lt;button class="stack" type="button" aria-pressed="false" aria-label="Spread photo layers: A brighter afternoon"&gt;
+          &lt;img src="images/mia.webp" alt="" style="--i: 0"&gt;
+          &lt;img src="images/mia.webp" alt="" style="--i: 1"&gt;
+          &lt;img src="images/mia.webp" alt="" style="--i: 2"&gt;
+          &lt;img src="images/mia.webp" alt="" style="--i: 3"&gt;
+          &lt;img src="images/mia.webp" alt="" style="--i: 4"&gt;
+        &lt;/button&gt;
+        &lt;p class="number"&gt;03 / Possibility&lt;/p&gt;&lt;h2&gt;A brighter afternoon&lt;/h2&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+    &lt;p class="hint"&gt;Hover or tab to reveal the layers. Click or tap to keep them open.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/077-photo-stack-cards/style.css" title="CSS code: Photo stack cards" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/077-photo-stack-cards/script.js" title="JavaScript code: Photo stack cards" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/077-photo-stack-cards">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
         <iframe class="taller" src="../designs/016-soft-glow-cards/index.html" title="Live demo: Soft glow cards" loading="lazy"></iframe>
         <div class="label">
           <h2>Soft glow cards</h2>
@@ -379,6 +439,7 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/016-soft-glow-cards">Open on GitHub</a>
       </dialog>
     </article>
+
 
     <article class="plot">
       <div class="card">
@@ -433,7 +494,6 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/003-seed-packet">Open on GitHub</a>
       </dialog>
     </article>
-
   </main>
 </body>
 </html>

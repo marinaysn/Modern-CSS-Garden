@@ -86,8 +86,12 @@ The front page lists the sections alphabetically: areas, buttons, cards, effects
 | 074 | Loaders | [Stair loader](designs/074-stair-loader) | shared wave keyframes, negative `animation-delay`, pale step edges, pause with `:has()`, no JavaScript |
 | 075 | Login Pages | [Mist login](designs/075-mist-login) | `:has()` with `:valid`, `filter: blur()` and `backdrop-filter`, `:user-invalid`, floating labels, small script |
 | 076 | Cards | [Café regulars](designs/076-cafe-regulars) | `display: contents` in one grid, a frame drawn with `@property` and a conic `mask`, `color-mix()`, `:has()`, no JavaScript |
+| 077 | Cards | [Photo stack cards](designs/077-photo-stack-cards) | repeated photo layers, indexed `translate` and opacity, hover and focus, `aria-pressed`, small script |
+| 078 | Text effects | [Greetings from](designs/078-greetings-from) | `background-clip: text` over the same photo, `clip-path: circle()` reveal, stacked `text-shadow` with an `@property` depth, perforated `mask`, `:has()`, no JavaScript |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
+
+Photo stack cards is inspired by [Pure CSS Image Stack Animation on Hover](https://www.youtube.com/watch?v=qt6CawNORnk) by Divinector, with its own code and design.
 
 Coming soon loader is inspired by [CSS Loading Animation](https://www.youtube.com/watch?v=reziB_uiegg) by Amazing Techno Tutorials, with its own code and design.
 
@@ -114,7 +118,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/077-name/` with its own `index.html` and `style.css`.
+1. Create `designs/079-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

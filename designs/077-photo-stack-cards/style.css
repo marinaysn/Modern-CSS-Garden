@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f3eee7, #201f21);
+  --ink: light-dark(#423c35, #eee7de);
+  --muted: light-dark(#796f63, #b9ada0);
+  --focus: light-dark(#765a3c, #deb886);
+  --edge: light-dark(#fffcf7, #5d544d);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+main { display: grid; align-content: center; justify-items: center; gap: 1.25rem; min-height: 100vh; padding: 1.5rem; }
+.intro { text-align: center; }
+.intro p { margin: 0 0 0.4rem; color: var(--muted); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; }
+h1 { margin: 0; font: 400 clamp(1.3rem, 3.5vw, 2rem)/1.2 Georgia, serif; letter-spacing: -0.025em; }
+.collection { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 4vw, 3rem); width: min(100%, 48rem); padding: 1.5rem 0 0 1.5rem; }
+.portrait { min-width: 0; }
+
+.stack {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stack img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--edge);
+  border-radius: inherit;
+  object-fit: cover;
+  object-position: center 30%;
+  box-shadow: 0.15rem 0.2rem 0.3rem #00000015;
+  pointer-events: none;
+  transition: translate 450ms cubic-bezier(.2, .75, .2, 1), opacity 450ms;
+}
+
+/* The same photo five times: each layer reads its own depth index. */
+.stack:is(:hover, :focus-visible, [aria-pressed="true"]) img {
+  translate: calc(var(--i) * -0.35rem) calc(var(--i) * -0.35rem);
+  opacity: calc(0.2 + var(--i) * 0.2);
+}
+
+.stack:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
+.number { margin: 1rem 0 0.25rem; color: var(--muted); font-size: 0.55rem; letter-spacing: 0.07em; text-transform: uppercase; }
+h2 { margin: 0; font: 400 clamp(0.85rem, 2vw, 1.2rem)/1.3 Georgia, serif; }
+.hint { max-width: 42ch; margin: 0; color: var(--muted); font-size: 0.65rem; text-align: center; }
+
+@media (max-width: 30rem) {
+  main { gap: 1rem; padding: 1.5rem 1rem; }
+  .collection { grid-template-columns: repeat(3, minmax(8rem, 1fr)); overflow-x: auto; padding: 1.5rem 0.5rem 0.5rem 1.5rem; scroll-snap-type: x proximity; }
+  .portrait { scroll-snap-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack img { transition: none; }
+}
