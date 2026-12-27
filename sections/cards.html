@@ -24,6 +24,131 @@
     <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
     <article class="plot">
       <div class="card">
+        <iframe class="taller" src="../designs/076-cafe-regulars/index.html" title="Live demo: Café regulars" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Café regulars</h2>
+          <p>Seven people and their favorite drinks. Pick one, and a frame draws itself around the photo. Say hello, and you get an answer. Only radios, checkboxes and <code>:has()</code>.</p>
+          <button type="button" popovertarget="code-076">View code<span class="visually-hidden"> for Café regulars</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-076" popover aria-labelledby="code-076-title">
+        <header>
+          <h2 id="code-076-title">Café regulars code</h2>
+          <button type="button" popovertarget="code-076" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;fieldset class="cafe"&gt;
+    &lt;legend&gt;The regulars of the café&lt;/legend&gt;
+
+    &lt;div class="person" style="--color: #76b043; --face: 42% 0"&gt;
+      &lt;label class="pick"&gt;&lt;input type="radio" name="person" checked&gt;&lt;img src="images/tom.webp" alt="Tom"&gt;&lt;/label&gt;
+      &lt;article class="card"&gt;
+        &lt;div class="photo"&gt;&lt;img src="images/tom.webp" alt=""&gt;&lt;/div&gt;
+        &lt;div class="text"&gt;
+          &lt;p class="order"&gt;Green tea, no sugar&lt;/p&gt;
+          &lt;h2&gt;Tom&lt;/h2&gt;
+          &lt;p&gt;The window seat is taken every morning at eight.&lt;/p&gt;
+          &lt;label class="hello"&gt;&lt;input type="checkbox"&gt; Say hello&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;p class="answer"&gt;Look, the sun is out!&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+
+    &lt;div class="person" style="--color: #f5812a"&gt;
+      &lt;label class="pick"&gt;&lt;input type="radio" name="person"&gt;&lt;img src="images/leo.webp" alt="Leo"&gt;&lt;/label&gt;
+      &lt;article class="card"&gt;
+        &lt;div class="photo"&gt;&lt;img src="images/leo.webp" alt=""&gt;&lt;/div&gt;
+        &lt;div class="text"&gt;
+          &lt;p class="order"&gt;Double espresso&lt;/p&gt;
+          &lt;h2&gt;Leo&lt;/h2&gt;
+          &lt;p&gt;Drinks it in two sips and leaves a joke with the tip.&lt;/p&gt;
+          &lt;label class="hello"&gt;&lt;input type="checkbox"&gt; Say hello&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;p class="answer"&gt;The joke? Tomorrow.&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+
+    &lt;div class="person" style="--color: #c4946a"&gt;
+      &lt;label class="pick"&gt;&lt;input type="radio" name="person"&gt;&lt;img src="images/nora.webp" alt="Nora"&gt;&lt;/label&gt;
+      &lt;article class="card"&gt;
+        &lt;div class="photo"&gt;&lt;img src="images/nora.webp" alt=""&gt;&lt;/div&gt;
+        &lt;div class="text"&gt;
+          &lt;p class="order"&gt;Cocoa to go&lt;/p&gt;
+          &lt;h2&gt;Nora&lt;/h2&gt;
+          &lt;p&gt;The cup goes for a walk in the woods. It always comes back.&lt;/p&gt;
+          &lt;label class="hello"&gt;&lt;input type="checkbox"&gt; Say hello&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;p class="answer"&gt;Smell that? Rain.&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+
+    &lt;div class="person" style="--color: #2fa89c"&gt;
+      &lt;label class="pick"&gt;&lt;input type="radio" name="person"&gt;&lt;img src="images/elena.webp" alt="Elena"&gt;&lt;/label&gt;
+      &lt;article class="card"&gt;
+        &lt;div class="photo"&gt;&lt;img src="images/elena.webp" alt=""&gt;&lt;/div&gt;
+        &lt;div class="text"&gt;
+          &lt;p class="order"&gt;Cappuccino&lt;/p&gt;
+          &lt;h2&gt;Elena&lt;/h2&gt;
+          &lt;p&gt;Knows every name in the room, and your birthday too.&lt;/p&gt;
+          &lt;label class="hello"&gt;&lt;input type="checkbox"&gt; Say hello&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;p class="answer"&gt;Sit down, tell me all!&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+
+    &lt;div class="person" style="--color: #eda11a"&gt;
+      &lt;label class="pick"&gt;&lt;input type="radio" name="person"&gt;&lt;img src="images/mia.webp" alt="Mia"&gt;&lt;/label&gt;
+      &lt;article class="card"&gt;
+        &lt;div class="photo"&gt;&lt;img src="images/mia.webp" alt=""&gt;&lt;/div&gt;
+        &lt;div class="text"&gt;
+          &lt;p class="order"&gt;Iced coffee&lt;/p&gt;
+          &lt;h2&gt;Mia&lt;/h2&gt;
+          &lt;p&gt;Keeps the best sofa corner from lunch to sunset.&lt;/p&gt;
+          &lt;label class="hello"&gt;&lt;input type="checkbox"&gt; Say hello&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;p class="answer"&gt;There's room for you.&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+
+    &lt;div class="person" style="--color: #6f93c4"&gt;
+      &lt;label class="pick"&gt;&lt;input type="radio" name="person"&gt;&lt;img src="images/anna.webp" alt="Anna"&gt;&lt;/label&gt;
+      &lt;article class="card"&gt;
+        &lt;div class="photo"&gt;&lt;img src="images/anna.webp" alt=""&gt;&lt;/div&gt;
+        &lt;div class="text"&gt;
+          &lt;p class="order"&gt;Black tea&lt;/p&gt;
+          &lt;h2&gt;Anna&lt;/h2&gt;
+          &lt;p&gt;Reads the last page first. Nobody knows why.&lt;/p&gt;
+          &lt;label class="hello"&gt;&lt;input type="checkbox"&gt; Say hello&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;p class="answer"&gt;Shh. Chapter nine.&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+
+    &lt;div class="person" style="--color: #e2503a"&gt;
+      &lt;label class="pick"&gt;&lt;input type="radio" name="person"&gt;&lt;img src="images/clara.webp" alt="Clara"&gt;&lt;/label&gt;
+      &lt;article class="card"&gt;
+        &lt;div class="photo"&gt;&lt;img src="images/clara.webp" alt=""&gt;&lt;/div&gt;
+        &lt;div class="text"&gt;
+          &lt;p class="order"&gt;Rose tea&lt;/p&gt;
+          &lt;h2&gt;Clara&lt;/h2&gt;
+          &lt;p&gt;Lends out old books, and remembers who has them.&lt;/p&gt;
+          &lt;label class="hello"&gt;&lt;input type="checkbox"&gt; Say hello&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;p class="answer"&gt;You have my atlas.&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+  &lt;/fieldset&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/076-cafe-regulars/style.css" title="CSS code: Café regulars" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/076-cafe-regulars">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
         <iframe class="taller" src="../designs/038-quiet-places/index.html" title="Live demo: Quiet places" loading="lazy"></iframe>
         <div class="label">
           <h2>Quiet places</h2>
