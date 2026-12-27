@@ -94,6 +94,8 @@ The front page lists the sections alphabetically: areas, buttons, cards, effects
 | 082 | Cards | [Kind words](designs/082-kind-words) | CSS scroll snap carousel, responsive groups, portraits, page dots, pausable automatic slides, script |
 | 083 | Images | [On the water](designs/083-on-the-water) | mirrored photo with `scale: 1 -1` and a `mask`, SVG `feTurbulence` and `feDisplacementMap` waves moved by CSS, `perspective()` turn, `:has()`, no JavaScript |
 | 084 | Areas | [The Flip Side](designs/084-flip-side-cafe) | tossed letters with `rotateX()` and a delay per letter, restarted by switching `animation-name`, full-page photos in `::before`, `popover`, `:has()`, no JavaScript |
+| 085 | Cards | [Center reveal cards](designs/085-center-reveal-cards) | centre-origin `scale`, staggered icon transitions, inline SVG icons, focus reveal, local action previews, small script |
+| 086 | Cards | [Weekend plans](designs/086-weekend-plans) | title in a border gap with animated `flex-grow`, photo opened with `clip-path: inset()`, CSS counters with `:checked`, `:has()`, no JavaScript |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -104,6 +106,8 @@ Shine team cards is inspired by [Team Section Design / Shiny Image Hover Effect]
 Table for four is inspired by [Responsive Box Model Web Design Using CSS Flexbox](https://www.youtube.com/watch?v=u5llIESEPqA) by Online Tutorials, with its own code and design.
 
 Kind words is inspired by [Bootstrap Testimonial Carousel](https://www.youtube.com/watch?v=3L7KxnTu5tk) by Divinector, with its own code and design.
+
+Center reveal cards is inspired by [Awesome Image Hover Effect with Overlay Animation](https://www.youtube.com/watch?v=1scUseo0Vj8) by Divinector, with its own code and design.
 
 Coming soon loader is inspired by [CSS Loading Animation](https://www.youtube.com/watch?v=reziB_uiegg) by Amazing Techno Tutorials, with its own code and design.
 
@@ -130,7 +134,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/085-name/` with its own `index.html` and `style.css`.
+1. Create `designs/087-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

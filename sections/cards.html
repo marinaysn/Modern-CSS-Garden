@@ -702,6 +702,131 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/082-kind-words">Open on GitHub</a>
       </dialog>
     </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/085-center-reveal-cards/index.html" title="Live demo: Center reveal cards" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Center reveal cards</h2>
+          <p>A dark overlay opens from the centre of each portrait, followed by four pink action icons. Hover or focus to reveal them; tap the photo to keep them open. Profile, work and conversation buttons show sample previews, while the heart saves a profile for this visit.</p>
+          <button type="button" popovertarget="code-085">View code<span class="visually-hidden"> for Center reveal cards</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-085" popover aria-labelledby="code-085-title">
+        <header>
+          <h2 id="code-085-title">Center reveal cards code</h2>
+          <button type="button" popovertarget="code-085" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;header&gt;&lt;p class="eyebrow"&gt;Team interaction study&lt;/p&gt;&lt;h1&gt;A closer connection.&lt;/h1&gt;&lt;/header&gt;
+    &lt;svg class="symbols" aria-hidden="true"&gt;&lt;defs&gt;
+      &lt;symbol id="profile" viewBox="0 0 24 24"&gt;&lt;circle cx="12" cy="8" r="3.5"/&gt;&lt;path d="M5 21v-2a7 7 0 0 1 14 0v2"/&gt;&lt;/symbol&gt;
+      &lt;symbol id="work" viewBox="0 0 24 24"&gt;&lt;rect x="3" y="7" width="18" height="14" rx="2"/&gt;&lt;path d="M8 7V3h8v4M3 12h18M10 12v3h4v-3"/&gt;&lt;/symbol&gt;
+      &lt;symbol id="save" viewBox="0 0 24 24"&gt;&lt;path d="M12 21S3 15 3 9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6-9 12-9 12Z"/&gt;&lt;/symbol&gt;
+      &lt;symbol id="chat" viewBox="0 0 24 24"&gt;&lt;path d="M21 11a9 9 0 0 1-9 9H4l-2 2 1-7A9 9 0 1 1 21 11Z"/&gt;&lt;path d="M8 10h8M8 14h5"/&gt;&lt;/symbol&gt;
+    &lt;/defs&gt;&lt;/svg&gt;
+    &lt;div class="team"&gt;
+      &lt;article class="person" data-name="Robin" data-role="Front-end developer"&gt;
+        &lt;div class="photo"&gt;
+          &lt;img src="images/robin.webp" alt="Robin working at a computer"&gt;
+          &lt;button class="reveal" type="button" aria-pressed="false" aria-label="Keep actions open for Robin"&gt;&lt;/button&gt;
+          &lt;div class="actions" role="group" aria-label="Robin's profile actions"&gt;
+            &lt;button type="button" data-action="profile" aria-label="Preview Robin's profile"&gt;&lt;svg&gt;&lt;use href="#profile"/&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;button type="button" data-action="work" aria-label="Preview Robin's work"&gt;&lt;svg&gt;&lt;use href="#work"/&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;button type="button" data-action="save" aria-pressed="false" aria-label="Save Robin's profile"&gt;&lt;svg&gt;&lt;use href="#save"/&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;button type="button" data-action="chat" aria-label="Preview a conversation with Robin"&gt;&lt;svg&gt;&lt;use href="#chat"/&gt;&lt;/svg&gt;&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;h2&gt;Robin&lt;/h2&gt;&lt;p&gt;Front-end developer&lt;/p&gt;
+      &lt;/article&gt;
+      &lt;article class="person" data-name="Alex" data-role="Data designer"&gt;
+        &lt;div class="photo"&gt;
+          &lt;img src="images/alex.webp" alt="Alex at work"&gt;
+          &lt;button class="reveal" type="button" aria-pressed="false" aria-label="Keep actions open for Alex"&gt;&lt;/button&gt;
+          &lt;div class="actions" role="group" aria-label="Alex's profile actions"&gt;
+            &lt;button type="button" data-action="profile" aria-label="Preview Alex's profile"&gt;&lt;svg&gt;&lt;use href="#profile"/&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;button type="button" data-action="work" aria-label="Preview Alex's work"&gt;&lt;svg&gt;&lt;use href="#work"/&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;button type="button" data-action="save" aria-pressed="false" aria-label="Save Alex's profile"&gt;&lt;svg&gt;&lt;use href="#save"/&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;button type="button" data-action="chat" aria-label="Preview a conversation with Alex"&gt;&lt;svg&gt;&lt;use href="#chat"/&gt;&lt;/svg&gt;&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;h2&gt;Alex&lt;/h2&gt;&lt;p&gt;Data designer&lt;/p&gt;
+      &lt;/article&gt;
+      &lt;article class="person" data-name="Sam" data-role="Creative technologist"&gt;
+        &lt;div class="photo"&gt;
+          &lt;img src="images/sam.webp" alt="Sam at work"&gt;
+          &lt;button class="reveal" type="button" aria-pressed="false" aria-label="Keep actions open for Sam"&gt;&lt;/button&gt;
+          &lt;div class="actions" role="group" aria-label="Sam's profile actions"&gt;
+            &lt;button type="button" data-action="profile" aria-label="Preview Sam's profile"&gt;&lt;svg&gt;&lt;use href="#profile"/&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;button type="button" data-action="work" aria-label="Preview Sam's work"&gt;&lt;svg&gt;&lt;use href="#work"/&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;button type="button" data-action="save" aria-pressed="false" aria-label="Save Sam's profile"&gt;&lt;svg&gt;&lt;use href="#save"/&gt;&lt;/svg&gt;&lt;/button&gt;
+            &lt;button type="button" data-action="chat" aria-label="Preview a conversation with Sam"&gt;&lt;svg&gt;&lt;use href="#chat"/&gt;&lt;/svg&gt;&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;h2&gt;Sam&lt;/h2&gt;&lt;p&gt;Creative technologist&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+    &lt;p class="status" role="status"&gt;Hover or focus a photo. Tap to keep its actions open.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/085-center-reveal-cards/style.css" title="CSS code: Center reveal cards" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/085-center-reveal-cards/script.js" title="JavaScript code: Center reveal cards" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/085-center-reveal-cards">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/086-weekend-plans/index.html" title="Live demo: Weekend plans" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Weekend plans</h2>
+          <p>The title sits in a gap of the border, and the gap fits every word. Hover, and the title slides along the line with an animated <code>flex-grow</code>. Click to keep a plan: CSS counts them.</p>
+          <button type="button" popovertarget="code-086">View code<span class="visually-hidden"> for Weekend plans</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-086" popover aria-labelledby="code-086-title">
+        <header>
+          <h2 id="code-086-title">Weekend plans code</h2>
+          <button type="button" popovertarget="code-086" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1&gt;Three slow plans&lt;/h1&gt;
+
+  &lt;div class="plans"&gt;
+    &lt;label class="plan read"&gt;
+      &lt;input type="checkbox" aria-label="Read: add to the weekend"&gt;
+      &lt;span class="title"&gt;&lt;b&gt;Read&lt;/b&gt;&lt;/span&gt;
+      &lt;img src="images/read.webp" alt="A woman with a book between library shelves"&gt;
+      &lt;span class="text"&gt;One old library, one good book, and no phone until noon.&lt;/span&gt;
+    &lt;/label&gt;
+
+    &lt;label class="plan wander"&gt;
+      &lt;input type="checkbox" aria-label="Wander: add to the weekend"&gt;
+      &lt;span class="title"&gt;&lt;b&gt;Wander&lt;/b&gt;&lt;/span&gt;
+      &lt;img src="images/wander.webp" alt="A horse and two people on a forest road"&gt;
+      &lt;span class="text"&gt;Take the forest road and turn where the horse turns.&lt;/span&gt;
+    &lt;/label&gt;
+
+    &lt;label class="plan picnic"&gt;
+      &lt;input type="checkbox" aria-label="Eat out: add to the weekend"&gt;
+      &lt;span class="title"&gt;&lt;b&gt;Eat out&lt;/b&gt;&lt;/span&gt;
+      &lt;img src="images/picnic.webp" alt="Bread with ham, cheese and chives on a wooden box"&gt;
+      &lt;span class="text"&gt;Bread, cheese and a tomato. The table is any flat box.&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+
+  &lt;p class="total"&gt;Click a plan to keep it.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/086-weekend-plans/style.css" title="CSS code: Weekend plans" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/086-weekend-plans">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

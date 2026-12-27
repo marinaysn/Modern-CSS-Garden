@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f4f0f4, #201e24);
+  --ink: light-dark(#362c39, #f2eaf4);
+  --muted: light-dark(#756779, #bcaec2);
+  --pink: light-dark(#c32277, #c12a78);
+  --focus: light-dark(#922058, #f4a3ce);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+main { display: grid; align-content: center; justify-items: center; gap: 1.25rem; min-height: 100vh; padding: 1.5rem; }
+header { text-align: center; }
+.eyebrow { margin: 0 0 0.4rem; color: var(--muted); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; }
+h1 { margin: 0; font: 400 clamp(1.4rem, 4vw, 2rem)/1.15 Georgia, serif; }
+.symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
+.team { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.75rem, 3vw, 1.5rem); width: min(100%, 48rem); }
+.person { min-width: 0; text-align: center; }
+.photo { position: relative; isolation: isolate; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0.3rem; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Scaling around the centre opens the dark panel equally in both directions. */
+.photo::after { content: ""; position: absolute; z-index: 1; inset: 0; background: #0b0911c9; scale: 0 1; pointer-events: none; transition: scale 400ms cubic-bezier(.2, .75, .2, 1); }
+.reveal { position: absolute; z-index: 2; inset: 0; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.actions { position: absolute; z-index: 3; inset: 0; display: flex; align-items: center; justify-content: center; gap: 0.3rem; visibility: hidden; pointer-events: none; transition: visibility 400ms; }
+.actions button { display: grid; place-items: center; width: clamp(1.5rem, 4vw, 2rem); height: clamp(1.5rem, 4vw, 2rem); padding: 0.35rem; border: 0; border-radius: 50%; background: var(--pink); color: #fff; opacity: 0; translate: 0 0.6rem; cursor: pointer; pointer-events: auto; transition: opacity 200ms, translate 250ms, background-color 180ms; }
+.actions svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.actions button[data-action="save"][aria-pressed="true"] svg { fill: currentColor; }
+.actions button:hover { background: #8e1853; }
+.photo:is(:hover, :focus-within, [data-open])::after { scale: 1; }
+.photo:is(:hover, :focus-within, [data-open]) .actions { visibility: visible; }
+.photo:is(:hover, :focus-within, [data-open]) .actions button { opacity: 1; translate: 0; transition-delay: 150ms; }
+.photo:is(:hover, :focus-within, [data-open]) .actions button:nth-child(2) { transition-delay: 200ms; }
+.photo:is(:hover, :focus-within, [data-open]) .actions button:nth-child(3) { transition-delay: 250ms; }
+.photo:is(:hover, :focus-within, [data-open]) .actions button:nth-child(4) { transition-delay: 300ms; }
+.reveal:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+.actions button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+h2 { margin: 0.7rem 0 0.15rem; font-size: 0.85rem; font-weight: 650; }
+.person > p { margin: 0; color: var(--muted); font-size: 0.65rem; }
+.status { min-height: 2.5em; max-width: 48ch; margin: 0; color: var(--muted); font-size: 0.7rem; text-align: center; }
+
+@media (max-width: 30rem) {
+  main { padding: 1.5rem 1rem; }
+  .team { grid-template-columns: repeat(3, minmax(9rem, 1fr)); overflow-x: auto; padding-bottom: 0.6rem; scroll-snap-type: x proximity; }
+  .person { scroll-snap-align: center; }
+  .actions button { width: 1.7rem; height: 1.7rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo::after, .actions, .actions button, .photo:is(:hover, :focus-within, [data-open]) .actions button { transition: none; }
+}

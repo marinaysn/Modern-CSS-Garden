@@ -1,0 +1,205 @@
+/*
+  Weekend plans
+  The title sits in a gap of the border, and the gap always fits the word.
+  Hover, and the title slides along the border. Click to keep a plan. No JavaScript.
+*/
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#faf5ec, #17191c);
+  --ink: light-dark(#2a2622, #f3ede3);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  align-content: center;
+  gap: 1.6rem;
+  min-height: 100vh;
+  padding: 1rem 1.75rem 1rem 1.25rem;
+  counter-reset: plans;
+}
+
+h1,
+.total {
+  margin: 0;
+  text-align: center;
+}
+
+h1 { font-size: 1.25rem; }
+
+.plans {
+  display: grid;
+  gap: 1.75rem;
+  width: min(100%, 54rem);
+  margin: auto;
+
+  @media (min-width: 30rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.read   { --color: light-dark(#a86400, #ffbe55); --at: 60% 30%; }
+.wander { --color: light-dark(#b23c2e, #ff9a82); --at: 40% 65%; }
+.picnic { --color: light-dark(#2f7a3d, #8fdc8c); --at: 35% 60%; }
+
+/* ---------- The box ----------
+   Only two sides are a real border. The top is part of the title,
+   and the right side is ::after, so both can move. */
+
+.plan {
+  --line: 3px solid var(--ink);
+
+  position: relative;
+  display: flex;
+  align-items: end;
+  height: clamp(7.4rem, 100vh - 11.5rem, 17rem);
+  border-bottom: var(--line);
+  border-left: var(--line);
+  cursor: pointer;
+  transition: border-color 0.4s;
+
+  @media (max-width: 29.99rem) { height: clamp(7.4rem, 33vh - 4.6rem, 11rem); }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 1.2rem; /* starts under the title */
+    right: 0;
+    bottom: 0;
+    border-right: var(--line);
+    transition: top 0.4s, border-color 0.4s;
+  }
+
+  input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    margin: 0;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: 3px solid var(--color);
+      outline-offset: 0.9rem;
+    }
+  }
+
+  img {
+    position: absolute;
+    inset: 1.1rem 0.6rem 0.6rem;
+    width: calc(100% - 1.2rem);
+    height: calc(100% - 1.7rem);
+    object-fit: cover;
+    object-position: var(--at);
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 0.6s cubic-bezier(0.5, 0, 0.2, 1);
+  }
+}
+
+/* ---------- The title in the border ----------
+   A flex row: line, word, line. The word takes the space it needs,
+   the lines share the rest. flex-grow is a number, so it can be animated. */
+
+.title {
+  position: absolute;
+  z-index: 1;
+  top: 1.5px;
+  right: 0; /* the title ends at the right border */
+  left: -3px; /* over the left border, so the corner is closed */
+  display: flex;
+  align-items: center;
+  height: 0; /* the middle of the word is exactly on the border */
+  transition: right 0.6s;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1 0 0;
+    min-width: 0;
+    border-top: var(--line);
+    transition: flex-grow 0.6s cubic-bezier(0.5, 0, 0.2, 1), border-color 0.4s;
+  }
+
+  &::after { flex-grow: 0; }
+
+  b {
+    margin-left: 0.5rem;
+    color: var(--color);
+    font-size: 1.35rem;
+    font-weight: 850;
+    line-height: 1;
+    white-space: nowrap;
+    transition: margin 0.6s;
+  }
+}
+
+.text {
+  position: relative;
+  z-index: 1;
+  padding: 1.1rem;
+  font-size: 0.875rem;
+  transition: color 0.4s;
+}
+
+/* ---------- Hover, keyboard or kept ---------- */
+
+.plan:is(:hover, :focus-within, :has(:checked)) {
+  border-color: var(--color);
+
+  &::after { top: 0; border-color: var(--color); }
+
+  .title {
+    right: 0;
+
+    &::before { flex-grow: 0.1; border-color: var(--color); }
+    &::after { flex-grow: 1; border-color: var(--color); }
+    b { margin-right: 0.5rem; }
+  }
+
+  img { clip-path: inset(0); }
+
+  .text {
+    color: #fff;
+    text-shadow: 0 1px 3px #000;
+  }
+}
+
+/* A dark layer under the text, as big as the photo */
+.plan::before {
+  content: "";
+  position: absolute;
+  inset: 1.1rem 0.6rem 0.6rem;
+  z-index: 1;
+  background: linear-gradient(#0000 20%, #000c 75%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.plan:is(:hover, :focus-within, :has(:checked))::before { opacity: 1; }
+
+/* ---------- Kept plans: a tick, and CSS counts them ---------- */
+
+.plan:has(:checked) b::before { content: "✓ "; }
+
+.plan input:checked { counter-increment: plans; }
+
+.plans:has(:checked) + .total {
+  font-size: 0;
+
+  &::before {
+    content: "Plans for the weekend: " counter(plans);
+    font-size: 1rem;
+    font-weight: 650;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; }
+}
