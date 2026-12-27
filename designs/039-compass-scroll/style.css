@@ -54,7 +54,7 @@ h1, h2, p {
 
 h1 {
   position: absolute;
-  z-index: 2;
+  z-index: 1;
   top: clamp(1.5rem, 6vh, 3rem);
   left: 50%;
   width: min(95%, 60rem);
@@ -72,7 +72,7 @@ h1 {
 }
 
 .pendulum {
-  z-index: 1;
+  z-index: 2; /* in front of the title */
   pointer-events: none;
   clip-path: polygon(
     48.7% 22.5%, 51.9% 22.5%, 51.9% 27.9%, 53.3% 28.7%,
@@ -87,7 +87,7 @@ h1 {
 
 .hero a {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   bottom: 1.5rem;
   left: 50%;
   padding: 0.55rem 1.1rem;
@@ -155,8 +155,8 @@ section p {
   }
 
   .background { --travel: 9vh; }
-  h1 { --travel: 110vh; }
-  .pendulum { --travel: 9vh; }
+  h1 { --travel: 80vh; }
+  .pendulum { --travel: 9vh; } /* the same as the photo, or you see two pendulums */
 }
 
 @keyframes drift {

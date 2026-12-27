@@ -72,13 +72,20 @@ Designs work by keyboard and touch, and respect `prefers-reduced-motion`. Each o
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
 
+## Folders
+
+- `index.html`: the front page with the list of sections
+- `sections/`: one page for each section
+- `designs/`: one folder for each design, with its own HTML, CSS, images and script
+- `style.css` and `theme.js`: the gallery's own look and its dark / light button
+
 ## Add a design
 
 1. Create `designs/040-name/` with its own `index.html` and `style.css`.
-2. In the section page (for example `buttons/index.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
+2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 
 ## Open a new section
 
-1. Copy the `buttons` folder, rename it (for example `cards`), and change its title, heading and designs.
-2. In the main `index.html`, replace that section's `<div>` with a link, like Buttons.
+1. Copy `sections/buttons.html`, rename it (for example `sections/tables.html`), and change its title, heading and designs.
+2. In the main `index.html`, copy one line of the list and change the link, name and count.
