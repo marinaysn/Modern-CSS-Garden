@@ -1,0 +1,170 @@
+:root {
+  color-scheme: light dark;
+  scroll-behavior: smooth;
+  --ink: light-dark(#2c210f, #f5e7c9);
+  --paper: light-dark(#f8e8bd, #2b211a);
+  --second: light-dark(#e8b85e, #5d3d1e);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.55 system-ui, sans-serif;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+.hero {
+  position: relative;
+  container-type: size;
+  isolation: isolate;
+  height: 100vh;
+  min-height: 24rem;
+  overflow: hidden;
+  background: #7b4a1c;
+}
+
+.photo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 189.63cqh);
+  height: auto;
+  aspect-ratio: 2027 / 1240;
+  transform: translate(-50%, -50%);
+}
+
+.background {
+  z-index: -2;
+}
+
+.shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(37 22 12 / 0.5), transparent 30% 70%, rgb(37 22 12 / 0.35));
+}
+
+h1 {
+  position: absolute;
+  z-index: 2;
+  top: clamp(1.5rem, 6vh, 3rem);
+  left: 50%;
+  width: min(95%, 60rem);
+  color: #fff6dd;
+  font-family: "Edwardian Script ITC", "Palace Script MT", cursive;
+  font-size: clamp(1.5rem, 7vw, 5rem);
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: normal;
+  white-space: nowrap;
+  text-align: center;
+  text-shadow: 0 0.03em 0.06em rgb(37 22 12 / 0.95), 0 0.08em 0.3em rgb(37 22 12 / 0.85);
+  transform: translateX(-50%);
+}
+
+.pendulum {
+  z-index: 1;
+  pointer-events: none;
+  clip-path: polygon(
+    48.7% 22.5%, 51.9% 22.5%, 51.9% 27.9%, 53.3% 28.7%,
+    55.3% 31.5%, 56.5% 34.8%, 56.9% 37.6%, 56.8% 40.2%,
+    56.1% 43.1%, 54.9% 47%, 53.3% 53%, 51.5% 61%,
+    50% 66.1%, 49.6% 66.4%, 49.2% 65.7%, 48.4% 60%,
+    47.2% 54.1%, 45.6% 47.8%, 44.2% 43.7%, 43.6% 40.7%,
+    43.4% 37.6%, 43.7% 34.4%, 44.6% 31.4%, 46.1% 29.4%,
+    47.7% 28.3%, 48.7% 27.9%
+  );
+}
+
+.hero a {
+  position: absolute;
+  z-index: 2;
+  bottom: 1.5rem;
+  left: 50%;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid #fff6dd;
+  border-radius: 2rem;
+  background: rgb(37 22 12 / 0.72);
+  color: #fff6dd;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.hero a:hover {
+  background: #fff6dd;
+  color: #362110;
+}
+
+.hero a:focus-visible {
+  outline: 3px solid #fff6dd;
+  outline-offset: 4px;
+}
+
+section {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  min-height: 100vh;
+  padding: 4rem max(1.5rem, calc((100vw - 52rem) / 2));
+}
+
+.direction {
+  background: var(--paper);
+}
+
+.horizon {
+  background: var(--second);
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h2 {
+  max-width: 13ch;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+section p {
+  max-width: 38rem;
+}
+
+@supports (animation-timeline: scroll()) {
+  .background, h1, .pendulum {
+    animation: drift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+
+  .background { --travel: 9vh; }
+  h1 { --travel: 110vh; }
+  .pendulum { --travel: 9vh; }
+}
+
+@keyframes drift {
+  to { translate: 0 var(--travel); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+
+  .background, h1, .pendulum { animation: none; }
+}

@@ -187,6 +187,48 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/039-compass-scroll/index.html" title="Live demo: Compass scroll" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Compass scroll</h2>
+          <p>Scroll through a golden map. The title starts near the top and moves down over the image, staying within the first panel before the next full-height panels take over.</p>
+          <button type="button" popovertarget="code-039">View code<span class="visually-hidden"> for Compass scroll</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-039" popover aria-labelledby="code-039-title">
+        <header>
+          <h2 id="code-039-title">Compass scroll code</h2>
+          <button type="button" popovertarget="code-039" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;header class="hero"&gt;
+  &lt;img class="photo background" src="images/compass.png" width="2027" height="1240" alt="A compass pendulum hanging over a golden map"&gt;
+  &lt;div class="shade" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;h1&gt;Find Your North&lt;/h1&gt;
+  &lt;img class="photo pendulum" src="images/compass.png" width="2027" height="1240" alt="" aria-hidden="true"&gt;
+  &lt;a href="#direction"&gt;Scroll to explore &lt;span aria-hidden="true"&gt;↓&lt;/span&gt;&lt;/a&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;section class="direction" id="direction"&gt;
+    &lt;span class="eyebrow"&gt;01 / Look closer&lt;/span&gt;
+    &lt;h2&gt;Every journey starts somewhere.&lt;/h2&gt;
+    &lt;p&gt;The needle turns. The map stays still. A small shift in perspective can make the next step clear.&lt;/p&gt;
+  &lt;/section&gt;
+  &lt;section class="horizon"&gt;
+    &lt;span class="eyebrow"&gt;02 / Keep going&lt;/span&gt;
+    &lt;h2&gt;Follow what pulls you forward.&lt;/h2&gt;
+    &lt;p&gt;Scroll back up and watch the image, title, and pendulum move at their own pace.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/039-compass-scroll/style.css" title="CSS code: Compass scroll" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/039-compass-scroll">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>
