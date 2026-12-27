@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ladybug list | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Garden day</h1>
+
+    <ul role="list">
+      <li><label><input type="checkbox" autocomplete="off" checked> <span>Water the basil</span></label></li>
+      <li><label><input type="checkbox" autocomplete="off"> <span>Feed the birds</span></label></li>
+      <li><label><input type="checkbox" autocomplete="off"> <span>Plant the tulips</span></label></li>
+      <li><label><input type="checkbox" autocomplete="off"> <span>Pick some mint</span></label></li>
+      <li><label><input type="checkbox" autocomplete="off"> <span>Put the kettle on</span></label></li>
+    </ul>
+
+    <p class="count"></p> <!-- CSS counts the ticks and writes the text -->
+
+    <div class="plant" aria-hidden="true">
+      <i class="flower"></i>
+      <svg class="ladybug" viewBox="0 0 40 46">
+        <path class="legs" d="M8 20 L2 16 M7 28 H1 M9 36 L3 41 M32 20 L38 16 M33 28 H39 M31 36 L37 41 M16 6 L12 1 M24 6 L28 1" />
+        <circle cx="20" cy="10" r="7" />
+        <ellipse cx="20" cy="27" rx="12" ry="15" />
+        <g class="wing left">
+          <path d="M20 12 A15 16 0 0 0 20 44 Z" />
+          <circle cx="12" cy="22" r="2.6" />
+          <circle cx="13" cy="33" r="2.6" />
+        </g>
+        <g class="wing right">
+          <path d="M20 12 A15 16 0 0 1 20 44 Z" />
+          <circle cx="28" cy="22" r="2.6" />
+          <circle cx="27" cy="33" r="2.6" />
+        </g>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>

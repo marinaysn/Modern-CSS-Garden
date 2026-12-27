@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pop-up trips | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <fieldset>
+    <legend>Where to next?</legend>
+
+    <!-- Each photo is two layers: the background, and the part that pops out -->
+    <div class="trips">
+      <label class="trip rock">
+        <input type="radio" name="trip" aria-labelledby="sunset" aria-describedby="sunset-more" autocomplete="off" checked>
+        <span class="photo">
+          <img src="images/rock-back.webp" width="480" height="480" alt="">
+          <img class="pop" src="images/rock-pop.webp" width="480" height="480" alt="">
+        </span>
+        <span class="words">
+          <strong id="sunset">Sunset rock</strong>
+          <span class="more"><span id="sunset-more">Bring a blanket and someone you like.</span></span>
+        </span>
+      </label>
+
+      <label class="trip arch">
+        <input type="radio" name="trip" aria-labelledby="heart" aria-describedby="heart-more" autocomplete="off">
+        <span class="photo">
+          <img src="images/arch-back.webp" width="480" height="480" alt="">
+          <img class="pop" src="images/arch-pop.webp" width="480" height="480" alt="">
+        </span>
+        <span class="words">
+          <strong id="heart">Heart arch</strong>
+          <span class="more"><span id="heart-more">A quiet hill with a very big heart.</span></span>
+        </span>
+      </label>
+
+      <label class="trip dune">
+        <input type="radio" name="trip" aria-labelledby="dune" aria-describedby="dune-more" autocomplete="off">
+        <span class="photo">
+          <img src="images/dune-back.webp" width="480" height="480" alt="">
+          <img class="pop" src="images/dune-pop.webp" width="480" height="480" alt="">
+        </span>
+        <span class="words">
+          <strong id="dune">High dune</strong>
+          <span class="more"><span id="dune-more">Warm sand, wide sky and a long walk home.</span></span>
+        </span>
+      </label>
+    </div>
+  </fieldset>
+</body>
+</html>

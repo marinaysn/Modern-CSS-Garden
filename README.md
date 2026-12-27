@@ -24,6 +24,13 @@ The front page lists the sections: buttons, cards, images, areas, inputs, menus,
 | 012 | Text effects | [Lantern letters](designs/012-lantern-letters) | stacked `drop-shadow()`, `calc()` and `hypot()`, `@property`, container units, small script |
 | 013 | Textareas | [Growing letter](designs/013-growing-letter) | `field-sizing: content`, `:focus-within`, paper texture |
 | 014 | Effects | [Cocoa popup](designs/014-cocoa-popup) | `<dialog>`, `::backdrop` with `backdrop-filter`, `@starting-style`, `@property`, small script |
+| 015 | Lists | [Ladybug list](designs/015-ladybug-list) | `:has()` adds up the ticks, CSS counters, `@property`, `sin()` |
+| 016 | Cards | [Soft glow cards](designs/016-soft-glow-cards) | blurred linear gradients, fading scale, click selection |
+| 017 | Cards | [Pop-up trips](designs/017-pop-up-trips) | photos in two layers, radio cards with `:has()`, `grid-template-rows` from `0fr` to `1fr`, `@property`, container query |
+
+Pop-up trips is inspired by [CSS Responsive Card Hover Effects](https://www.youtube.com/watch?v=8b2mTq0Xrtw) by Online Tutorials, with its own code and design.
+
+Soft glow cards is inspired by [Pure CSS Glowing Effect on Hover](https://www.youtube.com/watch?v=ZCk8jhbAF1I) by Divinector, with its own code and design.
 
 Cocoa popup is inspired by [Popup with blurred background](https://www.youtube.com/watch?v=snhpoxtLugU) by Online Tutorials, with its own code and design.
 
@@ -43,7 +50,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/015-name/` with its own `index.html` and `style.css`.
+1. Create `designs/018-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `buttons/index.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

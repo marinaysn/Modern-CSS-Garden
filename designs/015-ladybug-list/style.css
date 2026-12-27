@@ -1,0 +1,242 @@
+/*
+  Ladybug list
+  No JavaScript. :has() sees which boxes are ticked and adds them up in
+  --done. The ladybug, the flower and the wings all follow that number.
+  The text at the bottom is written by CSS counters.
+*/
+
+/* Registered, so the ladybug walks to the next step and doesn't jump */
+@property --done {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#22382c, #e9f2ec);
+  --soft: light-dark(#56695e, #a9bdb1);
+  --leaf: light-dark(#3f9b5c, #62bd7e);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0.75rem;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+  color: var(--ink);
+  font: 1rem/1.3 system-ui, sans-serif;
+}
+
+.card {
+  --row: 2.6rem;
+  --done: calc(var(--a, 0) + var(--b, 0) + var(--c, 0) + var(--d, 0) + var(--e, 0));
+
+  position: relative;
+  width: min(19rem, 100%);
+  padding: 0.75rem 1rem 0.9rem 4.5rem; /* the plant lives on the left */
+  border-radius: 1.25rem;
+  background: light-dark(#fffdf5, #17251d);
+  box-shadow: 0 0.8rem 1.8rem rgb(20 45 30 / 0.18);
+  counter-reset: total done;
+  transition: --done 900ms ease-in-out;
+
+  /* One letter for each tick */
+  &:has(li:nth-child(1) :checked) { --a: 1; }
+  &:has(li:nth-child(2) :checked) { --b: 1; }
+  &:has(li:nth-child(3) :checked) { --c: 1; }
+  &:has(li:nth-child(4) :checked) { --d: 1; }
+  &:has(li:nth-child(5) :checked) { --e: 1; }
+}
+
+h1 {
+  display: grid;
+  align-items: center;
+  height: 3.5rem;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  position: relative;
+  height: var(--row);
+
+  /* The leaf: small and pale, then it unfolds */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.9rem;
+    left: -2.1rem;
+    width: 1.45rem;
+    height: 0.85rem;
+    border-radius: 0 100% 0 100%;
+    background: var(--leaf);
+    opacity: 0.45;
+    scale: 0.45;
+    transform-origin: 0 100%;
+    transition: scale 600ms cubic-bezier(0.3, 1.7, 0.6, 1), opacity 600ms;
+  }
+
+  &:nth-child(even)::before {
+    left: -3.65rem;
+    border-radius: 100% 0 100% 0;
+    transform-origin: 100% 100%;
+  }
+
+  &:has(:checked)::before {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  height: 100%;
+  cursor: pointer;
+}
+
+input {
+  flex: none;
+  width: 1.2rem;
+  height: 1.2rem;
+  margin: 0;
+  accent-color: light-dark(#2c7a46, #7fd0a0);
+  counter-increment: total;
+
+  &:checked {
+    counter-increment: total done;
+  }
+
+  &:focus-visible {
+    outline: 3px solid light-dark(#2c7a46, #7fd0a0);
+    outline-offset: 3px;
+  }
+}
+
+/* The line through the text is a background that grows from the left */
+label span {
+  background: linear-gradient(currentColor, currentColor) 0 58% / 0 2px no-repeat;
+  transition: background-size 400ms ease-out, color 400ms;
+}
+
+:checked + span {
+  background-size: 100% 2px;
+  color: var(--soft);
+}
+
+.count {
+  margin: 0.6rem 0 0;
+  color: var(--soft);
+  font-size: 0.9rem;
+
+  &::before {
+    content: counter(done) " of " counter(total) " done";
+  }
+}
+
+/* No box is left without a tick */
+.card:not(:has(input:not(:checked))) .count::after {
+  content: ". Time for tea!";
+}
+
+/* The stem, from the last row up to the flower */
+.plant {
+  position: absolute;
+  top: 2.5rem;
+  bottom: 2.6rem;
+  left: 2.25rem;
+  width: 0.3rem;
+  translate: -50% 0;
+  border-radius: 1rem;
+  background: var(--leaf);
+  pointer-events: none;
+}
+
+.flower {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 3.4rem;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  scale: calc(0.4 + var(--done) * 0.12);
+  border-radius: 50%;
+  /* a yellow middle, then six petals around it */
+  background:
+    radial-gradient(circle, #ffc845 0.55rem, #0000 0.58rem),
+    radial-gradient(circle at 50% 19%, var(--petal) 0.57rem, #0000 0.6rem),
+    radial-gradient(circle at 77% 34.5%, var(--petal) 0.57rem, #0000 0.6rem),
+    radial-gradient(circle at 77% 65.5%, var(--petal) 0.57rem, #0000 0.6rem),
+    radial-gradient(circle at 50% 81%, var(--petal) 0.57rem, #0000 0.6rem),
+    radial-gradient(circle at 23% 65.5%, var(--petal) 0.57rem, #0000 0.6rem),
+    radial-gradient(circle at 23% 34.5%, var(--petal) 0.57rem, #0000 0.6rem);
+  --petal: light-dark(#f58fb0, #f7a3bf);
+}
+
+.ladybug {
+  position: absolute;
+  bottom: calc(var(--done) * 20%); /* 5 steps of 20% */
+  left: 50%;
+  width: 1.7rem;
+  translate: -50% 50%;
+  /* sin() is 0 at every whole number: she wiggles only while she walks */
+  rotate: calc(sin(var(--done) * 360deg) * 14deg);
+  overflow: visible;
+  --head: light-dark(#1d1d24, #85809a); /* black would vanish on the dark card */
+
+  .legs {
+    fill: none;
+    stroke: var(--head);
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+
+  circle,
+  ellipse {
+    fill: #1d1d24;
+  }
+
+  > circle {
+    fill: var(--head);
+  }
+
+  .wing {
+    transform-origin: 20px 12px;
+    transition: rotate 500ms 800ms cubic-bezier(0.3, 1.8, 0.6, 1); /* waits until she is there */
+
+    path {
+      fill: #e23b3b;
+    }
+  }
+}
+
+.card:not(:has(input:not(:checked))) .wing {
+  &.left { rotate: 38deg; }
+  &.right { rotate: -38deg; }
+}
+
+/* Everything is in its new place at once */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  li::before,
+  label span,
+  .ladybug .wing {
+    transition: none;
+  }
+}

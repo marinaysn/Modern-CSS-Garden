@@ -144,8 +144,20 @@ body {
 /* Section pages: as many equal columns as fit, never wider than the screen */
 .garden {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--plot-min, 20rem)), 1fr));
   gap: 1.5rem;
+}
+
+/* For designs that need more space: two in a row at most */
+.roomy {
+  --plot-min: 28rem;
+
+  /* Side by side the cards are lower, so all demos can be the same height */
+  .taller {
+    @container (min-width: 32.5rem) {
+      height: 24rem;
+    }
+  }
 }
 
 /* Each plot is a container, so a card reacts to its own width, not the screen's */

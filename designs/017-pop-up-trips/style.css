@@ -1,0 +1,187 @@
+/*
+  Pop-up trips
+  No JavaScript. Every card is a <label> around a radio button, so a tap or
+  the arrow keys choose a trip, and hover shows a preview. One number, --open,
+  goes from 0 to 1 and lifts the picture and what pops out of it.
+*/
+
+/* Registered, so it can animate */
+@property --open {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#22342c, #eaf2ed);
+  --soft: light-dark(#52645a, #b2c3b9);
+  --accent: light-dark(#1f7a4a, #7fd0a0);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  container-type: inline-size;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1.25rem 0.9rem;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+fieldset {
+  max-width: 46rem;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.trips {
+  display: grid;
+  gap: 2.4rem;
+  padding-top: 2.6rem; /* room for the first picture to pop up */
+}
+
+.trip {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5rem 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1rem 0.9rem 0.9rem;
+  border: 2px solid #0000;
+  border-radius: 1.1rem;
+  background: light-dark(#fffdf7, #18261f);
+  box-shadow: 0 0.5rem 1.2rem rgb(20 45 30 / 0.14);
+  cursor: pointer;
+  transition: --open 450ms cubic-bezier(0.3, 1.5, 0.6, 1), border-color 250ms;
+
+  &:has(:checked) {
+    border-color: var(--accent);
+  }
+
+  &:has(:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Still there for the keyboard and screen readers */
+  input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .photo {
+    display: grid;
+    align-self: start;
+    margin-top: calc(-0.7rem - var(--open) * 0.5rem);
+    margin-bottom: calc(var(--open) * 0.5rem);
+    filter: drop-shadow(0 0.25rem 0.4rem rgb(20 45 30 / 0.25));
+  }
+
+  /* Both layers in the same grid cell, so they lie on top of each other */
+  img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: auto;
+    border-radius: 0.8rem;
+  }
+
+  /* It grows from its own ground line, so the feet stay where they are */
+  .pop {
+    border-radius: 0;
+    transform-origin: 50% var(--ground);
+    scale: calc(1 + var(--open) * var(--grow));
+  }
+}
+
+.rock { --ground: 49%; --grow: 0.35; }
+.arch { --ground: 82%; --grow: 0.15; }
+.dune { --ground: 51%; --grow: 0.35; }
+
+.words {
+  padding-top: 0.9rem;
+}
+
+strong {
+  display: block;
+  font-size: 1.1rem;
+}
+
+/* A grid row can animate from 0fr to 1fr: from nothing to "as tall as the text" */
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  color: var(--soft);
+  font-size: 0.95rem;
+  opacity: 0;
+  transition: grid-template-rows 350ms ease-out, opacity 350ms;
+
+  > span {
+    overflow: hidden;
+  }
+}
+
+/*
+  Which card is open?
+  The chosen one, but while the mouse is on another card, that one instead.
+*/
+.trips:not(:has(.trip:hover)) .trip:has(:checked),
+.trip:has(:focus-visible),
+.trip:hover {
+  --open: 1;
+
+  .more {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+/* Enough room: three cards side by side, growing up and down */
+@container (min-width: 29rem) {
+  .trips {
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+    height: 19rem; /* fixed, so nothing around the cards moves */
+    padding-top: 1.5rem;
+  }
+
+  .trip {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0 1rem 1rem;
+    text-align: center;
+
+    .photo {
+      width: 88%;
+      margin-inline: auto;
+      margin-top: calc(-1.2rem - var(--open) * 0.8rem);
+      margin-bottom: 0;
+    }
+  }
+}
+
+/* The cards still open, but at once */
+@media (prefers-reduced-motion: reduce) {
+  .trip,
+  .more {
+    transition: none;
+  }
+}

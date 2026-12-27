@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lists | Modern CSS Garden</title>
+  <meta name="description" content="Original list designs in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Lists</h1>
+    <p>Tick a few things off.</p>
+  </header>
+
+  <main class="garden">
+
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/015-ladybug-list/index.html" title="Live demo: Ladybug list" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Ladybug list</h2>
+          <p>Every task you finish grows a leaf and takes the ladybug one step up. No JavaScript: <code>:has()</code> adds up the ticks, and CSS counters write the text.</p>
+          <button type="button" popovertarget="code-015">View code<span class="visually-hidden"> for Ladybug list</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-015" popover aria-labelledby="code-015-title">
+        <header>
+          <h2 id="code-015-title">Ladybug list code</h2>
+          <button type="button" popovertarget="code-015" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="card"&gt;
+  &lt;h1&gt;Garden day&lt;/h1&gt;
+
+  &lt;ul role="list"&gt;
+    &lt;li&gt;&lt;label&gt;&lt;input type="checkbox" autocomplete="off" checked&gt; &lt;span&gt;Water the basil&lt;/span&gt;&lt;/label&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;label&gt;&lt;input type="checkbox" autocomplete="off"&gt; &lt;span&gt;Feed the birds&lt;/span&gt;&lt;/label&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;label&gt;&lt;input type="checkbox" autocomplete="off"&gt; &lt;span&gt;Plant the tulips&lt;/span&gt;&lt;/label&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;label&gt;&lt;input type="checkbox" autocomplete="off"&gt; &lt;span&gt;Pick some mint&lt;/span&gt;&lt;/label&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;label&gt;&lt;input type="checkbox" autocomplete="off"&gt; &lt;span&gt;Put the kettle on&lt;/span&gt;&lt;/label&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;p class="count"&gt;&lt;/p&gt; &lt;!-- CSS counts the ticks and writes the text --&gt;
+
+  &lt;div class="plant" aria-hidden="true"&gt;
+    &lt;i class="flower"&gt;&lt;/i&gt;
+    &lt;svg class="ladybug" viewBox="0 0 40 46"&gt;
+      &lt;path class="legs" d="M8 20 L2 16 M7 28 H1 M9 36 L3 41 M32 20 L38 16 M33 28 H39 M31 36 L37 41 M16 6 L12 1 M24 6 L28 1" /&gt;
+      &lt;circle cx="20" cy="10" r="7" /&gt;
+      &lt;ellipse cx="20" cy="27" rx="12" ry="15" /&gt;
+      &lt;g class="wing left"&gt;
+        &lt;path d="M20 12 A15 16 0 0 0 20 44 Z" /&gt;
+        &lt;circle cx="12" cy="22" r="2.6" /&gt;
+        &lt;circle cx="13" cy="33" r="2.6" /&gt;
+      &lt;/g&gt;
+      &lt;g class="wing right"&gt;
+        &lt;path d="M20 12 A15 16 0 0 1 20 44 Z" /&gt;
+        &lt;circle cx="28" cy="22" r="2.6" /&gt;
+        &lt;circle cx="27" cy="33" r="2.6" /&gt;
+      &lt;/g&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/015-ladybug-list/style.css" title="CSS code: Ladybug list" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/015-ladybug-list">Open on GitHub</a>
+      </dialog>
+    </article>
+
+  </main>
+</body>
+</html>
