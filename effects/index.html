@@ -227,6 +227,48 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/029-dandelion-wishes/index.html" title="Live demo: Dandelion wishes" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Dandelion wishes</h2>
+          <p>Tap the flower or press Enter to send its seeds drifting across a CSS meadow. A short script gives each seed its own path, while reduced motion keeps the wish still.</p>
+          <button type="button" popovertarget="code-029">View code<span class="visually-hidden"> for Dandelion wishes</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-029" popover aria-labelledby="code-029-title">
+        <header>
+          <h2 id="code-029-title">Dandelion wishes code</h2>
+          <button type="button" popovertarget="code-029" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="meadow"&gt;
+  &lt;div class="cloud cloud-one" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;div class="cloud cloud-two" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;div class="hill far" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;div class="hill near" aria-hidden="true"&gt;&lt;/div&gt;
+
+  &lt;div class="copy"&gt;
+    &lt;h1&gt;Make a wish&lt;/h1&gt;
+    &lt;p class="hint" aria-live="polite"&gt;Tap the flower, or press Enter.&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;button class="dandelion" type="button" aria-label="Blow the dandelion seeds"&gt;
+    &lt;span class="stem" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="leaf" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;span class="puff" aria-hidden="true"&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;div class="seeds" aria-hidden="true"&gt;&lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/029-dandelion-wishes/style.css" title="CSS code: Dandelion wishes" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/029-dandelion-wishes/script.js" title="JavaScript code: Dandelion wishes" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/029-dandelion-wishes">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>
