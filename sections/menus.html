@@ -146,6 +146,55 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/045-dropdown-menu/index.html" title="Live demo: Dropdown menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Dropdown menu</h2>
+          <p>A charcoal navigation bar with a coral dropdown. Each row unfolds after the one above it. Hover or tap Services, or open it with Enter. Esc and a click outside close it.</p>
+          <button type="button" popovertarget="code-045">View code<span class="visually-hidden"> for Dropdown menu</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-045" popover aria-labelledby="code-045-title">
+        <header>
+          <h2 id="code-045-title">Dropdown menu code</h2>
+          <button type="button" popovertarget="code-045" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;nav class=&quot;menu&quot; aria-label=&quot;Main navigation&quot;&gt;
+      &lt;a href=&quot;#home&quot; aria-current=&quot;page&quot;&gt;Home&lt;/a&gt;
+      &lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;
+      &lt;div class=&quot;dropdown&quot;&gt;
+        &lt;button type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;services&quot;&gt;Services &lt;span aria-hidden=&quot;true&quot;&gt;⌄&lt;/span&gt;&lt;/button&gt;
+        &lt;ul id=&quot;services&quot; inert&gt;
+          &lt;li style=&quot;--i: 0&quot;&gt;&lt;a href=&quot;#web-design&quot;&gt;Web design&lt;/a&gt;&lt;/li&gt;
+          &lt;li style=&quot;--i: 1&quot;&gt;&lt;a href=&quot;#graphic-design&quot;&gt;Graphic design&lt;/a&gt;&lt;/li&gt;
+          &lt;li style=&quot;--i: 2&quot;&gt;&lt;a href=&quot;#digital-marketing&quot;&gt;Digital marketing&lt;/a&gt;&lt;/li&gt;
+          &lt;li style=&quot;--i: 3&quot;&gt;&lt;a href=&quot;#interior-design&quot;&gt;Interior design&lt;/a&gt;&lt;/li&gt;
+          &lt;li style=&quot;--i: 4&quot;&gt;&lt;a href=&quot;#fashion-design&quot;&gt;Fashion design&lt;/a&gt;&lt;/li&gt;
+          &lt;li style=&quot;--i: 5&quot;&gt;&lt;a href=&quot;#seo&quot;&gt;SEO&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;a href=&quot;#portfolio&quot;&gt;Portfolio&lt;/a&gt;
+      &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;div class=&quot;caption&quot;&gt;
+      &lt;p class=&quot;eyebrow&quot;&gt;A little room to explore&lt;/p&gt;
+      &lt;h1&gt;Good things&lt;br&gt;are a click away.&lt;/h1&gt;
+      &lt;p class=&quot;place&quot; aria-live=&quot;polite&quot;&gt;You are here: &lt;strong&gt;Home&lt;/strong&gt;&lt;/p&gt;
+      &lt;p class=&quot;hint&quot;&gt;Hover or tap Services. Keyboard? Tab, then Enter.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/045-dropdown-menu/style.css" title="CSS code: Dropdown menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/045-dropdown-menu/script.js" title="JavaScript code: Dropdown menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/045-dropdown-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

@@ -1,0 +1,171 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f5e8dd, #171e24);
+  --ink: light-dark(#353333, #f3e5d9);
+  --muted: light-dark(#735e53, #c3b2a8);
+  --bar: #26292d;
+  --coral: light-dark(#c43c30, #a82e28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  min-height: 100vh;
+  padding: clamp(1rem, 4vw, 3rem);
+  background:
+    radial-gradient(ellipse at 85% 100%, light-dark(#e9b39b, #3d3034), transparent 65%);
+}
+
+.menu {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr 1.2fr 1fr;
+  max-width: 58rem;
+  margin-inline: auto;
+  background: var(--bar);
+  box-shadow: 0 0.6rem 1.5rem #0002;
+}
+
+.menu > a, .dropdown > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.6rem 0.25rem;
+  border: 0;
+  border-inline-end: 1px solid #ffffff24;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: clamp(0.6rem, 1.5vw, 0.8rem);
+  font-weight: 650;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 180ms;
+}
+
+.menu > a:last-child {
+  border: 0;
+}
+
+.menu > a:is(:hover, [aria-current]),
+.dropdown > button:is(:hover, [aria-expanded="true"]) {
+  background: var(--coral);
+}
+
+.menu :is(a, button):focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid #fff;
+  outline-offset: -5px;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown > button span {
+  transition: rotate 200ms;
+}
+
+.dropdown > button[aria-expanded="true"] span {
+  rotate: 180deg;
+}
+
+.dropdown ul {
+  position: absolute;
+  inset: 100% auto auto 0;
+  width: max(100%, 10.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Each row unfolds from its top edge, a little later than the previous row. */
+.dropdown li {
+  background: var(--coral);
+  opacity: 0;
+  transform: perspective(24rem) rotateX(-90deg);
+  transform-origin: top;
+  transition: transform 280ms ease, opacity 180ms ease;
+}
+
+.dropdown[data-open] ul {
+  visibility: visible;
+  pointer-events: auto;
+  filter: drop-shadow(0 0.8rem 0.6rem #0002);
+}
+
+.dropdown[data-open] li {
+  opacity: 1;
+  transform: perspective(24rem) rotateX(0deg);
+  transition-delay: calc(var(--i) * 55ms);
+}
+
+.dropdown li a {
+  display: block;
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  font-size: 0.8rem;
+  text-decoration: none;
+  transition: background-color 160ms;
+}
+
+.dropdown li a:is(:hover, :focus-visible, [aria-current]) {
+  background: var(--bar);
+}
+
+.caption {
+  max-width: 58rem;
+  margin: clamp(3rem, 12vh, 8rem) auto 0;
+}
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 0.65rem;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 1rem 0 1.5rem;
+  font: 500 clamp(2.1rem, 6vw, 5rem)/1.05 Georgia, serif;
+  letter-spacing: -0.04em;
+}
+
+.place, .hint {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.place strong {
+  color: var(--ink);
+}
+
+.hint {
+  max-width: 38ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu *, .dropdown[data-open] li {
+    transition: none;
+  }
+}

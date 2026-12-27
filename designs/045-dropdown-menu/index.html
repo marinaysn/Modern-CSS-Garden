@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dropdown menu | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav class="menu" aria-label="Main navigation">
+      <a href="#home" aria-current="page">Home</a>
+      <a href="#about">About</a>
+      <div class="dropdown">
+        <button type="button" aria-expanded="false" aria-controls="services">Services <span aria-hidden="true">⌄</span></button>
+        <ul id="services" inert>
+          <li style="--i: 0"><a href="#web-design">Web design</a></li>
+          <li style="--i: 1"><a href="#graphic-design">Graphic design</a></li>
+          <li style="--i: 2"><a href="#digital-marketing">Digital marketing</a></li>
+          <li style="--i: 3"><a href="#interior-design">Interior design</a></li>
+          <li style="--i: 4"><a href="#fashion-design">Fashion design</a></li>
+          <li style="--i: 5"><a href="#seo">SEO</a></li>
+        </ul>
+      </div>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="caption">
+      <p class="eyebrow">A little room to explore</p>
+      <h1>Good things<br>are a click away.</h1>
+      <p class="place" aria-live="polite">You are here: <strong>Home</strong></p>
+      <p class="hint">Hover or tap Services. Keyboard? Tab, then Enter.</p>
+    </div>
+  </main>
+</body>
+</html>
