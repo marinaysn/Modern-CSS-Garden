@@ -1,0 +1,256 @@
+/*
+  Picture reel
+  A toy viewer. Pull the lever and the reel turns to the next picture.
+  Move the mouse and the picture has real depth.
+  Three numbers do it all: --turn, --x and --y.
+*/
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f6e9d2, #1c2230);
+  --red: #d93a35;
+  --deep-red: #a82427;
+  --cream: #fff4dc;
+  --ink: #43201f;
+
+  /* A small overshoot, like a reel that clicks into place */
+  --click: cubic-bezier(0.3, 1.45, 0.5, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  overflow: clip;
+  background: radial-gradient(circle at 50% 45%, light-dark(#fffaf0, #35405a), transparent 65%) var(--page);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+.toy {
+  --turn: 0; /* how many times the lever was pulled */
+  --x: 0;    /* the mouse, from -1 to 1 */
+  --y: 0;
+
+  position: relative;
+  width: 17.5rem;
+  padding: 3.3rem 1.5rem 0 0; /* room for the reel and the lever */
+}
+
+/* ---------- The six photos ---------- */
+
+/* The small frame on the reel and the big photo behind the window share these.
+   --near is a mask: the black part of it is the near part of the photo. */
+.reel, .wheel {
+  :nth-child(1) { --i: 0; --photo: url("images/peak.webp"); --near: linear-gradient(160deg, #0000 62%, #000 74%); }
+  :nth-child(2) { --i: 1; --photo: url("images/sunset.webp"); --near: radial-gradient(23% 42% at 65.5% 48%, #000 95%, #0000), linear-gradient(#0000 68%, #000 74%); }
+  :nth-child(3) { --i: 2; --photo: url("images/clouds.webp"); --near: linear-gradient(#0000 55%, #000 75%); }
+  :nth-child(4) { --i: 3; --photo: url("images/flower.webp"); --near: radial-gradient(circle at 60% 49%, #000 38%, #0000 42%); }
+  :nth-child(5) { --i: 4; --photo: url("images/forest.webp"); --near: radial-gradient(ellipse at 60% 75%, #0000 35%, #000 65%); }
+  :nth-child(6) { --i: 5; --photo: url("images/heart.webp"); --near: linear-gradient(#0000 72%, #000 80%), radial-gradient(ellipse at 50% 42%, #000 50%, #0000 60%); }
+}
+
+/* ---------- The reel and the wheel turn together ---------- */
+
+.reel,
+.wheel {
+  rotate: calc(var(--turn) * -60deg); /* six pictures: 360 / 6 */
+  transition: rotate 650ms 90ms var(--click);
+}
+
+.reel {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 0.75rem - 6rem);
+  width: 12rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0000 0 5.6rem, #0002 5.6rem) #fbf6ea;
+  box-shadow: 0 0 0 1px #0002, 0 0.4rem 1rem #0003;
+
+  /* Every small frame goes to the top, then turns around the middle */
+  i {
+    position: absolute;
+    top: 0.65rem;
+    left: calc(50% - 1rem);
+    width: 2rem;
+    height: 1.5rem;
+    border-radius: 0.25rem;
+    background: var(--photo) center / cover;
+    box-shadow: inset 0 0 0 1.5px #0005;
+    transform-origin: 50% 5.35rem;
+    rotate: calc(var(--i) * 60deg);
+  }
+}
+
+/* ---------- The toy ---------- */
+
+.body {
+  position: relative;
+  padding: 1.25rem 1.25rem 0.9rem;
+  border-radius: 2rem 2rem 3.25rem 3.25rem;
+  background: linear-gradient(#ffffff40, #fff0 18%) , linear-gradient(var(--red), var(--deep-red));
+  box-shadow:
+    inset 0 2px 1px #ffffff80,
+    inset 0 -0.5rem 0.6rem #0003,
+    0 1.4rem 1.6rem -0.8rem #0007;
+}
+
+.window {
+  position: relative;
+  height: 10rem;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: #1a1214;
+
+  /* The dark edge you see when you look into the toy */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 0.3rem #1a1214, inset 0 0.3rem 1.2rem 0.3rem #000a;
+  }
+}
+
+.wheel {
+  --center: 50% calc(50% + 19rem); /* far below the window */
+
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--center);
+
+  i {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 1.1rem;
+    transform-origin: var(--center);
+    rotate: calc(var(--i) * 60deg);
+  }
+}
+
+/* ---------- Depth: the same photo twice, and the near part moves more ---------- */
+
+.wheel i::before,
+.wheel i::after {
+  content: "";
+  position: absolute;
+  inset: -5%; /* spare photo outside the window, for the movement */
+  background: var(--photo) center / cover;
+  translate: calc(var(--x) * var(--depth) * -1px) calc(var(--y) * var(--depth) * -0.4px);
+  transition: translate 250ms ease-out;
+}
+
+.wheel i::before {
+  --depth: 3;
+}
+
+.wheel i::after {
+  --depth: 9;
+  mask: var(--near);
+  scale: 1.06; /* a little larger, so it hides its copy behind it */
+}
+
+/* ---------- The lever ---------- */
+
+.lever {
+  position: absolute;
+  top: 5.1rem;
+  right: 0;
+  width: 3.5rem;
+  height: 5.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  /* The orange handle, hinged inside the toy */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    left: 0;
+    width: 3.2rem;
+    height: 1.3rem;
+    border-radius: 0.4rem 0.7rem 0.7rem 0.4rem;
+    background: linear-gradient(#ffd27a, #f39a2c 45%, #d8761b);
+    box-shadow: 0 0.25rem 0.4rem #0004;
+    transform-origin: 0 50%;
+    rotate: var(--pull, 0deg);
+    transition: rotate 350ms var(--click);
+  }
+
+  /* A bigger area for fingers than the handle you see */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.5rem -1.25rem -0.5rem 0;
+  }
+
+  &:hover { --pull: 5deg; }
+
+  &.pulled {
+    --pull: 42deg;
+
+    &::before { transition: rotate 110ms ease-in; }
+  }
+
+  &:focus-visible {
+    outline: 3px solid light-dark(#1f5fbf, #9cc4ff);
+    outline-offset: 2px;
+    border-radius: 0.8rem;
+  }
+}
+
+/* ---------- The label ---------- */
+
+.caption {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  margin: 0.8rem auto 0;
+  padding: 0.25rem 0.9rem 0.25rem 0.3rem;
+  border-radius: 1rem;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  b {
+    display: grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: var(--deep-red);
+    color: #fff;
+    font-size: 0.75rem;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel, .wheel, .lever::before { transition: none; }
+  .wheel i::before, .wheel i::after { translate: none; }
+}

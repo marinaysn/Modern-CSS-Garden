@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foldout menu | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <img class="landscape" src="../../_images/large/010.png" alt="Snow-covered mountain cliffs in soft evening light">
+    <nav class="foldout" aria-label="Mountain journal">
+      <button class="toggle" type="button" aria-expanded="false" aria-controls="links">
+        Menu <span class="hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <ul id="links" inert>
+        <li><a href="#home" aria-current="page">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="caption">
+      <p class="eyebrow">Field notes / No. 055</p>
+      <h1>A quieter<br>altitude.</h1>
+      <p class="place" aria-live="polite">You are here: <strong>Home</strong></p>
+    </div>
+    <p class="hint">Hover or tap Menu. Enter opens it. Esc closes it.</p>
+  </main>
+</body>
+</html>

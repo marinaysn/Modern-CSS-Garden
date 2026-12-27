@@ -67,6 +67,49 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/054-picture-reel/index.html" title="Live demo: Picture reel" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Picture reel</h2>
+          <p>A toy viewer from childhood. Pull the orange lever and the reel turns to the next picture. Move your mouse and the photo has depth: it is there twice, and a CSS <code>mask</code> keeps only the near part of the second one.</p>
+          <button type="button" popovertarget="code-054">View code<span class="visually-hidden"> for Picture reel</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-054" popover aria-labelledby="code-054-title">
+        <header>
+          <h2 id="code-054-title">Picture reel code</h2>
+          <button type="button" popovertarget="code-054" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1 class="visually-hidden"&gt;Picture reel&lt;/h1&gt;
+
+  &lt;div class="toy"&gt;
+    &lt;!-- The top of the reel, sticking out of the toy --&gt;
+    &lt;div class="reel" aria-hidden="true"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+
+    &lt;button class="lever" type="button"&gt;&lt;span class="visually-hidden"&gt;Next picture&lt;/span&gt;&lt;/button&gt;
+
+    &lt;div class="body"&gt;
+      &lt;!-- Six photos on a wheel. The photos are in the CSS, the caption names them. --&gt;
+      &lt;div class="window" aria-hidden="true"&gt;
+        &lt;div class="wheel"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+      &lt;/div&gt;
+
+      &lt;p class="caption" role="status"&gt;&lt;b&gt;1&lt;/b&gt; &lt;span&gt;Golden peak&lt;/span&gt;&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/054-picture-reel/style.css" title="CSS code: Picture reel" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/054-picture-reel/script.js" title="JavaScript code: Picture reel" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/054-picture-reel">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

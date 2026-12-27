@@ -6,7 +6,7 @@ A small, growing collection of original designs in plain HTML and modern CSS. No
 
 ## Designs
 
-The front page lists the sections: buttons, cards, images, areas, inputs, sliders, progress bar, menus, lists, textareas, text effects, effects, login pages and password check. Click a section to see its designs.
+The front page lists the sections alphabetically: areas, buttons, cards, effects, images, inputs, lists, loaders, login pages, menus, password check, progress bar, scrollbars, sliders, text effects and textareas. Click a section to see its designs.
 
 | # | Section | Design | Main technique |
 |---|---|---|---|
@@ -63,6 +63,18 @@ The front page lists the sections: buttons, cards, images, areas, inputs, slider
 | 051 | Menus | [Perspective menu](designs/051-perspective-menu) | alternating `rotateY()`, per-row `perspective`, gradient panels, radio palettes with `:has()`, small script |
 | 052 | Buttons | [Action buttons](designs/052-action-buttons) | `data-state`, `grid-template-columns` from `0fr` to `1fr`, `clip-path` hold to confirm, SVG `pathLength`, `transitionend`, small script |
 | 053 | Buttons | [Inquiry button](designs/053-inquiry-button) | SVG `pathLength`, traced border, `stroke-dashoffset` checkmark, state attributes, small script |
+| 054 | Images | [Picture reel](designs/054-picture-reel) | `rotate` around a far `transform-origin`, photo depth with `mask` and `calc()`, custom properties, small script |
+| 055 | Menus | [Foldout menu](designs/055-foldout-menu) | `perspective`, `rotateX()` from a top hinge, `clip-path` folded edge, `inert`, local photograph, small script |
+| 056 | Loaders | [Crescent loader](designs/056-crescent-loader) | `conic-gradient()`, radial `mask`, CSS rotation, pause with `:has()`, no JavaScript |
+| 057 | Loaders | [Liquid loader](designs/057-liquid-loader) | SVG blur and alpha matrix, `@property` distance, central percentage, pause with `:has()`, simulated progress and restart script |
+| 058 | Loaders | [Equalizer loader](designs/058-equalizer-loader) | animated `clip-path: inset()` with `round`, negative `animation-delay`, `steps()` dots, pause with `:has()`, no JavaScript |
+| 059 | Loaders | [Signal loader](designs/059-signal-loader) | `@property` light per column, `oklch()` hue steps, `color-mix()`, negative `animation-delay`, pause with `:has()`, no JavaScript |
+
+Liquid loader is inspired by [Liquid Loader Animation Effects Using CSS & SVG](https://www.youtube.com/watch?v=v3VDVbVdP0w&t=16s) by Online Tutorials, with its own code and design.
+
+Crescent loader is inspired by [Simple Preloader Animation using HTML & CSS](https://www.youtube.com/watch?v=L_eF5U41zYQ) by Divinector, with its own code and design.
+
+Foldout menu is inspired by [Dropdown Menu on hover Animation](https://www.youtube.com/watch?v=R02cQoihgfQ&t=6s) by Divinector, with its own code and design.
 
 Designs work by keyboard and touch, and respect `prefers-reduced-motion`. Each one supports dark and light mode through `color-scheme` and `light-dark()`.
 
@@ -79,7 +91,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/054-name/` with its own `index.html` and `style.css`.
+1. Create `designs/060-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

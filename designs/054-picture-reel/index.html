@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Picture reel | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1 class="visually-hidden">Picture reel</h1>
+
+    <div class="toy">
+      <!-- The top of the reel, sticking out of the toy -->
+      <div class="reel" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+      <button class="lever" type="button"><span class="visually-hidden">Next picture</span></button>
+
+      <div class="body">
+        <!-- Six photos on a wheel. The photos are in the CSS, the caption names them. -->
+        <div class="window" aria-hidden="true">
+          <div class="wheel"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+
+        <p class="caption" role="status"><b>1</b> <span>Golden peak</span></p>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loaders | Modern CSS Garden</title>
+  <meta name="description" content="Loader designs in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Loaders</h1>
+    <p>Small animations for the moments in between.</p>
+  </header>
+
+  <main class="garden rows">
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/056-crescent-loader/index.html" title="Live demo: Crescent loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Crescent loader</h2>
+          <p>A thin blue crescent turns on a quiet background. A conic gradient creates the fading tail and a radial mask leaves only the rim. Pause it with the checkbox; reduced motion keeps it still.</p>
+          <button type="button" popovertarget="code-056">View code<span class="visually-hidden"> for Crescent loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-056" popover aria-labelledby="code-056-title">
+        <header>
+          <h2 id="code-056-title">Crescent loader code</h2>
+          <button type="button" popovertarget="code-056" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;div class="loader" role="status"&gt;
+      &lt;span class="crescent" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;p class="caption" aria-hidden="true"&gt;Loading&lt;/p&gt;
+    &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+    &lt;p class="motion-note"&gt;Reduced motion: a still crescent.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/056-crescent-loader/style.css" title="CSS code: Crescent loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/056-crescent-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/057-liquid-loader/index.html" title="Live demo: Liquid loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Liquid loader</h2>
+          <p>Large blue droplets merge around a central percentage that counts from 0 to 100. Pause freezes both the liquid and the count; Restart loading begins again. An SVG filter joins the shapes, and reduced motion keeps them still.</p>
+          <button type="button" popovertarget="code-057">View code<span class="visually-hidden"> for Liquid loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-057" popover aria-labelledby="code-057-title">
+        <header>
+          <h2 id="code-057-title">Liquid loader code</h2>
+          <button type="button" popovertarget="code-057" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;svg class="filters" aria-hidden="true" focusable="false"&gt;
+      &lt;defs&gt;
+        &lt;filter id="liquid" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"&gt;
+          &lt;feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" /&gt;
+          &lt;feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" /&gt;
+          &lt;feComposite in="SourceGraphic" in2="goo" operator="atop" /&gt;
+        &lt;/filter&gt;
+      &lt;/defs&gt;
+    &lt;/svg&gt;
+    &lt;div class="loader" role="progressbar" aria-label="Loading demo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"&gt;
+      &lt;div class="liquid" aria-hidden="true"&gt;
+        &lt;span class="core"&gt;&lt;/span&gt;
+        &lt;span class="droplet" style="--i: 0"&gt;&lt;/span&gt;
+        &lt;span class="droplet" style="--i: 1"&gt;&lt;/span&gt;
+        &lt;span class="droplet" style="--i: 2"&gt;&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;span class="percent" aria-hidden="true"&gt;0%&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;p class="caption" role="status"&gt;Loading&lt;/p&gt;
+    &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+    &lt;button class="restart" type="button"&gt;Restart loading&lt;/button&gt;
+    &lt;p class="motion-note"&gt;Reduced motion: a still liquid shape.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/057-liquid-loader/style.css" title="CSS code: Liquid loader" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/057-liquid-loader/script.js" title="JavaScript code: Liquid loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/057-liquid-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/058-equalizer-loader/index.html" title="Live demo: Equalizer loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Equalizer loader</h2>
+          <p>Seven bars rise and fall like music. They share one animation with a small delay between them, and <code>clip-path</code> opens each bar from the middle, so the ends stay round and tall bars get a hotter color.</p>
+          <button type="button" popovertarget="code-058">View code<span class="visually-hidden"> for Equalizer loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-058" popover aria-labelledby="code-058-title">
+        <header>
+          <h2 id="code-058-title">Equalizer loader code</h2>
+          <button type="button" popovertarget="code-058" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;div class="bars" aria-hidden="true"&gt;
+      &lt;i style="--i: 0"&gt;&lt;/i&gt;
+      &lt;i style="--i: 1"&gt;&lt;/i&gt;
+      &lt;i style="--i: 2"&gt;&lt;/i&gt;
+      &lt;i style="--i: 3"&gt;&lt;/i&gt;
+      &lt;i style="--i: 4"&gt;&lt;/i&gt;
+      &lt;i style="--i: 5"&gt;&lt;/i&gt;
+      &lt;i style="--i: 6"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Loading&lt;span class="dots" aria-hidden="true"&gt;...&lt;/span&gt;&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/058-equalizer-loader/style.css" title="CSS code: Equalizer loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/058-equalizer-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/059-signal-loader/index.html" title="Live demo: Signal loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Signal loader</h2>
+          <p>A wave of light passes through eight rising bars and the word under them, from cyan to violet. Each column has one registered number, <code>--light</code>, and the bar, the letter and the glow all read it.</p>
+          <button type="button" popovertarget="code-059">View code<span class="visually-hidden"> for Signal loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-059" popover aria-labelledby="code-059-title">
+        <header>
+          <h2 id="code-059-title">Signal loader code</h2>
+          <button type="button" popovertarget="code-059" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+
+    &lt;!-- One column = one bar and the letter under it --&gt;
+    &lt;div class="signal" aria-hidden="true"&gt;
+      &lt;span style="--i: 0"&gt;&lt;i&gt;&lt;/i&gt;L&lt;/span&gt;
+      &lt;span style="--i: 1"&gt;&lt;i&gt;&lt;/i&gt;o&lt;/span&gt;
+      &lt;span style="--i: 2"&gt;&lt;i&gt;&lt;/i&gt;a&lt;/span&gt;
+      &lt;span style="--i: 3"&gt;&lt;i&gt;&lt;/i&gt;d&lt;/span&gt;
+      &lt;span style="--i: 4"&gt;&lt;i&gt;&lt;/i&gt;i&lt;/span&gt;
+      &lt;span style="--i: 5"&gt;&lt;i&gt;&lt;/i&gt;n&lt;/span&gt;
+      &lt;span style="--i: 6"&gt;&lt;i&gt;&lt;/i&gt;g&lt;/span&gt;
+      &lt;span style="--i: 7"&gt;&lt;i&gt;&lt;/i&gt;.&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/059-signal-loader/style.css" title="CSS code: Signal loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/059-signal-loader">Open on GitHub</a>
+      </dialog>
+    </article>
+  </main>
+</body>
+</html>

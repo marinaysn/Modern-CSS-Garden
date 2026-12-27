@@ -177,6 +177,15 @@ body {
   }
 }
 
+/* For small demos: one in a row, with the text beside the demo */
+.rows {
+  --plot-min: 100%;
+
+  .tall {
+    height: 25rem;
+  }
+}
+
 /* Each plot is a container, so a card reacts to its own width, not the screen's */
 .plot {
   container-type: inline-size;

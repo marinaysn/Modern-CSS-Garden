@@ -1,0 +1,149 @@
+:root {
+  color-scheme: light dark;
+  --panel: light-dark(#191919, #101113);
+  --trigger: light-dark(#34302e, #28272a);
+  --accent: light-dark(#d52d10, #b52b16);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #333;
+  color: #fff;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+.landscape {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% center;
+  filter: grayscale(1) brightness(0.78);
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(transparent 30%, #0009);
+}
+
+.foldout {
+  position: absolute;
+  z-index: 2;
+  top: clamp(1rem, 4vw, 3rem);
+  right: clamp(1rem, 4vw, 3rem);
+  width: clamp(8rem, 18vw, 11rem);
+  perspective: 40rem;
+}
+
+.toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem;
+  border: 0;
+  background: var(--trigger);
+  color: #fff;
+  font: 700 0.8rem/1.5 system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+/* A small folded edge remains visible below the closed menu. */
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 0.55rem;
+  background: #080808;
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+  transition: opacity 180ms;
+}
+
+.foldout[data-open] .toggle::after { opacity: 0; }
+
+.hamburger { display: grid; gap: 3px; width: 0.75rem; }
+.hamburger i { height: 1px; background: currentColor; transition: rotate 250ms, translate 250ms, opacity 200ms; }
+.foldout[data-open] .hamburger i:first-child { translate: 0 4px; rotate: 45deg; }
+.foldout[data-open] .hamburger i:nth-child(2) { opacity: 0; }
+.foldout[data-open] .hamburger i:last-child { translate: 0 -4px; rotate: -45deg; }
+
+.foldout ul {
+  position: absolute;
+  inset: 100% 0 auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--panel);
+  box-shadow: 0 1rem 1.5rem #0003;
+  transform: rotateX(-90deg);
+  transform-origin: top;
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 450ms cubic-bezier(.2, .75, .2, 1), opacity 250ms, visibility 450ms;
+}
+
+.foldout[data-open] ul {
+  transform: rotateX(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.foldout a {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.5rem;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background-color 180ms;
+}
+
+.foldout a:is(:hover, :focus-visible) { background: var(--accent); }
+.foldout a[aria-current="page"] { text-decoration: underline; text-underline-offset: 0.3em; }
+.foldout :is(a, button):focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+
+.caption {
+  position: absolute;
+  bottom: 3.75rem;
+  left: clamp(1.5rem, 6vw, 5rem);
+  text-shadow: 0 2px 1rem #0005;
+}
+
+.eyebrow {
+  margin: 0 0 0.8rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1 { margin: 0; font: 400 clamp(2.4rem, 8vw, 6rem)/0.95 Georgia, serif; letter-spacing: -0.045em; }
+.place { margin: 1rem 0 0; font-size: 0.7rem; }
+.place strong { font-weight: 650; }
+.hint { position: absolute; bottom: 1rem; left: 1.5rem; right: 1.5rem; margin: 0; font-size: 0.6rem; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .foldout ul, .foldout a, .toggle::after, .hamburger i { transition: none; }
+}

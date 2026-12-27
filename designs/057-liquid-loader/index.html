@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liquid loader | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <svg class="filters" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="liquid" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+          <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo" />
+          <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+        </filter>
+      </defs>
+    </svg>
+    <div class="loader" role="progressbar" aria-label="Loading demo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="liquid" aria-hidden="true">
+        <span class="core"></span>
+        <span class="droplet" style="--i: 0"></span>
+        <span class="droplet" style="--i: 1"></span>
+        <span class="droplet" style="--i: 2"></span>
+      </div>
+      <span class="percent" aria-hidden="true">0%</span>
+    </div>
+    <p class="caption" role="status">Loading</p>
+    <label class="pause"><input id="pause" type="checkbox"> Pause animation</label>
+    <button class="restart" type="button">Restart loading</button>
+    <p class="motion-note">Reduced motion: a still liquid shape.</p>
+  </main>
+</body>
+</html>

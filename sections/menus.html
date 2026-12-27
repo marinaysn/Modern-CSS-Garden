@@ -73,6 +73,94 @@
 
     <article class="plot">
       <div class="card">
+        <iframe class="tall" src="../designs/055-foldout-menu/index.html" title="Live demo: Foldout menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Foldout menu</h2>
+          <p>A compact menu over a mountain photograph. Hover or tap Menu and the dark dropdown unfolds from its top edge, with red highlights on the links. Enter opens it; Esc or a click outside closes it.</p>
+          <button type="button" popovertarget="code-055">View code<span class="visually-hidden"> for Foldout menu</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-055" popover aria-labelledby="code-055-title">
+        <header>
+          <h2 id="code-055-title">Foldout menu code</h2>
+          <button type="button" popovertarget="code-055" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;img class="landscape" src="../../_images/large/010.png" alt="Snow-covered mountain cliffs in soft evening light"&gt;
+    &lt;nav class="foldout" aria-label="Mountain journal"&gt;
+      &lt;button class="toggle" type="button" aria-expanded="false" aria-controls="links"&gt;
+        Menu &lt;span class="hamburger" aria-hidden="true"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;ul id="links" inert&gt;
+        &lt;li&gt;&lt;a href="#home" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#portfolio"&gt;Portfolio&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#services"&gt;Services&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;div class="caption"&gt;
+      &lt;p class="eyebrow"&gt;Field notes / No. 055&lt;/p&gt;
+      &lt;h1&gt;A quieter&lt;br&gt;altitude.&lt;/h1&gt;
+      &lt;p class="place" aria-live="polite"&gt;You are here: &lt;strong&gt;Home&lt;/strong&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p class="hint"&gt;Hover or tap Menu. Enter opens it. Esc closes it.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/055-foldout-menu/style.css" title="CSS code: Foldout menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/055-foldout-menu/script.js" title="JavaScript code: Foldout menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/055-foldout-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/051-perspective-menu/index.html" title="Live demo: Perspective menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Perspective menu</h2>
+          <p>Alternating gradient panels tilt in 3D and come forward on hover or focus, returning when you leave. Click or tap for a little nudge. Choose Blue, Violet, Coral or Forest with native radio buttons; CSS changes the whole palette.</p>
+          <button type="button" popovertarget="code-051">View code<span class="visually-hidden"> for Perspective menu</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-051" popover aria-labelledby="code-051-title">
+        <header>
+          <h2 id="code-051-title">Perspective menu code</h2>
+          <button type="button" popovertarget="code-051" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;nav class="menu" aria-label="Perspective menu"&gt;
+      &lt;ul role="list"&gt;
+        &lt;li&gt;&lt;a href="#home"&gt;&lt;span&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#products"&gt;&lt;span&gt;Products&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#services"&gt;&lt;span&gt;Services&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#contact"&gt;&lt;span&gt;Contact&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;fieldset class="colors"&gt;
+      &lt;legend&gt;Choose a color&lt;/legend&gt;
+      &lt;label style="--swatch: #294bff"&gt;&lt;input type="radio" name="color" value="blue" checked&gt;&lt;span&gt;Blue&lt;/span&gt;&lt;/label&gt;
+      &lt;label style="--swatch: #8b39c9"&gt;&lt;input type="radio" name="color" value="violet"&gt;&lt;span&gt;Violet&lt;/span&gt;&lt;/label&gt;
+      &lt;label style="--swatch: #c73e40"&gt;&lt;input type="radio" name="color" value="coral"&gt;&lt;span&gt;Coral&lt;/span&gt;&lt;/label&gt;
+      &lt;label style="--swatch: #24734f"&gt;&lt;input type="radio" name="color" value="forest"&gt;&lt;span&gt;Forest&lt;/span&gt;&lt;/label&gt;
+    &lt;/fieldset&gt;
+    &lt;p class="place" aria-live="polite"&gt;Hover or tab to bring a panel forward.&lt;/p&gt;
+    &lt;p class="hint"&gt;Click or tap for a little nudge.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/051-perspective-menu/style.css" title="CSS code: Perspective menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/051-perspective-menu/script.js" title="JavaScript code: Perspective menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/051-perspective-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
         <iframe class="tall" src="../designs/050-trail-signs/index.html" title="Live demo: Trail signs" loading="lazy"></iframe>
         <div class="label">
           <h2>Trail signs</h2>
@@ -119,49 +207,6 @@
         <h3>JavaScript</h3>
         <iframe src="../designs/050-trail-signs/script.js" title="JavaScript code: Trail signs" loading="lazy"></iframe>
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/050-trail-signs">Open on GitHub</a>
-      </dialog>
-    </article>
-
-    <article class="plot">
-      <div class="card">
-        <iframe class="tall" src="../designs/051-perspective-menu/index.html" title="Live demo: Perspective menu" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Perspective menu</h2>
-          <p>Alternating gradient panels tilt in 3D and come forward on hover or focus, returning when you leave. Click or tap for a little nudge. Choose Blue, Violet, Coral or Forest with native radio buttons; CSS changes the whole palette.</p>
-          <button type="button" popovertarget="code-051">View code<span class="visually-hidden"> for Perspective menu</span></button>
-        </div>
-      </div>
-
-      <dialog class="code" id="code-051" popover aria-labelledby="code-051-title">
-        <header>
-          <h2 id="code-051-title">Perspective menu code</h2>
-          <button type="button" popovertarget="code-051" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>&lt;main&gt;
-    &lt;nav class="menu" aria-label="Perspective menu"&gt;
-      &lt;ul role="list"&gt;
-        &lt;li&gt;&lt;a href="#home"&gt;&lt;span&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#products"&gt;&lt;span&gt;Products&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#services"&gt;&lt;span&gt;Services&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#contact"&gt;&lt;span&gt;Contact&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-      &lt;/ul&gt;
-    &lt;/nav&gt;
-    &lt;fieldset class="colors"&gt;
-      &lt;legend&gt;Choose a color&lt;/legend&gt;
-      &lt;label style="--swatch: #294bff"&gt;&lt;input type="radio" name="color" value="blue" checked&gt;&lt;span&gt;Blue&lt;/span&gt;&lt;/label&gt;
-      &lt;label style="--swatch: #8b39c9"&gt;&lt;input type="radio" name="color" value="violet"&gt;&lt;span&gt;Violet&lt;/span&gt;&lt;/label&gt;
-      &lt;label style="--swatch: #c73e40"&gt;&lt;input type="radio" name="color" value="coral"&gt;&lt;span&gt;Coral&lt;/span&gt;&lt;/label&gt;
-      &lt;label style="--swatch: #24734f"&gt;&lt;input type="radio" name="color" value="forest"&gt;&lt;span&gt;Forest&lt;/span&gt;&lt;/label&gt;
-    &lt;/fieldset&gt;
-    &lt;p class="place" aria-live="polite"&gt;Hover or tab to bring a panel forward.&lt;/p&gt;
-    &lt;p class="hint"&gt;Click or tap for a little nudge.&lt;/p&gt;
-  &lt;/main&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/051-perspective-menu/style.css" title="CSS code: Perspective menu" loading="lazy"></iframe>
-        <h3>JavaScript</h3>
-        <iframe src="../designs/051-perspective-menu/script.js" title="JavaScript code: Perspective menu" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/051-perspective-menu">Open on GitHub</a>
       </dialog>
     </article>
 

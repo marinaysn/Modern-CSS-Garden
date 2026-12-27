@@ -1,0 +1,120 @@
+/*
+  Signal loader
+  A wave of light passes through eight bars and the word under them.
+  One number per column, --light, from 0 (off) to 1 (on). No JavaScript.
+*/
+
+/* Registered as a number, so the browser can animate it */
+@property --light {
+  syntax: "<number>";
+  inherits: true; /* the bar gets the light of its column */
+  initial-value: 0;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f2f5fb, #06080f);
+  --ink: light-dark(#46506a, #a5b0ca);
+  --bar-off: light-dark(#d5dbe8, #1b2130);
+  --letter-off: light-dark(#66708a, #76819c);
+  --accent: light-dark(#2563c9, #6fc3ff);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.75rem;
+  min-height: 100vh;
+  padding: 1.5rem;
+  overflow: clip;
+}
+
+.signal {
+  display: flex;
+  align-items: end;
+  gap: 0.35rem;
+  height: 11rem;
+}
+
+/* ---------- One column ---------- */
+
+.signal span {
+  --hue: calc(215 + var(--i) * 13); /* cyan on the left, violet on the right */
+  --on: light-dark(oklch(0.55 0.2 var(--hue)), oklch(0.82 0.13 var(--hue)));
+  --glow: oklch(0.65 0.2 var(--hue) / calc(var(--light) * 0.8));
+
+  width: 1.5rem;
+  color: color-mix(in oklab, var(--on) calc(var(--light) * 100%), var(--letter-off));
+  font: 700 1.4rem/1.5 ui-monospace, Consolas, monospace;
+  text-align: center;
+  text-shadow: 0 0 0.6rem var(--glow);
+  animation: pass 2s linear infinite;
+  animation-delay: calc(var(--i) * 0.25s - 2s); /* 8 columns x 0.25s = 2s: a wave without a break */
+}
+
+.signal i {
+  display: block;
+  width: 0.85rem;
+  height: calc(1rem + var(--i) * 1rem); /* every bar is one step higher */
+  margin: 0 auto 0.5rem;
+  border-radius: 0.25rem;
+  background: color-mix(in oklab, var(--on) calc(var(--light) * 100%), var(--bar-off));
+  box-shadow: 0 0 0.6rem var(--glow), 0 0 2.2rem var(--glow);
+}
+
+/* On quickly, off slowly: the light leaves a tail */
+@keyframes pass {
+  0%, 65%, 100% { --light: 0; }
+  15%, 22% { --light: 1; }
+}
+
+/* ---------- Pause ---------- */
+
+.pause {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+
+  input {
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+}
+
+main:has(#pause:checked) .signal span { animation-play-state: paused; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Reduced motion: every bar is softly lit and still */
+@media (prefers-reduced-motion: reduce) {
+  .signal span { --light: 0.7; animation: none; }
+  .pause { display: none; }
+}

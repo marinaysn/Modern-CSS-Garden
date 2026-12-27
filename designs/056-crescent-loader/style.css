@@ -1,0 +1,81 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f3f8fa, #030608);
+  --ink: light-dark(#45616d, #a3b9c4);
+  --blue: light-dark(#007aa5, #20b9f1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.loader {
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+}
+
+/* The conic gradient fades around the circle; the mask cuts out its centre. */
+.crescent {
+  display: block;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: conic-gradient(transparent 0 62%, var(--blue) 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  animation: orbit 900ms linear infinite;
+}
+
+@keyframes orbit {
+  to { rotate: 1turn; }
+}
+
+.caption {
+  margin: 0.7rem 0 1.6rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.pause {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.pause input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--blue); cursor: pointer; }
+.pause input:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+main:has(#pause:checked) .crescent { animation-play-state: paused; }
+.motion-note { display: none; margin: 0; font-size: 0.75rem; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crescent { animation: none; }
+  .pause { display: none; }
+  .motion-note { display: block; }
+}
