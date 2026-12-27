@@ -55,6 +55,10 @@ The front page lists the sections: buttons, cards, images, areas, inputs, slider
 | 043 | Areas | [Cave walk](designs/043-cave-walk) | photo cut into layers, `view-timeline` with `position: sticky`, one `--grow` number per layer |
 | 044 | Progress Bar | [Knitted progress](designs/044-knitted-progress) | one `@property` number, `round()` for whole rows, `sqrt()` for the ball of yarn, `mask` stitches, CSS counter, small script |
 | 045 | Menus | [Dropdown menu](designs/045-dropdown-menu) | staggered 3D transforms, `transform-origin`, `aria-expanded`, `inert`, small script |
+| 046 | Menus | [Gelato menu](designs/046-gelato-menu) | full-page `::before` with `attr()`, `letter-spacing` transition, `:has()`, container units, `mask` |
+| 047 | Progress Bar | [Tea time](designs/047-tea-time) | one `@property` number, `color-mix()`, CSS glass and steam, `requestAnimationFrame`, range input |
+
+Gelato menu is inspired by [Pure CSS Creative Menu Hover Effects](https://www.youtube.com/watch?v=hW0EVM12b5g&t=11s) by Online Tutorials, with its own code and design.
 
 Dropdown menu is inspired by [How to Create a Dropdown Menu using HTML CSS](https://www.youtube.com/watch?v=YKAzmVA6vqY) by Divinector, with its own code and design.
 
@@ -89,7 +93,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/046-name/` with its own `index.html` and `style.css`.
+1. Create `designs/048-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

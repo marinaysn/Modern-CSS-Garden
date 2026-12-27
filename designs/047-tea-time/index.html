@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tea time | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">A small holiday ritual</p>
+    <h1>Let the world wait.</h1>
+    <div class="scene" aria-hidden="true">
+      <div class="steam"><i></i><i></i><i></i></div>
+      <div class="handle"></div>
+      <div class="saucer"></div>
+      <div class="cup">
+        <div class="tea"></div>
+        <div class="bag"><span></span></div>
+        <div class="shine"></div>
+      </div>
+      <div class="tag">a little<br>pause</div>
+    </div>
+    <div class="controls">
+      <div class="reading"><label for="brew">Steeping</label><output for="brew">0%</output></div>
+      <input id="brew" type="range" min="0" max="100" value="0" aria-describedby="hint">
+      <button type="button">Brew a little calm</button>
+    </div>
+    <p class="note" role="status">A fresh start.</p>
+    <p id="hint">Drag to steep, or brew a six-second daydream.</p>
+  </main>
+</body>
+</html>

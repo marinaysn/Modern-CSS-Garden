@@ -120,6 +120,52 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/044-knitted-progress">Open on GitHub</a>
       </dialog>
     </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/047-tea-time/index.html" title="Live demo: Tea time" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Tea time</h2>
+          <p>A small holiday ritual, drawn in CSS. Drag to steep a cup of tea or press Brew for a six-second pause. One number changes the tea level, amber colour, tea bag and rising steam.</p>
+          <button type="button" popovertarget="code-047">View code<span class="visually-hidden"> for Tea time</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-047" popover aria-labelledby="code-047-title">
+        <header>
+          <h2 id="code-047-title">Tea time code</h2>
+          <button type="button" popovertarget="code-047" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;p class="eyebrow"&gt;A small holiday ritual&lt;/p&gt;
+    &lt;h1&gt;Let the world wait.&lt;/h1&gt;
+    &lt;div class="scene" aria-hidden="true"&gt;
+      &lt;div class="steam"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+      &lt;div class="handle"&gt;&lt;/div&gt;
+      &lt;div class="saucer"&gt;&lt;/div&gt;
+      &lt;div class="cup"&gt;
+        &lt;div class="tea"&gt;&lt;/div&gt;
+        &lt;div class="bag"&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="shine"&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class="tag"&gt;a little&lt;br&gt;pause&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="controls"&gt;
+      &lt;div class="reading"&gt;&lt;label for="brew"&gt;Steeping&lt;/label&gt;&lt;output for="brew"&gt;0%&lt;/output&gt;&lt;/div&gt;
+      &lt;input id="brew" type="range" min="0" max="100" value="0" aria-describedby="hint"&gt;
+      &lt;button type="button"&gt;Brew a little calm&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="note" role="status"&gt;A fresh start.&lt;/p&gt;
+    &lt;p id="hint"&gt;Drag to steep, or brew a six-second daydream.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/047-tea-time/style.css" title="CSS code: Tea time" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/047-tea-time/script.js" title="JavaScript code: Tea time" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/047-tea-time">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

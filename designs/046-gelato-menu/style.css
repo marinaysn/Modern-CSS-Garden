@@ -1,0 +1,133 @@
+/*
+  Gelato menu
+  Point at a flavor: the page takes its color, ice cream melts from the
+  top, and a giant word closes its letters together behind the menu.
+  Every link carries its own full page in ::before and ::after.
+*/
+
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#2b2024, #fff4e8);
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  position: relative; /* the full-page layers measure from here */
+  isolation: isolate; /* and stay inside, behind the links */
+  overflow: clip;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background: light-dark(#fffaf3, #211a1d); /* plain until you point at a flavor */
+  color: var(--ink);
+}
+
+.menu {
+  display: grid;
+  justify-items: center;
+  padding-block: 3.5rem 1.5rem;
+  font: 700 clamp(1.15rem, 5cqw, 1.6rem)/1.2 system-ui, sans-serif;
+
+  a {
+    --flavor: light-dark(#ffe9a6, #5c4712);
+    padding: 0.4em 0.75em;
+    border-radius: 0.3em;
+    color: color-mix(in srgb, var(--ink) 90%, var(--flavor));
+    text-decoration: none;
+    transition: color 250ms, background-color 250ms;
+  }
+
+  [href="#mint"]   { --flavor: light-dark(#8debcb, #12513f); }
+  [href="#plum"]   { --flavor: light-dark(#bdb2ff, #40307a); }
+  [href="#peach"]  { --flavor: light-dark(#ffc39b, #7a3b1a); }
+  [href="#cherry"] { --flavor: light-dark(#ff9dba, #7d1f3f); }
+  [href="#cocoa"]  { --flavor: light-dark(#dcb798, #4a2d1e); }
+
+  /* Layer 1: the page color with the giant word */
+  a::before {
+    content: attr(data-word);
+    content: attr(data-word) / ""; /* screen readers skip the copy */
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    background: var(--flavor);
+    color: color-mix(in srgb, var(--flavor) 88%, var(--ink));
+    /* Fewer letters, bigger letters: every word fills the page */
+    font-size: min(125cqw / var(--n), 70vh);
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    letter-spacing: 0.7em;
+    text-indent: 0.7em; /* balances the space after the last letter */
+    opacity: 0;
+    pointer-events: none; /* or the whole page would count as this link */
+    /* Leaving: wait under the new color, then reset unseen */
+    transition: opacity 0s 400ms, letter-spacing 0s 400ms, text-indent 0s 400ms;
+  }
+
+  /* Layer 2: melting ice cream */
+  a::after {
+    content: "";
+    position: absolute;
+    z-index: -2;
+    inset: 0 0 auto;
+    height: 4.5rem;
+    background: color-mix(in srgb, var(--flavor) 72%, light-dark(#fff, #000));
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 72'%3E%3Cpath d='M0 0H240V22C228 22 226 30 226 38a11 11 0 0 1-22 0C204 28 200 24 192 24S180 30 180 44V58a12 12 0 0 1-24 0V40C156 28 150 22 142 22S130 26 130 32a10 10 0 0 1-20 0C110 26 106 22 98 22S86 30 86 42V48a12 12 0 0 1-24 0V38C62 28 56 22 48 22S38 26 38 30a9 9 0 0 1-18 0C20 24 12 22 0 22Z'/%3E%3C/svg%3E") 50% 0 / 15rem 4.5rem repeat-x;
+    translate: 0 -100%;
+    pointer-events: none;
+    transition: translate 0s 400ms;
+  }
+
+  /* Nothing is lit: no new color is coming, so fade back to the plain page */
+  &:not(:has(a:is(:hover, :focus-visible))) a {
+    &::before {
+      transition: opacity 300ms, letter-spacing 0s 300ms, text-indent 0s 300ms;
+    }
+
+    &::after {
+      transition: translate 300ms ease-in;
+    }
+  }
+
+  /* The lit link: the one you point at, or else the one with keyboard focus */
+  a:is(:hover, .menu:not(:has(a:hover)) :focus-visible) {
+    background: #fffaf3;
+    color: #2b2024;
+
+    &::before {
+      z-index: -1;
+      opacity: 1;
+      letter-spacing: 0em;
+      text-indent: 0em;
+      transition:
+        opacity 250ms,
+        letter-spacing 600ms cubic-bezier(0.2, 0.9, 0.3, 1),
+        text-indent 600ms cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    &::after {
+      z-index: -1;
+      translate: 0 0;
+      transition: translate 900ms cubic-bezier(0.3, 1.3, 0.5, 1) 100ms;
+    }
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu a, .menu a::before, .menu a::after {
+    transition: none !important;
+  }
+}

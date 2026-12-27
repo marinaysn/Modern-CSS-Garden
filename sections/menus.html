@@ -195,6 +195,39 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/046-gelato-menu/index.html" title="Live demo: Gelato menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Gelato menu</h2>
+          <p>Every link is a flavor. Point at one: the page takes its color, ice cream melts from the top, and a giant word closes its letters together. Look away and the page is plain again. No JavaScript.</p>
+          <button type="button" popovertarget="code-046">View code<span class="visually-hidden"> for Gelato menu</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-046" popover aria-labelledby="code-046-title">
+        <header>
+          <h2 id="code-046-title">Gelato menu code</h2>
+          <button type="button" popovertarget="code-046" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;!-- data-word is the giant word, --n is how many letters it has --&gt;
+  &lt;nav class="menu" aria-label="Gelato flavors"&gt;
+    &lt;a href="#vanilla" data-word="Vanilla" style="--n: 7"&gt;Vanilla&lt;/a&gt;
+    &lt;a href="#mint" data-word="Mint" style="--n: 4"&gt;Mint&lt;/a&gt;
+    &lt;a href="#plum" data-word="Plum" style="--n: 4"&gt;Plum&lt;/a&gt;
+    &lt;a href="#peach" data-word="Peach" style="--n: 5"&gt;Peach&lt;/a&gt;
+    &lt;a href="#cherry" data-word="Cherry" style="--n: 6"&gt;Cherry&lt;/a&gt;
+    &lt;a href="#cocoa" data-word="Cocoa" style="--n: 5"&gt;Cocoa&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/046-gelato-menu/style.css" title="CSS code: Gelato menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/046-gelato-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>
