@@ -1,0 +1,139 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f5f1e6, #090c0b);
+  --ink: light-dark(#333b30, #e9eee7);
+  --muted: light-dark(#636858, #a1aa9d);
+  --line: light-dark(#979e89, #636d5e);
+  --glow: light-dark(#6a5100, #e9ff80);
+  --halo: light-dark(#ae8300, #d5ff50);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  min-height: 100vh;
+  padding: 2.5rem 1.5rem;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(0.5rem, 1.8vw, 1rem);
+  width: min(100%, 48rem);
+}
+
+.menu a {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 3.25rem;
+  padding: 0.75rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.15rem;
+  color: var(--ink);
+  font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 220ms ease, border-color 220ms ease, text-shadow 220ms ease;
+}
+
+.menu a::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  border: 1px solid var(--glow);
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--halo) 8%, transparent);
+  box-shadow:
+    inset 0 0 0.6rem color-mix(in srgb, var(--halo) 22%, transparent),
+    0 0 0.35rem color-mix(in srgb, var(--halo) 65%, transparent),
+    0 0 1.5rem color-mix(in srgb, var(--halo) 30%, transparent);
+  opacity: 0;
+  transition: opacity 320ms ease;
+  pointer-events: none;
+}
+
+.menu a:is(:hover, :focus-visible, [aria-current="page"]) {
+  border-color: var(--glow);
+  color: var(--glow);
+  text-shadow: 0 0 0.8rem color-mix(in srgb, var(--halo) 55%, transparent);
+}
+
+.menu a:is(:hover, :focus-visible, [aria-current="page"])::before {
+  opacity: 1;
+}
+
+.menu a:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 5px;
+}
+
+.menu a:active {
+  translate: 0 1px;
+}
+
+.place, .hint {
+  margin: 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.place {
+  margin-top: 1rem;
+}
+
+.place strong {
+  color: var(--glow);
+  font-weight: 650;
+}
+
+.hint {
+  max-width: 28ch;
+}
+
+@media (max-width: 36rem) {
+  main {
+    gap: 0.75rem;
+    padding: 1.5rem;
+  }
+
+  .menu {
+    grid-template-columns: 1fr;
+    max-width: 15rem;
+    gap: 0.5rem;
+  }
+
+  .menu a {
+    min-height: 2.5rem;
+    padding: 0.4rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .place {
+    margin-top: 0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu a, .menu a::before {
+    transition: none;
+  }
+}

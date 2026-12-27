@@ -111,6 +111,41 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/041-glow-menu/index.html" title="Live demo: Glow menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Glow menu</h2>
+          <p>Outlined links light up with a glowing border and text. Hover or tab to try it, then click or tap to keep your chosen link lit.</p>
+          <button type="button" popovertarget="code-041">View code<span class="visually-hidden"> for Glow menu</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-041" popover aria-labelledby="code-041-title">
+        <header>
+          <h2 id="code-041-title">Glow menu code</h2>
+          <button type="button" popovertarget="code-041" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;nav class="menu" aria-label="Glow menu"&gt;
+    &lt;a href="#home" aria-current="page"&gt;Home&lt;/a&gt;
+    &lt;a href="#about"&gt;About&lt;/a&gt;
+    &lt;a href="#portfolio"&gt;Portfolio&lt;/a&gt;
+    &lt;a href="#services"&gt;Services&lt;/a&gt;
+    &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;p class="place" aria-live="polite"&gt;You are here: &lt;strong&gt;Home&lt;/strong&gt;&lt;/p&gt;
+  &lt;p class="hint"&gt;Hover or tab to glow. Click or tap to keep it lit.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/041-glow-menu/style.css" title="CSS code: Glow menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/041-glow-menu/script.js" title="JavaScript code: Glow menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/041-glow-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

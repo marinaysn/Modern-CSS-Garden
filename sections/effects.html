@@ -77,7 +77,7 @@
 
     <article class="plot">
       <div class="card">
-        <iframe src="../designs/005-prism-portal/index.html" title="Live demo: Prism Portal" loading="lazy"></iframe>
+        <iframe class="tall" src="../designs/005-prism-portal/index.html" title="Live demo: Prism Portal" loading="lazy"></iframe>
         <div class="label">
           <h2>Prism Portal</h2>
           <p>Open a tiny world of color. A native popover and <code>@starting-style</code> make the entrance feel like magic, with no JavaScript.</p>
@@ -269,6 +269,45 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/042-paper-windmill/index.html" title="Live demo: Paper windmill" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Paper windmill</h2>
+          <p>Press and hold to make wind. Four folded paper blades gather speed, then coast gently to a stop when you let go. Try a quick puff or a long breeze.</p>
+          <button type="button" popovertarget="code-042">View code<span class="visually-hidden"> for Paper windmill</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-042" popover aria-labelledby="code-042-title">
+        <header>
+          <h2 id="code-042-title">Paper windmill code</h2>
+          <button type="button" popovertarget="code-042" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;h1&gt;A little breeze&lt;/h1&gt;
+    &lt;div class=&quot;scene&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;div class=&quot;wind&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+      &lt;div class=&quot;stick&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;rotor&quot;&gt;
+        &lt;i class=&quot;blade&quot; style=&quot;--i: 0; --paper: #ed867e; --fold: #c55761&quot;&gt;&lt;/i&gt;
+        &lt;i class=&quot;blade&quot; style=&quot;--i: 1; --paper: #efca71; --fold: #c59741&quot;&gt;&lt;/i&gt;
+        &lt;i class=&quot;blade&quot; style=&quot;--i: 2; --paper: #8cbcab; --fold: #518c7b&quot;&gt;&lt;/i&gt;
+        &lt;i class=&quot;blade&quot; style=&quot;--i: 3; --paper: #90b5d8; --fold: #5c86b2&quot;&gt;&lt;/i&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;pin&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class=&quot;blow&quot; type=&quot;button&quot; aria-describedby=&quot;hint&quot;&gt;Make wind &lt;span aria-hidden=&quot;true&quot;&gt;↝&lt;/span&gt;&lt;/button&gt;
+    &lt;p id=&quot;hint&quot;&gt;Press and hold, then let go.&lt;br&gt;Space and Enter work too.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/042-paper-windmill/style.css" title="CSS code: Paper windmill" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/042-paper-windmill/script.js" title="JavaScript code: Paper windmill" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/042-paper-windmill">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

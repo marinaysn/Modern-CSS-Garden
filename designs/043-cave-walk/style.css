@@ -1,0 +1,224 @@
+/*
+  Cave walk
+  You walk out of a cave while you scroll. The photo is cut into layers, and every
+  layer has one number, --grow: near things grow a lot, far things only a little.
+  No JavaScript.
+*/
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+  scroll-behavior: smooth;
+  --page: light-dark(#f6f8fb, #171c25);
+  --ink: light-dark(#1d2733, #e9eef5);
+  --dark: #060606; /* the dark of the cave */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1.125rem/1.55 system-ui, sans-serif;
+}
+
+/* ---------- The layers ---------- */
+
+.stage {
+  /* The cave always fits the screen, on a phone and on a wide monitor */
+  --size: min(118vw, 122vh);
+  position: relative;
+  overflow: clip;
+  height: 100vh;
+  background: var(--dark);
+}
+
+.view {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 90%;
+}
+
+/* Friends and cave have the same box, so everybody stands where the photo had them */
+.friends,
+.cave {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  height: auto;
+  aspect-ratio: 902 / 740;
+  translate: -50% -50%;
+  transform-origin: 53% 42%; /* you walk to the middle of the opening */
+}
+
+.cave {
+  outline: 100vmax solid var(--dark); /* more dark rock around the photo */
+  outline-offset: -1px;
+}
+
+.friends img {
+  position: absolute;
+  height: auto;
+
+  &:nth-child(1) { top: 45.5%; left: 16.7%; width: 19%; }
+  &:nth-child(2) { top: 43.5%; left: 36.3%; width: 21.8%; }
+  &:nth-child(3) { top: 42.8%; left: 60.9%; width: 17.5%; }
+}
+
+h1 {
+  position: absolute;
+  top: calc(50% - var(--size) * 0.23);
+  left: calc(50% + var(--size) * 0.03);
+  margin: 0;
+  color: #fff;
+  font-size: calc(var(--size) * 0.085);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-shadow: 0 0.03em 0.08em rgb(12 40 84 / 0.8), 0 0.05em 0.5em rgb(12 40 84 / 0.75);
+  translate: -50%;
+}
+
+/* Clouds in the color of the page below, so the photo melts into the page */
+.clouds {
+  --puff: var(--page) 35%, transparent 72%;
+  position: absolute;
+  inset: 35% 0 -1px;
+  background:
+    radial-gradient(24vmax 11vmax at 0% 13vmax, var(--puff)),
+    radial-gradient(22vmax 13vmax at 24% 13vmax, var(--puff)),
+    radial-gradient(24vmax 10vmax at 46% 14vmax, var(--puff)),
+    radial-gradient(22vmax 14vmax at 66% 14vmax, var(--puff)),
+    radial-gradient(26vmax 12vmax at 94% 13vmax, var(--puff)),
+    linear-gradient(transparent 9vmax, var(--page) 16vmax);
+  translate: 0 105%;
+}
+
+.stage a {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid #fff;
+  border-radius: 2rem;
+  background: rgb(6 6 6 / 0.75);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  translate: -50%;
+
+  &:hover {
+    background: #fff;
+    color: #111;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #ffd257;
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- The walk ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .walk {
+      height: 320vh;              /* the longer, the slower you walk */
+      view-timeline: --walk;
+    }
+
+    .stage {
+      position: sticky;
+      top: 0;
+    }
+
+    .stage > *,
+    .friends img {
+      animation: grow linear both;
+      animation-timeline: --walk;
+      animation-range: contain;   /* from the first to the last moment it fills the screen */
+    }
+
+    .view { --grow: 1.15; }
+    h1 { --grow: 1.35; }
+    .friends { --grow: 1.4; }
+
+    .cave {
+      --grow: 5;
+      animation-timing-function: cubic-bezier(0.65, 0, 1, 0.6); /* near things come faster and faster */
+      animation-range: contain 0% contain 75%;
+    }
+
+    .clouds {
+      animation-name: rise;
+      animation-range: contain 60% contain 100%;
+    }
+
+    .stage a {
+      animation-name: leave;
+      animation-range: contain 0% contain 12%;
+    }
+
+    /* Three small jumps, one after the other: the walk is what counts */
+    .friends img {
+      animation-name: jump;
+      animation-timing-function: ease-in-out;
+
+      &:nth-child(1) { animation-range: contain 5% contain 60%; }
+      &:nth-child(2) { animation-range: contain 20% contain 75%; }
+      &:nth-child(3) { animation-range: contain 35% contain 90%; }
+    }
+  }
+}
+
+@keyframes grow {
+  to { transform: scale(var(--grow)); }
+}
+
+@keyframes jump {
+  50% { transform: translateY(-7%) rotate(-1deg); }
+}
+
+@keyframes rise {
+  to { translate: 0 0; }
+}
+
+@keyframes leave {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* ---------- Outside ---------- */
+
+main {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  min-height: 80vh;
+  padding: 3rem max(1.5rem, calc((100vw - 42rem) / 2));
+}
+
+h2,
+p {
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+}

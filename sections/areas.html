@@ -229,6 +229,48 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/043-cave-walk/index.html" title="Live demo: Cave walk" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Cave walk</h2>
+          <p>Scroll through a golden map. The title moves down and slides behind the pendulum, because the same photo is there twice and the top copy is cut out with <code>clip-path</code>. No JavaScript.</p>
+          <button type="button" popovertarget="code-043">View code<span class="visually-hidden"> for Cave walk</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-043" popover aria-labelledby="code-043-title">
+        <header>
+          <h2 id="code-043-title">Cave walk code</h2>
+          <button type="button" popovertarget="code-043" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;!-- From far to near: view, title, friends, cave, clouds --&gt;
+&lt;header class="walk"&gt;
+  &lt;div class="stage"&gt;
+    &lt;img class="view" src="images/view.webp" width="1540" height="1112" alt="Three friends jump in front of a cave, high above a green valley"&gt;
+    &lt;h1&gt;Into the light&lt;/h1&gt;
+    &lt;div class="friends"&gt;
+      &lt;img src="images/friend-1.webp" width="342" height="338" alt=""&gt;
+      &lt;img src="images/friend-2.webp" width="394" height="424" alt=""&gt;
+      &lt;img src="images/friend-3.webp" width="316" height="300" alt=""&gt;
+    &lt;/div&gt;
+    &lt;img class="cave" src="images/cave.webp" width="1804" height="1480" alt=""&gt;
+    &lt;div class="clouds"&gt;&lt;/div&gt;
+    &lt;a href="#outside"&gt;Walk out &lt;span aria-hidden="true"&gt;↓&lt;/span&gt;&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/header&gt;
+
+&lt;main id="outside"&gt;
+  &lt;h2&gt;You made it outside.&lt;/h2&gt;
+  &lt;p&gt;The cave was near you, so it grew fast. The valley is far away, so it almost stood still. That is how your eyes know what is near and what is far.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/043-cave-walk/style.css" title="CSS code: Cave walk" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/043-cave-walk">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

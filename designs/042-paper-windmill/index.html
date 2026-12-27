@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paper windmill | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>A little breeze</h1>
+    <div class="scene" aria-hidden="true">
+      <div class="wind"><i></i><i></i><i></i></div>
+      <div class="stick"></div>
+      <div class="rotor">
+        <i class="blade" style="--i: 0; --paper: #ed867e; --fold: #c55761"></i>
+        <i class="blade" style="--i: 1; --paper: #efca71; --fold: #c59741"></i>
+        <i class="blade" style="--i: 2; --paper: #8cbcab; --fold: #518c7b"></i>
+        <i class="blade" style="--i: 3; --paper: #90b5d8; --fold: #5c86b2"></i>
+      </div>
+      <div class="pin"></div>
+    </div>
+    <button class="blow" type="button" aria-describedby="hint">Make wind <span aria-hidden="true">↝</span></button>
+    <p id="hint">Press and hold, then let go.<br>Space and Enter work too.</p>
+  </main>
+</body>
+</html>
