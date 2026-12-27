@@ -149,6 +149,81 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/048-long-cat/index.html" title="Live demo: Long cat" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Long cat</h2>
+          <p>A list of questions on the belly of a sleeping cat. Open one and the cat wakes up and stretches like a spring to make room for the answer. Only one question stays open at a time. No JavaScript.</p>
+          <button type="button" popovertarget="code-048">View code<span class="visually-hidden"> for Long cat</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-048" popover aria-labelledby="code-048-title">
+        <header>
+          <h2 id="code-048-title">Long cat code</h2>
+          <button type="button" popovertarget="code-048" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1&gt;Ask the cat&lt;/h1&gt;
+
+  &lt;div class="cat"&gt;
+    &lt;svg class="head" viewBox="0 0 288 104" aria-hidden="true"&gt;
+      &lt;ellipse class="shadow" cx="144" cy="67" rx="51" ry="38" /&gt;
+      &lt;g class="fur"&gt;
+        &lt;rect x="22" y="6" width="34" height="98" rx="17" /&gt;
+        &lt;rect x="232" y="6" width="34" height="98" rx="17" /&gt;
+        &lt;path d="M100 52 99 14q0-6 6-3l28 17zM188 52l1-38q0-6-6-3l-28 17z" /&gt;
+        &lt;ellipse cx="144" cy="62" rx="52" ry="39" /&gt;
+      &lt;/g&gt;
+      &lt;path class="toes" d="M33 8v9M45 8v9M243 8v9M255 8v9" /&gt;
+      &lt;path class="stripes" d="M144 25v13M132 27l2 10M156 27l-2 10M94 60l12 2M94 72l12-1M194 60l-12 2M194 72l-12-1" /&gt;
+      &lt;g class="cream"&gt;&lt;ellipse cx="135" cy="80" rx="13" ry="10" /&gt;&lt;ellipse cx="153" cy="80" rx="13" ry="10" /&gt;&lt;/g&gt;
+      &lt;path class="nose" d="M138 71h12l-6 7z" /&gt;
+      &lt;path class="line" d="M144 78v3q-1 5-8 4M144 81q1 5 8 4M118 78l-26-3M118 83l-25 4M170 78l26-3M170 83l25 4" /&gt;
+      &lt;path class="line asleep" d="M112 60q9 7 18 0M158 60q9 7 18 0" /&gt;
+      &lt;g class="awake"&gt;
+        &lt;circle cx="121" cy="57" r="10" /&gt;&lt;circle cx="167" cy="57" r="10" /&gt;
+        &lt;g class="pupils"&gt;&lt;ellipse cx="121" cy="58" rx="4.5" ry="7" /&gt;&lt;ellipse cx="167" cy="58" rx="4.5" ry="7" /&gt;&lt;/g&gt;
+      &lt;/g&gt;
+    &lt;/svg&gt;
+
+    &lt;!-- The same name: opening one question closes the others --&gt;
+    &lt;div class="body"&gt;
+      &lt;div class="belly"&gt;
+        &lt;details name="cat"&gt;
+          &lt;summary&gt;Why are you so long?&lt;/summary&gt;
+          &lt;p&gt;I am not long. I am relaxed.&lt;/p&gt;
+        &lt;/details&gt;
+        &lt;details name="cat"&gt;
+          &lt;summary&gt;Does it hurt to stretch?&lt;/summary&gt;
+          &lt;p&gt;No, it is my only sport. I train every day, between naps.&lt;/p&gt;
+        &lt;/details&gt;
+        &lt;details name="cat"&gt;
+          &lt;summary&gt;Do you have a job?&lt;/summary&gt;
+          &lt;p&gt;Yes. I hang around.&lt;/p&gt;
+        &lt;/details&gt;
+        &lt;details name="cat"&gt;
+          &lt;summary&gt;May I pet you?&lt;/summary&gt;
+          &lt;p&gt;Yes, three times. The fourth one is at your own risk.&lt;/p&gt;
+        &lt;/details&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;svg class="legs" viewBox="0 0 288 72" aria-hidden="true"&gt;
+      &lt;path class="tail" d="M144 8c0 34 6 52 24 50s16-18 6-20" /&gt;
+      &lt;g class="leg"&gt;&lt;rect class="fur" x="62" y="0" width="38" height="66" rx="19" /&gt;&lt;path class="toes" d="M75 55v9M87 55v9" /&gt;&lt;/g&gt;
+      &lt;g class="leg"&gt;&lt;rect class="fur" x="188" y="0" width="38" height="66" rx="19" /&gt;&lt;path class="toes" d="M201 55v9M213 55v9" /&gt;&lt;/g&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/048-long-cat/style.css" title="CSS code: Long cat" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/048-long-cat">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

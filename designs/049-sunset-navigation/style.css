@@ -1,0 +1,174 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fff7e9, #221f21);
+  --ink: light-dark(#4b342b, #f4e5d0);
+  --muted: light-dark(#7b5d4e, #c4afa0);
+  --accent: light-dark(#b3382b, #ffb19c);
+  --sky-ink: light-dark(#4b2b19, #ffedcd);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.7 system-ui, sans-serif;
+}
+
+.header {
+  position: fixed;
+  z-index: 5;
+  inset: 0 0 auto;
+  isolation: isolate;
+  color: var(--sky-ink);
+  transition: color 250ms, box-shadow 300ms;
+}
+
+/* The navigation stays in place; only its new background slides in. */
+.header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: light-dark(#c84232, #9a302c);
+  translate: 0 -101%;
+  transition: translate 350ms cubic-bezier(.2, .7, .2, 1);
+}
+
+.header[data-scrolled] {
+  color: #fff8eb;
+  box-shadow: 0 0.3rem 1rem #34150f25;
+}
+
+.header[data-scrolled]::before { translate: 0; }
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: clamp(0.2rem, 3vw, 2rem);
+  max-width: 70rem;
+  min-height: 3.75rem;
+  margin: auto;
+  padding-inline: 0.6rem;
+}
+
+nav a {
+  display: grid;
+  align-content: center;
+  padding: 0.65rem 0.4rem;
+  color: inherit;
+  font-size: clamp(0.6rem, 1.6vw, 0.8rem);
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+nav a:hover { text-decoration: underline; text-underline-offset: 0.4em; }
+
+a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.skip {
+  position: fixed;
+  z-index: 10;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.5rem 1rem;
+  translate: 0 -180%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.skip:focus { translate: 0; }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: max(28rem, 100svh);
+  padding: 5rem clamp(1.5rem, 8vw, 8rem) 7rem;
+  overflow: clip;
+  background: linear-gradient(light-dark(#ffd889, #342640), light-dark(#ffb34c, #9b5148) 65%, #b96c35);
+  color: var(--sky-ink);
+}
+
+.threshold {
+  position: absolute;
+  top: 80px;
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.landscape {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.far { fill: light-dark(#bd792d, #704356); }
+.middle { fill: light-dark(#925621, #4e3546); }
+.near { fill: light-dark(#573d21, #2d2633); }
+.balloons { fill: light-dark(#7e4b24, #e9a475); }
+
+.hero-copy { max-width: 65rem; width: 100%; margin-inline: auto; }
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+h1, h2 { font-family: Georgia, serif; font-weight: 400; letter-spacing: -0.045em; }
+h1 { margin: 0; font-size: clamp(2.7rem, 8vw, 7rem); line-height: 1.02; }
+.hero-copy > p:last-child { max-width: 25ch; font-size: 0.85rem; }
+
+.scroll {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 50%;
+  translate: -50% 0;
+  color: #fff0ce;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.scroll span { display: inline-block; margin-left: 0.75rem; font-size: 1.3rem; }
+
+.chapter {
+  padding: clamp(3rem, 10vw, 7rem) max(1.5rem, calc((100% - 58rem) / 2));
+}
+
+.chapter .eyebrow, .chapter > a { color: var(--accent); }
+h2 { margin: 0 0 1.5rem; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.1; }
+.chapter > p:not(.eyebrow) { max-width: 52ch; color: var(--muted); }
+.chapter > a { font-weight: 650; text-underline-offset: 0.3em; }
+.places { background: light-dark(#f0e5d3, #2f2828); }
+.stops { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 2rem; }
+.stops article { border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); padding-top: 1rem; }
+.stops span { color: var(--accent); font-size: 2rem; }
+h3 { margin: 0.3rem 0; font: 1.4rem/1.3 Georgia, serif; }
+.stops p { color: var(--muted); font-size: 0.9rem; }
+blockquote { max-width: 30ch; margin: 2rem 0 0; border-left: 2px solid var(--accent); padding-left: 1.2rem; font: italic 1.5rem/1.5 Georgia, serif; }
+.contact { background: light-dark(#e9d9c3, #382b2b); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .header, .header::before { transition: none; }
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sunset navigation | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#about">Skip to content</a>
+  <header class="header">
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#places">Places</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <span class="threshold" aria-hidden="true"></span>
+      <svg class="landscape" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sun" x2="0" y2="1">
+            <stop stop-color="#fff3b5" />
+            <stop offset="1" stop-color="#ffc36a" />
+          </linearGradient>
+          <g id="balloon">
+            <path d="M-42 0C-42-53 42-53 42 0c0 24-27 43-33 52H-9C-15 43-42 24-42 0Z" />
+            <path d="M-15-34C-30-8-18 25-4 50M15-34C30-8 18 25 4 50M0-38v87" fill="none" stroke="#f6bd7155" stroke-width="2" />
+            <path d="m-8 54 2 12H6l2-12Z" />
+          </g>
+        </defs>
+        <circle cx="845" cy="355" r="100" fill="url(#sun)" opacity=".8" />
+        <path class="ridge far" d="M0 600 90 510 165 545 280 400 390 540 510 465 620 555 765 430 890 530 1010 385 1120 530 1200 480V800H0Z" />
+        <path class="ridge middle" d="M0 650 130 570 250 635 380 520 510 620 660 535 780 650 940 540 1070 620 1200 560V800H0Z" />
+        <path class="ridge near" d="M0 700Q150 585 330 710T650 700T950 690T1200 665V800H0Z" />
+        <g class="balloons">
+          <use href="#balloon" transform="translate(830 210) scale(.85)" />
+          <use href="#balloon" transform="translate(310 355) scale(.4)" opacity=".6" />
+          <use href="#balloon" transform="translate(1020 435) scale(.32)" opacity=".5" />
+        </g>
+      </svg>
+      <div class="hero-copy">
+        <p class="eyebrow">The slow way home</p>
+        <h1 id="hero-title">Chase a little<br>golden hour.</h1>
+        <p>Some views are worth taking your time.</p>
+      </div>
+      <a class="scroll" href="#about">Scroll to wander <span aria-hidden="true">↓</span></a>
+    </section>
+    <section class="chapter" id="about" aria-labelledby="about-title" tabindex="-1">
+      <p class="eyebrow">01 / A change of pace</p>
+      <h2 id="about-title">Keep the view.<br>Take the menu with you.</h2>
+      <p>At the top, the navigation is part of the sky. Wander a little further and a warm red ribbon slides into place, keeping every destination close.</p>
+      <p>Scroll back up to watch it blend into the sunset again.</p>
+      <a href="#places">Find your next stop ↗</a>
+    </section>
+    <section class="chapter places" id="places" aria-labelledby="places-title">
+      <p class="eyebrow">02 / Places to pause</p>
+      <h2 id="places-title">No hurry.<br>No wrong turn.</h2>
+      <div class="stops">
+        <article><span aria-hidden="true">☀</span><h3>The ridge</h3><p>Find a quiet place above the trees. Stay until the hills turn gold.</p></article>
+        <article><span aria-hidden="true">≈</span><h3>The river</h3><p>Follow the water through the valley. Let the long way be the lovely way.</p></article>
+        <article><span aria-hidden="true">↟</span><h3>The woodland</h3><p>Take the shaded path home. There is always time for one more view.</p></article>
+      </div>
+    </section>
+    <section class="chapter" id="journey" aria-labelledby="journey-title">
+      <p class="eyebrow">03 / The journey</p>
+      <h2 id="journey-title">A small escape.<br>A fresh perspective.</h2>
+      <p>You do not need a distant destination. A new path, an open window, a moment of stillness: sometimes that is enough of an adventure.</p>
+      <blockquote>Leave a little space in the day for something beautiful.</blockquote>
+    </section>
+    <section class="chapter contact" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow">04 / Until next time</p>
+      <h2 id="contact-title">Meet you<br>at golden hour.</h2>
+      <p>A little sunset, saved for whenever you need one.</p>
+      <a href="#home">Back to the sky ↑</a>
+    </section>
+  </main>
+</body>
+</html>

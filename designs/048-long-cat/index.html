@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Long cat | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Ask the cat</h1>
+
+    <div class="cat">
+      <svg class="head" viewBox="0 0 288 104" aria-hidden="true">
+        <ellipse class="shadow" cx="144" cy="67" rx="51" ry="38" />
+        <g class="fur">
+          <rect x="22" y="6" width="34" height="98" rx="17" />
+          <rect x="232" y="6" width="34" height="98" rx="17" />
+          <path d="M100 52 99 14q0-6 6-3l28 17zM188 52l1-38q0-6-6-3l-28 17z" />
+          <ellipse cx="144" cy="62" rx="52" ry="39" />
+        </g>
+        <path class="toes" d="M33 8v9M45 8v9M243 8v9M255 8v9" />
+        <path class="stripes" d="M144 25v13M132 27l2 10M156 27l-2 10M94 60l12 2M94 72l12-1M194 60l-12 2M194 72l-12-1" />
+        <g class="cream"><ellipse cx="135" cy="80" rx="13" ry="10" /><ellipse cx="153" cy="80" rx="13" ry="10" /></g>
+        <path class="nose" d="M138 71h12l-6 7z" />
+        <path class="line" d="M144 78v3q-1 5-8 4M144 81q1 5 8 4M118 78l-26-3M118 83l-25 4M170 78l26-3M170 83l25 4" />
+        <path class="line asleep" d="M112 60q9 7 18 0M158 60q9 7 18 0" />
+        <g class="awake">
+          <circle cx="121" cy="57" r="10" /><circle cx="167" cy="57" r="10" />
+          <g class="pupils"><ellipse cx="121" cy="58" rx="4.5" ry="7" /><ellipse cx="167" cy="58" rx="4.5" ry="7" /></g>
+        </g>
+      </svg>
+
+      <!-- The same name: opening one question closes the others -->
+      <div class="body">
+        <div class="belly">
+          <details name="cat">
+            <summary>Why are you so long?</summary>
+            <p>I am not long. I am relaxed.</p>
+          </details>
+          <details name="cat">
+            <summary>Does it hurt to stretch?</summary>
+            <p>No, it is my only sport. I train every day, between naps.</p>
+          </details>
+          <details name="cat">
+            <summary>Do you have a job?</summary>
+            <p>Yes. I hang around.</p>
+          </details>
+          <details name="cat">
+            <summary>May I pet you?</summary>
+            <p>Yes, three times. The fourth one is at your own risk.</p>
+          </details>
+        </div>
+      </div>
+
+      <svg class="legs" viewBox="0 0 288 72" aria-hidden="true">
+        <path class="tail" d="M144 8c0 34 6 52 24 50s16-18 6-20" />
+        <g class="leg"><rect class="fur" x="62" y="0" width="38" height="66" rx="19" /><path class="toes" d="M75 55v9M87 55v9" /></g>
+        <g class="leg"><rect class="fur" x="188" y="0" width="38" height="66" rx="19" /><path class="toes" d="M201 55v9M213 55v9" /></g>
+      </svg>
+    </div>
+  </main>
+</body>
+</html>

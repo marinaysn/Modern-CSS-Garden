@@ -210,6 +210,101 @@
 
     <article class="plot">
       <div class="card">
+        <iframe class="tall" src="../designs/049-sunset-navigation/index.html" title="Live demo: Sunset navigation" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Sunset navigation</h2>
+          <p>A transparent menu sits over a golden balloon scene. Scroll down and a red ribbon slides behind the links, keeping navigation at the top. Scroll back to the sky to make it transparent again.</p>
+          <button type="button" popovertarget="code-049">View code<span class="visually-hidden"> for Sunset navigation</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-049" popover aria-labelledby="code-049-title">
+        <header>
+          <h2 id="code-049-title">Sunset navigation code</h2>
+          <button type="button" popovertarget="code-049" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;a class="skip" href="#about"&gt;Skip to content&lt;/a&gt;
+  &lt;header class="header"&gt;
+    &lt;nav aria-label="Main navigation"&gt;
+      &lt;a href="#home"&gt;Home&lt;/a&gt;
+      &lt;a href="#about"&gt;About&lt;/a&gt;
+      &lt;a href="#places"&gt;Places&lt;/a&gt;
+      &lt;a href="#journey"&gt;Journey&lt;/a&gt;
+      &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;section class="hero" id="home" aria-labelledby="hero-title"&gt;
+      &lt;span class="threshold" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;svg class="landscape" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"&gt;
+        &lt;defs&gt;
+          &lt;linearGradient id="sun" x2="0" y2="1"&gt;
+            &lt;stop stop-color="#fff3b5" /&gt;
+            &lt;stop offset="1" stop-color="#ffc36a" /&gt;
+          &lt;/linearGradient&gt;
+          &lt;g id="balloon"&gt;
+            &lt;path d="M-42 0C-42-53 42-53 42 0c0 24-27 43-33 52H-9C-15 43-42 24-42 0Z" /&gt;
+            &lt;path d="M-15-34C-30-8-18 25-4 50M15-34C30-8 18 25 4 50M0-38v87" fill="none" stroke="#f6bd7155" stroke-width="2" /&gt;
+            &lt;path d="m-8 54 2 12H6l2-12Z" /&gt;
+          &lt;/g&gt;
+        &lt;/defs&gt;
+        &lt;circle cx="845" cy="355" r="100" fill="url(#sun)" opacity=".8" /&gt;
+        &lt;path class="ridge far" d="M0 600 90 510 165 545 280 400 390 540 510 465 620 555 765 430 890 530 1010 385 1120 530 1200 480V800H0Z" /&gt;
+        &lt;path class="ridge middle" d="M0 650 130 570 250 635 380 520 510 620 660 535 780 650 940 540 1070 620 1200 560V800H0Z" /&gt;
+        &lt;path class="ridge near" d="M0 700Q150 585 330 710T650 700T950 690T1200 665V800H0Z" /&gt;
+        &lt;g class="balloons"&gt;
+          &lt;use href="#balloon" transform="translate(830 210) scale(.85)" /&gt;
+          &lt;use href="#balloon" transform="translate(310 355) scale(.4)" opacity=".6" /&gt;
+          &lt;use href="#balloon" transform="translate(1020 435) scale(.32)" opacity=".5" /&gt;
+        &lt;/g&gt;
+      &lt;/svg&gt;
+      &lt;div class="hero-copy"&gt;
+        &lt;p class="eyebrow"&gt;The slow way home&lt;/p&gt;
+        &lt;h1 id="hero-title"&gt;Chase a little&lt;br&gt;golden hour.&lt;/h1&gt;
+        &lt;p&gt;Some views are worth taking your time.&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;a class="scroll" href="#about"&gt;Scroll to wander &lt;span aria-hidden="true"&gt;↓&lt;/span&gt;&lt;/a&gt;
+    &lt;/section&gt;
+    &lt;section class="chapter" id="about" aria-labelledby="about-title" tabindex="-1"&gt;
+      &lt;p class="eyebrow"&gt;01 / A change of pace&lt;/p&gt;
+      &lt;h2 id="about-title"&gt;Keep the view.&lt;br&gt;Take the menu with you.&lt;/h2&gt;
+      &lt;p&gt;At the top, the navigation is part of the sky. Wander a little further and a warm red ribbon slides into place, keeping every destination close.&lt;/p&gt;
+      &lt;p&gt;Scroll back up to watch it blend into the sunset again.&lt;/p&gt;
+      &lt;a href="#places"&gt;Find your next stop ↗&lt;/a&gt;
+    &lt;/section&gt;
+    &lt;section class="chapter places" id="places" aria-labelledby="places-title"&gt;
+      &lt;p class="eyebrow"&gt;02 / Places to pause&lt;/p&gt;
+      &lt;h2 id="places-title"&gt;No hurry.&lt;br&gt;No wrong turn.&lt;/h2&gt;
+      &lt;div class="stops"&gt;
+        &lt;article&gt;&lt;span aria-hidden="true"&gt;☀&lt;/span&gt;&lt;h3&gt;The ridge&lt;/h3&gt;&lt;p&gt;Find a quiet place above the trees. Stay until the hills turn gold.&lt;/p&gt;&lt;/article&gt;
+        &lt;article&gt;&lt;span aria-hidden="true"&gt;≈&lt;/span&gt;&lt;h3&gt;The river&lt;/h3&gt;&lt;p&gt;Follow the water through the valley. Let the long way be the lovely way.&lt;/p&gt;&lt;/article&gt;
+        &lt;article&gt;&lt;span aria-hidden="true"&gt;↟&lt;/span&gt;&lt;h3&gt;The woodland&lt;/h3&gt;&lt;p&gt;Take the shaded path home. There is always time for one more view.&lt;/p&gt;&lt;/article&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+    &lt;section class="chapter" id="journey" aria-labelledby="journey-title"&gt;
+      &lt;p class="eyebrow"&gt;03 / The journey&lt;/p&gt;
+      &lt;h2 id="journey-title"&gt;A small escape.&lt;br&gt;A fresh perspective.&lt;/h2&gt;
+      &lt;p&gt;You do not need a distant destination. A new path, an open window, a moment of stillness: sometimes that is enough of an adventure.&lt;/p&gt;
+      &lt;blockquote&gt;Leave a little space in the day for something beautiful.&lt;/blockquote&gt;
+    &lt;/section&gt;
+    &lt;section class="chapter contact" id="contact" aria-labelledby="contact-title"&gt;
+      &lt;p class="eyebrow"&gt;04 / Until next time&lt;/p&gt;
+      &lt;h2 id="contact-title"&gt;Meet you&lt;br&gt;at golden hour.&lt;/h2&gt;
+      &lt;p&gt;A little sunset, saved for whenever you need one.&lt;/p&gt;
+      &lt;a href="#home"&gt;Back to the sky ↑&lt;/a&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/049-sunset-navigation/style.css" title="CSS code: Sunset navigation" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/049-sunset-navigation/script.js" title="JavaScript code: Sunset navigation" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/049-sunset-navigation">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
         <iframe class="tall" src="../designs/033-swing-parallax/index.html" title="Live demo: Swing parallax" loading="lazy"></iframe>
         <div class="label">
           <h2>Swing parallax</h2>

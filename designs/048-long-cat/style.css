@@ -1,0 +1,209 @@
+/*
+  Long cat
+  A list of questions on the belly of a hanging cat. Every answer
+  stretches the cat. Native <details>, no JavaScript.
+*/
+
+:root {
+  color-scheme: light dark;
+  interpolate-size: allow-keywords; /* lets a height animate from 0 to auto */
+
+  --fur: #f0a04b;
+  --stripe: #c8702a;
+  --cream: #fff3df;
+  --ink: #43281a;
+
+  /* A spring: goes past the end, comes back, settles */
+  --stretch: linear(0, 0.35 10%, 0.85 20%, 1.13 30%, 1.18 36%, 1.08 47%, 0.96 58%, 0.95 64%, 1.01 78%, 1.01 85%, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  display: grid;
+  justify-items: center;
+  align-content: start; /* the line stays still, the cat grows down */
+  min-height: 100vh;
+  padding: 0.75rem 1rem;
+  overflow-x: clip;
+  background: linear-gradient(light-dark(#cfe8ee, #16233a), light-dark(#eef6e6, #2b3a4d));
+  color: light-dark(#29454d, #dbe7f2);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+h1 {
+  margin: 0 0 0.6rem;
+  font-size: 1.1rem;
+}
+
+.cat {
+  position: relative;
+  isolation: isolate;
+  width: min(16.5rem, 100%);
+}
+
+/* The clothesline, as wide as the page */
+.cat::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0.9rem;
+  left: 50%;
+  width: 100vw;
+  height: 0.3rem;
+  translate: -50%;
+  background: light-dark(#7c8d8c, #8fa3b8);
+}
+
+svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.fur { fill: var(--fur); }
+.cream { fill: var(--cream); }
+.nose { fill: #d9626b; }
+.shadow { fill: var(--stripe); opacity: 0.45; }
+
+.line, .stripes, .toes, .tail {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.stripes, .toes { stroke: var(--stripe); stroke-width: 4; }
+.toes { stroke-width: 2.5; }
+.tail { stroke: var(--stripe); stroke-width: 15; }
+
+.head {
+  position: relative; /* the chin rests on the body */
+}
+
+/* The stripe size is in percent, so the stripes stretch with the cat */
+.body {
+  margin-top: -2.2rem;
+  padding: 2.6rem 1.35rem 1.1rem;
+  border-radius: 2.8rem 2.8rem 3.5rem 3.5rem;
+  background:
+    radial-gradient(90% 30% at left, var(--stripe) 96%, transparent) 0 60% / 0.95rem 13% repeat-y,
+    radial-gradient(90% 30% at right, var(--stripe) 96%, transparent) 100% 60% / 0.95rem 13% repeat-y,
+    var(--fur);
+}
+
+.belly {
+  padding: 0.5rem 0;
+  border-radius: 1.6rem;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.4rem;
+  padding: 0.25rem 1rem;
+  border-radius: 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 650;
+  line-height: 1.25;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker { display: none; }
+
+  &::after {
+    content: "+" / "";
+    color: #a4501a;
+    font-size: 1.3rem;
+    transition: rotate 300ms;
+  }
+
+  &:hover { background: #fbe0b8; }
+
+  &:focus-visible {
+    outline: 3px solid #a4501a;
+    outline-offset: -3px;
+  }
+}
+
+details p {
+  margin: 0;
+  padding: 0.1rem 1rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+/* The part of <details> that opens */
+details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 300ms ease-out,
+    content-visibility 300ms allow-discrete; /* keeps the text visible while it closes */
+}
+
+details[open] {
+  &::details-content {
+    block-size: auto;
+    transition-duration: 900ms;
+    transition-timing-function: var(--stretch);
+  }
+
+  summary::after { rotate: 45deg; }
+}
+
+.legs {
+  position: relative;
+  z-index: -1;
+  margin-top: -1.6rem;
+}
+
+/* Asleep until you ask something */
+.awake {
+  fill: #fffdf4;
+  opacity: 0;
+}
+
+.pupils {
+  fill: var(--ink);
+  translate: 0 2px; /* looks down at its own belly */
+}
+
+.cat:has([open]) {
+  .awake { opacity: 1; }
+  .asleep { opacity: 0; }
+  .tail { animation-duration: 1.2s; }
+}
+
+.tail, .leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: swing 4s ease-in-out infinite alternate;
+}
+
+.leg { animation-name: dangle; }
+.leg:last-child { animation-delay: -2.5s; }
+
+@keyframes swing {
+  from { rotate: 16deg; }
+  to { rotate: -16deg; }
+}
+
+@keyframes dangle {
+  from { rotate: 3deg; }
+  to { rotate: -3deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tail, .leg { animation: none; }
+  details::details-content, summary::after { transition: none !important; }
+}
