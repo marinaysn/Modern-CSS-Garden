@@ -1,0 +1,154 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fffaf0, #26332e);
+  --rule: light-dark(#cbdcd6, #4b645a);
+  --margin: light-dark(#e5aaa3, #8d7773);
+  --ink: light-dark(#34483c, #e7f0e5);
+  --fold: light-dark(#e9dcc3, #3d5145);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1.25rem;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+  font-family: system-ui, sans-serif;
+}
+
+.letter {
+  position: relative;
+  width: min(100%, 21rem);
+  perspective: 40rem;
+}
+
+.paper {
+  position: relative;
+  padding: 4.4rem 1.35rem 1.2rem 2.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.3rem;
+  background:
+    linear-gradient(90deg, transparent 2.1rem, var(--margin) 2.1rem 2.17rem, transparent 2.17rem),
+    repeating-linear-gradient(to bottom, var(--paper) 0 1.8rem, var(--rule) 1.8rem 1.87rem);
+  box-shadow: 0 0.8rem 1.8rem #1e30202b;
+  color: var(--ink);
+  transition: transform 450ms ease, box-shadow 450ms ease;
+}
+
+.paper label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.paper textarea {
+  display: block;
+  width: 100%;
+  min-height: 5.6rem;
+  max-height: 11.2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 1rem/1.87rem system-ui, sans-serif;
+  field-sizing: content;
+  resize: vertical;
+}
+
+.paper textarea::placeholder {
+  color: var(--ink);
+  opacity: 0.65;
+}
+
+.paper textarea:focus-visible {
+  outline: 2px solid var(--margin);
+  outline-offset: 0.25rem;
+}
+
+.signoff {
+  display: block;
+  margin-top: 0.8rem;
+  text-align: right;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.flap {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4.3rem;
+  border-radius: 0.3rem 0.3rem 0 0;
+  background: var(--fold);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top;
+  backface-visibility: hidden;
+  cursor: text;
+  transition: transform 550ms cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+.seal {
+  position: absolute;
+  z-index: 2;
+  top: 2.4rem;
+  left: calc(50% - 1rem);
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #bb5e5a;
+  box-shadow: 0 0.2rem 0.4rem #1e302044;
+  color: #fff;
+  pointer-events: none;
+  transition: opacity 300ms, transform 550ms;
+}
+
+.letter:is(:focus-within, :has(textarea:not(:placeholder-shown))) .paper {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 1.1rem 2rem #1e302044;
+}
+
+.letter:is(:focus-within, :has(textarea:not(:placeholder-shown))) .flap {
+  transform: rotateX(-180deg);
+}
+
+.letter:is(:focus-within, :has(textarea:not(:placeholder-shown))) .seal {
+  opacity: 0;
+  transform: translateY(-1rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper,
+  .flap,
+  .seal {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .paper,
+  .flap,
+  .seal {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+    color: CanvasText;
+  }
+
+  .paper textarea {
+    background: Canvas;
+    color: CanvasText;
+  }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Textareas | Modern CSS Garden</title>
+  <meta name="description" content="Original textarea designs in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Textareas</h1>
+    <p>Focus the note, then write a little something.</p>
+  </header>
+
+  <main class="garden">
+
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/013-growing-letter/index.html" title="Live demo: Growing letter" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Growing letter</h2>
+          <p>The paper unfolds when you focus the note and grows as you type. <code>field-sizing: content</code> lets the textarea follow its words without JavaScript.</p>
+          <button type="button" popovertarget="code-013">View code<span class="visually-hidden"> for Growing letter</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-013" popover aria-labelledby="code-013-title">
+        <header>
+          <h2 id="code-013-title">Growing letter code</h2>
+          <button type="button" popovertarget="code-013" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="letter"&gt;
+  &lt;div class="paper"&gt;
+    &lt;label for="note"&gt;A little note&lt;/label&gt;
+    &lt;textarea id="note" name="note" rows="3" maxlength="500" placeholder="Today I noticed..."&gt;&lt;/textarea&gt;
+    &lt;span class="signoff" aria-hidden="true"&gt;✿ Keep growing&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;label class="flap" for="note" aria-hidden="true"&gt;&lt;/label&gt;
+  &lt;span class="seal" aria-hidden="true"&gt;✿&lt;/span&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/013-growing-letter/style.css" title="CSS code: Growing letter" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/013-growing-letter">Open on GitHub</a>
+      </dialog>
+    </article>
+
+  </main>
+</body>
+</html>
