@@ -77,6 +77,78 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/035-new-year-list/index.html" title="Live demo: New Year's list" loading="lazy"></iframe>
+        <div class="label">
+          <h2>New Year's list</h2>
+          <p>Tick a wish, and a firework writes one digit of the new year over the city. No JavaScript: <code>:has()</code> fires the rocket, and the sparks are SVG dashes that fly along invisible lines.</p>
+          <button type="button" popovertarget="code-035">View code<span class="visually-hidden"> for New Year's list</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-035" popover aria-labelledby="code-035-title">
+        <header>
+          <h2 id="code-035-title">New Year's list code</h2>
+          <button type="button" popovertarget="code-035" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;!-- One shot for every wish: a rocket, two rings of sparks and one digit of the year --&gt;
+  &lt;svg class="sky" viewBox="0 0 400 200" aria-hidden="true"&gt;
+    &lt;defs&gt;
+      &lt;path id="rocket" d="M0 110V0" /&gt;
+      &lt;path id="ring" d="M…" /&gt;
+      &lt;path id="small-ring" d="M…" /&gt;
+    &lt;/defs&gt;
+    &lt;g class="shot" transform="translate(80 88)"&gt;
+      &lt;use class="rocket" href="#rocket" /&gt;&lt;use class="ring" href="#ring" /&gt;&lt;use class="ring late" href="#small-ring" /&gt;
+      &lt;text dy="31"&gt;2&lt;/text&gt;
+    &lt;/g&gt;
+    &lt;g class="shot" transform="translate(160 80)"&gt;
+      &lt;use class="rocket" href="#rocket" /&gt;&lt;use class="ring" href="#ring" /&gt;&lt;use class="ring late" href="#small-ring" /&gt;
+      &lt;text dy="31"&gt;0&lt;/text&gt;
+    &lt;/g&gt;
+    &lt;g class="shot" transform="translate(240 84)"&gt;
+      &lt;use class="rocket" href="#rocket" /&gt;&lt;use class="ring" href="#ring" /&gt;&lt;use class="ring late" href="#small-ring" /&gt;
+      &lt;text dy="31"&gt;2&lt;/text&gt;
+    &lt;/g&gt;
+    &lt;g class="shot" transform="translate(320 90)"&gt;
+      &lt;use class="rocket" href="#rocket" /&gt;&lt;use class="ring" href="#ring" /&gt;&lt;use class="ring late" href="#small-ring" /&gt;
+      &lt;text dy="31"&gt;7&lt;/text&gt;
+    &lt;/g&gt;
+
+    &lt;!-- Only for the finale --&gt;
+    &lt;g class="extra" transform="translate(36 52)"&gt;&lt;use class="ring" href="#ring" /&gt;&lt;/g&gt;
+    &lt;g class="extra" transform="translate(200 46)"&gt;&lt;use class="ring" href="#ring" /&gt;&lt;/g&gt;
+    &lt;g class="extra" transform="translate(364 56)"&gt;&lt;use class="ring" href="#ring" /&gt;&lt;/g&gt;
+  &lt;/svg&gt;
+
+  &lt;svg class="city" viewBox="0 0 800 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"&gt;
+    &lt;path d="M…" /&gt;
+    &lt;path class="lights" d="M…" /&gt;
+    &lt;path class="lights" d="M…" /&gt;
+    &lt;path class="lights" d="M…" /&gt;
+    &lt;path class="lights" d="M…" /&gt;
+  &lt;/svg&gt;
+
+  &lt;section&gt;
+    &lt;h1&gt;&lt;span&gt;Before midnight&lt;/span&gt; &lt;span class="done"&gt;Happy New Year!&lt;/span&gt;&lt;/h1&gt;
+    &lt;ul role="list"&gt;
+      &lt;li&gt;&lt;label&gt;&lt;input type="checkbox" autocomplete="off" checked&gt; &lt;span&gt;Call an old friend&lt;/span&gt;&lt;/label&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;label&gt;&lt;input type="checkbox" autocomplete="off"&gt; &lt;span&gt;Learn a new trick&lt;/span&gt;&lt;/label&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;label&gt;&lt;input type="checkbox" autocomplete="off"&gt; &lt;span&gt;Plant something&lt;/span&gt;&lt;/label&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;label&gt;&lt;input type="checkbox" autocomplete="off"&gt; &lt;span&gt;Dance in the kitchen&lt;/span&gt;&lt;/label&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/035-new-year-list/style.css" title="CSS code: New Year's list" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/035-new-year-list">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

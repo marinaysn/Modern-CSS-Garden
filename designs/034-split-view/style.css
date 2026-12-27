@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: light-dark(#dce7df, #203128);
+  font-family: system-ui, sans-serif;
+}
+
+.split-view {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  touch-action: pan-y; /* a finger can still scroll the page up and down */
+}
+
+.split-view:focus-visible {
+  outline: 4px solid #153d84;
+  outline-offset: -7px;
+}
+
+.side {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.blue {
+  background: #268ef0;
+  color: #fffdf8;
+}
+
+.cream {
+  background: #fffdf8;
+  color: #268ef0;
+  clip-path: polygon(
+    calc(var(--split, 50%) + var(--slope, 7%)) 0,
+    100% 0,
+    100% 100%,
+    calc(var(--split, 50%) - var(--slope, 7%)) 100%
+  );
+  transition: clip-path 180ms ease-out;
+}
+
+h1,
+.mirror-title {
+  margin: 0;
+  font-size: clamp(3.5rem, 12vw, 9rem);
+  font-weight: 850;
+  line-height: 0.88;
+  letter-spacing: -0.075em;
+  text-align: center;
+  transform: translate(var(--title-x, 0px), var(--title-y, 0px));
+  transition: transform 180ms ease-out;
+}
+
+.instruction {
+  position: absolute;
+  z-index: 2;
+  right: 1rem;
+  bottom: 1rem;
+  left: 1rem;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  margin: 0 auto;
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.55rem;
+  background: #143d77;
+  color: white;
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cream,
+  h1,
+  .mirror-title {
+    transition: none;
+  }
+}

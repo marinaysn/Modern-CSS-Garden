@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Year's list | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- One shot for every wish: a rocket, two rings of sparks and one digit of the year -->
+    <svg class="sky" viewBox="0 0 400 200" aria-hidden="true">
+      <defs>
+        <path id="rocket" d="M0 110V0" />
+        <path id="ring" d="M0 -8L0 -52M3.1 -7.4L19.9 -48M5.7 -5.7L36.8 -36.8M7.4 -3.1L48 -19.9M8 0L52 0M7.4 3.1L48 19.9M5.7 5.7L36.8 36.8M3.1 7.4L19.9 48M0 8L0 52M-3.1 7.4L-19.9 48M-5.7 5.7L-36.8 36.8M-7.4 3.1L-48 19.9M-8 0L-52 0M-7.4 -3.1L-48 -19.9M-5.7 -5.7L-36.8 -36.8M-3.1 -7.4L-19.9 -48" />
+        <path id="small-ring" d="M1.4 -3.8L10.3 -28.2M3.5 -2L26 -15M3.9 0.7L29.5 5.2M2.6 3.1L19.3 23M0 4L0 30M-2.6 3.1L-19.3 23M-3.9 0.7L-29.5 5.2M-3.5 -2L-26 -15M-1.4 -3.8L-10.3 -28.2" />
+      </defs>
+      <g class="shot" transform="translate(80 88)">
+        <use class="rocket" href="#rocket" /><use class="ring" href="#ring" /><use class="ring late" href="#small-ring" />
+        <text dy="31">2</text>
+      </g>
+      <g class="shot" transform="translate(160 80)">
+        <use class="rocket" href="#rocket" /><use class="ring" href="#ring" /><use class="ring late" href="#small-ring" />
+        <text dy="31">0</text>
+      </g>
+      <g class="shot" transform="translate(240 84)">
+        <use class="rocket" href="#rocket" /><use class="ring" href="#ring" /><use class="ring late" href="#small-ring" />
+        <text dy="31">2</text>
+      </g>
+      <g class="shot" transform="translate(320 90)">
+        <use class="rocket" href="#rocket" /><use class="ring" href="#ring" /><use class="ring late" href="#small-ring" />
+        <text dy="31">7</text>
+      </g>
+
+      <!-- Only for the finale -->
+      <g class="extra" transform="translate(36 52)"><use class="ring" href="#ring" /></g>
+      <g class="extra" transform="translate(200 46)"><use class="ring" href="#ring" /></g>
+      <g class="extra" transform="translate(364 56)"><use class="ring" href="#ring" /></g>
+    </svg>
+
+    <svg class="city" viewBox="0 0 800 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path d="M0 120V59H26V32H72V34H132V72h21v-14h2v14H176V72H232V58H279V70H313V89h26v-14h2v14H366V77H408V80H456V36H507V76h17v-14h2v14H542V23H578V47H637V25H663V43H721V60H765V61H792V42H844V120z" />
+      <path class="lights" d="M15 79h4v5h-4zM32 40h4v5h-4zM41 52h4v5h-4zM59 64h4v5h-4zM96 102h4v5h-4zM138 104h4v5h-4zM165 92h4v5h-4zM191 80h4v5h-4zM337 109h4v5h-4zM441 100h4v5h-4zM462 104h4v5h-4zM498 44h4v5h-4zM513 84h4v5h-4zM548 67h4v5h-4zM548 79h4v5h-4zM602 91h4v5h-4zM652 81h4v5h-4zM652 93h4v5h-4zM652 105h4v5h-4zM705 99h4v5h-4zM736 68h4v5h-4zM745 68h4v5h-4zM816 86h4v5h-4zM825 86h4v5h-4z" />
+      <path class="lights" d="M15 103h4v5h-4zM32 100h4v5h-4zM41 88h4v5h-4zM105 54h4v5h-4zM105 102h4v5h-4zM218 92h4v5h-4zM381 85h4v5h-4zM489 56h4v5h-4zM531 96h4v5h-4zM566 43h4v5h-4zM566 103h4v5h-4zM584 91h4v5h-4zM593 55h4v5h-4zM620 79h4v5h-4zM620 103h4v5h-4zM643 33h4v5h-4zM643 69h4v5h-4zM678 87h4v5h-4zM678 111h4v5h-4zM687 111h4v5h-4zM696 87h4v5h-4zM771 69h4v5h-4zM771 93h4v5h-4zM798 50h4v5h-4zM816 74h4v5h-4z" />
+      <path class="lights" d="M50 52h4v5h-4zM50 100h4v5h-4zM78 42h4v5h-4zM78 102h4v5h-4zM114 42h4v5h-4zM191 92h4v5h-4zM209 104h4v5h-4zM238 90h4v5h-4zM256 66h4v5h-4zM256 90h4v5h-4zM390 85h4v5h-4zM423 100h4v5h-4zM498 68h4v5h-4zM548 31h4v5h-4zM557 31h4v5h-4zM557 79h4v5h-4zM643 57h4v5h-4zM669 51h4v5h-4zM705 75h4v5h-4zM727 104h4v5h-4zM798 74h4v5h-4z" />
+      <path class="lights" d="M6 67h4v5h-4zM78 54h4v5h-4zM105 42h4v5h-4zM114 78h4v5h-4zM147 104h4v5h-4zM191 104h4v5h-4zM247 90h4v5h-4zM265 78h4v5h-4zM303 102h4v5h-4zM328 97h4v5h-4zM399 109h4v5h-4zM489 44h4v5h-4zM629 55h4v5h-4zM629 67h4v5h-4zM669 63h4v5h-4zM669 75h4v5h-4zM678 63h4v5h-4zM687 99h4v5h-4zM696 99h4v5h-4zM696 111h4v5h-4zM705 63h4v5h-4zM780 105h4v5h-4zM816 98h4v5h-4zM834 98h4v5h-4z" />
+    </svg>
+
+    <section>
+      <h1><span>Before midnight</span> <span class="done">Happy New Year!</span></h1>
+      <ul role="list">
+        <li><label><input type="checkbox" autocomplete="off" checked> <span>Call an old friend</span></label></li>
+        <li><label><input type="checkbox" autocomplete="off"> <span>Learn a new trick</span></label></li>
+        <li><label><input type="checkbox" autocomplete="off"> <span>Plant something</span></label></li>
+        <li><label><input type="checkbox" autocomplete="off"> <span>Dance in the kitchen</span></label></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

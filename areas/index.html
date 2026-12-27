@@ -154,6 +154,39 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/034-split-view/index.html" title="Live demo: Split view" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Split view</h2>
+          <p>Move your mouse, drag, or use the arrow keys to shift a diagonal seam. Two clipped color panels make the same title switch from white to blue.</p>
+          <button type="button" popovertarget="code-034">View code<span class="visually-hidden"> for Split view</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-034" popover aria-labelledby="code-034-title">
+        <header>
+          <h2 id="code-034-title">Split view code</h2>
+          <button type="button" popovertarget="code-034" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="split-view" tabindex="0" aria-label="Split view. Use the arrow keys to move the diagonal divide."&gt;
+  &lt;div class="side blue"&gt;
+    &lt;h1&gt;Between&lt;br&gt;worlds&lt;/h1&gt;
+  &lt;/div&gt;
+  &lt;div class="side cream" aria-hidden="true"&gt;
+    &lt;div class="mirror-title"&gt;Between&lt;br&gt;worlds&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p class="instruction"&gt;Move your mouse, drag, or use the arrow keys.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/034-split-view/style.css" title="CSS code: Split view" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/034-split-view/script.js" title="JavaScript code: Split view" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/034-split-view">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>
