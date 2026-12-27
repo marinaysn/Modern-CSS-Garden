@@ -19,7 +19,7 @@
     <p>Whole parts of a page. Scroll inside them.</p>
   </header>
 
-  <main class="garden">
+  <main class="garden single">
 
     <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
     <article class="plot">
@@ -77,6 +77,49 @@
         <h3>CSS</h3>
         <iframe src="../designs/028-into-the-forest/style.css" title="CSS code: Into the forest" loading="lazy"></iframe>
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/028-into-the-forest">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/031-let-it-rain/index.html" title="Live demo: Let it rain" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Let it rain</h2>
+          <p>Scroll, and the title hides behind the umbrella. City, title, rain and text all move at their own speed: a parallax with one CSS animation and a <code>--speed</code> for every layer.</p>
+          <button type="button" popovertarget="code-031">View code<span class="visually-hidden"> for Let it rain</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-031" popover aria-labelledby="code-031-title">
+        <header>
+          <h2 id="code-031-title">Let it rain code</h2>
+          <button type="button" popovertarget="code-031" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;!-- From back to front: city, far rain, title, umbrella, near rain --&gt;
+&lt;header class="stage"&gt;
+  &lt;img class="photo city" src="images/umbrella.webp" width="1800" height="1010" alt="A woman under a big dark umbrella in a rainy city street, holding out her hand"&gt;
+  &lt;div class="rain far" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;h1&gt;Let it rain&lt;/h1&gt;
+  &lt;img class="photo umbrella" src="images/umbrella.webp" width="1800" height="1010" alt=""&gt;
+  &lt;div class="rain near" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;a href="#story"&gt;Scroll down&lt;/a&gt;
+&lt;/header&gt;
+
+&lt;main class="story" id="story"&gt;
+  &lt;h2&gt;Everybody else ran&lt;/h2&gt;
+  &lt;p&gt;They held bags and newspapers over their heads. They jumped over puddles and disappeared into doors.&lt;/p&gt;
+  &lt;p&gt;She opened her umbrella, walked to the middle of the square, and stopped.&lt;/p&gt;
+  &lt;h2&gt;Listen&lt;/h2&gt;
+  &lt;p&gt;Rain on an umbrella is a small concert. Fast drops, slow drops, and one that always comes too late.&lt;/p&gt;
+  &lt;p&gt;She put out her hand to feel it. It was not even cold.&lt;/p&gt;
+  &lt;h2&gt;Ten minutes later&lt;/h2&gt;
+  &lt;p&gt;The sun came out, and everybody came back. They had missed all of it.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/031-let-it-rain/style.css" title="CSS code: Let it rain" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/031-let-it-rain">Open on GitHub</a>
       </dialog>
     </article>
 

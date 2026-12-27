@@ -60,6 +60,57 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/030-flower-menu/index.html" title="Live demo: Flower menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Flower menu</h2>
+          <p>Open the bud and every petal is a link. A bee flies to the one you point at, with <code>sin()</code> and <code>cos()</code>. It is a native popover, so Esc and a click outside close it.</p>
+          <button type="button" popovertarget="code-030">View code<span class="visually-hidden"> for Flower menu</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-030" popover aria-labelledby="code-030-title">
+        <header>
+          <h2 id="code-030-title">Flower menu code</h2>
+          <button type="button" popovertarget="code-030" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;p class="place" aria-live="polite"&gt;You are here: &lt;strong&gt;Home&lt;/strong&gt;&lt;/p&gt;
+
+  &lt;div class="stem" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;button class="bud" type="button" popovertarget="menu"&gt;Menu&lt;/button&gt;
+
+  &lt;nav id="menu" popover aria-label="Garden"&gt;
+    &lt;button class="bud close" type="button" popovertarget="menu" popovertargetaction="hide"&gt;Close&lt;/button&gt;
+    &lt;ul role="list"&gt;
+      &lt;li style="--i: 0"&gt;&lt;a href="#home" aria-current="page"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /&gt;&lt;/svg&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li style="--i: 1"&gt;&lt;a href="#water"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" /&gt;&lt;/svg&gt;Water&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li style="--i: 2"&gt;&lt;a href="#sun"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5" /&gt;&lt;/svg&gt;Sun&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li style="--i: 3"&gt;&lt;a href="#night"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10z" /&gt;&lt;/svg&gt;Night&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li style="--i: 4"&gt;&lt;a href="#saved"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 20C5 15 3 12 3 9a4.5 4.5 0 0 1 9-1.5A4.5 4.5 0 0 1 21 9c0 3-2 6-9 11z" /&gt;&lt;/svg&gt;Saved&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li style="--i: 5"&gt;&lt;a href="#ideas"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.4l6.1-.8z" /&gt;&lt;/svg&gt;Ideas&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;div class="bee" aria-hidden="true"&gt;
+      &lt;svg viewBox="0 0 32 28"&gt;
+        &lt;g class="wings"&gt;&lt;ellipse cx="12" cy="8" rx="5" ry="7" /&gt;&lt;ellipse cx="20" cy="8" rx="5" ry="7" /&gt;&lt;/g&gt;
+        &lt;ellipse class="body" cx="16" cy="18" rx="11" ry="8" /&gt;
+        &lt;path class="stripes" d="M12 11v14M17 10.5v15M22 12v12" /&gt;
+        &lt;circle cx="7.5" cy="16.5" r="1.2" /&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/030-flower-menu/style.css" title="CSS code: Flower menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/030-flower-menu/script.js" title="JavaScript code: Flower menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/030-flower-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

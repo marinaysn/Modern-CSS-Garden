@@ -39,6 +39,8 @@ The front page lists the sections: buttons, cards, images, areas, inputs, slider
 | 027 | Scrollbars | [Reading ribbon](designs/027-reading-ribbon) | `scroll-timeline`, `timeline-scope`, gradient reading progress |
 | 028 | Areas | [Into the forest](designs/028-into-the-forest) | `animation-timeline: scroll()`, `animation-range`, fixed background, moving fog and fireflies |
 | 029 | Effects | [Dandelion wishes](designs/029-dandelion-wishes) | CSS shapes, `repeating-conic-gradient()`, animated drifting seeds, small script |
+| 030 | Menus | [Flower menu](designs/030-flower-menu) | `popover`, `@starting-style`, `sin()` and `cos()`, `@property` number, `:has()`, small script |
+| 031 | Areas | [Let it rain](designs/031-let-it-rain) | parallax with `animation-timeline: scroll()` and a `--speed` per layer, `clip-path: polygon()`, `mask-image`, SVG rain |
 
 Pop-up trips is inspired by [CSS Responsive Card Hover Effects](https://www.youtube.com/watch?v=8b2mTq0Xrtw) by Online Tutorials, with its own code and design.
 
@@ -64,7 +66,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/030-name/` with its own `index.html` and `style.css`.
+1. Create `designs/032-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `buttons/index.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

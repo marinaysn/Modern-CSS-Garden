@@ -1,0 +1,207 @@
+/*
+  Let it rain
+  Parallax: things that are far away move slower than things that are near.
+  Every layer gets the same scroll-driven animation, and only its --speed is
+  different. No JavaScript.
+  The title can hide behind the umbrella, because the same photo is there
+  twice: once whole, and once on top, cut to the shape of the umbrella.
+*/
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#eef4f7, #0b1620);
+  --ink: light-dark(#20313c, #dce8ef);
+  --title: light-dark(#1d5d80, #8ecbea);
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.125rem/1.6 system-ui, sans-serif;
+}
+
+h1, h2, p {
+  margin: 0;
+}
+
+/* ---------- The stage ---------- */
+
+.stage {
+  --top: 22vh; /* sky above the photo, with space for the title */
+  --width: max(100vw, 140vh);
+  --height: calc(var(--width) * 0.561);
+  --left: min(0px, 50vw - var(--width) * 0.39); /* 39%: the middle of the umbrella */
+  position: relative;
+  overflow: clip;
+  height: 100vh;
+  min-height: 18rem;
+  background: linear-gradient(#24485e, #4f8aa5 40%, #0d2230);
+}
+
+.photo {
+  position: absolute;
+  top: var(--top);
+  left: var(--left);
+  width: var(--width);
+  height: var(--height);
+}
+
+.city {
+  --speed: 0.35;
+  /* the top of the photo melts into the sky */
+  mask-image: linear-gradient(transparent, #000 22%);
+}
+
+/* The same photo again, but only the umbrella and the woman */
+.umbrella {
+  --speed: 0.35;
+  clip-path: polygon(
+    39.0% 7.9%, 46.0% 9.7%, 49.8% 10.4%, 53.5% 12.0%, 56.7% 19.2%,
+    58.8% 23.7%, 60.4% 26.5%, 58.8% 32.8%, 57.8% 39.7%, 50.7% 45.4%,
+    51.5% 49.6%, 52.0% 53.8%, 54.3% 56.5%, 55.4% 62.4%, 57.9% 70.4%,
+    57.9% 100.0%, 38.5% 100.0%, 37.8% 66.4%, 37.9% 61.7%, 38.8% 54.6%,
+    38.5% 51.5%, 40.3% 47.2%, 37.0% 47.3%, 26.5% 40.1%, 23.6% 32.8%,
+    21.5% 27.6%, 25.6% 14.4%, 31.7% 11.4%
+  );
+}
+
+h1 {
+  --speed: 0.35; /* like the umbrella, plus its own way down: see "hide" */
+  position: absolute;
+  top: calc(var(--top) + var(--height) * 0.085);
+  left: calc(var(--left) + var(--width) * 0.405);
+  color: #fff;
+  font-size: calc(var(--width) * 0.07); /* a little narrower than the umbrella */
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  text-shadow: 0 0.05em 0.3em rgb(10 40 60 / 0.55);
+  transform: translate(-50%, -92%); /* stands on the tip of the umbrella */
+}
+
+/* ---------- The rain ---------- */
+
+.rain {
+  --speed: 0;
+  position: absolute;
+  inset: -20rem -5rem;
+  rotate: 6deg;
+
+  /* falls exactly one tile, then starts again: you cannot see the jump */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: calc(var(--tile) * -1) 0 0;
+    background: var(--drops);
+    animation: fall var(--time) linear infinite;
+  }
+}
+
+.far {
+  --tile: 220px;
+  --time: 0.75s;
+  --drops: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='220'%3E%3Cpath d='M12 20v16M48 120v20M83 60v14M110 170v18M139 15v18M166 100v15M30 180v14M97 5v12' stroke='%23e6f4ff' stroke-opacity='0.4' stroke-width='1' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.near {
+  --speed: -0.3; /* closer than the page itself: it leaves faster */
+  --tile: 420px;
+  --time: 0.6s;
+  --drops: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='460' height='420'%3E%3Cpath d='M40 60v46M190 250v54M300 20v40M410 310v50M110 360v38' stroke='%23e6f4ff' stroke-opacity='0.5' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+@keyframes fall {
+  to { translate: 0 var(--tile); }
+}
+
+/* ---------- The text ---------- */
+
+.stage a {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  translate: -50%;
+  padding: 0.5rem 1.2rem;
+  border: 2px solid #fff;
+  border-radius: 2rem;
+  background: rgb(9 28 41 / 0.7);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    background: #fff;
+    color: #12283a;
+  }
+
+  &:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+}
+
+/* Moves with the page, at the normal speed, and covers the photo */
+.story {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+  min-height: 105vh;
+  padding: 4rem max(1.5rem, 50vw - 18rem) 5rem;
+  background: var(--paper);
+}
+
+h2 {
+  color: var(--title);
+  font-size: 1.6rem;
+  line-height: 1.2;
+
+  p + & {
+    margin-top: 2rem;
+  }
+}
+
+/* ---------- The parallax ---------- */
+
+/* 0 moves with the page, 1 would stand still, less than 0 is faster */
+@supports (animation-timeline: scroll()) {
+  .photo, h1, .rain {
+    animation: parallax linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+
+  h1 {
+    animation-name: hide;
+  }
+}
+
+@keyframes parallax {
+  to { translate: 0 calc(var(--speed) * 100vh); }
+}
+
+/* First the title sinks behind the umbrella. From 45% on it has the same speed
+   as the umbrella, so it stays covered and never comes out below. */
+@keyframes hide {
+  45% { translate: 0 calc(var(--speed) * 45vh + var(--height) * 0.215); }
+  100% { translate: 0 calc(var(--speed) * 100vh + var(--height) * 0.215); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+
+  .photo, h1, .rain, .rain::before {
+    animation: none;
+  }
+}

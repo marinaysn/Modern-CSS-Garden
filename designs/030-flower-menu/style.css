@@ -1,0 +1,330 @@
+/*
+  Flower menu
+  The menu is a native popover, so the browser opens it, closes it with Esc or
+  a click outside, and tells screen readers about it.
+  Every petal is the same link, turned around the middle of the flower.
+  The bee is one number, --bee, that says which petal it sits on.
+*/
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#22342c, #eaf2ed);
+  --stem: light-dark(#4f9d5d, #478a55);
+  --focus: light-dark(#10402a, #ffffff);
+}
+
+/* The browser can only move smoothly between numbers that it knows */
+@property --bee {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+/* Everything in the flower is sized in em, so this one line scales it all */
+main {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100vh;
+  min-height: 18rem;
+  font-size: clamp(0.8rem, min(4.9vh, 5.5vw), 1.25rem);
+}
+
+.place {
+  position: absolute;
+  inset: 0.75rem 1rem auto;
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* ---------- The bud ---------- */
+
+.stem {
+  position: absolute;
+  inset: 50% calc(50% - 0.25em) 0;
+  background: var(--stem);
+
+  /* Two leaves */
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    bottom: 0.8em;
+    width: 3.6em;
+    height: 1.8em;
+    border-radius: 0 100%;
+    background: inherit;
+  }
+
+  &::before { right: 0; }
+  &::after { left: 0; scale: -1 1; }
+}
+
+.bud {
+  position: relative;
+  width: 4.8em;
+  height: 4.8em;
+  border: 0.3em solid #f3b63f;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffe38a, #ffc94d);
+  color: #3d2a05;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  /* The closed petals behind it, in the color of the page you are on */
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -1.15em;
+    /* one round petal, painted six times around a circle */
+    --p: radial-gradient(circle closest-side, var(--here, #ffb3c7) 92%, transparent) no-repeat;
+    background:
+      var(--p) 50% 0%, var(--p) 93.3% 25%, var(--p) 93.3% 75%,
+      var(--p) 50% 100%, var(--p) 6.7% 75%, var(--p) 6.7% 25%;
+    background-size: 46% 46%;
+    transition: scale 400ms, rotate 400ms;
+  }
+
+  &:hover::before {
+    scale: 1.08;
+    rotate: 12deg;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  main:has(:popover-open) &::before {
+    scale: 0.6;
+    rotate: 60deg;
+  }
+}
+
+/* ---------- The menu ---------- */
+
+nav {
+  /* a popover is fixed and centered already. As small as the bud, it lies
+     exactly on top of it, and the petals reach out of the box. */
+  width: 4.8em;
+  height: 4.8em;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: none;
+  color: inherit;
+  pointer-events: none; /* only the petals catch the mouse, not the holes */
+  --bee: var(--current, 0);
+
+  /* Wait with display: none until the petals have closed */
+  transition: display 600ms allow-discrete, overlay 600ms allow-discrete, --bee 600ms cubic-bezier(0.4, 0, 0.3, 1.3);
+
+  /* Point at a petal, and the bee gets its number */
+  &:has(li:nth-child(1) a:is(:hover, :focus-visible)) { --bee: 0; }
+  &:has(li:nth-child(2) a:is(:hover, :focus-visible)) { --bee: 1; }
+  &:has(li:nth-child(3) a:is(:hover, :focus-visible)) { --bee: 2; }
+  &:has(li:nth-child(4) a:is(:hover, :focus-visible)) { --bee: 3; }
+  &:has(li:nth-child(5) a:is(:hover, :focus-visible)) { --bee: 4; }
+  &:has(li:nth-child(6) a:is(:hover, :focus-visible)) { --bee: 5; }
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The same bud again, now on top of the petals, to close the menu */
+.close {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 200ms;
+
+  &::before {
+    content: none;
+  }
+
+  :popover-open & {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* ---------- The petals ---------- */
+
+/* All six stand on the middle of the flower, like the hands of a clock */
+li {
+  position: absolute;
+  bottom: 50%;
+  left: calc(50% - 2.65em);
+  width: 5.3em;
+  height: 8.3em;
+  transform-origin: 50% 100%;
+
+  /* closed: folded together and small */
+  rotate: 0deg;
+  scale: 0.25;
+  opacity: 0;
+  transition:
+    rotate 500ms calc(var(--i) * 20ms) cubic-bezier(0.3, 0, 0.3, 1),
+    scale 500ms calc(var(--i) * 20ms),
+    opacity 200ms 300ms;
+
+  :popover-open & {
+    rotate: calc(var(--i) * 60deg);
+    scale: 1;
+    opacity: 1;
+    transition:
+      rotate 700ms calc(var(--i) * 45ms) cubic-bezier(0.2, 0.9, 0.3, 1.25),
+      scale 600ms calc(var(--i) * 45ms) cubic-bezier(0.2, 0.9, 0.3, 1.25),
+      opacity 150ms calc(var(--i) * 45ms);
+  }
+
+  &:has(a:hover, a:focus-visible) {
+    z-index: 1;
+  }
+
+  &:nth-child(1) { --petal: #ffb3c7; }
+  &:nth-child(2) { --petal: #9fd8f0; }
+  &:nth-child(3) { --petal: #ffd875; }
+  &:nth-child(4) { --petal: #c9b8ff; }
+  &:nth-child(5) { --petal: #ffa898; }
+  &:nth-child(6) { --petal: #b6e39a; }
+}
+
+/* A popover starts from display: none, so it needs a first frame to grow from */
+@starting-style {
+  :popover-open li {
+    rotate: 0deg;
+    scale: 0.25;
+    opacity: 0;
+  }
+}
+
+a {
+  display: block;
+  height: 100%;
+  border-radius: 50% / 42% 42% 58% 58%;
+  background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--petal), #000 25%), var(--petal) 60%);
+  box-shadow: inset 0 0 0 0.12em rgb(255 255 255 / 0.55), 0 0.2em 0.6em rgb(20 45 30 / 0.2);
+  color: #2a2036;
+  font-size: 1em;
+  font-weight: 650;
+  text-decoration: none;
+  transform-origin: 50% 100%;
+  transition: scale 250ms;
+
+  :popover-open & {
+    pointer-events: auto;
+  }
+
+  &:is(:hover, :focus-visible) {
+    scale: 1.07;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: -5px;
+  }
+
+  &[aria-current] span {
+    text-decoration: underline 0.12em;
+    text-underline-offset: 0.2em;
+  }
+
+  /* The petal is turned, so its text turns back the same amount */
+  span {
+    position: absolute;
+    top: 1.45em;
+    left: 0;
+    display: grid;
+    justify-items: center;
+    width: 100%;
+    font-size: 0.9em;
+    line-height: 1.2;
+    rotate: calc(var(--i) * -60deg);
+  }
+
+  svg {
+    width: 1.7em;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+/* ---------- The bee ---------- */
+
+/* sin() and cos() turn the petal number into a place on a circle */
+.bee {
+  --angle: calc(var(--bee) * 60deg);
+  position: absolute;
+  z-index: 2;
+  left: calc(50% - 1em + sin(var(--angle)) * 8.7em);
+  top: calc(50% - 0.9em - cos(var(--angle)) * 8.7em);
+  width: 2em;
+  opacity: 0;
+  transition: opacity 200ms;
+
+  :popover-open & {
+    opacity: 1;
+    transition: opacity 300ms 700ms;
+  }
+
+  svg {
+    display: block;
+    overflow: visible;
+    animation: hover-in-air 1.2s ease-in-out infinite alternate;
+  }
+
+  .body { fill: #ffc93c; stroke: #3a2a10; }
+  .stripes { fill: none; stroke: #3a2a10; stroke-width: 2.6; }
+  .wings {
+    fill: rgb(255 255 255 / 0.85);
+    stroke: rgb(60 80 90 / 0.5);
+    transform-origin: 16px 14px;
+    animation: buzz 90ms linear infinite alternate;
+  }
+}
+
+@starting-style {
+  :popover-open .bee {
+    opacity: 0;
+  }
+}
+
+@keyframes hover-in-air {
+  from { translate: 0 -0.12em; }
+  to { translate: 0 0.12em; }
+}
+
+@keyframes buzz {
+  to { scale: 0.7 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
