@@ -49,6 +49,7 @@ The front page lists the sections: buttons, cards, images, areas, inputs, slider
 | 037 | Inputs | [Departure board](designs/037-departure-board) | split flaps with `rotateX()` and four halves, `content: var()`, `animationiteration`, container units, script |
 | 038 | Cards | [Quiet places](designs/038-quiet-places) | one color per card with `color-mix()`, `translate` with a 0 / 1 variable, staggered delays, no JavaScript |
 | 039 | Areas | [Compass scroll](designs/039-compass-scroll) | layered photo, `clip-path` foreground, `animation-timeline: scroll()`, different scroll speeds |
+| 040 | Textareas | [Candle letter](designs/040-candle-letter) | one `@property` number for wax, light and paper, `color-mix()`, `@keyframes` flame, small script |
 
 Pop-up trips is inspired by [CSS Responsive Card Hover Effects](https://www.youtube.com/watch?v=8b2mTq0Xrtw) by Online Tutorials, with its own code and design.
 
@@ -81,7 +82,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/040-name/` with its own `index.html` and `style.css`.
+1. Create `designs/041-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

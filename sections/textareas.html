@@ -16,7 +16,7 @@
       <button class="theme" type="button" hidden>Dark mode</button>
     </div>
     <h1>Textareas</h1>
-    <p>Focus the note, then write a little something.</p>
+    <p>Write a little something and watch what happens.</p>
   </header>
 
   <main class="garden">
@@ -51,6 +51,49 @@
         <h3>CSS</h3>
         <iframe src="../designs/013-growing-letter/style.css" title="CSS code: Growing letter" loading="lazy"></iframe>
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/013-growing-letter">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/040-candle-letter/index.html" title="Live demo: Candle letter" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Candle letter</h2>
+          <p>A character counter you can see: the candle melts while you write, and grows back when you delete. The script sets one number, and <code>@property</code> lets CSS animate the wax, the light and the paper together.</p>
+          <button type="button" popovertarget="code-040">View code<span class="visually-hidden"> for Candle letter</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-040" popover aria-labelledby="code-040-title">
+        <header>
+          <h2 id="code-040-title">Candle letter code</h2>
+          <button type="button" popovertarget="code-040" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="candle" aria-hidden="true"&gt;
+    &lt;span class="smoke"&gt;&lt;/span&gt;
+    &lt;span class="flame"&gt;&lt;/span&gt;
+    &lt;span class="wax"&gt;&lt;/span&gt;
+    &lt;span class="dish"&gt;&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class="letter"&gt;
+    &lt;label for="text"&gt;Write before the candle goes out&lt;/label&gt;
+    &lt;textarea id="text" maxlength="140" autocomplete="off" aria-describedby="count" placeholder="Dear friend, …"&gt;&lt;/textarea&gt;
+    &lt;div class="foot"&gt;
+      &lt;span id="count"&gt;140 characters left&lt;/span&gt;
+      &lt;button type="button"&gt;New candle&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="visually-hidden" role="status"&gt;&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/040-candle-letter/style.css" title="CSS code: Candle letter" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/040-candle-letter/script.js" title="JavaScript code: Candle letter" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/040-candle-letter">Open on GitHub</a>
       </dialog>
     </article>
 

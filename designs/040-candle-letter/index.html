@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Candle letter | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="candle" aria-hidden="true">
+      <span class="smoke"></span>
+      <span class="flame"></span>
+      <span class="wax"></span>
+      <span class="dish"></span>
+    </div>
+
+    <div class="letter">
+      <label for="text">Write before the candle goes out</label>
+      <textarea id="text" maxlength="140" autocomplete="off" aria-describedby="count" placeholder="Dear friend, …"></textarea>
+      <div class="foot">
+        <span id="count">140 characters left</span>
+        <button type="button">New candle</button>
+      </div>
+      <p class="visually-hidden" role="status"></p>
+    </div>
+  </main>
+</body>
+</html>
