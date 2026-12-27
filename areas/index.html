@@ -123,6 +123,37 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/033-swing-parallax/index.html" title="Live demo: Swing parallax" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Swing parallax</h2>
+          <p>Move your mouse, drag a finger, or use the arrow keys. The park, the title and the swing are three layers that move at different speeds, and the title slides behind the swing.</p>
+          <button type="button" popovertarget="code-033">View code<span class="visually-hidden"> for Swing parallax</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-033" popover aria-labelledby="code-033-title">
+        <header>
+          <h2 id="code-033-title">Swing parallax code</h2>
+          <button type="button" popovertarget="code-033" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="parallax" tabindex="0" aria-label="Swing parallax scene"&gt;
+  &lt;img class="photo background" src="images/park.webp" width="1500" height="982" alt=""&gt;
+  &lt;div class="shade" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;h1&gt;A little&lt;br&gt;perspective&lt;/h1&gt;
+  &lt;img class="photo foreground" src="images/girl.webp" width="650" height="1096" alt="A child on a swing, seen from behind, in a sunny green park"&gt;
+  &lt;p class="instruction"&gt;Move your mouse, drag, or use the arrow keys.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/033-swing-parallax/style.css" title="CSS code: Swing parallax" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/033-swing-parallax/script.js" title="JavaScript code: Swing parallax" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/033-swing-parallax">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

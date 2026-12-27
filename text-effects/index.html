@@ -60,6 +60,53 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/032-snowy-letters/index.html" title="Live demo: Snowy letters" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Snowy letters</h2>
+          <p>Snow piles up on every letter, and falls off the ones you touch. Type your own word! The snow is a white copy of each letter that grows upwards with <code>text-shadow</code> and one number.</p>
+          <button type="button" popovertarget="code-032">View code<span class="visually-hidden"> for Snowy letters</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-032" popover aria-labelledby="code-032-title">
+        <header>
+          <h2 id="code-032-title">Snowy letters code</h2>
+          <button type="button" popovertarget="code-032" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="snowfall far" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;h1&gt;Winter&lt;/h1&gt; &lt;!-- the script gives every letter its own &lt;span&gt; --&gt;
+  &lt;div class="ground" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;div class="snowfall" aria-hidden="true"&gt;&lt;/div&gt;
+
+  &lt;form&gt;
+    &lt;label for="word"&gt;Your word&lt;/label&gt;
+    &lt;input id="word" type="text" value="Winter" maxlength="10" autocomplete="off" spellcheck="false"&gt;
+    &lt;button type="submit"&gt;Shake it off&lt;/button&gt;
+  &lt;/form&gt;
+
+  &lt;!-- Makes the snow round and uneven: bend it, blur it, then make the edge sharp again --&gt;
+  &lt;svg width="0" height="0" aria-hidden="true"&gt;
+    &lt;filter id="lumpy" x="-20%" y="-30%" width="140%" height="160%"&gt;
+      &lt;feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" /&gt;
+      &lt;feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G" /&gt;
+      &lt;feGaussianBlur stdDeviation="2" /&gt;
+      &lt;feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 12 -4.5" /&gt;
+    &lt;/filter&gt;
+  &lt;/svg&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/032-snowy-letters/style.css" title="CSS code: Snowy letters" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/032-snowy-letters/script.js" title="JavaScript code: Snowy letters" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/032-snowy-letters">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>
