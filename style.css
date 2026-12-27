@@ -210,7 +210,15 @@ iframe {
 }
 
 .label {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
   padding: 1.5rem;
+
+  /* Takes all the free space above it, so "View code" lines up in every card */
+  > button {
+    margin-top: auto;
+  }
 
   h2 {
     margin: 0 0 0.35rem;

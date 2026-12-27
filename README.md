@@ -6,7 +6,7 @@ A small, growing collection of original designs in plain HTML and modern CSS. No
 
 ## Designs
 
-The front page lists the sections: buttons, cards, images, areas, inputs, menus, lists, textareas, text effects, effects, login pages and password check. Click a section to see its designs.
+The front page lists the sections: buttons, cards, images, areas, inputs, sliders, menus, lists, textareas, text effects, effects, login pages and password check. Click a section to see its designs.
 
 | # | Section | Design | Main technique |
 |---|---|---|---|
@@ -27,6 +27,10 @@ The front page lists the sections: buttons, cards, images, areas, inputs, menus,
 | 015 | Lists | [Ladybug list](designs/015-ladybug-list) | `:has()` adds up the ticks, CSS counters, `@property`, `sin()` |
 | 016 | Cards | [Soft glow cards](designs/016-soft-glow-cards) | blurred linear gradients, fading scale, click selection |
 | 017 | Cards | [Pop-up trips](designs/017-pop-up-trips) | photos in two layers, radio cards with `:has()`, `grid-template-rows` from `0fr` to `1fr`, `@property`, container query |
+| 018 | Sliders | [Year slider](designs/018-year-slider) | paused animations moved by a negative `animation-delay`, `light-dark()` in keyframes, styled range input, small script |
+| 019 | Inputs | [Hungry caterpillar](designs/019-hungry-caterpillar) | `@starting-style`, floating label with `:placeholder-shown`, `:user-invalid`, `@property`, container units, small script |
+| 020 | Sliders | [Season slider](designs/020-season-slider) | `clip-path`, a CSS reveal variable, SVG scenes, range input |
+| 021 | Sliders | [Car showroom](designs/021-car-showroom) | `clip-path` opening from a column, radio buttons with `:has()`, delayed transitions, `color-mix()` |
 
 Pop-up trips is inspired by [CSS Responsive Card Hover Effects](https://www.youtube.com/watch?v=8b2mTq0Xrtw) by Online Tutorials, with its own code and design.
 
@@ -50,7 +54,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/018-name/` with its own `index.html` and `style.css`.
+1. Create `designs/022-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `buttons/index.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Year slider | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="year">
+    <svg class="scene" viewBox="0 0 320 200" aria-hidden="true">
+      <rect class="sky" width="320" height="200" />
+      <circle class="sun" cx="262" cy="40" r="17" />
+      <path class="hill far" d="M0 150 Q70 112 150 142 T320 128 V200 H0 Z" />
+      <path class="hill" d="M0 168 Q90 146 180 162 T320 158 V200 H0 Z" />
+
+      <path class="wood" d="M153 174 Q158 140 154 112 L128 84 M155 122 L190 86 M154 112 L160 60 M141 98 L112 96 M173 103 L204 100 M157 84 L142 62 M159 78 L178 58" />
+      <path class="snowcap" d="M153 110 L128 82 M158 117 L190 84 M141 96 L112 94 M175 101 L204 98 M155 82 L142 60 M161 76 L178 56" />
+      <g class="crown"></g> <!-- the script puts the leaves, blossoms and apples here -->
+
+      <g transform="translate(58 178)">
+        <g class="snowman">
+          <circle cy="-13" r="14" />
+          <circle cy="-34" r="9.5" />
+          <path class="scarf" d="M-8 -26 Q0 -21 8 -26 M5 -25 L8 -14" />
+          <path class="hat" d="M-9 -41 H9 M-5 -42 V-52 H5 V-42 Z" />
+          <path class="nose" d="M1 -35 L12 -32 L1 -31 Z" />
+          <path class="dots" d="M-3 -37 V-37 M4 -37 V-37 M0 -17 V-17 M0 -10 V-10" />
+        </g>
+      </g>
+      <g transform="translate(262 180)">
+        <g class="pumpkin">
+          <path class="stalk" d="M0 -15 Q0 -21 5 -22" />
+          <ellipse cx="-7" cy="-8" rx="7" ry="8" />
+          <ellipse cx="7" cy="-8" rx="7" ry="8" />
+          <ellipse cy="-8" rx="6" ry="9" />
+        </g>
+      </g>
+      <g class="tulips"></g>
+      <g class="snowfall"></g>
+    </svg>
+
+    <div class="controls">
+      <label for="day">Time of year</label>
+      <span class="month" aria-hidden="true">October</span>
+      <input id="day" type="range" min="0" max="364" value="287" aria-valuetext="October 15" autocomplete="off">
+    </div>
+  </main>
+</body>
+</html>

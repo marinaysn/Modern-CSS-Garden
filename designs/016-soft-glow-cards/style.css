@@ -5,7 +5,7 @@
 
 @media (prefers-color-scheme: light) {
   :root {
-    --mist-opacity: 0.35;
+    --mist-opacity: 0.7;
   }
 }
 
@@ -66,6 +66,24 @@ body {
   transition: opacity 550ms ease-out, transform 600ms ease-out, filter 600ms ease-out;
 }
 
+@media (prefers-color-scheme: light) {
+  .mist-card::before {
+    background: linear-gradient(135deg,
+      color-mix(in srgb, var(--mist-one) 55%, #244a57),
+      color-mix(in srgb, var(--mist-two) 55%, #3a315c));
+  }
+}
+
+.mist-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  border-radius: inherit;
+  background: #171c20;
+  pointer-events: none;
+}
+
 .mist-card:is(:hover:not(.preview-paused), :focus-visible:not(.preview-paused), [aria-pressed="true"]) {
   border-color: color-mix(in srgb, var(--mist-one) 45%, #3d4749);
 }
@@ -89,6 +107,11 @@ body {
 .mist-title {
   display: block;
   font: italic 700 1.05rem/1.2 Georgia, serif;
+  transition: color 220ms ease;
+}
+
+.mist-card:is(:hover:not(.preview-paused), :focus-visible:not(.preview-paused), [aria-pressed="true"]) .mist-title {
+  color: #8fcfff;
 }
 
 .mist-rule {
@@ -127,12 +150,17 @@ body {
     color: ButtonText;
   }
 
-  .mist-card::before {
+  .mist-card::before,
+  .mist-card::after {
     display: none;
   }
 
   .mist-card[aria-pressed="true"] {
     outline: 2px solid Highlight;
+  }
+
+  .mist-card:is(:hover:not(.preview-paused), :focus-visible:not(.preview-paused), [aria-pressed="true"]) .mist-title {
+    color: ButtonText;
   }
 
   .mist-copy {

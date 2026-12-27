@@ -1,0 +1,137 @@
+:root {
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0.75rem;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+  color: light-dark(#193627, #e6f0e8);
+  font-family: system-ui, sans-serif;
+}
+
+.comparison {
+  --reveal: 50%;
+  width: min(100%, 30rem);
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  line-height: 1.2;
+}
+
+figure {
+  margin: 0;
+}
+
+.frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 8 / 5;
+  border: 2px solid light-dark(#8aab96, #719a7d);
+  border-radius: 0.85rem;
+  background: #c5dbe7;
+  box-shadow: 0 0.65rem 1.5rem #17312233;
+}
+
+.frame img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.frame .winter {
+  clip-path: inset(0 calc(100% - var(--reveal)) 0 0);
+  transition: clip-path 120ms linear;
+}
+
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--reveal);
+  width: 3px;
+  background: #fff;
+  box-shadow: 0 0 0.4rem #17312299;
+  transform: translateX(-50%);
+  pointer-events: none;
+  transition: left 120ms linear;
+}
+
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.6rem;
+  aspect-ratio: 1;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #2b6f5a;
+  box-shadow: 0 0.15rem 0.5rem #17312266;
+  transform: translate(-50%, -50%);
+}
+
+figcaption,
+.control-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+figcaption {
+  margin: 0.4rem 0 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.control-label {
+  margin-bottom: 0.3rem;
+  font-size: 0.9rem;
+}
+
+#season {
+  display: block;
+  width: 100%;
+  margin: 0;
+  accent-color: light-dark(#27734b, #8ad5aa);
+  cursor: pointer;
+}
+
+#season:focus-visible {
+  outline: 3px solid light-dark(#27734b, #8ad5aa);
+  outline-offset: 0.3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frame .winter,
+  .divider {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .frame {
+    border-color: CanvasText;
+    box-shadow: none;
+  }
+
+  .divider,
+  .divider::after {
+    border-color: CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+}

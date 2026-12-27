@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Car showroom | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <fieldset>
+    <legend>Pick a car</legend>
+
+    <div class="showroom">
+      <label class="car" style="--column: 0; --paint: #85560f">
+        <input type="radio" name="car" aria-labelledby="bmw" aria-describedby="bmw-more" autocomplete="off" checked>
+        <span class="photo"><img src="images/bmw.webp" width="960" height="720" alt=""></span>
+        <span class="name"><strong id="bmw">BMW</strong></span>
+        <span class="more" id="bmw-more">An i8, all in gold</span>
+      </label>
+
+      <label class="car" style="--column: 1; --paint: #b01e29">
+        <input type="radio" name="car" aria-labelledby="ford" aria-describedby="ford-more" autocomplete="off">
+        <span class="photo"><img src="images/ford.webp" width="960" height="597" alt=""></span>
+        <span class="name"><strong id="ford">Ford</strong></span>
+        <span class="more" id="ford-more">A bright red classic</span>
+      </label>
+
+      <label class="car" style="--column: 2; --paint: #3d5163">
+        <input type="radio" name="car" aria-labelledby="toyota" aria-describedby="toyota-more" autocomplete="off">
+        <span class="photo"><img src="images/toyota.webp" width="960" height="754" alt=""></span>
+        <span class="name"><strong id="toyota">Toyota</strong></span>
+        <span class="more" id="toyota-more">Low, dark, golden wheels</span>
+      </label>
+
+      <label class="car" style="--column: 3; --paint: #1f45c4">
+        <input type="radio" name="car" aria-labelledby="audi" aria-describedby="audi-more" autocomplete="off">
+        <span class="photo"><img src="images/audi.webp" width="925" height="610" alt=""></span>
+        <span class="name"><strong id="audi">Audi</strong></span>
+        <span class="more" id="audi-more">An A5 in deep blue</span>
+      </label>
+    </div>
+  </fieldset>
+</body>
+</html>

@@ -1,0 +1,316 @@
+/*
+  Year slider
+  Every part of the picture has a normal CSS animation that lasts one second
+  and is always paused. The slider sets --t (0 = January, 1 = December), and a
+  negative delay jumps to that moment. So the slider "plays" the year by hand.
+*/
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#22342c, #eaf2ed);
+  --soft: light-dark(#52645a, #b2c3b9);
+  --accent: light-dark(#1f7a4a, #7fd0a0);
+
+  --snow: light-dark(#ffffff, #b9c8dc);
+  --bud: light-dark(#b5d96a, #7fa352);
+  --green: light-dark(#4f9d4a, #3b7a48);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1rem;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+.year {
+  width: min(100%, 30rem);
+  overflow: hidden;
+  border-radius: 1.2rem;
+  background: light-dark(#fffdf7, #18261f);
+  box-shadow: 0 0.6rem 1.6rem rgb(20 45 30 / 0.18);
+}
+
+/* ---------- The trick ---------- */
+
+.scene {
+  --t: 0.79;
+  display: block;
+  width: 100%;
+}
+
+.sky, .sun, .hill, .snowcap, .leaf, .blossom, .apple, .snowman, .pumpkin, .tulip, .snowfall {
+  animation: var(--story) 1s linear both paused;
+  animation-delay: calc((var(--t) + var(--late, 0)) * -1s); /* --late: not every leaf falls on the same day */
+}
+
+/* ---------- Sky and ground ---------- */
+
+.sky { --story: sky; }
+
+@keyframes sky {
+  0%, 100% { fill: light-dark(#cbdcea, #1c2a40); }
+  28% { fill: light-dark(#c5e8f0, #1d3550); }
+  50% { fill: light-dark(#8fd3f4, #1b3f66); }
+  78% { fill: light-dark(#fbdcb0, #40304c); }
+}
+
+/* High in summer, low in winter. In dark mode it is the moon. */
+.sun {
+  --story: sun;
+  fill: light-dark(#ffd75e, #f3ecd2);
+}
+
+@keyframes sun {
+  0%, 100% { transform: translateY(42px); opacity: 0.6; }
+  50% { transform: translateY(0); opacity: 1; }
+}
+
+.hill { --story: hill; }
+.far { --story: hill-far; }
+
+@keyframes hill {
+  0%, 10%, 100% { fill: var(--snow); }
+  22% { fill: light-dark(#a5cf7a, #45693f); }
+  50% { fill: light-dark(#76b35a, #2f5a38); }
+  78%, 90% { fill: light-dark(#c9b265, #5b5434); }
+}
+
+@keyframes hill-far {
+  0%, 10%, 100% { fill: light-dark(#e8f0f6, #8a9cb8); }
+  22% { fill: light-dark(#c2dfa0, #38583c); }
+  50% { fill: light-dark(#9ccb80, #274c36); }
+  78%, 90% { fill: light-dark(#dcc98a, #4a4636); }
+}
+
+/* ---------- The tree ---------- */
+
+.wood, .snowcap {
+  fill: none;
+  stroke: light-dark(#7a5640, #6b4c3c);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.snowcap {
+  --story: snowcap;
+  stroke: var(--snow);
+  stroke-width: 2.6;
+}
+
+@keyframes snowcap {
+  0%, 8%, 100% { opacity: 1; }
+  16%, 93% { opacity: 0; }
+}
+
+/* Sprouts, turns green, turns to its own autumn color (--warm), falls, fades */
+.leaf {
+  --story: leaf;
+}
+
+@keyframes leaf {
+  0%, 16% { scale: 0; rotate: var(--turn); fill: var(--bud); }
+  28% { scale: 0.55; fill: var(--bud); }
+  40% { scale: 1; }
+  40%, 69% { fill: var(--green); }
+  78% { translate: 0 0; rotate: var(--turn); fill: var(--warm); }
+  91% { translate: var(--drift) var(--drop); rotate: calc(var(--turn) + 220deg); opacity: 1; }
+  98%, 100% { translate: var(--drift) var(--drop); rotate: calc(var(--turn) + 220deg); scale: 1; fill: var(--warm); opacity: 0; }
+}
+
+.blossom {
+  --story: blossom;
+  fill: light-dark(#fff0a8, #e8d68c);
+  stroke: light-dark(#ffa9c4, #e59ab6);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0 4.27; /* a dotted circle with exactly five dots: the petals */
+}
+
+@keyframes blossom {
+  0%, 17% { scale: 0; }
+  27%, 33% { translate: 0 0; scale: 1; opacity: 1; }
+  44%, 100% { translate: var(--drift) 60px; rotate: 160deg; scale: 0.6; opacity: 0; }
+}
+
+.apple {
+  --story: apple;
+}
+
+@keyframes apple {
+  0%, 46% { scale: 0; fill: var(--bud); }
+  58% { fill: var(--bud); }
+  66% { translate: 0 0; scale: 1; fill: #d8402f; }
+  74%, 86% { translate: 0 var(--drop); opacity: 1; }
+  92%, 100% { translate: 0 var(--drop); scale: 1; fill: #d8402f; opacity: 0; }
+}
+
+/* ---------- Guests ---------- */
+
+.snowman {
+  --story: snowman;
+  fill: light-dark(#fff, #dfe7f2);
+  stroke: light-dark(#b9cddd, #7d8fab);
+}
+
+.scarf, .hat, .dots {
+  fill: none;
+  stroke: #d8402f;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.hat { fill: #2b3038; stroke: #2b3038; stroke-width: 2; }
+.nose { fill: #f08a2c; stroke: none; }
+.dots { stroke: #2b3038; stroke-width: 2.4; }
+
+/* He melts into a puddle in spring, and is built again in December */
+@keyframes snowman {
+  0%, 7% { scale: 1; opacity: 1; }
+  17% { scale: 1.5 0.06; opacity: 0.8; }
+  20%, 93% { scale: 1.5 0; opacity: 0; }
+  93.1% { scale: 0; opacity: 1; }
+  100% { scale: 1; opacity: 1; }
+}
+
+.tulip {
+  --story: tulip;
+  fill: var(--color);
+}
+
+.tulip path:first-child {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.8;
+}
+
+@keyframes tulip {
+  0%, 17%, 56%, 100% { scale: 0; }
+  28%, 46% { scale: 1; }
+}
+
+.pumpkin {
+  --story: pumpkin;
+  fill: #ec8327;
+  stroke: #bf5f14;
+}
+
+.stalk {
+  fill: none;
+  stroke: #5d7a35;
+  stroke-width: 3;
+}
+
+@keyframes pumpkin {
+  0%, 64%, 96%, 100% { scale: 0; }
+  76%, 91% { scale: 1; }
+}
+
+/* The slider decides if it snows; the flakes themselves fall in real time */
+.snowfall {
+  --story: snowfall;
+  fill: light-dark(#fff, #dfe9f7);
+}
+
+@keyframes snowfall {
+  0%, 8%, 97%, 100% { opacity: 1; }
+  15%, 91% { opacity: 0; }
+}
+
+.snowfall circle {
+  translate: 0 var(--y);
+  animation: flake var(--speed) linear infinite;
+  animation-delay: var(--start);
+}
+
+@keyframes flake {
+  from { translate: 0 -5px; }
+  to { translate: 14px 205px; }
+}
+
+/* ---------- The slider ---------- */
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  padding: 0.9rem 1.2rem 1.2rem;
+}
+
+label {
+  color: var(--soft);
+}
+
+.month {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+input {
+  grid-column: 1 / -1;
+  appearance: none;
+  width: 100%;
+  height: 1.75rem;
+  margin: 0;
+  border-radius: 1rem;
+  background:
+    linear-gradient(90deg, #cfe0ee 8%, #ffb3cb 26%, #6db45c 42% 58%, #ec8327 78%, #cfe0ee 97%)
+    center / 100% 0.6rem no-repeat;
+  cursor: grab;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* The two names cannot share one rule: a browser drops a selector it does not know */
+input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 4px solid light-dark(#fff, #18261f);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1.5px var(--accent), 0 2px 6px rgb(0 0 0 / 0.3);
+}
+
+input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 4px solid light-dark(#fff, #18261f);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1.5px var(--accent), 0 2px 6px rgb(0 0 0 / 0.3);
+}
+
+/* The slider still works, but the snow stands still */
+@media (prefers-reduced-motion: reduce) {
+  .snowfall circle {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  input {
+    appearance: auto;
+    background: none;
+  }
+}

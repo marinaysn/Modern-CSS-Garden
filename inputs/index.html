@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inputs | Modern CSS Garden</title>
+  <meta name="description" content="Original input designs in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Inputs</h1>
+    <p>Type something and see what happens.</p>
+  </header>
+
+  <main class="garden">
+
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/019-hungry-caterpillar/index.html" title="Live demo: Hungry caterpillar" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Hungry caterpillar</h2>
+          <p>It eats every letter you type and grows one segment longer. Press Enter and it flies away as a butterfly. New segments grow with <code>@starting-style</code>, and the label moves with <code>:placeholder-shown</code>.</p>
+          <button type="button" popovertarget="code-019">View code<span class="visually-hidden"> for Hungry caterpillar</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-019" popover aria-labelledby="code-019-title">
+        <header>
+          <h2 id="code-019-title">Hungry caterpillar code</h2>
+          <button type="button" popovertarget="code-019" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;form class="card"&gt;
+  &lt;output for="name"&gt;Feed me your name, one letter at a time.&lt;/output&gt;
+
+  &lt;div class="field"&gt;
+    &lt;div class="caterpillar" aria-hidden="true"&gt;
+      &lt;!-- the script puts one &lt;span&gt; per letter here --&gt;
+      &lt;svg class="head" viewBox="0 0 40 52"&gt;
+        &lt;path class="line" d="M14 14 Q12 6 6 4 M26 14 Q28 6 34 4" /&gt;
+        &lt;circle class="tip" cx="6" cy="4" r="3" /&gt;
+        &lt;circle class="tip" cx="34" cy="4" r="3" /&gt;
+        &lt;circle class="face" cx="20" cy="31" r="19" /&gt;
+        &lt;g class="eyes"&gt;
+          &lt;circle cx="13" cy="28" r="3" /&gt;
+          &lt;circle cx="27" cy="28" r="3" /&gt;
+        &lt;/g&gt;
+        &lt;path class="line mouth" d="M13 37 Q20 44 27 37" /&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+
+    &lt;input id="name" type="text" placeholder=" " maxlength="12" required pattern=".*\S.*" title="Type at least one letter" autocomplete="off" spellcheck="false"&gt;
+    &lt;label for="name"&gt;Your name&lt;/label&gt;
+
+    &lt;svg class="butterfly" viewBox="0 0 60 48" aria-hidden="true"&gt;
+      &lt;g class="wing left"&gt;
+        &lt;path d="M29 23 C20 0 2 2 3 15 C4 24 18 27 29 25 Z" /&gt;
+        &lt;path class="low" d="M29 25 C14 26 8 36 13 43 C19 49 28 38 29 27 Z" /&gt;
+      &lt;/g&gt;
+      &lt;g class="wing right"&gt;
+        &lt;path d="M31 23 C40 0 58 2 57 15 C56 24 42 27 31 25 Z" /&gt;
+        &lt;path class="low" d="M31 25 C46 26 52 36 47 43 C41 49 32 38 31 27 Z" /&gt;
+      &lt;/g&gt;
+      &lt;path class="line" d="M30 16 V38 M30 16 Q28 9 24 8 M30 16 Q32 9 36 8" /&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+
+  &lt;button&gt;Say hello&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/019-hungry-caterpillar/style.css" title="CSS code: Hungry caterpillar" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/019-hungry-caterpillar/script.js" title="JavaScript code: Hungry caterpillar" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/019-hungry-caterpillar">Open on GitHub</a>
+      </dialog>
+    </article>
+
+  </main>
+</body>
+</html>

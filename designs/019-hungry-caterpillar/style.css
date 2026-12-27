@@ -1,0 +1,312 @@
+/*
+  Hungry caterpillar
+  The script adds one <span> for every letter. CSS does the rest: a new
+  segment grows from zero width, so the head is pushed forward.
+  Enter sends the form, and the caterpillar becomes a butterfly.
+*/
+
+/* Two registered lengths, so x and y can fly at their own speed */
+@property --x {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* A segment's growth, from 0 to 1 */
+@property --grown {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#22342c, #eaf2ed);
+  --soft: light-dark(#52645a, #b2c3b9);
+  --accent: light-dark(#1f7a4a, #7fd0a0);
+  --line: light-dark(#7d9186, #7f9489);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1rem;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+.card {
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 26rem);
+  padding: 1.4rem 1.2rem 1.2rem;
+  border-radius: 1.2rem;
+  background: light-dark(#fffdf7, #18261f);
+  box-shadow: 0 0.6rem 1.6rem rgb(20 45 30 / 0.18);
+}
+
+output {
+  min-height: 2lh; /* room for two lines, so the field never moves */
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- The field ---------- */
+
+.field {
+  container-type: inline-size;
+  position: relative;
+  margin-top: 4.5rem; /* the caterpillar's path, and the butterfly's sky */
+}
+
+input {
+  width: 100%;
+  height: 3.5rem;
+  padding: 1.3rem 1rem 0.3rem;
+  border: 2px solid var(--line);
+  border-radius: 0.8rem;
+  background: light-dark(#fff, #0f1a15);
+  color: inherit;
+  font: inherit;
+  font-size: 1.1rem;
+
+  &:focus-visible {
+    border-color: var(--accent);
+    outline: 2px solid var(--accent);
+  }
+
+  &:user-invalid {
+    border-color: light-dark(#b3261e, #ff9d92);
+  }
+}
+
+/* A label that looks like a placeholder, and moves up when there is text */
+label {
+  position: absolute;
+  left: 1.1rem;
+  top: 0.45rem;
+  color: var(--soft);
+  font-size: 0.8rem;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition: translate 180ms, scale 180ms;
+
+  input:placeholder-shown:not(:focus) + & {
+    translate: 0 0.55rem;
+    scale: 1.35;
+  }
+}
+
+button {
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: var(--accent);
+  color: light-dark(#fff, #10201a);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    filter: brightness(1.08);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- The caterpillar ---------- */
+
+/* Big for a short name, smaller for a long one, so it always fits */
+.caterpillar, .butterfly {
+  --size: min(2.5rem, (100cqi - 1.2rem) / (var(--letters, 0) + 1.3));
+}
+
+.caterpillar {
+  position: absolute;
+  z-index: 0;
+  left: 0.6rem;
+  bottom: calc(100% + 0.3rem);
+  display: flex;
+  align-items: end;
+  transform-origin: calc((var(--letters, 0) + 0.7) * var(--size)) 60%;
+  transition: scale 300ms, opacity 300ms;
+
+  span {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: calc(var(--size) * var(--grown));
+    height: var(--size);
+    border-radius: 50%;
+    background: hsl(calc(78 + var(--i) * 7) 58% 62%);
+    box-shadow: inset 0 -0.2em 0 rgb(0 0 0 / 0.12);
+    color: #1c2b16;
+    font-size: calc(var(--size) * 0.55);
+    font-weight: 700;
+    line-height: 1;
+    transition: --grown 220ms ease-out, scale 320ms cubic-bezier(0.3, 1.8, 0.6, 1);
+
+    /* Where a brand-new letter starts */
+    @starting-style {
+      --grown: 0;
+      scale: 0;
+    }
+  }
+
+  /* Two small feet */
+  span::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 86%;
+    width: 22%;
+    height: 24%;
+    border-radius: 0 0 50% 50%;
+    background: #6d4b36;
+    box-shadow: calc(var(--size) * 0.3) 0 #6d4b36;
+    translate: -70% 0;
+  }
+}
+
+/* It wriggles while you are in the field: every segment a little later */
+.field:focus-within :is(span, .head) {
+  animation: wriggle 900ms ease-in-out infinite;
+  animation-delay: calc(var(--i, var(--letters, 0)) * 110ms);
+}
+
+@keyframes wriggle {
+  50% { translate: 0 calc(var(--size) * -0.16); }
+}
+
+.head {
+  flex: none;
+  width: calc(var(--size) * 1.25);
+  margin-left: calc(var(--size) * -0.12);
+  overflow: visible;
+}
+
+.face { fill: #e8604c; }
+.tip { fill: #f2b631; }
+.eyes { fill: #1f2320; transform-origin: 20px 28px; animation: blink 4s infinite; }
+
+@keyframes blink {
+  0%, 94%, 100% { scale: 1; }
+  97% { scale: 1 0.1; }
+}
+
+.line {
+  fill: none;
+  stroke: #1f2320;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.head .line:first-child {
+  stroke: light-dark(#6d4b36, #c79a7c);
+}
+
+/* Nothing to eat? It looks sad. */
+.mouth { transform-origin: 20px 39px; transition: scale 200ms; }
+.field:has(:user-invalid) .mouth { scale: 1 -1; }
+
+/* ---------- The butterfly ---------- */
+
+.butterfly {
+  /* waits, tiny, where the head is */
+  --x: calc(var(--letters, 0) * var(--size));
+  --y: 0px;
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 4.6rem;
+  overflow: visible;
+  translate: var(--x) var(--y);
+  scale: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wing {
+  fill: #f39a3d;
+  stroke: #7a3d1a;
+  stroke-width: 1.5;
+}
+
+.low { fill: #e8604c; }
+.left { transform-origin: 30px 24px; }
+.right { transform-origin: 30px 24px; }
+.butterfly .line { stroke: light-dark(#3a2a20, #e8d7c8); }
+
+.flying {
+  .caterpillar {
+    scale: 0;
+    opacity: 0;
+  }
+
+  .butterfly {
+    --x: calc(50cqi - 2.3rem);
+    --y: -0.4rem;
+    scale: 1;
+    opacity: 1;
+    /* x glides to the middle while y goes up and down: together they make an arc */
+    animation: rise 1500ms ease-in-out 200ms backwards;
+    transition:
+      --x 1500ms ease-in-out 200ms,
+      scale 600ms cubic-bezier(0.3, 1.6, 0.6, 1) 200ms,
+      opacity 200ms 200ms;
+  }
+
+  .wing {
+    animation: flap 380ms ease-in-out infinite alternate;
+  }
+}
+
+@keyframes rise {
+  0% { --y: 0.8rem; }
+  45% { --y: -4rem; }
+  80% { --y: 0.1rem; }
+}
+
+@keyframes flap {
+  to { scale: 0.35 1; }
+}
+
+/* Everything still happens, but at once */
+@media (prefers-reduced-motion: reduce) {
+  *, .flying .butterfly {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .caterpillar, .butterfly {
+    forced-color-adjust: none;
+  }
+
+  button {
+    border: 1px solid ButtonText;
+  }
+}

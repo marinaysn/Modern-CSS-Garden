@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sliders | Modern CSS Garden</title>
+  <meta name="description" content="Original slider designs in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Sliders</h1>
+    <p>Drag, tap or use the arrow keys.</p>
+  </header>
+
+  <main class="garden">
+
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/021-car-showroom/index.html" title="Live demo: Car showroom" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Car showroom</h2>
+          <p>Point at a name and its photo opens out of that column, in the color of the car. No JavaScript: radio buttons, <code>:has()</code> and a <code>clip-path</code> that knows its own column.</p>
+          <button type="button" popovertarget="code-021">View code<span class="visually-hidden"> for Car showroom</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-021" popover aria-labelledby="code-021-title">
+        <header>
+          <h2 id="code-021-title">Car showroom code</h2>
+          <button type="button" popovertarget="code-021" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Pick a car&lt;/legend&gt;
+
+  &lt;div class="showroom"&gt;
+    &lt;label class="car" style="--column: 0; --paint: #85560f"&gt;
+      &lt;input type="radio" name="car" aria-labelledby="bmw" aria-describedby="bmw-more" autocomplete="off" checked&gt;
+      &lt;span class="photo"&gt;&lt;img src="images/bmw.webp" width="960" height="720" alt=""&gt;&lt;/span&gt;
+      &lt;span class="name"&gt;&lt;strong id="bmw"&gt;BMW&lt;/strong&gt;&lt;/span&gt;
+      &lt;span class="more" id="bmw-more"&gt;An i8, all in gold&lt;/span&gt;
+    &lt;/label&gt;
+
+    &lt;label class="car" style="--column: 1; --paint: #b01e29"&gt;
+      &lt;input type="radio" name="car" aria-labelledby="ford" aria-describedby="ford-more" autocomplete="off"&gt;
+      &lt;span class="photo"&gt;&lt;img src="images/ford.webp" width="960" height="597" alt=""&gt;&lt;/span&gt;
+      &lt;span class="name"&gt;&lt;strong id="ford"&gt;Ford&lt;/strong&gt;&lt;/span&gt;
+      &lt;span class="more" id="ford-more"&gt;A bright red classic&lt;/span&gt;
+    &lt;/label&gt;
+
+    &lt;label class="car" style="--column: 2; --paint: #3d5163"&gt;
+      &lt;input type="radio" name="car" aria-labelledby="toyota" aria-describedby="toyota-more" autocomplete="off"&gt;
+      &lt;span class="photo"&gt;&lt;img src="images/toyota.webp" width="960" height="754" alt=""&gt;&lt;/span&gt;
+      &lt;span class="name"&gt;&lt;strong id="toyota"&gt;Toyota&lt;/strong&gt;&lt;/span&gt;
+      &lt;span class="more" id="toyota-more"&gt;Low, dark, golden wheels&lt;/span&gt;
+    &lt;/label&gt;
+
+    &lt;label class="car" style="--column: 3; --paint: #1f45c4"&gt;
+      &lt;input type="radio" name="car" aria-labelledby="audi" aria-describedby="audi-more" autocomplete="off"&gt;
+      &lt;span class="photo"&gt;&lt;img src="images/audi.webp" width="925" height="610" alt=""&gt;&lt;/span&gt;
+      &lt;span class="name"&gt;&lt;strong id="audi"&gt;Audi&lt;/strong&gt;&lt;/span&gt;
+      &lt;span class="more" id="audi-more"&gt;An A5 in deep blue&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+&lt;/fieldset&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/021-car-showroom/style.css" title="CSS code: Car showroom" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/021-car-showroom">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/018-year-slider/index.html" title="Live demo: Year slider" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Year slider</h2>
+          <p>Drag one tree from snow to blossom, green leaves, autumn and back to snow. Every part is a paused CSS animation, and a negative <code>animation-delay</code> jumps to the right moment.</p>
+          <button type="button" popovertarget="code-018">View code<span class="visually-hidden"> for Year slider</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-018" popover aria-labelledby="code-018-title">
+        <header>
+          <h2 id="code-018-title">Year slider code</h2>
+          <button type="button" popovertarget="code-018" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="year"&gt;
+  &lt;svg class="scene" viewBox="0 0 320 200" aria-hidden="true"&gt;
+    &lt;rect class="sky" width="320" height="200" /&gt;
+    &lt;circle class="sun" cx="262" cy="40" r="17" /&gt;
+    &lt;path class="hill far" d="M0 150 Q70 112 150 142 T320 128 V200 H0 Z" /&gt;
+    &lt;path class="hill" d="M0 168 Q90 146 180 162 T320 158 V200 H0 Z" /&gt;
+
+    &lt;path class="wood" d="M153 174 Q158 140 154 112 L128 84 M155 122 L190 86 M154 112 L160 60 M141 98 L112 96 M173 103 L204 100 M157 84 L142 62 M159 78 L178 58" /&gt;
+    &lt;path class="snowcap" d="M153 110 L128 82 M158 117 L190 84 M141 96 L112 94 M175 101 L204 98 M155 82 L142 60 M161 76 L178 56" /&gt;
+    &lt;g class="crown"&gt;&lt;/g&gt; &lt;!-- the script puts the leaves, blossoms and apples here --&gt;
+
+    &lt;g transform="translate(58 178)"&gt;
+      &lt;g class="snowman"&gt;
+        &lt;circle cy="-13" r="14" /&gt;
+        &lt;circle cy="-34" r="9.5" /&gt;
+        &lt;path class="scarf" d="M-8 -26 Q0 -21 8 -26 M5 -25 L8 -14" /&gt;
+        &lt;path class="hat" d="M-9 -41 H9 M-5 -42 V-52 H5 V-42 Z" /&gt;
+        &lt;path class="nose" d="M1 -35 L12 -32 L1 -31 Z" /&gt;
+        &lt;path class="dots" d="M-3 -37 V-37 M4 -37 V-37 M0 -17 V-17 M0 -10 V-10" /&gt;
+      &lt;/g&gt;
+    &lt;/g&gt;
+    &lt;g transform="translate(262 180)"&gt;
+      &lt;g class="pumpkin"&gt;
+        &lt;path class="stalk" d="M0 -15 Q0 -21 5 -22" /&gt;
+        &lt;ellipse cx="-7" cy="-8" rx="7" ry="8" /&gt;
+        &lt;ellipse cx="7" cy="-8" rx="7" ry="8" /&gt;
+        &lt;ellipse cy="-8" rx="6" ry="9" /&gt;
+      &lt;/g&gt;
+    &lt;/g&gt;
+    &lt;g class="tulips"&gt;&lt;/g&gt;
+    &lt;g class="snowfall"&gt;&lt;/g&gt;
+  &lt;/svg&gt;
+
+  &lt;div class="controls"&gt;
+    &lt;label for="day"&gt;Time of year&lt;/label&gt;
+    &lt;span class="month" aria-hidden="true"&gt;October&lt;/span&gt;
+    &lt;input id="day" type="range" min="0" max="364" value="287" aria-valuetext="October 15" autocomplete="off"&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/018-year-slider/style.css" title="CSS code: Year slider" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/018-year-slider/script.js" title="JavaScript code: Year slider" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/018-year-slider">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/020-season-slider/index.html" title="Live demo: Season slider" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Season slider</h2>
+          <p>Drag winter across an original spring illustration. A range control sets one CSS variable, and <code>clip-path</code> reveals the second image.</p>
+          <button type="button" popovertarget="code-020">View code<span class="visually-hidden"> for Season slider</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-020" popover aria-labelledby="code-020-title">
+        <header>
+          <h2 id="code-020-title">Season slider code</h2>
+          <button type="button" popovertarget="code-020" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="comparison"&gt;
+  &lt;h1&gt;Turn the season&lt;/h1&gt;
+  &lt;figure&gt;
+    &lt;div class="frame" role="img" aria-label="A garden changing between winter and spring"&gt;
+      &lt;img src="spring.svg" width="800" height="500" alt=""&gt;
+      &lt;img class="winter" src="winter.svg" width="800" height="500" alt=""&gt;
+      &lt;span class="divider" aria-hidden="true"&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;figcaption&gt;&lt;span&gt;Winter&lt;/span&gt;&lt;span&gt;Spring&lt;/span&gt;&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;div class="control-label"&gt;
+    &lt;label for="season"&gt;Reveal winter&lt;/label&gt;
+    &lt;output for="season"&gt;50%&lt;/output&gt;
+  &lt;/div&gt;
+  &lt;input id="season" type="range" min="0" max="100" value="50"&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/020-season-slider/style.css" title="CSS code: Season slider" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/020-season-slider/script.js" title="JavaScript code: Season slider" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/020-season-slider">Open on GitHub</a>
+      </dialog>
+    </article>
+
+  </main>
+</body>
+</html>

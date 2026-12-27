@@ -1,0 +1,204 @@
+/*
+  Car showroom
+  No JavaScript. Four columns, and every column is a <label> around a radio
+  button. All photos lie on top of each other, as wide as the whole showroom.
+  clip-path shows only one column of a photo, then opens it to both sides.
+*/
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#22342c, #eaf2ed);
+  --accent: light-dark(#1f7a4a, #7fd0a0);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  container-type: inline-size;
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1rem;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+  color: var(--ink);
+  font: 1rem/1.3 system-ui, sans-serif;
+}
+
+fieldset {
+  width: 100%;
+  max-width: 56rem;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0 0 0.6rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.showroom {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  overflow: hidden;
+  aspect-ratio: 1;
+  max-height: calc(100vh - 5rem);
+  width: 100%;
+  border-radius: 1.2rem;
+  background: #14201b;
+  box-shadow: 0 0.6rem 1.6rem rgb(20 45 30 / 0.25);
+
+  &:has(:focus-visible) {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @container (min-width: 28rem) {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Still there for the keyboard and screen readers */
+input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- The photos ---------- */
+
+.car {
+  cursor: pointer;
+}
+
+/*
+  Waiting: only its own column. A photo that leaves goes under the new one at
+  once, but stays open for 700ms, until the new one has covered it.
+*/
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  clip-path: inset(0 calc((3 - var(--column)) * 25%) 0 calc(var(--column) * 25%));
+  visibility: hidden;
+  pointer-events: none;
+  transition: clip-path 0s 700ms, visibility 0s 700ms;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.15;
+  transition: scale 0s 700ms;
+}
+
+.more {
+  position: absolute;
+  z-index: 4;
+  top: 0.8rem;
+  left: 0.8rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 1rem;
+  background: rgb(10 16 13 / 0.75);
+  color: #fff;
+  font-size: 0.95rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms;
+}
+
+/* ---------- The columns ---------- */
+
+.name {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  place-items: end center;
+  height: 100%;
+  padding-bottom: 1rem;
+  background: linear-gradient(to top, rgb(8 12 10 / 0.85), rgb(8 12 10 / 0.6) 3.2rem, transparent 8rem);
+  color: #fff;
+  font-size: clamp(0.95rem, 4.2cqi, 1.6rem);
+  overflow: hidden;
+
+  .car + .car & {
+    border-left: 1px solid rgb(255 255 255 / 0.25);
+  }
+
+  /* A curtain in the color of the car */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--paint) 4rem, color-mix(in srgb, var(--paint) 35%, transparent));
+    transform-origin: bottom;
+    scale: 1 0;
+    transition: scale 450ms ease-out;
+  }
+}
+
+strong {
+  position: relative;
+  transition: translate 450ms ease-out;
+}
+
+/*
+  Which car is shown?
+  The chosen one, but while the mouse is on another column, that one instead.
+*/
+.showroom:not(:has(.car:hover)) .car:has(:checked),
+.car:hover {
+  .photo {
+    z-index: 2;
+    clip-path: inset(0);
+    visibility: visible;
+    transition: clip-path 700ms cubic-bezier(0.7, 0, 0.2, 1), visibility 0s;
+  }
+
+  img {
+    scale: 1;
+    transition: scale 1600ms ease-out;
+  }
+
+  .name::before {
+    scale: 1;
+  }
+
+  .more {
+    opacity: 1;
+    transition: opacity 400ms 350ms;
+  }
+
+  strong {
+    translate: 0 -0.5rem;
+  }
+}
+
+/* The photos still change, but at once */
+@media (prefers-reduced-motion: reduce) {
+  .photo, img, strong, .more, .name::before {
+    transition: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .showroom {
+    border: 1px solid CanvasText;
+  }
+
+  .car:has(:checked) .name {
+    border: 4px solid Highlight;
+  }
+}
