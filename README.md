@@ -88,10 +88,22 @@ The front page lists the sections alphabetically: areas, buttons, cards, effects
 | 076 | Cards | [Café regulars](designs/076-cafe-regulars) | `display: contents` in one grid, a frame drawn with `@property` and a conic `mask`, `color-mix()`, `:has()`, no JavaScript |
 | 077 | Cards | [Photo stack cards](designs/077-photo-stack-cards) | repeated photo layers, indexed `translate` and opacity, hover and focus, `aria-pressed`, small script |
 | 078 | Text effects | [Greetings from](designs/078-greetings-from) | `background-clip: text` over the same photo, `clip-path: circle()` reveal, stacked `text-shadow` with an `@property` depth, perforated `mask`, `:has()`, no JavaScript |
+| 079 | Cards | [Shine team cards](designs/079-shine-team-cards) | skewed gradient shine, blue overlay, delayed detail reveal, `aria-pressed`, small script |
+| 080 | Cards | [Table for four](designs/080-table-for-four) | wrapping flex columns, alternating `order`, checkerboard photo and text layout, responsive breakpoints, no JavaScript |
+| 081 | Cards | [Corner lights](designs/081-corner-lights) | `skew()` on a gradient behind the card, blurred copy as glow, `@property` gradient stop, half a pane with `backdrop-filter`, `:has()`, no JavaScript |
+| 082 | Cards | [Kind words](designs/082-kind-words) | CSS scroll snap carousel, responsive groups, portraits, page dots, pausable automatic slides, script |
+| 083 | Images | [On the water](designs/083-on-the-water) | mirrored photo with `scale: 1 -1` and a `mask`, SVG `feTurbulence` and `feDisplacementMap` waves moved by CSS, `perspective()` turn, `:has()`, no JavaScript |
+| 084 | Areas | [The Flip Side](designs/084-flip-side-cafe) | tossed letters with `rotateX()` and a delay per letter, restarted by switching `animation-name`, full-page photos in `::before`, `popover`, `:has()`, no JavaScript |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
 Photo stack cards is inspired by [Pure CSS Image Stack Animation on Hover](https://www.youtube.com/watch?v=qt6CawNORnk) by Divinector, with its own code and design.
+
+Shine team cards is inspired by [Team Section Design / Shiny Image Hover Effect](https://www.youtube.com/watch?v=B2FiJsxUWZ8) by Divinector, with its own code and design.
+
+Table for four is inspired by [Responsive Box Model Web Design Using CSS Flexbox](https://www.youtube.com/watch?v=u5llIESEPqA) by Online Tutorials, with its own code and design.
+
+Kind words is inspired by [Bootstrap Testimonial Carousel](https://www.youtube.com/watch?v=3L7KxnTu5tk) by Divinector, with its own code and design.
 
 Coming soon loader is inspired by [CSS Loading Animation](https://www.youtube.com/watch?v=reziB_uiegg) by Amazing Techno Tutorials, with its own code and design.
 
@@ -118,7 +130,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/079-name/` with its own `index.html` and `style.css`.
+1. Create `designs/085-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

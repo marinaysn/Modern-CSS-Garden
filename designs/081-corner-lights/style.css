@@ -1,0 +1,239 @@
+/*
+  Corner lights
+  Two colored blades shine out from behind the corners of each card.
+  Hover, and they grow into a whole frame. No JavaScript.
+*/
+
+/* Registered as a percentage, so the browser can animate the gradient */
+@property --reach {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 38%;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#eceef6, #070b1d);
+  --ink: light-dark(#1b2140, #eef0ff);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  min-height: 100vh;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.day {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+  width: min(100%, 52rem);
+  margin: auto;
+
+  @media (min-width: 30rem) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- Two colors per card ---------- */
+
+.dawn   { --one: #00c2ff; --two: #7a5cff; --at: 60%; }
+.noon   { --one: #00d5c0; --two: #8ee000; --at: 60%; }
+.sunset { --one: #ffb700; --two: #ff2d55; --at: 45%; }
+.night  { --one: #7b2dff; --two: #ff2f8e; --at: 45%; }
+
+/* ---------- The blades ----------
+   A gradient lies behind the card. skew() pushes only two of its corners out,
+   so you see two long, thin triangles. A second, blurred copy is the glow. */
+
+.card {
+  position: relative;
+  isolation: isolate;
+  height: clamp(13rem, 100vh - 5.5rem, 24rem);
+  transition: --reach 0.5s;
+
+  @media (max-width: 29.99rem) { height: clamp(12rem, 50vh - 3.4rem, 17rem); }
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to bottom right,
+      var(--one),
+      #0000 var(--reach),
+      #0000 calc(100% - var(--reach)),
+      var(--two)
+    );
+    transform: skew(1.7deg, 4deg);
+    transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1), inset 0.5s;
+  }
+
+  &::after {
+    filter: blur(0.8rem);
+    opacity: 0.7;
+  }
+}
+
+/* Straight again, a little bigger than the card: now it is a frame */
+.card:is(:hover, :focus-within, :has(:checked)) {
+  --reach: 50%;
+
+  &::before,
+  &::after {
+    inset: -3px;
+    transform: skew(0deg, 0deg);
+  }
+}
+
+/* ---------- Inside the card ---------- */
+
+.inside {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  background: #0b1026;
+  color: #fff;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--at) 50%;
+  }
+
+  /* Dark at the bottom, for the text */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#0b102640 25%, #0b1026e6 72%);
+  }
+
+  /* The left half is a sheet of glass */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 50% 0 0;
+    background: #ffffff1c;
+    backdrop-filter: blur(3px);
+  }
+
+  &::before,
+  &::after,
+  .hour,
+  .text { transition: opacity 0.4s, translate 0.4s; }
+}
+
+.hour,
+.text,
+.see {
+  position: absolute;
+  z-index: 1;
+}
+
+.hour {
+  top: 0.4rem;
+  right: 0.6rem;
+  color: #ffffff80;
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  translate: 0 1.6rem;
+}
+
+.text {
+  inset: auto 0.75rem 0.9rem;
+
+  h2 {
+    margin: 0 0 0.2rem;
+    font-size: 1.15rem;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+}
+
+.see {
+  bottom: 0.75rem;
+  left: 0.75rem;
+  padding: 0.45rem 0.7rem;
+  background: #fff;
+  color: #1b2140;
+  font-size: 0.8rem;
+  font-weight: 650;
+  white-space: nowrap;
+  opacity: 0;
+  translate: 0 0.8rem;
+  cursor: pointer;
+  transition: opacity 0.3s, translate 0.3s;
+
+  /* The checkbox covers the button, without its own look */
+  input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+
+  input:focus-visible {
+    outline: 3px solid #1264ff;
+    outline-offset: 2px;
+  }
+}
+
+/* ---------- Hover: the hour rises, the button comes in ---------- */
+
+.card:is(:hover, :focus-within, :has(:checked)) {
+  .hour { translate: 0; }
+  .text { translate: 0 -2.6rem; }
+  .see { opacity: 1; translate: 0; }
+}
+
+/* A touch screen has no hover, so the button is always there */
+@media (hover: none) {
+  .text { translate: 0 -2.6rem; }
+  .see { opacity: 1; translate: 0; }
+}
+
+/* ---------- See photo: everything steps aside ---------- */
+
+.inside:has(:checked) {
+  &::before,
+  &::after,
+  .hour,
+  .text { opacity: 0; }
+
+  .see {
+    background: #1b2140;
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; }
+}

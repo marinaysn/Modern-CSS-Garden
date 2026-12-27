@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#a9e6de, #173d3c);
+  --panel: light-dark(#f7d1df, #60394f);
+  --ink: light-dark(#493043, #fff0f6);
+  --muted: light-dark(#71576a, #dec0d1);
+  --accent: light-dark(#9c2f65, #f3b8d4);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+main { display: grid; align-content: center; justify-items: center; gap: 1rem; min-height: 100vh; padding: 1.25rem; }
+.intro { text-align: center; }
+.intro p { margin: 0 0 0.3rem; color: light-dark(#365d59, #b7d7d2); font-size: 0.6rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; }
+h1 { margin: 0; color: light-dark(#284e4b, #e2f3ee); font: 400 clamp(1.5rem, 4vw, 2rem)/1.15 Georgia, serif; letter-spacing: -0.035em; }
+.carousel { width: min(100%, 52rem); }
+
+.viewport {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 1.5rem) / 3);
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: 0.65rem;
+}
+
+.viewport::-webkit-scrollbar { display: none; }
+.review { min-width: 0; min-height: 14rem; padding: 1.1rem 0.9rem; border: 1px solid color-mix(in srgb, var(--accent) 15%, transparent); border-radius: 0.65rem; background: var(--panel); text-align: center; scroll-snap-align: start; }
+.review img { display: block; width: 2.75rem; height: 2.75rem; margin: 0 auto 0.65rem; border: 2px solid #ffffff80; border-radius: 50%; object-fit: cover; object-position: center 25%; }
+h2 { margin: 0; font-size: 0.85rem; font-weight: 700; }
+.role { margin: 0.15rem 0 0.65rem; color: var(--muted); font-size: 0.6rem; }
+blockquote { margin: 0; font-size: 0.75rem; line-height: 1.6; }
+.controls { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin-top: 0.75rem; }
+button { display: grid; place-items: center; min-width: 2.25rem; min-height: 2.25rem; padding: 0.35rem; border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); border-radius: 50%; background: transparent; color: var(--accent); font: 600 0.9rem/1.3 system-ui, sans-serif; cursor: pointer; }
+button:hover { background: color-mix(in srgb, var(--panel) 60%, transparent); }
+.dots { display: flex; gap: 0.1rem; }
+.dots button { min-width: 1.5rem; min-height: 2rem; border: 0; }
+.dots button::before { content: ""; width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--accent); opacity: 0.35; transition: scale 180ms, opacity 180ms; }
+.dots button[aria-current="true"]::before { opacity: 1; scale: 1.35; }
+.playback { min-width: 3rem; margin-left: 0.4rem; border: 0; border-radius: 0.2rem; font-size: 0.65rem; }
+:is(button, .viewport):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.counter { margin: 0.25rem 0 0; color: light-dark(#365d59, #b7d7d2); font-size: 0.6rem; text-align: center; }
+
+@media (max-width: 32rem) {
+  .viewport { grid-auto-columns: 100%; }
+  .review { min-height: 13rem; padding: 1.25rem 1.75rem; }
+  blockquote { max-width: 34ch; margin-inline: auto; font-size: 0.85rem; }
+  .controls { gap: 0.25rem; }
+  .dots button { min-width: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dots button::before { transition: none; }
+}

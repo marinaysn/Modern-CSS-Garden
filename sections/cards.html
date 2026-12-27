@@ -494,6 +494,214 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/003-seed-packet">Open on GitHub</a>
       </dialog>
     </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/079-shine-team-cards/index.html" title="Live demo: Shine team cards" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Shine team cards</h2>
+          <p>A diagonal reflection sweeps over each portrait as a blue tint and name appear. Hover or focus for the shine, then click or tap to keep the details open. Reduced motion keeps the reveal still.</p>
+          <button type="button" popovertarget="code-079">View code<span class="visually-hidden"> for Shine team cards</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-079" popover aria-labelledby="code-079-title">
+        <header>
+          <h2 id="code-079-title">Shine team cards code</h2>
+          <button type="button" popovertarget="code-079" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;header class="intro"&gt;&lt;p&gt;The people behind the work&lt;/p&gt;&lt;h1&gt;A little brilliance.&lt;/h1&gt;&lt;/header&gt;
+    &lt;div class="team"&gt;
+      &lt;button class="person" type="button" aria-pressed="false" aria-label="Show Tom, Design lead"&gt;
+        &lt;img src="images/tom.webp" alt=""&gt;
+        &lt;span class="wash" aria-hidden="true"&gt;&lt;/span&gt;
+        &lt;span class="details"&gt;&lt;strong&gt;Tom&lt;/strong&gt;&lt;span&gt;Design lead&lt;/span&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class="person" type="button" aria-pressed="false" aria-label="Show Anna, Creative director"&gt;
+        &lt;img src="images/anna.webp" alt=""&gt;
+        &lt;span class="wash" aria-hidden="true"&gt;&lt;/span&gt;
+        &lt;span class="details"&gt;&lt;strong&gt;Anna&lt;/strong&gt;&lt;span&gt;Creative director&lt;/span&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class="person" type="button" aria-pressed="false" aria-label="Show Leo, Developer"&gt;
+        &lt;img src="images/leo.webp" alt=""&gt;
+        &lt;span class="wash" aria-hidden="true"&gt;&lt;/span&gt;
+        &lt;span class="details"&gt;&lt;strong&gt;Leo&lt;/strong&gt;&lt;span&gt;Developer&lt;/span&gt;&lt;/span&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="hint"&gt;Hover or tab for a little shine. Click or tap to keep the details open.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/079-shine-team-cards/style.css" title="CSS code: Shine team cards" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/079-shine-team-cards/script.js" title="JavaScript code: Shine team cards" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/079-shine-team-cards">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/080-table-for-four/index.html" title="Live demo: Table for four" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Table for four</h2>
+          <p>Food photographs and text form a warm checkerboard. Alternate flex columns reverse the photo order, and the layout changes from four columns to two, then one as space gets smaller. Uses images from your local collection.</p>
+          <button type="button" popovertarget="code-080">View code<span class="visually-hidden"> for Table for four</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-080" popover aria-labelledby="code-080-title">
+        <header>
+          <h2 id="code-080-title">Table for four code</h2>
+          <button type="button" popovertarget="code-080" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;header class="intro"&gt;&lt;p&gt;Good food. Good company.&lt;/p&gt;&lt;h1&gt;Table for four.&lt;/h1&gt;&lt;/header&gt;
+    &lt;div class="menu"&gt;
+      &lt;article class="dish"&gt;
+        &lt;div class="photo"&gt;&lt;img src="images/pancakes.webp" alt="Pancakes with butter, honey and blackberries"&gt;&lt;/div&gt;
+        &lt;div class="copy"&gt;&lt;h2&gt;Slow mornings&lt;/h2&gt;&lt;p&gt;Golden pancakes, a little honey, and all the time in the world.&lt;/p&gt;&lt;/div&gt;
+      &lt;/article&gt;
+      &lt;article class="dish"&gt;
+        &lt;div class="photo"&gt;&lt;img src="images/pizza.webp" alt="Pizza with tomatoes, cheese and green herbs"&gt;&lt;/div&gt;
+        &lt;div class="copy"&gt;&lt;h2&gt;Made to share&lt;/h2&gt;&lt;p&gt;A crisp crust, ripe tomatoes, fresh herbs. Save someone a slice.&lt;/p&gt;&lt;/div&gt;
+      &lt;/article&gt;
+      &lt;article class="dish"&gt;
+        &lt;div class="photo"&gt;&lt;img src="images/salmon.webp" alt="Glazed salmon topped with sesame seeds and spring onions"&gt;&lt;/div&gt;
+        &lt;div class="copy"&gt;&lt;h2&gt;Something fresh&lt;/h2&gt;&lt;p&gt;Glazed salmon with sesame and greens. A bright little lunch break.&lt;/p&gt;&lt;/div&gt;
+      &lt;/article&gt;
+      &lt;article class="dish"&gt;
+        &lt;div class="photo"&gt;&lt;img src="images/cake.webp" alt="Layered cake dusted with cocoa and served with chocolate sauce"&gt;&lt;/div&gt;
+        &lt;div class="copy"&gt;&lt;h2&gt;One sweet finish&lt;/h2&gt;&lt;p&gt;Layers of cocoa and cream. Because the last bite should be lovely.&lt;/p&gt;&lt;/div&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+    &lt;p class="hint"&gt;A changing table: four columns, two columns, then one.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/080-table-for-four/style.css" title="CSS code: Table for four" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/080-table-for-four">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/081-corner-lights/index.html" title="Live demo: Corner lights" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Corner lights</h2>
+          <p>One day in four photos. Two colored blades shine out from behind each card, made with one gradient and <code>skew()</code>. Hover, and they grow into a frame. Then look at the photo.</p>
+          <button type="button" popovertarget="code-081">View code<span class="visually-hidden"> for Corner lights</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-081" popover aria-labelledby="code-081-title">
+        <header>
+          <h2 id="code-081-title">Corner lights code</h2>
+          <button type="button" popovertarget="code-081" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1&gt;One day, four lights&lt;/h1&gt;
+
+  &lt;div class="day"&gt;
+    &lt;article class="card dawn"&gt;
+      &lt;div class="inside"&gt;
+        &lt;img src="images/dawn.webp" alt="Four people walk through a blue, misty forest"&gt;
+        &lt;span class="hour" aria-hidden="true"&gt;06&lt;/span&gt;
+        &lt;div class="text"&gt;
+          &lt;h2&gt;Dawn&lt;/h2&gt;
+          &lt;p&gt;The forest is still half asleep.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;label class="see"&gt;&lt;input type="checkbox"&gt; See photo&lt;/label&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+
+    &lt;article class="card noon"&gt;
+      &lt;div class="inside"&gt;
+        &lt;img src="images/noon.webp" alt="Friends and a white dog in a green field"&gt;
+        &lt;span class="hour" aria-hidden="true"&gt;12&lt;/span&gt;
+        &lt;div class="text"&gt;
+          &lt;h2&gt;Noon&lt;/h2&gt;
+          &lt;p&gt;The dog knows the way home.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;label class="see"&gt;&lt;input type="checkbox"&gt; See photo&lt;/label&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+
+    &lt;article class="card sunset"&gt;
+      &lt;div class="inside"&gt;
+        &lt;img src="images/sunset.webp" alt="A woman on a swing in front of a low sun"&gt;
+        &lt;span class="hour" aria-hidden="true"&gt;18&lt;/span&gt;
+        &lt;div class="text"&gt;
+          &lt;h2&gt;Sunset&lt;/h2&gt;
+          &lt;p&gt;One more swing, then dinner.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;label class="see"&gt;&lt;input type="checkbox"&gt; See photo&lt;/label&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+
+    &lt;article class="card night"&gt;
+      &lt;div class="inside"&gt;
+        &lt;img src="images/night.webp" alt="Two people in hats after sunset"&gt;
+        &lt;span class="hour" aria-hidden="true"&gt;21&lt;/span&gt;
+        &lt;div class="text"&gt;
+          &lt;h2&gt;Night&lt;/h2&gt;
+          &lt;p&gt;The last light goes behind the hill.&lt;/p&gt;
+        &lt;/div&gt;
+        &lt;label class="see"&gt;&lt;input type="checkbox"&gt; See photo&lt;/label&gt;
+      &lt;/div&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/081-corner-lights/style.css" title="CSS code: Corner lights" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/081-corner-lights">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/082-kind-words/index.html" title="Live demo: Kind words" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Kind words</h2>
+          <p>A teal-and-pink carousel of sample testimonials, with portraits, previous and next buttons, page dots and a pause control. Three cards share each wide page; narrow screens show one. Swipe or use the arrow keys to browse.</p>
+          <button type="button" popovertarget="code-082">View code<span class="visually-hidden"> for Kind words</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-082" popover aria-labelledby="code-082-title">
+        <header>
+          <h2 id="code-082-title">Kind words code</h2>
+          <button type="button" popovertarget="code-082" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;header class="intro"&gt;&lt;p&gt;Sample testimonials&lt;/p&gt;&lt;h1&gt;Good words travel.&lt;/h1&gt;&lt;/header&gt;
+    &lt;section class="carousel" aria-roledescription="carousel" aria-label="Kind words"&gt;
+      &lt;div class="viewport" tabindex="0" aria-label="Testimonials. Use left and right arrow keys."&gt;
+        &lt;article class="review"&gt;&lt;img src="images/tom.webp" alt=""&gt;&lt;h2&gt;Tom&lt;/h2&gt;&lt;p class="role"&gt;Studio owner&lt;/p&gt;&lt;blockquote&gt;They made a complicated idea feel simple. Every detail had a reason to be there.&lt;/blockquote&gt;&lt;/article&gt;
+        &lt;article class="review"&gt;&lt;img src="images/nora.webp" alt=""&gt;&lt;h2&gt;Nora&lt;/h2&gt;&lt;p class="role"&gt;Independent maker&lt;/p&gt;&lt;blockquote&gt;A thoughtful process from the first sketch to the final touch. It feels completely like us.&lt;/blockquote&gt;&lt;/article&gt;
+        &lt;article class="review"&gt;&lt;img src="images/elena.webp" alt=""&gt;&lt;h2&gt;Elena&lt;/h2&gt;&lt;p class="role"&gt;Creative director&lt;/p&gt;&lt;blockquote&gt;Clear conversations, lovely ideas, and a result that makes us proud to share our work.&lt;/blockquote&gt;&lt;/article&gt;
+        &lt;article class="review"&gt;&lt;img src="images/mia.webp" alt=""&gt;&lt;h2&gt;Mia&lt;/h2&gt;&lt;p class="role"&gt;Product designer&lt;/p&gt;&lt;blockquote&gt;The small interactions are my favorite part. Quiet, useful, and a pleasure to use.&lt;/blockquote&gt;&lt;/article&gt;
+        &lt;article class="review"&gt;&lt;img src="images/leo.webp" alt=""&gt;&lt;h2&gt;Leo&lt;/h2&gt;&lt;p class="role"&gt;Founder&lt;/p&gt;&lt;blockquote&gt;We came with a rough direction and left with something much more confident and clear.&lt;/blockquote&gt;&lt;/article&gt;
+        &lt;article class="review"&gt;&lt;img src="images/anna.webp" alt=""&gt;&lt;h2&gt;Anna&lt;/h2&gt;&lt;p class="role"&gt;Project lead&lt;/p&gt;&lt;blockquote&gt;Careful listening and good judgment at every step. Working together felt easy.&lt;/blockquote&gt;&lt;/article&gt;
+      &lt;/div&gt;
+      &lt;div class="controls"&gt;
+        &lt;button class="previous" type="button" aria-label="Previous testimonials"&gt;←&lt;/button&gt;
+        &lt;div class="dots" role="group" aria-label="Testimonial pages"&gt;&lt;/div&gt;
+        &lt;button class="next" type="button" aria-label="Next testimonials"&gt;→&lt;/button&gt;
+        &lt;button class="playback" type="button" aria-label="Pause automatic slides"&gt;Pause&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p class="counter" aria-live="off"&gt;Page 1 of 2&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/082-kind-words/style.css" title="CSS code: Kind words" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/082-kind-words/script.js" title="JavaScript code: Kind words" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/082-kind-words">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

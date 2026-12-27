@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f6d84a, #494020);
+  --surface: light-dark(#fffdf6, #25251f);
+  --ink: light-dark(#373122, #f4ebce);
+  --muted: light-dark(#6d624c, #c2b797);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.intro { text-align: center; }
+.intro p { margin: 0 0 0.3rem; color: var(--ink); font-size: 0.6rem; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase; }
+h1 { margin: 0; font: 400 clamp(1.5rem, 4vw, 2.2rem)/1.1 Georgia, serif; letter-spacing: -0.035em; }
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  width: min(100%, 52rem);
+  box-shadow: 0 0.8rem 1.8rem #30250024;
+}
+
+.dish {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 25%;
+  min-width: 0;
+  background: var(--surface);
+}
+
+.photo { aspect-ratio: 1; overflow: hidden; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 500ms ease; }
+
+/* Reverse alternate columns to form the checkerboard, keeping each photo with its text. */
+.dish:nth-child(even) .photo { order: 1; }
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 1;
+  padding: clamp(0.65rem, 2vw, 1.4rem);
+  text-align: center;
+}
+
+h2 { margin: 0 0 0.4rem; font-size: clamp(0.75rem, 1.6vw, 1rem); font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.copy p { margin: 0; color: var(--muted); font-size: clamp(0.6rem, 1.25vw, 0.8rem); line-height: 1.5; }
+.dish:hover img { scale: 1.05; }
+.hint { margin: 0; font-size: 0.6rem; text-align: center; }
+
+/* Keep the two square rows within the gallery's shorter preview height. */
+@media (min-width: 30.001rem) and (max-height: 30rem) {
+  main { gap: 0.75rem; padding: 1rem; }
+  .menu { width: min(100%, calc(200svh - 16rem), 52rem); }
+}
+
+@media (max-width: 30rem) {
+  main { gap: 0.9rem; padding: 1rem; }
+  .dish { flex-basis: 50%; }
+  .photo { aspect-ratio: auto; height: 6.5rem; }
+  .copy { aspect-ratio: auto; min-height: 6.5rem; padding: 0.6rem; }
+  h2 { font-size: 0.8rem; }
+  .copy p { max-width: 24ch; font-size: 0.65rem; }
+}
+
+@media (max-width: 20rem) {
+  .dish { flex-basis: 100%; flex-direction: row; }
+  .photo, .copy { width: 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo img { transition: none; }
+  .dish:hover img { scale: 1; }
+}

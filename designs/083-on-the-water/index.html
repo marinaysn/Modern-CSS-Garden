@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On the water | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="lake">
+      <label class="photo">
+        <input type="checkbox" aria-label="Take off: keep in front">
+        <span class="title">Take off</span>
+        <span class="stand">
+          <img src="images/wings.webp" alt="A child and a woman play airplanes on a hill">
+          <span class="water"><span class="waves"><img src="images/wings.webp" alt=""></span></span>
+        </span>
+      </label>
+
+      <label class="photo">
+        <input type="checkbox" aria-label="Last sun: keep in front">
+        <span class="title">Last sun</span>
+        <span class="stand">
+          <img src="images/sun.webp" alt="Two people sit on a rock and look at the sunset">
+          <span class="water"><span class="waves"><img src="images/sun.webp" alt=""></span></span>
+        </span>
+      </label>
+
+      <label class="photo">
+        <input type="checkbox" aria-label="One more hole: keep in front">
+        <span class="title">One more hole</span>
+        <span class="stand">
+          <img src="images/swing.webp" alt="A golfer in the evening sun">
+          <span class="water"><span class="waves"><img src="images/swing.webp" alt=""></span></span>
+        </span>
+      </label>
+    </div>
+
+    <!-- The waves: noise that pushes the pixels to the left and right -->
+    <svg width="0" height="0" aria-hidden="true">
+      <filter id="waves" x="-10%" y="-50%" width="120%" height="200%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.13" numOctaves="2" seed="4"/>
+        <feDisplacementMap in="SourceGraphic" scale="14" xChannelSelector="R" yChannelSelector="A"/>
+      </filter>
+    </svg>
+  </main>
+</body>
+</html>

@@ -1,0 +1,157 @@
+/*
+  On the water
+  Three photos stand on a lake. The reflection is the same photo, upside down,
+  and an SVG filter turns it into water. No JavaScript.
+*/
+
+:root {
+  color-scheme: light dark;
+  --sky: light-dark(#f7e9dd, #04060d);
+  --lake: light-dark(#a9bccb, #0c1830);
+  --ink: light-dark(#26303c, #eef3ff);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  overflow: clip;
+  background: linear-gradient(var(--sky) 25%, var(--lake));
+}
+
+.lake {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.6rem, 4vw, 2rem);
+
+  /* Never too wide for the height: a photo and its reflection must fit */
+  width: min(100%, 40rem, 125vh);
+}
+
+/* ---------- One photo ----------
+   The hover belongs to .photo, which never moves. Only .stand turns.
+   If the turning part had the hover, it could run away from the mouse. */
+
+.photo {
+  position: relative;
+  display: block;
+  cursor: pointer;
+  transition: opacity 0.5s;
+
+  input {
+    appearance: none;
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    outline: none;
+    cursor: pointer;
+  }
+}
+
+.stand {
+  display: block;
+  pointer-events: none;
+  transform: perspective(35rem) rotateY(24deg);
+  transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+  }
+}
+
+.title {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: clamp(0.8rem, 3.2vw, 1rem);
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  translate: 0 0.5rem;
+  transition: opacity 0.4s, translate 0.4s;
+}
+
+/* ---------- The reflection ---------- */
+
+.water {
+  display: block;
+  overflow: clip;
+  height: 0;
+  padding-bottom: 85%;
+  opacity: 0.6;
+  mask: linear-gradient(#000, #0000 95%);
+}
+
+/* The filter's noise is fixed to .waves. So .waves slides down,
+   and the photo inside slides up by the same distance:
+   the photo stays where it is, but the waves run through it. */
+.waves {
+  display: block;
+  margin-top: -0.4rem; /* the waves must not pull in empty pixels from above the photo */
+  filter: url("#waves");
+  animation: drift 9s ease-in-out infinite alternate;
+
+  img {
+    scale: 1 -1;
+    animation: drift 9s ease-in-out infinite alternate;
+    animation-name: hold;
+  }
+}
+
+@keyframes drift { to { translate: 0 4rem; } }
+@keyframes hold { to { translate: 0 -4rem; } }
+
+/* A ring on the water under the photo in front */
+.photo::after {
+  content: "";
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  width: 120%;
+  aspect-ratio: 5 / 1;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  opacity: 0;
+  translate: -50% 0;
+  scale: 0.4;
+  pointer-events: none;
+}
+
+/* ---------- Hover, keyboard or click: this photo turns to you ---------- */
+
+.lake:has(.photo:is(:hover, :focus-within, :has(:checked))) .photo:not(:hover, :focus-within, :has(:checked)) {
+  opacity: 0.25;
+}
+
+.photo:is(:hover, :focus-within, :has(:checked)) {
+  .stand { transform: perspective(35rem) rotateY(0deg) scale(1.06); }
+  .title { opacity: 1; translate: 0 -0.35rem; }
+
+  &::after { animation: ring 1.4s ease-out; }
+}
+
+.photo:has(:focus-visible) .title {
+  outline: 3px solid light-dark(#1264ff, #8ab4ff);
+  outline-offset: 2px;
+}
+
+@keyframes ring {
+  from { opacity: 0.6; scale: 0.4; }
+  to { opacity: 0; scale: 1.1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}

@@ -367,6 +367,72 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/084-flip-side-cafe/index.html" title="Live demo: The Flip Side" loading="lazy"></iframe>
+        <div class="label">
+          <h2>The Flip Side</h2>
+          <p>The homepage of a small café. Pick a time of day: the photo changes, and the letters of the dish are tossed like pancakes. Only radios, <code>:has()</code> and <code>rotateX()</code>, no JavaScript.</p>
+          <button type="button" popovertarget="code-084">View code<span class="visually-hidden"> for The Flip Side</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-084" popover aria-labelledby="code-084-title">
+        <header>
+          <h2 id="code-084-title">The Flip Side code</h2>
+          <button type="button" popovertarget="code-084" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="page"&gt;
+  &lt;header&gt;
+    &lt;h1&gt;The Flip Side&lt;/h1&gt;
+    &lt;fieldset class="menu"&gt;
+      &lt;legend&gt;Time of day&lt;/legend&gt;
+      &lt;label&gt;&lt;input type="radio" name="time" value="pancakes" checked&gt;Morning&lt;/label&gt;
+      &lt;label&gt;&lt;input type="radio" name="time" value="pizza"&gt;Noon&lt;/label&gt;
+      &lt;label&gt;&lt;input type="radio" name="time" value="salmon"&gt;Evening&lt;/label&gt;
+      &lt;label&gt;&lt;input type="radio" name="time" value="cake"&gt;Late&lt;/label&gt;
+    &lt;/fieldset&gt;
+  &lt;/header&gt;
+
+  &lt;section class="dish pancakes"&gt;
+    &lt;h2&gt;&lt;span class="visually-hidden"&gt;Pancakes&lt;/span&gt;&lt;span class="word" aria-hidden="true"&gt;&lt;i style="--i: 0"&gt;P&lt;/i&gt;&lt;i style="--i: 1"&gt;a&lt;/i&gt;&lt;i style="--i: 2"&gt;n&lt;/i&gt;&lt;i style="--i: 3"&gt;c&lt;/i&gt;&lt;i style="--i: 4"&gt;a&lt;/i&gt;&lt;i style="--i: 5"&gt;k&lt;/i&gt;&lt;i style="--i: 6"&gt;e&lt;/i&gt;&lt;i style="--i: 7"&gt;s&lt;/i&gt;&lt;/span&gt;&lt;/h2&gt;
+    &lt;p&gt;Warm, thin and tossed twice. The berries are still a little frozen.&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class="dish pizza"&gt;
+    &lt;h2&gt;&lt;span class="visually-hidden"&gt;Pizza&lt;/span&gt;&lt;span class="word" aria-hidden="true"&gt;&lt;i style="--i: 0"&gt;P&lt;/i&gt;&lt;i style="--i: 1"&gt;i&lt;/i&gt;&lt;i style="--i: 2"&gt;z&lt;/i&gt;&lt;i style="--i: 3"&gt;z&lt;/i&gt;&lt;i style="--i: 4"&gt;a&lt;/i&gt;&lt;/span&gt;&lt;/h2&gt;
+    &lt;p&gt;Thin crust, sweet tomatoes and herbs from the window.&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class="dish salmon"&gt;
+    &lt;h2&gt;&lt;span class="visually-hidden"&gt;Salmon&lt;/span&gt;&lt;span class="word" aria-hidden="true"&gt;&lt;i style="--i: 0"&gt;S&lt;/i&gt;&lt;i style="--i: 1"&gt;a&lt;/i&gt;&lt;i style="--i: 2"&gt;l&lt;/i&gt;&lt;i style="--i: 3"&gt;m&lt;/i&gt;&lt;i style="--i: 4"&gt;o&lt;/i&gt;&lt;i style="--i: 5"&gt;n&lt;/i&gt;&lt;/span&gt;&lt;/h2&gt;
+    &lt;p&gt;Glazed, quick from the pan, with sesame and spring onion.&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;section class="dish cake"&gt;
+    &lt;h2&gt;&lt;span class="visually-hidden"&gt;Cake&lt;/span&gt;&lt;span class="word" aria-hidden="true"&gt;&lt;i style="--i: 0"&gt;C&lt;/i&gt;&lt;i style="--i: 1"&gt;a&lt;/i&gt;&lt;i style="--i: 2"&gt;k&lt;/i&gt;&lt;i style="--i: 3"&gt;e&lt;/i&gt;&lt;/span&gt;&lt;/h2&gt;
+    &lt;p&gt;Cream, coffee and cocoa. One slice, two spoons.&lt;/p&gt;
+  &lt;/section&gt;
+
+  &lt;div class="actions"&gt;
+    &lt;label class="button toss"&gt;&lt;input type="checkbox"&gt; Toss again&lt;/label&gt;
+    &lt;button class="button" type="button" popovertarget="table"&gt;Book a table&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class="note" id="table" popover&gt;
+    &lt;strong&gt;See you at seven?&lt;/strong&gt;
+    &lt;p&gt;This café is only a demo, but we would keep the window seat for you.&lt;/p&gt;
+    &lt;button class="button" type="button" popovertarget="table" popovertargetaction="hide" autofocus&gt;Lovely&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/084-flip-side-cafe/style.css" title="CSS code: The Flip Side" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/084-flip-side-cafe">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>
