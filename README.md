@@ -21,6 +21,7 @@ The front page lists the sections: buttons, cards, images, areas, inputs, menus,
 | 009 | Password Check | [Password plant](designs/009-password-plant) | One `@property` number drives an SVG, `offset-path`, `color-mix()`, small script |
 | 010 | Buttons | [Flip button](designs/010-flip-button) | 3D transforms, `backface-visibility`, perspective |
 | 011 | Effects | [Pond clock](designs/011-pond-clock) | `sin()` and `cos()`, `@property` colors, SVG filter, container units, small script |
+| 012 | Text effects | [Lantern letters](designs/012-lantern-letters) | stacked `drop-shadow()`, `calc()` and `hypot()`, `@property`, container units, small script |
 
 Flip button is inspired by [CSS 3D Flip on Hover](https://www.youtube.com/watch?v=vVtIucu6EfQ&t=12s) by Online Tutorials, with its own code and design.
 
@@ -38,7 +39,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/012-name/` with its own `index.html` and `style.css`.
+1. Create `designs/013-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `buttons/index.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

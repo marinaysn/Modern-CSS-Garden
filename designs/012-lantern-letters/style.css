@@ -1,0 +1,177 @@
+/*
+  Lantern letters
+  The script only says where the lantern is (--x, --y) and gives every
+  letter its number (--i). CSS works out the rest for each letter: how far
+  the light is, which way the shadow falls, how long it is, how red it glows.
+*/
+
+/* Registered, so the lantern can glide to its new place */
+@property --x {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 78;
+}
+
+@property --y {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 12;
+}
+
+/* Follows the system, or the gallery's dark / light button */
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#14291f, #e6f0ea);
+  --accent: light-dark(#1c6b43, #7fd0a0);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0.75rem;
+  background: #dce7df;
+  background: light-dark(#dce7df, #2a4035);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  width: min(36rem, 100%);
+}
+
+/* All places are in cqi: 0 is the left edge of the snow, 100 the right */
+.snow {
+  container-type: inline-size;
+  position: relative;
+  aspect-ratio: 100 / 56;
+  overflow: clip;
+  border-radius: 1.1rem;
+  cursor: none; /* the lantern is the pointer */
+  touch-action: pan-y; /* a finger can still scroll the page */
+  transition: --x 200ms ease-out, --y 200ms ease-out;
+  animation: arrive 3.5s ease-in-out;
+
+  /* Your turn: from now on the lantern follows you */
+  &.held {
+    animation: none;
+  }
+}
+
+@keyframes arrive {
+  from { --x: -5; --y: 44; }
+  50% { --x: 40; --y: 50; }
+}
+
+/* The light on the snow */
+.word {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  isolation: isolate; /* keeps the shadows between the snow and the letters */
+  background:
+    radial-gradient(
+      circle at calc(var(--x) * 1cqi) calc(var(--y) * 1cqi),
+      #fff6da, #ffd694 14cqi, #b98a8c 32cqi, #4a4c86 56cqi, #1b2150 90cqi
+    );
+
+  span {
+    /* From the lantern to the middle of this letter */
+    --width: min(20, 88 / var(--count));
+    --dx: calc(50 + (var(--i) - (var(--count) - 1) / 2) * var(--width) - var(--x));
+    --dy: calc(28 - var(--y));
+    --far: clamp(0, hypot(var(--dx), var(--dy)) / 60, 1);
+
+    /* One small step away from the light */
+    --sx: calc(var(--dx) * 0.0135cqi);
+    --sy: calc(var(--dy) * 0.0135cqi);
+
+    width: calc(var(--width) * 1cqi);
+    color: color-mix(in oklab, #c01230, #dd6a92 calc(var(--far) * 100%));
+    font-size: calc(var(--width) * 1cqi);
+    font-weight: 900;
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: pre;
+
+    /* A bright edge on the side of the lantern */
+    text-shadow: calc(var(--sx) * -0.5) calc(var(--sy) * -0.5) 0 #fff2c9;
+  }
+
+  /*
+    The shadow: copies of the letter, each one step further away.
+    Every drop-shadow copies all the copies before it, so 5 lines make 32.
+  */
+  span::before {
+    content: attr(data-letter);
+    position: absolute;
+    z-index: -1;
+    width: inherit;
+    color: #232048;
+    opacity: 0.6;
+    text-shadow: none; /* not the bright edge of the letter */
+    filter:
+      drop-shadow(calc(var(--sx) * 1) calc(var(--sy) * 1) 0 #232048)
+      drop-shadow(calc(var(--sx) * 2) calc(var(--sy) * 2) 0 #232048)
+      drop-shadow(calc(var(--sx) * 4) calc(var(--sy) * 4) 0 #232048)
+      drop-shadow(calc(var(--sx) * 8) calc(var(--sy) * 8) 0 #232048)
+      drop-shadow(calc(var(--sx) * 16) calc(var(--sy) * 16) 0 #232048)
+      blur(0.25cqi);
+  }
+}
+
+.lantern {
+  position: absolute;
+  left: calc(var(--x) * 1cqi);
+  top: calc(var(--y) * 1cqi);
+  width: 4cqi;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(#fff 30%, #ffc84a);
+  box-shadow: 0 0 1cqi 0.4cqi #ffb52e, 0 0 6cqi 2cqi rgb(255 226 150 / 0.8);
+  pointer-events: none;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin-top: 0.75rem;
+
+  input {
+    width: 100%;
+    accent-color: var(--accent);
+  }
+
+  [type="text"] {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid light-dark(#5d7568, #9ab3a5);
+    border-radius: 0.5rem;
+    background: light-dark(#fff, #16241c);
+    color: inherit;
+    font: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* The lantern is already there, and moves only when you move it */
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    animation: none;
+    transition: none;
+  }
+}

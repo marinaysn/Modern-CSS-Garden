@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text effects | Modern CSS Garden</title>
+  <meta name="description" content="Original text effects in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Text effects</h1>
+    <p>Move, tap or type to try them.</p>
+  </header>
+
+  <main class="garden">
+
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/012-lantern-letters/index.html" title="Live demo: Lantern letters" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Lantern letters</h2>
+          <p>Carry a lantern through the snow. Every letter throws its own shadow, made with <code>calc()</code> and five stacked <code>drop-shadow()</code> filters. Type your own word too.</p>
+          <button type="button" popovertarget="code-012">View code<span class="visually-hidden"> for Lantern letters</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-012" popover aria-labelledby="code-012-title">
+        <header>
+          <h2 id="code-012-title">Lantern letters code</h2>
+          <button type="button" popovertarget="code-012" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="snow" aria-hidden="true"&gt;
+    &lt;div class="word"&gt;&lt;/div&gt; &lt;!-- the script puts one &lt;span&gt; per letter here --&gt;
+    &lt;div class="lantern"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="controls"&gt;
+    &lt;label for="text"&gt;Your word&lt;/label&gt;
+    &lt;input id="text" type="text" value="Glow" maxlength="8" autocomplete="off"&gt;
+    &lt;label for="light"&gt;Lantern&lt;/label&gt;
+    &lt;input id="light" type="range" min="0" max="100" value="78"&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/012-lantern-letters/style.css" title="CSS code: Lantern letters" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/012-lantern-letters/script.js" title="JavaScript code: Lantern letters" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/012-lantern-letters">Open on GitHub</a>
+      </dialog>
+    </article>
+
+  </main>
+</body>
+</html>

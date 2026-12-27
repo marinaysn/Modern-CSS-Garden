@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lantern letters | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="snow" aria-hidden="true">
+      <div class="word"></div> <!-- the script puts one <span> per letter here -->
+      <div class="lantern"></div>
+    </div>
+
+    <div class="controls">
+      <label for="text">Your word</label>
+      <input id="text" type="text" value="Glow" maxlength="8" autocomplete="off">
+      <label for="light">Lantern</label>
+      <input id="light" type="range" min="0" max="100" value="78">
+    </div>
+  </main>
+</body>
+</html>
