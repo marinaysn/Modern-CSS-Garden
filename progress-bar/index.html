@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Progress Bar | Modern CSS Garden</title>
+  <meta name="description" content="Original progress bar designs in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Progress Bar</h1>
+    <p>Drag a slider or use the arrow keys to change each circle.</p>
+  </header>
+
+  <main class="garden">
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/023-garden-progress/index.html" title="Live demo: Garden progress" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Garden progress</h2>
+          <p>Three SVG rings grow to their percentages. Move a slider to change its ring and number together. Each circle has a path length of 100, so its CSS dash offset matches the percentage.</p>
+          <p>Inspired by <a href="https://www.youtube.com/watch?v=t7eHSAXW718">Circle Progress Bar</a> by Online Tutorials.</p>
+          <button type="button" popovertarget="code-023">View code<span class="visually-hidden"> for Garden progress</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-023" popover aria-labelledby="code-023-title">
+        <header>
+          <h2 id="code-023-title">Garden progress code</h2>
+          <button type="button" popovertarget="code-023" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;div class="progress-grid"&gt;
+  &lt;div class="progress-card" style="--value: 48; --accent: #378fce"&gt;
+    &lt;div class="ring" role="progressbar" aria-label="Seedling" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48"&gt;
+      &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
+        &lt;circle class="track" cx="60" cy="60" r="50" pathLength="100" /&gt;
+        &lt;circle class="fill" cx="60" cy="60" r="50" pathLength="100" /&gt;
+      &lt;/svg&gt;
+      &lt;span class="number" aria-hidden="true"&gt;48&lt;span&gt;%&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;h2&gt;Seedling&lt;/h2&gt;
+    &lt;input type="range" min="0" max="100" value="48" aria-label="Seedling progress"&gt;
+  &lt;/div&gt;
+  &lt;div class="progress-card" style="--value: 76; --accent: #43a982"&gt;
+    &lt;div class="ring" role="progressbar" aria-label="Growing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="76"&gt;
+      &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
+        &lt;circle class="track" cx="60" cy="60" r="50" pathLength="100" /&gt;
+        &lt;circle class="fill" cx="60" cy="60" r="50" pathLength="100" /&gt;
+      &lt;/svg&gt;
+      &lt;span class="number" aria-hidden="true"&gt;76&lt;span&gt;%&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;h2&gt;Growing&lt;/h2&gt;
+    &lt;input type="range" min="0" max="100" value="76" aria-label="Growing progress"&gt;
+  &lt;/div&gt;
+  &lt;div class="progress-card" style="--value: 92; --accent: #e89c3d"&gt;
+    &lt;div class="ring" role="progressbar" aria-label="Blooming" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92"&gt;
+      &lt;svg viewBox="0 0 120 120" aria-hidden="true"&gt;
+        &lt;circle class="track" cx="60" cy="60" r="50" pathLength="100" /&gt;
+        &lt;circle class="fill" cx="60" cy="60" r="50" pathLength="100" /&gt;
+      &lt;/svg&gt;
+      &lt;span class="number" aria-hidden="true"&gt;92&lt;span&gt;%&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;h2&gt;Blooming&lt;/h2&gt;
+    &lt;input type="range" min="0" max="100" value="92" aria-label="Blooming progress"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/023-garden-progress/style.css" title="CSS code: Garden progress" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/023-garden-progress/script.js" title="JavaScript code: Garden progress" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/023-garden-progress">Open on GitHub</a>
+      </dialog>
+    </article>
+  </main>
+</body>
+</html>

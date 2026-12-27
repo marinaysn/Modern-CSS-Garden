@@ -6,7 +6,7 @@ A small, growing collection of original designs in plain HTML and modern CSS. No
 
 ## Designs
 
-The front page lists the sections: buttons, cards, images, areas, inputs, sliders, menus, lists, textareas, text effects, effects, login pages and password check. Click a section to see its designs.
+The front page lists the sections: buttons, cards, images, areas, inputs, sliders, progress bar, menus, lists, textareas, text effects, effects, login pages and password check. Click a section to see its designs.
 
 | # | Section | Design | Main technique |
 |---|---|---|---|
@@ -31,8 +31,12 @@ The front page lists the sections: buttons, cards, images, areas, inputs, slider
 | 019 | Inputs | [Hungry caterpillar](designs/019-hungry-caterpillar) | `@starting-style`, floating label with `:placeholder-shown`, `:user-invalid`, `@property`, container units, small script |
 | 020 | Sliders | [Season slider](designs/020-season-slider) | `clip-path`, a CSS reveal variable, SVG scenes, range input |
 | 021 | Sliders | [Car showroom](designs/021-car-showroom) | `clip-path` opening from a column, radio buttons with `:has()`, delayed transitions, `color-mix()` |
+| 022 | Images | [Foggy window](designs/022-foggy-window) | `backdrop-filter`, `mask-image`, container units (`cqw`, `cqh`) in `background-position`, SVG noise, small script |
+| 023 | Progress Bar | [Garden progress](designs/023-garden-progress) | SVG `pathLength`, animated `stroke-dashoffset`, range inputs, small script |
 
 Pop-up trips is inspired by [CSS Responsive Card Hover Effects](https://www.youtube.com/watch?v=8b2mTq0Xrtw) by Online Tutorials, with its own code and design.
+
+Garden progress is inspired by [Circle Progress Bar Using Html CSS and SVG](https://www.youtube.com/watch?v=t7eHSAXW718) by Online Tutorials, with its own code and design.
 
 Soft glow cards is inspired by [Pure CSS Glowing Effect on Hover](https://www.youtube.com/watch?v=ZCk8jhbAF1I) by Divinector, with its own code and design.
 
@@ -54,7 +58,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/022-name/` with its own `index.html` and `style.css`.
+1. Create `designs/024-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `buttons/index.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

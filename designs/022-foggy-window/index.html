@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foggy window | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="window">
+      <div class="glass">
+        <img src="images/boat.webp" width="800" height="600" alt="Four people in a small boat on a golden lake at sunset">
+        <div class="fog"></div>
+        <div class="wipes" aria-hidden="true"></div> <!-- the script adds the wiped spots here -->
+      </div>
+      <svg class="plant" viewBox="0 0 60 80" aria-hidden="true">
+        <path class="leaf" d="M29 52 C8 50 2 36 4 22 C20 24 30 36 30 52 M31 52 C52 48 58 34 55 18 C40 22 30 34 30 52 M30 52 C18 36 20 16 30 4 C40 16 42 36 30 52" />
+        <path class="pot" d="M12 50 H48 L43 80 H17 Z M9 46 H51 V56 H9 Z" />
+      </svg>
+    </div>
+
+    <p>What is outside? Wipe the glass.</p>
+
+    <div class="buttons">
+      <button class="clear" type="button" aria-pressed="false">Clear it all</button>
+      <button class="next" type="button">Next window</button>
+    </div>
+  </main>
+</body>
+</html>

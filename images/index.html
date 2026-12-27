@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Images | Modern CSS Garden</title>
+  <meta name="description" content="Original image designs in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Images</h1>
+    <p>Use your mouse or finger on them.</p>
+  </header>
+
+  <main class="garden">
+
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/022-foggy-window/index.html" title="Live demo: Foggy window" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Foggy window</h2>
+          <p>Wipe the glass to see the photo outside, before the fog comes back. The fog is one layer with <code>backdrop-filter</code>, and every wipe is a small spot that fades out with a CSS animation.</p>
+          <button type="button" popovertarget="code-022">View code<span class="visually-hidden"> for Foggy window</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-022" popover aria-labelledby="code-022-title">
+        <header>
+          <h2 id="code-022-title">Foggy window code</h2>
+          <button type="button" popovertarget="code-022" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="window"&gt;
+    &lt;div class="glass"&gt;
+      &lt;img src="images/boat.webp" width="800" height="600" alt="Four people in a small boat on a golden lake at sunset"&gt;
+      &lt;div class="fog"&gt;&lt;/div&gt;
+      &lt;div class="wipes" aria-hidden="true"&gt;&lt;/div&gt; &lt;!-- the script adds the wiped spots here --&gt;
+    &lt;/div&gt;
+    &lt;svg class="plant" viewBox="0 0 60 80" aria-hidden="true"&gt;
+      &lt;path class="leaf" d="M29 52 C8 50 2 36 4 22 C20 24 30 36 30 52 M31 52 C52 48 58 34 55 18 C40 22 30 34 30 52 M30 52 C18 36 20 16 30 4 C40 16 42 36 30 52" /&gt;
+      &lt;path class="pot" d="M12 50 H48 L43 80 H17 Z M9 46 H51 V56 H9 Z" /&gt;
+    &lt;/svg&gt;
+  &lt;/div&gt;
+
+  &lt;p&gt;What is outside? Wipe the glass.&lt;/p&gt;
+
+  &lt;div class="buttons"&gt;
+    &lt;button class="clear" type="button" aria-pressed="false"&gt;Clear it all&lt;/button&gt;
+    &lt;button class="next" type="button"&gt;Next window&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/022-foggy-window/style.css" title="CSS code: Foggy window" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/022-foggy-window/script.js" title="JavaScript code: Foggy window" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/022-foggy-window">Open on GitHub</a>
+      </dialog>
+    </article>
+
+  </main>
+</body>
+</html>

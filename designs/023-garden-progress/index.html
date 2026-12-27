@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garden progress | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Garden in progress</h1>
+    <div class="progress-grid">
+      <div class="progress-card" style="--value: 48; --accent: #378fce">
+        <div class="ring" role="progressbar" aria-label="Seedling" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="track" cx="60" cy="60" r="50" pathLength="100" />
+            <circle class="fill" cx="60" cy="60" r="50" pathLength="100" />
+          </svg>
+          <span class="number" aria-hidden="true">48<span>%</span></span>
+        </div>
+        <h2>Seedling</h2>
+        <input type="range" min="0" max="100" value="48" aria-label="Seedling progress">
+      </div>
+      <div class="progress-card" style="--value: 76; --accent: #43a982">
+        <div class="ring" role="progressbar" aria-label="Growing" aria-valuemin="0" aria-valuemax="100" aria-valuenow="76">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="track" cx="60" cy="60" r="50" pathLength="100" />
+            <circle class="fill" cx="60" cy="60" r="50" pathLength="100" />
+          </svg>
+          <span class="number" aria-hidden="true">76<span>%</span></span>
+        </div>
+        <h2>Growing</h2>
+        <input type="range" min="0" max="100" value="76" aria-label="Growing progress">
+      </div>
+      <div class="progress-card" style="--value: 92; --accent: #e89c3d">
+        <div class="ring" role="progressbar" aria-label="Blooming" aria-valuemin="0" aria-valuemax="100" aria-valuenow="92">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle class="track" cx="60" cy="60" r="50" pathLength="100" />
+            <circle class="fill" cx="60" cy="60" r="50" pathLength="100" />
+          </svg>
+          <span class="number" aria-hidden="true">92<span>%</span></span>
+        </div>
+        <h2>Blooming</h2>
+        <input type="range" min="0" max="100" value="92" aria-label="Blooming progress">
+      </div>
+    </div>
+  </main>
+</body>
+</html>
