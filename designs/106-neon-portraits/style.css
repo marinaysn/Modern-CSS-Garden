@@ -1,0 +1,42 @@
+/* Rotate the gradient angle, so the photos themselves never turn. */
+@property --turn {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#e9eaf5, #121321);
+  --ink: light-dark(#30324d, #eeefff);
+  --soft: light-dark(#5a5d7a, #b2b5d2);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+main { display: grid; justify-items: center; align-content: center; min-height: 100vh; padding: 1rem; text-align: center; }
+.eyebrow { margin: 0 0 0.5rem; color: var(--soft); font-size: 0.5rem; letter-spacing: 0.2em; }
+h1 { margin: 0; font: 500 clamp(1.35rem, 5vw, 2rem)/1.1 Georgia, serif; }
+.people { display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(0.75rem, 4vw, 2rem); width: 100%; max-width: 38rem; margin: 1.5rem 0 1rem; }
+.person { flex: 0 1 min(25vw, 9.5rem); min-width: 4rem; margin: 0; }
+.frame { position: relative; isolation: isolate; aspect-ratio: 1; padding: 0.3rem; border-radius: 50%; background: conic-gradient(from var(--turn), #06e6f5, #5475ff, #bd72ff, #5475ff, #06e6f5); animation: orbit 6s linear var(--delay, 0s) infinite; }
+
+/* A blurred copy of the same gradient spills a little light outside the ring. */
+.frame::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: inherit; filter: blur(0.5rem); opacity: 0.55; }
+.frame img { display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; object-position: center 35%; border: 0.15rem solid var(--page); border-radius: 50%; }
+figcaption { margin-top: 0.8rem; }
+figcaption strong { display: block; font-size: 0.8rem; font-weight: 550; }
+figcaption span { display: block; margin-top: 0.15rem; color: var(--soft); font-size: 0.55rem; }
+.pause { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.5rem 0.9rem; border: 1px solid color-mix(in srgb, var(--soft) 55%, transparent); border-radius: 2rem; font-size: 0.7rem; cursor: pointer; }
+.pause input { width: 1rem; height: 1rem; margin: 0; accent-color: #7062dd; cursor: pointer; }
+.pause:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 5px; }
+main:has(#pause:checked) .frame { animation-play-state: paused; }
+.motion-note { display: none; margin: 0; color: var(--soft); font-size: 0.7rem; }
+
+@keyframes orbit { to { --turn: 360deg; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .frame { animation: none; }
+  .pause { display: none; }
+  .motion-note { display: block; }
+}
