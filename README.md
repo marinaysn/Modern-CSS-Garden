@@ -116,6 +116,7 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 104 | Inputs | [Rotary phone](designs/104-rotary-phone) | digits on a circle with `sin()` and `cos()`, SVG `mask` holes, `Math.atan2()` drag, Web Animations, small script |
 | 105 | Effects | [Rising cubes](designs/105-rising-cubes) | isometric SVG polygons, pointer distance falloff, color-mix(), exponential easing, delayed ripple, requestAnimationFrame, keyboard control, small script |
 | 106 | Cards | [Neon portraits](designs/106-neon-portraits) | @property angle, conic-gradient() circular borders, blurred pseudo-element glow, pause with :has(), no JavaScript |
+| 107 | Effects | [Particle ring](designs/107-particle-ring) | SVG particles, polar home positions, spring and damping physics, local pointer repulsion, clockwise scattering point, requestAnimationFrame, small script |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -169,6 +170,8 @@ Rising cubes is inspired by [Awesome Cubes Animation using CSS & Javascript](htt
 
 Neon portraits is inspired by [CSS Circular gradient border Animation](https://www.youtube.com/watch?v=vOJchzZn3vY) by Divinector, with its own code and existing project portraits.
 
+Particle ring is inspired by [CSS JS Animation Effects](https://www.youtube.com/watch?v=oLHBW8NgkW8&t=22s) by Online Tutorials, with its own code, local hover scattering and a clockwise motion control.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -182,7 +185,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/107-name/` with its own `index.html` and `style.css`.
+1. Create `designs/108-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

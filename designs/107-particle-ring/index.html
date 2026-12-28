@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Particle ring | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">A LITTLE CHAOS</p>
+    <h1>Back together.</h1>
+    <div class="stage" id="ring-stage">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <g class="anchors"></g>
+        <g class="particles"></g>
+        <circle class="runner" cx="200" cy="68" r="3"></circle>
+      </svg>
+    </div>
+    <label class="motion"><input class="clockwise" type="checkbox" aria-controls="ring-stage"> Clockwise motion</label>
+    <p id="hint">Hover over the dots.</p>
+    <p class="motion-note">Reduced motion: color only.</p>
+    <noscript><p>This particle playground needs JavaScript.</p></noscript>
+  </main>
+</body>
+</html>

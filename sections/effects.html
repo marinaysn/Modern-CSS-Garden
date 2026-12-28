@@ -495,6 +495,44 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/105-rising-cubes">Open on GitHub</a>
       </dialog>
     </article>
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/107-particle-ring/index.html" title="Live demo: Particle ring" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Particle ring</h2>
+          <p>A green particle ring scatters only where your pointer passes, then springs back together. Check Clockwise motion to send a scattering point around the circle. Tab focuses the checkbox without disturbing the ring; Escape settles it.</p>
+          <button type="button" popovertarget="code-107">View code<span class="visually-hidden"> for Particle ring</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-107" popover aria-labelledby="code-107-title">
+        <header>
+          <h2 id="code-107-title">Particle ring code</h2>
+          <button type="button" popovertarget="code-107" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>  &lt;main&gt;
+    &lt;p class="eyebrow"&gt;A LITTLE CHAOS&lt;/p&gt;
+    &lt;h1&gt;Back together.&lt;/h1&gt;
+    &lt;div class="stage" id="ring-stage"&gt;
+      &lt;svg viewBox="0 0 400 400" aria-hidden="true"&gt;
+        &lt;g class="anchors"&gt;&lt;/g&gt;
+        &lt;g class="particles"&gt;&lt;/g&gt;
+        &lt;circle class="runner" cx="200" cy="68" r="3"&gt;&lt;/circle&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;label class="motion"&gt;&lt;input class="clockwise" type="checkbox" aria-controls="ring-stage"&gt; Clockwise motion&lt;/label&gt;
+    &lt;p id="hint"&gt;Hover over the dots.&lt;/p&gt;
+    &lt;p class="motion-note"&gt;Reduced motion: color only.&lt;/p&gt;
+    &lt;noscript&gt;&lt;p&gt;This particle playground needs JavaScript.&lt;/p&gt;&lt;/noscript&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/107-particle-ring/style.css" title="CSS code: Particle ring" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/107-particle-ring/script.js" title="JavaScript code: Particle ring" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/107-particle-ring">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>
