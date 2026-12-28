@@ -198,6 +198,57 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/087-ghost-text">Open on GitHub</a>
       </dialog>
     </article>
+
+    <!-- marina -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/090-social-reveal/index.html" title="Live demo: Social reveal" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Social reveal</h2>
+          <p>A quiet invitation opens into five social icons. Hover, focus or tap: the line extends and the icons arrive one after another. Tap again or press Escape to close. Uses inline SVGs, with no icon library.</p>
+          <button type="button" popovertarget="code-090">View code<span class="visually-hidden"> for Social reveal</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-090" popover aria-labelledby="code-090-title">
+        <header>
+          <h2 id="code-090-title">Social reveal code</h2>
+          <button type="button" popovertarget="code-090" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;p class="eyebrow"&gt;A little room for connection.&lt;/p&gt;
+    &lt;div class="social"&gt;
+      &lt;button class="follow" type="button" aria-expanded="false" aria-controls="networks"&gt;Follow us on&lt;/button&gt;
+      &lt;span class="line" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;nav id="networks" aria-label="Social networks" inert&gt;
+        &lt;a href="https://www.facebook.com/" aria-label="Facebook" target="_blank" rel="noopener noreferrer"&gt;
+          &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M14 22v-9h3l.5-4H14V7c0-1 .3-2 2-2h2V1.5A23 23 0 0 0 15 1c-3 0-5 2-5 5v3H7v4h3v9z"/&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+        &lt;a href="https://x.com/" aria-label="X" target="_blank" rel="noopener noreferrer"&gt;
+          &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M3 3h5l13 18h-5zM20 3 4 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+        &lt;a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"&gt;
+          &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/&gt;&lt;circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/&gt;&lt;circle cx="17.5" cy="6.5" r="1.2"/&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+        &lt;a href="https://www.linkedin.com/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"&gt;
+          &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;circle cx="5" cy="5" r="2"/&gt;&lt;path d="M3 9h4v12H3zm7 0h4v1.5c1-2 7-3 7 3V21h-4v-6c0-3-3-3-3 0v6h-4z"/&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+        &lt;a href="https://www.tiktok.com/" aria-label="TikTok" target="_blank" rel="noopener noreferrer"&gt;
+          &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M14 2h4c.3 3 2 4 4 4v4a9 9 0 0 1-4-1v7a7 7 0 1 1-8-7v4a3 3 0 1 0 4 3z"/&gt;&lt;/svg&gt;
+        &lt;/a&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+    &lt;p class="hint"&gt;Hover, focus or tap to say hello.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/090-social-reveal/style.css" title="CSS code: Social reveal" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/090-social-reveal/script.js" title="JavaScript code: Social reveal" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/090-social-reveal">Open on GitHub</a>
+      </dialog>
+    </article>
+    <!-- end marina -->
   </main>
 </body>
 </html>

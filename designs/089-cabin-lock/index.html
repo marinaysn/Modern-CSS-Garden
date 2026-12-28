@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cabin lock | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <!-- method="dialog" sends nothing: this is only a demo -->
+    <form method="dialog">
+      <svg class="lock" viewBox="0 0 40 40" aria-hidden="true">
+        <path class="shackle" d="M13 30 V15 a7 7 0 0 1 14 0 V21.5"/>
+        <rect x="9" y="20" width="22" height="16" rx="3"/>
+        <path class="hole" d="M20 26 V30"/>
+      </svg>
+
+      <h1>Lock the cabin</h1>
+
+      <div class="field">
+        <input type="password" placeholder="New password" aria-label="New password" autocomplete="new-password" aria-describedby="rules">
+        <button type="button" aria-pressed="false" aria-label="Show password">Show</button>
+      </div>
+
+      <div class="strength">
+        <span role="status">The door is open.</span>
+        <span class="percent" aria-hidden="true"></span>
+      </div>
+
+      <ul id="rules">
+        <li>Small letter</li>
+        <li>Capital letter</li>
+        <li>Number</li>
+        <li>Symbol, like ! or #</li>
+        <li>12 characters</li>
+      </ul>
+    </form>
+  </main>
+</body>
+</html>

@@ -98,6 +98,8 @@ The front page lists the sections alphabetically: areas, buttons, cards, effects
 | 086 | Cards | [Weekend plans](designs/086-weekend-plans) | title in a border gap with animated `flex-grow`, photo opened with `clip-path: inset()`, CSS counters with `:checked`, `:has()`, no JavaScript |
 | 087 | Text effects | [Ghost text](designs/087-ghost-text) | per-letter `filter: blur()`, layered `text-shadow`, asymmetric transitions, staggered Web Animations replay |
 | 088 | Login Pages | [Lamp login](designs/088-lamp-login) | one animated `@property` number for all the light, `color-mix()`, `:has()` with `:checked` and `:valid`, `clip-path` light beam, small script |
+| 089 | Password Check | [Cabin lock](designs/089-cabin-lock) | rules added up with `:has()` and `calc()`, one `@property` score for color, bar and lock, `counter()` percent, small script |
+| 090 | Text effects | <!-- marina -->[Social reveal](designs/090-social-reveal) | expanding line, staggered icon transitions, inline SVG, keyboard and touch disclosure<!-- end marina --> |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -125,6 +127,10 @@ Foldout menu is inspired by [Dropdown Menu on hover Animation](https://www.youtu
 
 Designs work by keyboard and touch, and respect `prefers-reduced-motion`. Each one supports dark and light mode through `color-scheme` and `light-dark()`.
 
+<!-- marina -->
+Social reveal is inspired by [Social Media Buttons With Cool Hover Effect Using Only HTML & CSS](https://www.youtube.com/watch?v=bxyxuLwTRPY&t=13s) by DarkCode, with its own code and design.
+<!-- end marina -->
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -138,7 +144,12 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/089-name/` with its own `index.html` and `style.css`.
+<!-- marina - deleted - next available design number
+1. Create `designs/090-name/` with its own `index.html` and `style.css`.
+marina - end delete -->
+<!-- marina -->
+1. Create `designs/091-name/` with its own `index.html` and `style.css`.
+<!-- end marina -->
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

@@ -1,0 +1,220 @@
+/*
+  Cabin lock
+  The script only gives a rule the class "ok". CSS adds the rules up to --score,
+  and the score makes the color, the bar, the percent and the lock.
+*/
+
+@property --score {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root { color-scheme: dark; } /* it is always evening at the cabin */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #17110f;
+  color: #f6efe8;
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  background: url("images/cabin.webp") 50% 60% / cover;
+}
+
+form {
+  /* Every rule that is ok gives one point */
+  --score: calc(var(--a, 0) + var(--b, 0) + var(--c, 0) + var(--d, 0) + var(--e, 0));
+  /* 0 points is grey, then from red (28) to green (140) */
+  --color: hsl(calc(var(--score) * 28) calc(min(var(--score), 1) * 85%) 66%);
+
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 22rem);
+  padding: 1.5rem;
+  border: 1px solid #ffffff40;
+  border-radius: 1.5rem;
+  background: #1a1210b8;
+  backdrop-filter: blur(7px);
+  box-shadow: 0 1.5rem 3rem #0009;
+  transition: --score 0.6s ease-out;
+
+  &:has(li:nth-child(1).ok) { --a: 1; }
+  &:has(li:nth-child(2).ok) { --b: 1; }
+  &:has(li:nth-child(3).ok) { --c: 1; }
+  &:has(li:nth-child(4).ok) { --d: 1; }
+  &:has(li:nth-child(5).ok) { --e: 1; }
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.2;
+}
+
+/* ---------- The lock ---------- */
+
+.lock {
+  width: 3.75rem;
+  padding: 0.4rem;
+  border: 1px solid var(--color);
+  border-radius: 1rem;
+  background: #ffffff14;
+  box-shadow: 0 0 1.1rem color-mix(in srgb, var(--color) 55%, #0000);
+  fill: var(--color);
+
+  .shackle {
+    fill: none;
+    stroke: #e9e2da;
+    stroke-width: 3.5;
+    /* every point moves it down, 5 points close it */
+    translate: 0 calc((var(--score) - 5) * 1.4px);
+  }
+
+  .hole {
+    stroke: #1a1210;
+    stroke-width: 3;
+    stroke-linecap: round;
+  }
+}
+
+/* No open rule left: click! */
+form:not(:has(li:not(.ok))) .lock { animation: click 0.4s 0.5s; }
+
+@keyframes click {
+  30% { scale: 1.15; rotate: -6deg; }
+  65% { scale: 0.96; rotate: 4deg; }
+}
+
+/* ---------- The field ---------- */
+
+.field {
+  display: flex;
+  border: 1px solid var(--color);
+  border-radius: 0.8rem;
+  background: #0006;
+
+  &:focus-within { box-shadow: 0 0 0 2px var(--color); }
+}
+
+input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 0 0.75rem 0.9rem;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+
+  &::placeholder { color: #cfc4ba; }
+}
+
+button {
+  width: 4rem;
+  border: 0;
+  border-radius: 0.8rem;
+  background: none;
+  color: inherit;
+  font: 600 0.85rem system-ui, sans-serif;
+  cursor: pointer;
+
+  &[aria-pressed="true"] { text-decoration: underline 2px; text-underline-offset: 4px; }
+  &:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+}
+
+/* ---------- The bar and the percent ---------- */
+
+.strength {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  font-size: 0.875rem;
+
+  &::before {
+    content: "";
+    width: 100%;
+    height: 0.4rem;
+    margin-bottom: 0.4rem;
+    border-radius: 1rem;
+    background: linear-gradient(var(--color) 0 0) 0 / calc(var(--score) * 20%) no-repeat #ffffff2e;
+  }
+}
+
+/* A counter can write a number from calc(), so the percent counts up */
+.percent::before {
+  counter-reset: percent calc(var(--score) * 20);
+  content: counter(percent) "%";
+  color: var(--color);
+  font-weight: 700;
+}
+
+/* ---------- The rules ---------- */
+
+ul {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.875rem;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #d8cec5;
+  transition: color 0.3s;
+
+  &::before {
+    content: "✓" / "";
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.3rem;
+    height: 1.3rem;
+    border: 1px solid #ffffff59;
+    border-radius: 50%;
+    color: #0000;
+    font-size: 0.8rem;
+    font-weight: 800;
+    transition: 0.3s;
+  }
+
+  &.ok {
+    color: #fff;
+
+    &::before {
+      content: "✓" / "Done:";
+      border-color: #5fe08c;
+      background: #5fe08c;
+      box-shadow: 0 0 0.8rem #5fe08c80;
+      color: #10251a;
+    }
+  }
+}
+
+/* ---------- A low screen: the title goes beside the lock ---------- */
+
+@media (max-height: 34rem) {
+  form { grid-template-columns: auto 1fr; align-items: center; }
+  .field, .strength, ul { grid-column: 1 / -1; }
+  ul { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, form:not(:has(li:not(.ok))) .lock {
+    animation: none;
+    transition: none;
+  }
+}
