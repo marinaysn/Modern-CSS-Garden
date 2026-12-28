@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bubble wishes | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">SMALL THINGS, LIGHTLY HELD</p>
+    <h1>A little room to dream.</h1>
+    <div class="stage">
+      <button class="bubble" type="button" aria-label="Pop the soap bubble" aria-describedby="hint">
+        <span class="film" aria-hidden="true"></span>
+        <span class="reflection" aria-hidden="true"></span>
+      </button>
+      <div class="droplets" aria-hidden="true">
+        <i style="--i: 0"></i><i style="--i: 1"></i><i style="--i: 2"></i><i style="--i: 3"></i>
+        <i style="--i: 4"></i><i style="--i: 5"></i><i style="--i: 6"></i><i style="--i: 7"></i>
+        <i style="--i: 8"></i><i style="--i: 9"></i><i style="--i: 10"></i><i style="--i: 11"></i>
+      </div>
+      <span class="afterglow" aria-hidden="true">✧</span>
+    </div>
+    <p id="hint" role="status">Move across the bubble.<br>Tap to let it go.</p>
+    <div class="actions"><button class="again" type="button" hidden>One more bubble <span aria-hidden="true">↗</span></button></div>
+    <p class="keyboard">Tab and Enter work too.</p>
+  </main>
+</body>
+</html>

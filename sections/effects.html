@@ -363,6 +363,106 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/097-pocket-sunshine">Open on GitHub</a>
       </dialog>
     </article>
+
+    <!-- marina -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/099-snow-globe/index.html" title="Live demo: Snow globe" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Snow globe</h2>
+          <p>Grab the globe and shake it, or just click. One <code>@property</code> number is the weather: it goes up in 0.2 seconds and down in 7, and every flake mixes its place in the storm with its place on the ground.</p>
+          <button type="button" popovertarget="code-099">View code<span class="visually-hidden"> for Snow globe</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-099" popover aria-labelledby="code-099-title">
+        <header>
+          <h2 id="code-099-title">Snow globe code</h2>
+          <button type="button" popovertarget="code-099" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1&gt;One more snow day&lt;/h1&gt;
+
+  &lt;button class="globe" type="button" aria-label="Shake the snow globe"&gt;
+    &lt;span class="glass"&gt;
+      &lt;svg viewBox="-100 -100 200 200" aria-hidden="true"&gt;
+        &lt;path class="hills" d="M-100 30-62 2l26 20L-6-8l34 32L58 4l42 28v70h-200z"/&gt;
+        &lt;g class="tree"&gt;
+          &lt;path d="M-34-46-8-14h-12L0 12h-14L8 40h-84l22-28h-14l20-26h-12z"/&gt;
+          &lt;path class="star" d="m-34-60 3.5 8 8.5 1-6.5 5.5 2 8.5-7.5-4.5-7.5 4.5 2-8.5-6.5-5.5 8.5-1z"/&gt;
+          &lt;g class="lamps"&gt;
+            &lt;circle cx="-40" cy="-22" r="2.6"/&gt;&lt;circle cx="-26" cy="-14" r="2.6"/&gt;&lt;circle cx="-46" cy="0" r="2.6"/&gt;
+            &lt;circle cx="-22" cy="6" r="2.6"/&gt;&lt;circle cx="-54" cy="26" r="2.6"/&gt;&lt;circle cx="-34" cy="22" r="2.6"/&gt;&lt;circle cx="-12" cy="30" r="2.6"/&gt;
+          &lt;/g&gt;
+        &lt;/g&gt;
+        &lt;g class="snowman"&gt;
+          &lt;path d="m22 20-12-10m46 10 12-10"/&gt;
+          &lt;circle cx="39" cy="33" r="16"/&gt;&lt;circle cx="39" cy="9" r="11"/&gt;
+          &lt;path class="hat" d="M29 1h20v-3h-4v-12H33v12h-4z"/&gt;
+          &lt;path class="scarf" d="M29 17q10 6 20 0l1 5q-4 2-6 2l2 10h-6l-1-9q-6 0-11-3z"/&gt;
+          &lt;path class="nose" d="m39 8 12 3-12 2z"/&gt;
+          &lt;circle class="coal" cx="35" cy="6" r="1.5"/&gt;&lt;circle class="coal" cx="43" cy="6" r="1.5"/&gt;
+        &lt;/g&gt;
+        &lt;path class="ground" d="M-100 52Q0 36 100 52v48h-200z"/&gt;
+      &lt;/svg&gt;
+      &lt;span class="snow"&gt;&lt;/span&gt; &lt;!-- the script adds the flakes here --&gt;
+    &lt;/span&gt;
+    &lt;span class="base"&gt;2027&lt;/span&gt;
+  &lt;/button&gt;
+
+  &lt;p&gt;Grab it and shake. Or just click.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/099-snow-globe/style.css" title="CSS code: Snow globe" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/099-snow-globe/script.js" title="JavaScript code: Snow globe" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/099-snow-globe">Open on GitHub</a>
+      </dialog>
+    </article>
+    <!-- end marina -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/102-bubble-wishes/index.html" title="Live demo: Bubble wishes" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Bubble wishes</h2>
+          <p>A soap bubble catches a rainbow as you move the light across its surface. Tap it to scatter twelve tiny droplets and let a little wish go. Make another whenever you like. The glass is layered CSS gradients, with a radial mask for the thin film.</p>
+          <button type="button" popovertarget="code-102">View code<span class="visually-hidden"> for Bubble wishes</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-102" popover aria-labelledby="code-102-title">
+        <header>
+          <h2 id="code-102-title">Bubble wishes code</h2>
+          <button type="button" popovertarget="code-102" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>  &lt;main&gt;
+    &lt;p class="eyebrow"&gt;SMALL THINGS, LIGHTLY HELD&lt;/p&gt;
+    &lt;h1&gt;A little room to dream.&lt;/h1&gt;
+    &lt;div class="stage"&gt;
+      &lt;button class="bubble" type="button" aria-label="Pop the soap bubble" aria-describedby="hint"&gt;
+        &lt;span class="film" aria-hidden="true"&gt;&lt;/span&gt;
+        &lt;span class="reflection" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;div class="droplets" aria-hidden="true"&gt;
+        &lt;i style="--i: 0"&gt;&lt;/i&gt;&lt;i style="--i: 1"&gt;&lt;/i&gt;&lt;i style="--i: 2"&gt;&lt;/i&gt;&lt;i style="--i: 3"&gt;&lt;/i&gt;
+        &lt;i style="--i: 4"&gt;&lt;/i&gt;&lt;i style="--i: 5"&gt;&lt;/i&gt;&lt;i style="--i: 6"&gt;&lt;/i&gt;&lt;i style="--i: 7"&gt;&lt;/i&gt;
+        &lt;i style="--i: 8"&gt;&lt;/i&gt;&lt;i style="--i: 9"&gt;&lt;/i&gt;&lt;i style="--i: 10"&gt;&lt;/i&gt;&lt;i style="--i: 11"&gt;&lt;/i&gt;
+      &lt;/div&gt;
+      &lt;span class="afterglow" aria-hidden="true"&gt;✧&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;p id="hint" role="status"&gt;Move across the bubble.&lt;br&gt;Tap to let it go.&lt;/p&gt;
+    &lt;div class="actions"&gt;&lt;button class="again" type="button" hidden&gt;One more bubble &lt;span aria-hidden="true"&gt;↗&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+    &lt;p class="keyboard"&gt;Tab and Enter work too.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/102-bubble-wishes/style.css" title="CSS code: Bubble wishes" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/102-bubble-wishes/script.js" title="JavaScript code: Bubble wishes" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/102-bubble-wishes">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

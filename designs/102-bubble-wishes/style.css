@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#eeedf5, #141923);
+  --ink: light-dark(#3e405b, #e6e8f5);
+  --soft: light-dark(#61647d, #b2b8cf);
+  --pink: light-dark(#b85ba2, #ffa1d6);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+main { display: grid; justify-items: center; align-content: center; min-height: 100vh; padding: 1.25rem; text-align: center; overflow: clip; background: radial-gradient(ellipse at 50% 47%, light-dark(#fff9, #45506b33), transparent 65%); }
+.eyebrow { margin: 0 0 0.7rem; font-size: 0.5rem; letter-spacing: 0.23em; color: var(--soft); }
+h1 { margin: 0; font: italic 400 clamp(1.5rem, 6vw, 2.6rem)/1.15 Georgia, serif; }
+.stage { --size: min(15rem, 61vw); position: relative; width: var(--size); height: var(--size); margin: 1.8rem 0 1.2rem; }
+.bubble { --x: 32%; --y: 23%; --turn: -30deg; position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 1px solid #ffffffa6; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background:
+    radial-gradient(ellipse at var(--x) var(--y), #ffffffa6, #ffffff08 38%, transparent 55%),
+    radial-gradient(ellipse at 25% 75%, #8ae1ff33, transparent 50%),
+    radial-gradient(ellipse at 80% 65%, #ffb7e333, transparent 48%),
+    radial-gradient(circle, #ffffff03 45%, #bca9ff33 74%, #fff5);
+  box-shadow: inset 0 0 0.7rem #fff7, inset 0.7rem -0.8rem 1.5rem #df8de72b, inset -0.7rem 0.8rem 1.5rem #6bd5ed26, 0 1.6rem 2rem -1.4rem #67638f55;
+}
+
+/* A conic rainbow, softened toward the centre, makes the thin soap film. */
+.film { position: absolute; inset: -1px; border-radius: 50%; background: conic-gradient(from var(--turn), #9cf0ff, #d6b9ff, #ffb1dc, #ffe7a7, #c8f2d2, #92dcff, #e7b8ff, #9cf0ff); mask: radial-gradient(circle, transparent 48%, #0004 65%, #000c 90%, #000 98%); opacity: 0.85; }
+.bubble::after { content: ""; position: absolute; inset: 2px; border: 1px solid #ffffff70; border-radius: 50%; }
+.reflection { position: absolute; inset: 8%; border: 0.4rem solid transparent; border-top-color: #ffffffb3; border-left-color: #ffffff66; border-radius: 50%; rotate: -25deg; mask: conic-gradient(#000 0deg 75deg, transparent 105deg 275deg, #000 315deg); filter: blur(1px); }
+.bubble:focus-visible, .again:focus-visible { outline: 2px solid var(--ink); outline-offset: 7px; }
+.bubble:active { scale: 0.97; }
+.stage::after { content: ""; position: absolute; inset: 0; border: 2px solid #e1b6ed; border-radius: 50%; opacity: 0; pointer-events: none; }
+.droplets { position: absolute; inset: 0; pointer-events: none; }
+.droplets i { --angle: calc(var(--i) * 30deg); --distance: calc(var(--size) * 0.43); position: absolute; top: 50%; left: 50%; width: 0.35rem; height: 0.6rem; margin: -0.3rem -0.175rem; border-radius: 50%; background: oklch(0.8 0.1 calc(var(--i) * 30)); opacity: 0; rotate: var(--angle); }
+.afterglow { position: absolute; inset: 0; display: grid; place-items: center; color: var(--pink); font: 3.5rem/1 Georgia, serif; opacity: 0; scale: 0.7; pointer-events: none; }
+
+.stage[data-popped] .bubble { opacity: 0; pointer-events: none; animation: pop 350ms ease-out both; }
+.stage[data-popped]::after { animation: ripple 650ms ease-out both; }
+.stage[data-popped] .droplets i { animation: scatter 700ms ease-out both; }
+.stage[data-popped] .afterglow { opacity: 1; scale: 1; transition: opacity 600ms ease 300ms, scale 600ms ease 300ms; }
+
+@keyframes pop {
+  from { opacity: 1; scale: 1; }
+  to { opacity: 0; scale: 1.1; }
+}
+@keyframes ripple {
+  from { opacity: 0.7; scale: 1; }
+  to { opacity: 0; scale: 1.5; }
+}
+@keyframes scatter {
+  from { opacity: 1; translate: calc(cos(var(--angle)) * var(--distance)) calc(sin(var(--angle)) * var(--distance)); }
+  to { opacity: 0; translate: calc(cos(var(--angle)) * (var(--distance) + 2.7rem)) calc(sin(var(--angle)) * (var(--distance) + 2.7rem)); scale: 0.3; }
+}
+
+#hint { min-height: 3em; max-width: 21rem; margin: 0; color: var(--soft); font-size: 0.8rem; }
+.actions { display: grid; align-items: center; min-height: 2.75rem; margin-top: 0.5rem; }
+.again { min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid var(--soft); border-radius: 2rem; background: transparent; color: var(--ink); font: 0.75rem/1.4 system-ui, sans-serif; cursor: pointer; }
+.again[hidden] { display: none; }
+.keyboard { margin: 0.3rem 0 0; color: var(--soft); font-size: 0.6rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::after { animation: none !important; transition: none !important; }
+  .stage[data-popped]::after, .droplets { display: none; }
+}

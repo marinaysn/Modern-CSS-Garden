@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- marina -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snow globe | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>One more snow day</h1>
+
+    <button class="globe" type="button" aria-label="Shake the snow globe">
+      <span class="glass">
+        <svg viewBox="-100 -100 200 200" aria-hidden="true">
+          <path class="hills" d="M-100 30-62 2l26 20L-6-8l34 32L58 4l42 28v70h-200z"/>
+          <g class="tree">
+            <path d="M-34-46-8-14h-12L0 12h-14L8 40h-84l22-28h-14l20-26h-12z"/>
+            <path class="star" d="m-34-60 3.5 8 8.5 1-6.5 5.5 2 8.5-7.5-4.5-7.5 4.5 2-8.5-6.5-5.5 8.5-1z"/>
+            <g class="lamps">
+              <circle cx="-40" cy="-22" r="2.6"/><circle cx="-26" cy="-14" r="2.6"/><circle cx="-46" cy="0" r="2.6"/>
+              <circle cx="-22" cy="6" r="2.6"/><circle cx="-54" cy="26" r="2.6"/><circle cx="-34" cy="22" r="2.6"/><circle cx="-12" cy="30" r="2.6"/>
+            </g>
+          </g>
+          <g class="snowman">
+            <path d="m22 20-12-10m46 10 12-10"/>
+            <circle cx="39" cy="33" r="16"/><circle cx="39" cy="9" r="11"/>
+            <path class="hat" d="M29 1h20v-3h-4v-12H33v12h-4z"/>
+            <path class="scarf" d="M29 17q10 6 20 0l1 5q-4 2-6 2l2 10h-6l-1-9q-6 0-11-3z"/>
+            <path class="nose" d="m39 8 12 3-12 2z"/>
+            <circle class="coal" cx="35" cy="6" r="1.5"/><circle class="coal" cx="43" cy="6" r="1.5"/>
+          </g>
+          <path class="ground" d="M-100 52Q0 36 100 52v48h-200z"/>
+        </svg>
+        <span class="snow"></span> <!-- the script adds the flakes here -->
+      </span>
+      <span class="base">2027</span>
+    </button>
+
+    <p>Grab it and shake. Or just click.</p>
+  </main>
+</body>
+</html>
+<!-- end marina -->

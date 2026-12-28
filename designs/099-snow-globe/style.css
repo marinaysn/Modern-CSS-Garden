@@ -1,0 +1,205 @@
+/* marina */
+/*
+  Snow globe
+  One number, --storm, is the weather: 1 is a storm, 0 is calm.
+  Every flake knows its place in the storm and its place on the ground,
+  and --storm mixes the two. It goes up in 0.2s and down in 7s, so the snow
+  jumps up at once and then falls slowly. No physics needed.
+*/
+
+@property --storm {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --turn {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+:root {
+  color-scheme: light dark;
+  --room: light-dark(#e8dccb, #1f1a22);
+  --ink: light-dark(#4a3529, #f0e4d6);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 50% 45%, light-dark(#fff6, #ffc87a1f), #0000 60%) var(--room);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.9rem;
+  min-height: 100vh;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+h1 {
+  margin: 0;
+  font: 400 clamp(1.4rem, 6vw, 2.2rem)/1.2 Georgia, serif;
+  text-align: center;
+}
+
+p { margin: 0; }
+
+/* ---------- The globe is one big button ---------- */
+
+.globe {
+  --wide: min(clamp(12rem, 56vh, 24rem), 100vw - 5rem);
+
+  display: grid;
+  justify-items: center;
+  width: var(--wide);
+  padding: 0;
+  border: 0;
+  border-radius: 50% 50% 2rem 2rem;
+  background: none;
+  font: inherit;
+  cursor: grab;
+  touch-action: pan-y; /* on a phone you can still scroll the page */
+  user-select: none;
+
+  translate: calc(var(--x, 0) * 1px) calc(var(--y, 0) * 1px);
+  rotate: calc(var(--x, 0) * 0.2deg);
+  /* The calm comes slowly. Let go of the globe and it swings back. */
+  --swing: 0.9s linear(0, 0.6 12%, 1.18 26%, 1 38%, 0.93 48%, 1.03 64%, 1);
+  transition: --storm 7s cubic-bezier(0.3, 0.1, 0.6, 1), translate var(--swing), rotate var(--swing);
+  --storm: 0;
+
+  &.storm {
+    --storm: 1;
+    transition: --storm 0.2s, translate var(--swing), rotate var(--swing);
+  }
+
+  &.held {
+    cursor: grabbing;
+    transition: --storm 0.2s;
+  }
+
+  &.rattle { animation: rattle 0.55s ease-in-out; }
+
+  &:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 6px;
+  }
+}
+
+@keyframes rattle {
+  20% { transform: translateX(-1.4rem) rotate(-7deg); }
+  40% { transform: translateX(1.2rem) rotate(6deg); }
+  60% { transform: translateX(-0.8rem) rotate(-4deg); }
+  80% { transform: translateX(0.5rem) rotate(2deg); }
+}
+
+.glass {
+  container-type: inline-size; /* 1cqi is 1% of the globe */
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(#1d3260, #6d86b8 65%);
+
+  svg {
+    display: block;
+    width: 100%;
+  }
+
+  /* Light on the glass */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      radial-gradient(18% 9% at 30% 17%, #ffffffb3, #0000),
+      radial-gradient(circle, #0000 58%, #ffffff40 70%);
+    box-shadow: inset 0 0 2rem #0b1a3d80, inset 0 0 0 3px #ffffff4d;
+  }
+}
+
+.base {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 78%;
+  height: calc(var(--wide) * 0.19);
+  margin-top: calc(var(--wide) * -0.085);
+  border-radius: 0.6rem 0.6rem 1.1rem 1.1rem;
+  background: linear-gradient(#ffffff2e, #0000 30%, #0003) #7a3b2a;
+  box-shadow: 0 1rem 1.5rem -0.6rem #0008;
+  color: #ffd98f;
+  font: 700 calc(var(--wide) * 0.09)/1 Georgia, serif;
+  letter-spacing: 0.15em;
+}
+
+/* ---------- The flakes ---------- */
+
+.snow {
+  position: absolute;
+  inset: 0;
+  animation: turn 3.2s linear infinite;
+}
+
+@keyframes turn {
+  to { --turn: 360deg; }
+}
+
+i {
+  /* My own part of the storm: a late flake waits, then it falls */
+  --me: clamp(0, var(--storm) * 1.7 - var(--late) * 0.7, 1);
+  --where: calc(var(--angle) + var(--turn) * var(--laps));
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--size) * 1cqi);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  translate:
+    calc((var(--rest-x) * (1 - var(--me)) + cos(var(--where)) * var(--far) * var(--me)) * 1cqi)
+    calc((var(--rest-y) * (1 - var(--me)) + sin(var(--where)) * var(--far) * var(--me)) * 1cqi);
+}
+
+/* ---------- The little world ---------- */
+
+.hills { fill: #a9bbdb; }
+.ground { fill: #f4f8ff; }
+.tree { fill: #2c6b4c; }
+.star { fill: #ffd766; }
+.snowman { fill: #fff; stroke: #6b4a33; stroke-width: 2; stroke-linecap: round; }
+.snowman circle { stroke: #b9c8e2; stroke-width: 1; }
+.snowman .hat { fill: #2a2f45; stroke: none; }
+.snowman .scarf { fill: #d8483f; stroke: none; }
+.snowman .nose { fill: #f08a34; stroke: none; }
+.snowman .coal { fill: #222; stroke: none; }
+
+.lamps circle {
+  fill: #ffdc73;
+  animation: glow 1.4s ease-in-out infinite alternate;
+
+  &:nth-child(3n + 1) { fill: #ff7d6b; animation-delay: -0.5s; }
+  &:nth-child(3n + 2) { fill: #8fdcff; animation-delay: -1s; }
+}
+
+@keyframes glow {
+  to { opacity: 0.35; }
+}
+
+/* No shaking and no whirl: the snow is up, and falls down slowly */
+@media (prefers-reduced-motion: reduce) {
+  .globe.rattle, .snow, .lamps circle { animation: none; }
+}
+/* end marina */

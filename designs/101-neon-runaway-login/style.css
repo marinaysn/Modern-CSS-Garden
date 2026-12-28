@@ -1,0 +1,280 @@
+/* marina */
+/*
+  Neon runaway login
+  One number, --power, is the electricity: 0, 0.5 or 1. Every correct field adds a half.
+  All the neon (the running border, its glow and the button) reads this number.
+  The running border is a conic-gradient, and @property lets CSS turn its angle.
+*/
+
+@property --angle-of-light {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@property --power {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  color-scheme: dark; /* neon needs the night, so there is no light version */
+  --neon: #2f7bff;
+  --ice: #7fd4ff;
+  --ink: #eaf2ff;
+  --soft: #a9bde6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(60% 70% at 15% 10%, #0b2f9e80, #0000),
+    radial-gradient(50% 60% at 90% 90%, #0a3fd166, #0000),
+    #02030d;
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1.25rem;
+  overflow: hidden;
+}
+
+form {
+  position: relative;
+  display: grid;
+  gap: 0.8rem;
+  width: min(100%, 23rem);
+  padding: 1.4rem 1.5rem 1.1rem;
+  border-radius: 1.75rem;
+  background: linear-gradient(160deg, #0b2a8f, #061141 55%, #040a28);
+  animation: around 5s linear infinite;
+  transition: --power 0.7s;
+
+  /* "input" is needed here: a button also counts as :valid */
+  &:has(input:valid) { --power: 0.5; }
+  &:not(:has(input:invalid)) { --power: 1; }
+
+  /* The neon line, and a blurred copy behind it as the glow */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: conic-gradient(from var(--angle-of-light),
+      #2f7bff59 0 35%, var(--neon) 45%, var(--ice) 50%, var(--neon) 55%, #2f7bff59 65%);
+    pointer-events: none;
+  }
+
+  /* Cut out the middle, so only a thin line is left */
+  &::before {
+    padding: 2px;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  }
+
+  &::after {
+    z-index: -1;
+    filter: blur(1.4rem);
+    opacity: calc(0.35 + var(--power) * 0.6);
+  }
+}
+
+@keyframes around {
+  to { --angle-of-light: 360deg; }
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+/* ---------- The fields ---------- */
+
+label {
+  position: relative;
+  color: var(--soft);
+  font-size: 0.8rem;
+
+  /* A round tick when the field is correct */
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0.8rem;
+    bottom: 0.72rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background: var(--ice);
+    clip-path: circle();
+    /* the tick is drawn with a mask, so you look through it */
+    mask:
+      linear-gradient(#000 0 0) exclude,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m6 10.5 2.7 2.7L14 7.5' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+    scale: 0;
+    transition: scale 0.3s;
+  }
+
+  &:has(:valid)::after { scale: 1; }
+}
+
+input {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.6rem 2.6rem 0.6rem 1.1rem;
+  border: 1px solid #6f93e680;
+  border-radius: 99px;
+  outline: 0;
+  background: #ffffff12;
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+  transition: border-color 0.2s, box-shadow 0.2s;
+
+  &::placeholder { color: #9db1dd; }
+
+  &:focus {
+    border-color: var(--ice);
+    box-shadow: 0 0 0 2px #2f7bff99, 0 0 1.2rem #2f7bff99;
+  }
+}
+
+/* ---------- The button and its track ---------- */
+
+.track {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 3.9rem;
+  margin-top: 0.2rem;
+  border: 1px solid #6f93e633;
+  border-radius: 99px;
+  background: #01041466;
+}
+
+button {
+  --pace: 0.35s;
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 7.5rem;
+  height: 2.8rem;
+  padding: 0;
+  border: 1px solid color-mix(in oklab, #6f93e6, var(--ice) calc(var(--power) * 100%));
+  border-radius: 99px;
+  background: color-mix(in oklab, #0c1a4a, #1766f5 calc(var(--power) * 100%));
+  box-shadow:
+    0 0 calc(var(--power) * 1.6rem) #2f7bffcc,
+    0 0 calc(var(--power) * 3.5rem) #2f7bff80,
+    inset 0 1px #ffffff40;
+  color: #fff;
+  font: 600 1rem/1 system-ui, sans-serif;
+  cursor: pointer;
+  user-select: none;
+
+  translate: calc(var(--x, 0) * 1px) 0;
+  rotate: calc(var(--tilt, 0) * 9deg);
+  transition: translate var(--pace) cubic-bezier(0.2, 1.3, 0.4, 1), rotate 0.2s, width 0.35s;
+
+  form:has(input:valid) & { --pace: 0.7s; }
+
+  &:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+
+  /* On a phone it needs a smaller body to slip past your finger */
+  @media (width < 25rem) { width: 5.5rem; }
+
+  [data-state="busy"] & { width: 2.8rem; }
+  [data-state="in"] & { width: 10.5rem; }
+
+  /* The loading ring */
+  [data-state="busy"] &::after {
+    content: "";
+    position: absolute;
+    width: 1.3rem;
+    height: 1.3rem;
+    border: 2.5px solid #ffffff4d;
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+}
+
+.text {
+  white-space: nowrap;
+  transition: opacity 0.2s;
+
+  [data-state="busy"] & { opacity: 0; }
+}
+
+@keyframes spin {
+  to { rotate: 1turn; }
+}
+
+/* The sparks: go out in my direction, then fade */
+i {
+  position: absolute;
+  top: calc(50% - 0.2rem);
+  left: calc(50% - 0.2rem);
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--ice);
+  box-shadow: 0 0 0.6rem var(--neon);
+  pointer-events: none;
+  animation: fly 0.9s ease-out forwards;
+}
+
+@keyframes fly {
+  from { transform: rotate(var(--angle)) translateX(0); }
+  to {
+    transform: rotate(var(--angle)) translateX(var(--far)) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* ---------- Two small bars: one for each correct field ---------- */
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bar {
+  width: 1.4rem;
+  height: 0.25rem;
+  border-radius: 1rem;
+  background: #6f93e64d;
+  transition: background 0.4s, box-shadow 0.4s;
+
+  form:has(input:valid) &:first-child,
+  form:valid & {
+    background: var(--ice);
+    box-shadow: 0 0 0.6rem var(--neon);
+  }
+}
+
+p {
+  margin: 0 0 0 0.4rem;
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* end marina */

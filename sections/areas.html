@@ -433,6 +433,91 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/100-follow-the-line/index.html" title="Live demo: Follow the line" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Follow the line</h2>
+          <p>Scroll inside the demo: an orange SVG line draws a winding route through six creative services. Each heading parts around a little icon as the line reaches it, revealing a note below. Scroll back to unwind it. No animation library.</p>
+          <button type="button" popovertarget="code-100">View code<span class="visually-hidden"> for Follow the line</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-100" popover aria-labelledby="code-100-title">
+        <header>
+          <h2 id="code-100-title">Follow the line code</h2>
+          <button type="button" popovertarget="code-100" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>  &lt;header class="masthead"&gt;
+    &lt;a class="brand" href="#top"&gt;LOOSE ENDS&lt;span&gt;INDEPENDENT CREATIVE STUDIO&lt;/span&gt;&lt;/a&gt;
+    &lt;a class="start" href="#services"&gt;Follow along &lt;span aria-hidden="true"&gt;↘&lt;/span&gt;&lt;/a&gt;
+  &lt;/header&gt;
+  &lt;main id="top"&gt;
+    &lt;section class="intro" aria-labelledby="title"&gt;
+      &lt;p class="eyebrow"&gt;A GOOD IDEA CAN TAKE YOU ANYWHERE&lt;/p&gt;
+      &lt;h1 id="title"&gt;A little curiosity.&lt;br&gt;A lot of possibility.&lt;/h1&gt;
+      &lt;p&gt;From the first what-if to the final little detail.&lt;br&gt;Here is how we connect the dots.&lt;/p&gt;
+      &lt;a class="scroll" href="#services"&gt;Take the scenic route &lt;span aria-hidden="true"&gt;↓&lt;/span&gt;&lt;/a&gt;
+    &lt;/section&gt;
+
+    &lt;section class="journey" id="services" aria-label="Our creative services"&gt;
+      &lt;svg class="route" viewBox="0 0 1000 2400" preserveAspectRatio="none" aria-hidden="true"&gt;
+        &lt;defs&gt;
+          &lt;path id="leg-0" d="M1000 0 C830 0 820 140 680 200"/&gt;
+          &lt;path id="leg-1" d="M680 200 C510 340 810 410 750 270 C690 150 120 400 310 560"/&gt;
+          &lt;path id="leg-2" d="M310 560 C550 740 940 660 690 920"/&gt;
+          &lt;path id="leg-3" d="M690 920 C470 1120 70 1030 310 1280"/&gt;
+          &lt;path id="leg-4" d="M310 1280 C540 1490 950 1380 680 1640"/&gt;
+          &lt;path id="leg-5" d="M680 1640 C480 1830 170 1850 230 1690 C290 1550 540 1850 340 2000"/&gt;
+          &lt;path id="leg-6" d="M340 2000 C210 2130 240 2370 0 2370"/&gt;
+        &lt;/defs&gt;
+        &lt;g class="track"&gt;&lt;use href="#leg-0"/&gt;&lt;use href="#leg-1"/&gt;&lt;use href="#leg-2"/&gt;&lt;use href="#leg-3"/&gt;&lt;use href="#leg-4"/&gt;&lt;use href="#leg-5"/&gt;&lt;use href="#leg-6"/&gt;&lt;/g&gt;
+        &lt;g class="drawn"&gt;&lt;use href="#leg-0"/&gt;&lt;use href="#leg-1"/&gt;&lt;use href="#leg-2"/&gt;&lt;use href="#leg-3"/&gt;&lt;use href="#leg-4"/&gt;&lt;use href="#leg-5"/&gt;&lt;use href="#leg-6"/&gt;&lt;/g&gt;
+        &lt;circle class="tip" r="9" cx="1000" cy="0"/&gt;
+      &lt;/svg&gt;
+
+      &lt;article class="service" style="--x: 68%; --y: 8.3333%"&gt;
+        &lt;h2&gt;&lt;span&gt;BRAND&lt;/span&gt;&lt;span class="badge" aria-hidden="true"&gt;&lt;svg viewBox="0 0 64 64"&gt;&lt;circle cx="30" cy="32" r="22"/&gt;&lt;circle cx="30" cy="32" r="13"/&gt;&lt;circle cx="30" cy="32" r="4"/&gt;&lt;path d="m31 31 23-20m-11 0h11v11"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span&gt;STRATEGY&lt;/span&gt;&lt;/h2&gt;
+        &lt;p&gt;Find the spark. Give it somewhere to go.&lt;/p&gt;
+      &lt;/article&gt;
+      &lt;article class="service" style="--x: 31%; --y: 23.3333%"&gt;
+        &lt;h2&gt;&lt;span&gt;BRAND&lt;/span&gt;&lt;span class="badge" aria-hidden="true"&gt;&lt;svg viewBox="0 0 64 64"&gt;&lt;path d="m8 12 25 5 23-5v40l-23 5-25-5Zm25 5v40"/&gt;&lt;path d="M16 25h7a5 5 0 0 1 0 10h-7m0-10v21h8a5.5 5.5 0 0 0 0-11h-8m25-9h7m-3 0v18m-4 0h7"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span&gt;IDENTITY&lt;/span&gt;&lt;/h2&gt;
+        &lt;p&gt;A familiar face for an unforgettable idea.&lt;/p&gt;
+      &lt;/article&gt;
+      &lt;article class="service" style="--x: 69%; --y: 38.3333%"&gt;
+        &lt;h2&gt;&lt;span&gt;PLAYFUL&lt;/span&gt;&lt;span class="badge" aria-hidden="true"&gt;&lt;svg viewBox="0 0 64 64"&gt;&lt;path d="m13 46 5-18L42 4l14 14-24 24-19 4Zm5-18 14 14m7-35 14 14M9 56h46"/&gt;&lt;path d="m13 46 10-3-7-7Z"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span&gt;ILLUSTRATION&lt;/span&gt;&lt;/h2&gt;
+        &lt;p&gt;A few curious marks. A whole new world.&lt;/p&gt;
+      &lt;/article&gt;
+      &lt;article class="service" style="--x: 31%; --y: 53.3333%"&gt;
+        &lt;h2&gt;&lt;span&gt;MOTION&lt;/span&gt;&lt;span class="badge" aria-hidden="true"&gt;&lt;svg viewBox="0 0 64 64"&gt;&lt;path d="M7 20h50v34H7zM7 20 4 10l47-7 3 11-47 6Zm6-11 9 8m5-10 9 8m5-10 9 8"/&gt;&lt;path d="m26 29 13 8-13 8Z"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span&gt;DESIGN&lt;/span&gt;&lt;/h2&gt;
+        &lt;p&gt;Give your story a little room to move.&lt;/p&gt;
+      &lt;/article&gt;
+      &lt;article class="service" style="--x: 68%; --y: 68.3333%"&gt;
+        &lt;h2&gt;&lt;span&gt;PACKAGING&lt;/span&gt;&lt;span class="badge" aria-hidden="true"&gt;&lt;svg viewBox="0 0 64 64"&gt;&lt;path d="m7 18 25-12 25 12v31L32 61 7 49Zm0 0 25 13 25-13M32 31v30M19 12l25 13v12"/&gt;&lt;path d="m15 38 10 5"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span&gt;DESIGN&lt;/span&gt;&lt;/h2&gt;
+        &lt;p&gt;Make the outside as lovely as the inside.&lt;/p&gt;
+      &lt;/article&gt;
+      &lt;article class="service" style="--x: 34%; --y: 83.3333%"&gt;
+        &lt;h2&gt;&lt;span&gt;ART&lt;/span&gt;&lt;span class="badge" aria-hidden="true"&gt;&lt;svg viewBox="0 0 64 64"&gt;&lt;path d="M36 7C17 2 2 18 8 35c3 10 12 15 20 11 5-3 8 1 6 5-3 9 16 8 22-7C64 25 53 11 36 7Z"/&gt;&lt;circle cx="20" cy="24" r="3"/&gt;&lt;circle cx="31" cy="17" r="3"/&gt;&lt;circle cx="43" cy="23" r="3"/&gt;&lt;circle cx="48" cy="36" r="3"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span&gt;DIRECTION&lt;/span&gt;&lt;/h2&gt;
+        &lt;p&gt;All the little details, looking the same way.&lt;/p&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+
+    &lt;footer&gt;
+      &lt;p class="eyebrow"&gt;EVERY GOOD THING STARTS SOMEWHERE&lt;/p&gt;
+      &lt;h2&gt;Where shall&lt;br&gt;we go next?&lt;/h2&gt;
+      &lt;a href="#top"&gt;Follow it back &lt;span aria-hidden="true"&gt;↗&lt;/span&gt;&lt;/a&gt;
+      &lt;p class="motion-note"&gt;Reduced motion: the whole route stays visible.&lt;/p&gt;
+    &lt;/footer&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/100-follow-the-line/style.css" title="CSS code: Follow the line" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/100-follow-the-line/script.js" title="JavaScript code: Follow the line" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/100-follow-the-line">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

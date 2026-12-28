@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- marina -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neon runaway login | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <!-- method="dialog" sends nothing: this is only a demo -->
+    <form method="dialog">
+      <h1>Catch me to log in</h1>
+
+      <label>Email <input type="email" placeholder="you@example.com" autocomplete="username" required></label>
+      <label>Password <input type="password" placeholder="6 characters or more" autocomplete="current-password" minlength="6" required></label>
+
+      <div class="track">
+        <button type="submit"><span class="text">Log in</span></button>
+      </div>
+
+      <div class="foot">
+        <span class="bar" aria-hidden="true"></span>
+        <span class="bar" aria-hidden="true"></span>
+        <p role="status">Fill in the form. Until then, it runs.</p>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
+<!-- end marina -->

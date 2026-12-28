@@ -1,0 +1,271 @@
+/* marina */
+/*
+  Shy frog login
+  The script only says where the frog sits: --place, from 0 (left) to 1 (right).
+  CSS does the hop: a transition moves it sideways, a keyframe animation throws it up.
+  Two simple movements together make a curve.
+*/
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#d5ebdc, #10221f);
+  --paper: light-dark(#fdfffa, #1a302b);
+  --ink: light-dark(#1c3a2c, #e4f3e6);
+  --field: light-dark(#e6f1e6, #263f38);
+  --water: light-dark(#8ecfdd, #1f5566);
+  --leaf: light-dark(#4f9d5a, #2f7048);
+  --frog: #7ccb52;
+  --good: light-dark(#2f7d3d, #8fdc66); /* the tick and the focus line */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  overflow: hidden;
+}
+
+form {
+  display: grid;
+  gap: 0.7rem;
+  width: min(100%, 23rem);
+  padding: 1.2rem 1.4rem 1rem;
+  border-radius: 1.4rem;
+  background: var(--paper);
+  box-shadow: 0 1rem 2.5rem #0b2a1f2e;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+label {
+  position: relative;
+  padding: 0.4rem 0.85rem 0.35rem;
+  border-radius: 0.8rem;
+  background: var(--field);
+  font-size: 0.75rem;
+
+  &:focus-within { outline: 2px solid var(--good); }
+
+  /* A small tick when the field is correct */
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    width: 0.45rem;
+    height: 0.8rem;
+    margin-top: -0.55rem;
+    border: solid var(--good);
+    border-width: 0 3px 3px 0;
+    rotate: 45deg;
+    scale: 0;
+    transition: scale 0.25s;
+  }
+
+  &:has(:valid)::after { scale: 1; }
+}
+
+input {
+  display: block;
+  width: calc(100% - 1.75rem);
+  padding: 0;
+  border: 0;
+  outline: 0; /* the label shows the focus */
+  background: none;
+  color: inherit;
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+p {
+  margin: 0;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* ---------- The pond ---------- */
+
+.pond {
+  container-type: inline-size; /* 100cqi is the width of the pond */
+  position: relative;
+  height: 6.8rem;
+  margin-top: 0.3rem;
+
+  /* The water */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 2.6rem 0 0;
+    border-radius: 1.2rem;
+    background:
+      radial-gradient(1.9rem 0.55rem at 13% 68%, var(--leaf) 97%, #0000),
+      radial-gradient(1.6rem 0.45rem at 88% 70%, var(--leaf) 97%, #0000),
+      radial-gradient(1rem 0.3rem at 31% 28%, var(--leaf) 97%, #0000),
+      radial-gradient(1.1rem 0.32rem at 72% 25%, var(--leaf) 97%, #0000),
+      linear-gradient(#ffffff2e, #0000 60%) var(--water);
+  }
+
+  /* The big leaf in the middle, where a frog can rest */
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 0.5rem;
+    left: calc(50% - 5rem);
+    width: 10rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    background: var(--leaf);
+    transition: box-shadow 0.5s;
+
+    form:valid & { box-shadow: 0 0 1.4rem 0.3rem #ffe98a; }
+  }
+}
+
+/* ---------- The frog is the button ---------- */
+
+.frog {
+  --pace: 0.42s;
+  --dip: 0; /* how far the eyelids hang: 0 is awake, 1 is asleep */
+
+  position: absolute;
+  z-index: 1;
+  bottom: 1.2rem;
+  left: 0;
+  width: 7.5rem;
+  height: 2.8rem;
+  padding: 0.3rem 0 0;
+  border: 0;
+  border-radius: 1.6rem 1.6rem 1.2rem 1.2rem;
+  background: linear-gradient(#ffffff40, #0000 45%) var(--frog);
+  box-shadow: inset 0 -0.35rem #0003;
+  color: #12300c;
+  font: 700 1rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+  user-select: none;
+
+  /* 100cqi - 100% is the free water: pond minus frog */
+  translate: calc(var(--place, 0.5) * (100cqi - 100%)) 0;
+  transition: translate var(--pace) ease-out;
+
+  form[data-done="1"] & {
+    --pace: 0.8s;
+    --dip: 0.55;
+  }
+
+  &.hop { animation: hop var(--pace) ease-in-out; }
+
+  /* The feet */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    bottom: -0.3rem;
+    left: -0.35rem;
+    width: 2.1rem;
+    height: 0.75rem;
+    border-radius: 1rem 0.6rem 0.3rem 0.8rem;
+    background: color-mix(in oklab, var(--frog), #0d3a12 28%);
+  }
+
+  &::after {
+    right: -0.35rem;
+    left: auto;
+    scale: -1 1;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 5px;
+  }
+}
+
+@keyframes hop {
+  15% { transform: scale(1.1, 0.75); }
+  50% { transform: translateY(-2.6rem) rotate(calc(var(--lean) * 9deg)) scale(0.95, 1.12); }
+  88% { transform: scale(1.12, 0.78); }
+}
+
+.eye {
+  position: absolute;
+  top: -0.95rem;
+  left: 1.1rem;
+  width: 1.65rem;
+  height: 1.65rem;
+  overflow: hidden;
+  border: 0.22rem solid var(--frog);
+  border-radius: 50%;
+  background: #fff;
+
+  & + & {
+    right: 1.1rem;
+    left: auto;
+  }
+
+  /* The pupil looks at your mouse */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0.25rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff 0.1rem, #14210f 0.13rem);
+    translate: calc(var(--look-x, 0) * 0.24rem) calc(var(--look-y, 0) * 0.24rem);
+  }
+
+  /* The eyelid */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    background: color-mix(in oklab, var(--frog), #0d3a12 18%);
+    translate: 0 calc((var(--dip) - 1) * 100%);
+    transition: translate 0.5s;
+    animation: blink 4.5s infinite;
+  }
+}
+
+@keyframes blink {
+  94%, 98% { translate: 0 calc((var(--dip) - 1) * 100%); }
+  96% { translate: 0 0; }
+}
+
+/* Logged in: every shy frog is a prince */
+.crown {
+  position: absolute;
+  z-index: 1;
+  top: -2.1rem;
+  left: calc(50% - 1.1rem);
+  width: 2.2rem;
+  height: 1.35rem;
+  background: linear-gradient(#ffe27a, #eea82a);
+  clip-path: polygon(0 15%, 25% 55%, 50% 0, 75% 55%, 100% 15%, 90% 100%, 10% 100%);
+  opacity: 0;
+  translate: 0 -3rem;
+
+  .in & {
+    opacity: 1;
+    translate: 0 0;
+    transition: translate 0.6s linear(0, 0.36 20%, 1 42%, 0.85 55%, 1 68%, 0.95 80%, 1), opacity 0.15s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* end marina */
