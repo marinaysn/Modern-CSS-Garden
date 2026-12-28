@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!-- marina -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northern lights | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="stars"></div>
+    <div class="curtain far" aria-hidden="true"></div> <!-- the script adds the strips here -->
+    <div class="curtain" aria-hidden="true"></div>
+
+    <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <path id="pine" d="M0-60 16-36H9L22-14H12L26 8H3v8h-6V8h-23L-12-14h-10L-9-36h-7z"/>
+      </defs>
+      <path class="peaks" d="M0 140 120 70l90 50 130-80 110 70 110-50 140 70L830 50l120 65 130-50 120 65v110H0z"/>
+      <path class="snow" d="M0 190c200-50 380-20 600-10s400-40 600 5v55H0z"/>
+      <g class="pines">
+        <use href="#pine" x="60" y="172"/>
+        <use href="#pine" x="112" y="180"/>
+        <use href="#pine" x="250" y="170"/>
+        <use href="#pine" x="395" y="172"/>
+        <use href="#pine" x="440" y="182"/>
+        <use href="#pine" x="668" y="180"/>
+        <use href="#pine" x="838" y="172"/>
+        <use href="#pine" x="884" y="180"/>
+        <use href="#pine" x="1010" y="164"/>
+        <use href="#pine" x="1130" y="176"/>
+      </g>
+      <path class="wall" d="M728 150h60v38h-60z"/>
+      <path class="roof" d="m718 154 40-32 40 32z"/>
+      <path class="window" d="M738 162h14v13h-14zM764 162h14v13h-14z"/>
+    </svg>
+
+    <h1>Northern lights</h1>
+
+    <form>
+      <input type="radio" name="color" value="green" aria-label="Green and violet" checked>
+      <input type="radio" name="color" value="rose" aria-label="Rose and gold">
+      <input type="radio" name="color" value="ice" aria-label="Ice blue">
+      <label><input type="checkbox"> Pause</label>
+    </form>
+  </main>
+</body>
+</html>
+<!-- end marina -->

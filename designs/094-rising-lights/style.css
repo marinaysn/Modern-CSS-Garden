@@ -1,0 +1,157 @@
+/* marina */
+/*
+  Rising lights
+  Each light is one small dot with a very long tail (its ::after).
+  All of them share one animation. Only the size, place, time and start are random.
+*/
+
+:root {
+  color-scheme: light dark;
+  --night: light-dark(#f3f5f1, #0d0f11);
+  --ink: light-dark(#1d2420, #f2f5f3);
+
+  /* The palettes: add a color here, a radio button in the HTML, and one line below */
+  --forest: light-dark(#138a2e, #2bff5a);
+  --ocean: light-dark(#0b74c4, #38c6ff);
+  --ember: light-dark(#cf4d0a, #ff9a3c);
+  --berry: light-dark(#c01f78, #ff5fb0);
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+main {
+  --light: var(--forest);
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 1.5rem;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--night);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+
+  &:has([value="ocean"]:checked) { --light: var(--ocean); }
+  &:has([value="ember"]:checked) { --light: var(--ember); }
+  &:has([value="berry"]:checked) { --light: var(--berry); }
+}
+
+/* ---------- The lights ---------- */
+
+.lights {
+  position: absolute;
+  inset: 0;
+
+  /* Rainbow: the place on the screen is the color */
+  main:has([value="rainbow"]:checked) & i {
+    color: light-dark(oklch(0.58 0.19 calc(var(--x) * 330)), oklch(0.8 0.17 calc(var(--x) * 330)));
+  }
+}
+
+i {
+  position: absolute;
+  top: 100%;
+  left: calc(var(--x) * 100%);
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 calc(var(--size) * 2) calc(var(--size) / 3) currentColor;
+  color: var(--light);
+  transition: color 0.8s;
+  animation: rise var(--time) linear calc(var(--start) * var(--time) * -1) infinite;
+
+  /* The tail */
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(50% - var(--size) / 8);
+    width: calc(var(--size) / 4);
+    height: 100vh;
+    background: linear-gradient(currentColor, transparent);
+    opacity: 0.75;
+  }
+
+  main:has([type="checkbox"]:checked) & { animation-play-state: paused; }
+}
+
+/* It goes past the top, but it has faded away before that */
+@keyframes rise {
+  from { translate: 0 1rem; }
+  50% { opacity: 1; }
+  to { translate: 0 -105vh; opacity: 0; }
+}
+
+/* ---------- On top of the background ---------- */
+
+h1 {
+  position: relative;
+  margin: 0;
+  font-size: clamp(2.2rem, 8vw, 4.5rem);
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: 0 0 1.5rem var(--night), 0 0 0.5rem var(--night);
+}
+
+form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 2rem;
+  background: color-mix(in srgb, var(--night) 80%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+[type="radio"] {
+  appearance: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--swatch);
+  cursor: pointer;
+
+  &[value="forest"] { --swatch: var(--forest); }
+  &[value="ocean"] { --swatch: var(--ocean); }
+  &[value="ember"] { --swatch: var(--ember); }
+  &[value="berry"] { --swatch: var(--berry); }
+  &[value="rainbow"] { --swatch: conic-gradient(in oklch longer hue, oklch(0.72 0.17 0), oklch(0.72 0.17 360)); }
+
+  &:checked { box-shadow: 0 0 0 3px var(--night), 0 0 0 5px var(--ink); }
+
+  &:focus-visible {
+    outline: 2px dashed var(--ink);
+    outline-offset: 6px;
+  }
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.4rem;
+  cursor: pointer;
+}
+
+[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+/* Paused by the start value, the lights stand still all over the screen */
+@media (prefers-reduced-motion: reduce) {
+  i {
+    animation-play-state: paused;
+    transition: none;
+  }
+}
+/* end marina */

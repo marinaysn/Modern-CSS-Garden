@@ -367,6 +367,61 @@
       </dialog>
     </article>
 
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/096-sidebar-menu/index.html" title="Live demo: Sidebar menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Sidebar menu</h2>
+          <p>A dark sidebar folds into a slim icon rail. Labels fade away, the edge arrow turns, and tooltips appear on hover or keyboard focus. Choose a page, or press Escape to collapse. Inline SVG icons, no library.</p>
+          <button type="button" popovertarget="code-096">View code<span class="visually-hidden"> for Sidebar menu</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-096" popover aria-labelledby="code-096-title">
+        <header>
+          <h2 id="code-096-title">Sidebar menu code</h2>
+          <button type="button" popovertarget="code-096" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>  &lt;div class="workspace" data-expanded="true"&gt;
+    &lt;aside class="sidebar" aria-label="Workspace sidebar"&gt;
+      &lt;a class="brand" href="#dashboard" aria-label="Garden Studio home"&gt;
+        &lt;svg class="logo" viewBox="0 0 32 32" aria-hidden="true"&gt;&lt;circle cx="16" cy="16" r="16" fill="#f5f1e7"/&gt;&lt;path d="M16 16C4 15 7 4 16 9c9-5 12 6 0 7Zm0 0c12 1 9 12 0 7-9 5-12-6 0-7Z" fill="#88b6a0"/&gt;&lt;circle cx="16" cy="16" r="3" fill="#e8b664"/&gt;&lt;/svg&gt;
+        &lt;span class="caption"&gt;Garden Studio&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;button class="toggle" type="button" aria-expanded="true" aria-controls="navigation" aria-label="Collapse sidebar"&gt;
+        &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="m14 7-5 5 5 5m5-10-5 5 5 5"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+      &lt;nav id="navigation" aria-label="Studio"&gt;
+        &lt;a href="#dashboard" data-label="Dashboard" aria-current="page"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 13a8 8 0 1 1 16 0v6H4zM12 6v2M6 12h2m8 0h2m-6 2 3-4"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Dashboard&lt;/span&gt;&lt;/a&gt;
+        &lt;a href="#analytics" data-label="Analytics"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M5 19V11m7 8V5m7 14V8"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Analytics&lt;/span&gt;&lt;/a&gt;
+        &lt;a href="#earn" data-label="Earn"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3v18m5-14c-6-4-13 3-5 5s1 9-5 5"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Earn&lt;/span&gt;&lt;/a&gt;
+        &lt;a href="#notifications" data-label="Notifications"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M5 17h14l-2-4V9a5 5 0 0 0-10 0v4zm5 3h4"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Notifications&lt;/span&gt;&lt;/a&gt;
+        &lt;a href="#shop" data-label="Shop"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 10h16l-2-6H6zm1 0v10h14V10M9 20v-6h6v6"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Shop&lt;/span&gt;&lt;/a&gt;
+        &lt;a href="#wallet" data-label="Wallet"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M20 8H4V5h14v3m2 0v12H4V8m16 4h-6v4h6m-3-2h.1"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Wallet&lt;/span&gt;&lt;/a&gt;
+        &lt;div class="bottom"&gt;
+          &lt;a href="#settings" data-label="Settings"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="m9 4 1-2h4l1 2 3 2h2l2 4-2 2v3l-2 3-3 1-1 3h-4l-1-3-3-1-2-3v-3l-2-2 2-4h2z"/&gt;&lt;circle cx="12" cy="12" r="3"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Settings&lt;/span&gt;&lt;/a&gt;
+          &lt;button class="logout" type="button" data-label="Log out"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M10 4H4v16h6m-1-8h12m-4-4 4 4-4 4"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Log out&lt;/span&gt;&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/nav&gt;
+    &lt;/aside&gt;
+    &lt;main class="content"&gt;
+      &lt;p class="eyebrow"&gt;YOUR LITTLE WORKSPACE&lt;/p&gt;
+      &lt;h1&gt;Dashboard&lt;/h1&gt;
+      &lt;p class="description"&gt;A little room for your next big idea.&lt;/p&gt;
+      &lt;div class="preview" aria-hidden="true"&gt;&lt;span&gt;THIS WEEK&lt;/span&gt;&lt;strong&gt;Growing nicely.&lt;/strong&gt;&lt;div class="chart"&gt;&lt;i style="--height: 32%"&gt;&lt;/i&gt;&lt;i style="--height: 50%"&gt;&lt;/i&gt;&lt;i style="--height: 42%"&gt;&lt;/i&gt;&lt;i style="--height: 68%"&gt;&lt;/i&gt;&lt;i style="--height: 58%"&gt;&lt;/i&gt;&lt;i style="--height: 80%"&gt;&lt;/i&gt;&lt;i style="--height: 96%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;p class="hint"&gt;Try the arrow on the sidebar.&lt;/p&gt;
+      &lt;p class="status" role="status"&gt;&lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/096-sidebar-menu/style.css" title="CSS code: Sidebar menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/096-sidebar-menu/script.js" title="JavaScript code: Sidebar menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/096-sidebar-menu">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

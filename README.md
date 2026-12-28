@@ -6,7 +6,12 @@ A small, growing collection of original designs in plain HTML and modern CSS. No
 
 ## Designs
 
+<!-- marina - deleted - new section
 The front page lists the sections alphabetically: areas, buttons, cards, effects, images, inputs, lists, loaders, login pages, menus, password check, progress bar, scrollbars, sliders, text effects and textareas. Click a section to see its designs.
+marina - end delete -->
+<!-- marina -->
+The front page lists the sections alphabetically: areas, backgrounds, buttons, cards, effects, images, inputs, lists, loaders, login pages, menus, password check, progress bar, scrollbars, sliders, text effects and textareas. Click a section to see its designs.
+<!-- end marina -->
 
 | # | Section | Design | Main technique |
 |---|---|---|---|
@@ -103,6 +108,10 @@ The front page lists the sections alphabetically: areas, buttons, cards, effects
 | 091 | Login Pages | <!-- marina -->[Liquid login](designs/091-liquid-login) | `clip-path: shape()` with two wavy edges, four `@property` percentages with their own delays, `:has()` with `[inert]`, container units, small script<!-- end marina --> |
 | 092 | Images | <!-- marina -->[Fairy light photos](designs/092-fairy-light-photos) | View Transitions API with `view-transition-name` and `view-transition-class`, photos on a curve with `calc()`, `em` as zoom, container units, small script<!-- end marina --> |
 | 093 | Text effects | [Bouncing text](designs/093-bouncing-text) | staggered CSS keyframes, animated `::after` underline, `translate`, pause with `:has()`, no JavaScript |
+| 094 | Backgrounds | <!-- marina -->[Rising lights](designs/094-rising-lights) | one `@keyframes` with random custom properties, `::after` tails with `currentColor`, palettes with `:has()`, `oklch()` hue from the position, small script<!-- end marina --> |
+| 095 | Backgrounds | <!-- marina -->[Northern lights](designs/095-northern-lights) | a wave from negative `animation-delay`, separate `translate` and `scale` rhythms, `blur()`, `mix-blend-mode`, `@property` colors, `color-mix()`, inline SVG, small script<!-- end marina --> |
+| 096 | Menus | [Sidebar menu](designs/096-sidebar-menu) | animated grid columns, fading labels, icon tooltips, inline SVG, aria-expanded, hash navigation, small script |
+| 097 | Effects | [Pocket sunshine](designs/097-pocket-sunshine) | 3D flap with rotate and backface-visibility, sequenced transitions, SVG flowers, transform-box, checkbox with :has(), no JavaScript |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -138,7 +147,15 @@ Social reveal is inspired by [Social Media Buttons With Cool Hover Effect Using 
 Liquid login is inspired by [Liquid Login Form Animation](https://www.youtube.com/shorts/hnqKqj1rNUE) by CodeByGaurav, with its own code and design.
 <!-- end marina -->
 
+<!-- marina -->
+Rising lights is inspired by [Javascript Animated Background](https://www.youtube.com/watch?v=2ldPznczgYg&t=447s) by Online Tutorials, with its own code and design.
+<!-- end marina -->
+
 Bouncing text is inspired by [Animated Text using only HTML and CSS](https://www.youtube.com/shorts/p8tdyHU_sBY) by DarkCode, with its own code.
+
+Sidebar menu is inspired by [Amazing Sidebar Menu using HTML CSS JAVASCRIPT](https://www.youtube.com/shorts/9fmd3ie7Khc) by DarkCode, with its own code and design.
+
+Pocket sunshine is an original CSS experiment.
 
 ## Run it
 
@@ -159,8 +176,11 @@ marina - end delete -->
 <!-- marina - deleted - next available design number
 1. Create `designs/091-name/` with its own `index.html` and `style.css`.
 marina - end delete -->
-<!-- marina -->
+<!-- marina - deleted - next available design number
 1. Create `designs/094-name/` with its own `index.html` and `style.css`.
+marina - end delete -->
+<!-- marina -->
+1. Create `designs/098-name/` with its own `index.html` and `style.css`.
 <!-- end marina -->
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.

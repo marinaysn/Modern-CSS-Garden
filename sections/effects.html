@@ -307,6 +307,57 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/042-paper-windmill">Open on GitHub</a>
       </dialog>
     </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/097-pocket-sunshine/index.html" title="Live demo: Pocket sunshine" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Pocket sunshine</h2>
+          <p>A small envelope holds a little sunshine. Open it: the flap folds back, a note rises out, and three flowers grow into view. Tap again to tuck it away. Sequenced CSS transitions, no JavaScript.</p>
+          <button type="button" popovertarget="code-097">View code<span class="visually-hidden"> for Pocket sunshine</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-097" popover aria-labelledby="code-097-title">
+        <header>
+          <h2 id="code-097-title">Pocket sunshine code</h2>
+          <button type="button" popovertarget="code-097" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>  &lt;main&gt;
+    &lt;p class="eyebrow"&gt;SOMETHING GOOD, JUST FOR YOU&lt;/p&gt;
+    &lt;h1&gt;A pocket of sunshine.&lt;/h1&gt;
+    &lt;p class="intro"&gt;Some days deserve a little extra warmth.&lt;/p&gt;
+    &lt;input class="toggle" id="open" type="checkbox" aria-describedby="message"&gt;
+    &lt;label class="scene" for="open" aria-label="Open or close the sunshine envelope"&gt;
+      &lt;span class="envelope" aria-hidden="true"&gt;
+        &lt;span class="back"&gt;&lt;/span&gt;
+        &lt;span class="letter"&gt;
+          &lt;svg class="flowers" viewBox="0 0 240 125" fill="none"&gt;
+            &lt;defs&gt;
+              &lt;g id="flower"&gt;&lt;path d="M0 0v64m0-30c-22 0-22-18-22-18 22 0 22 18 22 18Zm0 16c22 0 22-18 22-18-22 0-22 18-22 18Z" stroke="#56866d" stroke-width="3" fill="#8eb295"/&gt;&lt;g fill="currentColor"&gt;&lt;ellipse cy="-12" rx="7" ry="13"/&gt;&lt;ellipse cy="12" rx="7" ry="13"/&gt;&lt;ellipse cx="12" rx="13" ry="7"/&gt;&lt;ellipse cx="-12" rx="13" ry="7"/&gt;&lt;ellipse cy="-12" rx="7" ry="13" transform="rotate(45)"/&gt;&lt;ellipse cy="12" rx="7" ry="13" transform="rotate(45)"/&gt;&lt;ellipse cx="12" rx="13" ry="7" transform="rotate(45)"/&gt;&lt;ellipse cx="-12" rx="13" ry="7" transform="rotate(45)"/&gt;&lt;/g&gt;&lt;circle r="8" fill="#9c693c"/&gt;&lt;circle r="5" fill="#e9b24d"/&gt;&lt;/g&gt;
+            &lt;/defs&gt;
+            &lt;g transform="translate(65 54) rotate(-20)"&gt;&lt;use class="bloom" href="#flower" style="--i: 0; color: #e99c8d"/&gt;&lt;/g&gt;
+            &lt;g transform="translate(174 54) rotate(20)"&gt;&lt;use class="bloom" href="#flower" style="--i: 2; color: #e99c8d"/&gt;&lt;/g&gt;
+            &lt;g transform="translate(120 36)"&gt;&lt;use class="bloom" href="#flower" style="--i: 1; color: #f1c65b"/&gt;&lt;/g&gt;
+          &lt;/svg&gt;
+          &lt;span class="letter-title"&gt;For your next&lt;br&gt;bright idea.&lt;/span&gt;
+          &lt;span class="letter-note"&gt;A little sunshine goes a long way.&lt;/span&gt;
+        &lt;/span&gt;
+        &lt;span class="flap"&gt;&lt;/span&gt;
+        &lt;span class="pocket"&gt;&lt;/span&gt;
+        &lt;span class="seal"&gt;✳&lt;/span&gt;
+      &lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class="control" for="open"&gt;&lt;span class="closed"&gt;Open a little sunshine &lt;span aria-hidden="true"&gt;↗&lt;/span&gt;&lt;/span&gt;&lt;span class="opened"&gt;Keep it in your pocket &lt;span aria-hidden="true"&gt;↙&lt;/span&gt;&lt;/span&gt;&lt;/label&gt;
+    &lt;p id="message" class="visually-hidden"&gt;Inside the envelope: three flowers and a note. For your next bright idea. A little sunshine goes a long way.&lt;/p&gt;
+    &lt;p class="hint"&gt;Tap the envelope. Tab and Space work too.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/097-pocket-sunshine/style.css" title="CSS code: Pocket sunshine" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/097-pocket-sunshine">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

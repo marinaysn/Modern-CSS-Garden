@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket sunshine | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p class="eyebrow">SOMETHING GOOD, JUST FOR YOU</p>
+    <h1>A pocket of sunshine.</h1>
+    <p class="intro">Some days deserve a little extra warmth.</p>
+    <input class="toggle" id="open" type="checkbox" aria-describedby="message">
+    <label class="scene" for="open" aria-label="Open or close the sunshine envelope">
+      <span class="envelope" aria-hidden="true">
+        <span class="back"></span>
+        <span class="letter">
+          <svg class="flowers" viewBox="0 0 240 125" fill="none">
+            <defs>
+              <g id="flower"><path d="M0 0v64m0-30c-22 0-22-18-22-18 22 0 22 18 22 18Zm0 16c22 0 22-18 22-18-22 0-22 18-22 18Z" stroke="#56866d" stroke-width="3" fill="#8eb295"/><g fill="currentColor"><ellipse cy="-12" rx="7" ry="13"/><ellipse cy="12" rx="7" ry="13"/><ellipse cx="12" rx="13" ry="7"/><ellipse cx="-12" rx="13" ry="7"/><ellipse cy="-12" rx="7" ry="13" transform="rotate(45)"/><ellipse cy="12" rx="7" ry="13" transform="rotate(45)"/><ellipse cx="12" rx="13" ry="7" transform="rotate(45)"/><ellipse cx="-12" rx="13" ry="7" transform="rotate(45)"/></g><circle r="8" fill="#9c693c"/><circle r="5" fill="#e9b24d"/></g>
+            </defs>
+            <g transform="translate(65 54) rotate(-20)"><use class="bloom" href="#flower" style="--i: 0; color: #e99c8d"/></g>
+            <g transform="translate(174 54) rotate(20)"><use class="bloom" href="#flower" style="--i: 2; color: #e99c8d"/></g>
+            <g transform="translate(120 36)"><use class="bloom" href="#flower" style="--i: 1; color: #f1c65b"/></g>
+          </svg>
+          <span class="letter-title">For your next<br>bright idea.</span>
+          <span class="letter-note">A little sunshine goes a long way.</span>
+        </span>
+        <span class="flap"></span>
+        <span class="pocket"></span>
+        <span class="seal">✳</span>
+      </span>
+    </label>
+    <label class="control" for="open"><span class="closed">Open a little sunshine <span aria-hidden="true">↗</span></span><span class="opened">Keep it in your pocket <span aria-hidden="true">↙</span></span></label>
+    <p id="message" class="visually-hidden">Inside the envelope: three flowers and a note. For your next bright idea. A little sunshine goes a long way.</p>
+    <p class="hint">Tap the envelope. Tab and Space work too.</p>
+  </main>
+</body>
+</html>

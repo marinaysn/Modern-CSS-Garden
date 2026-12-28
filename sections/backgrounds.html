@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- marina -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backgrounds | Modern CSS Garden</title>
+  <meta name="description" content="Original animated background designs in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Backgrounds</h1>
+    <p>They move on their own. Pick a color, or pause them.</p>
+  </header>
+
+  <main class="garden single">
+
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/094-rising-lights/index.html" title="Live demo: Rising lights" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Rising lights</h2>
+          <p>Small lights rise from the ground and pull long tails behind them. The script only rolls the dice for size, place and speed: one CSS animation moves them all. Five color options, and in the rainbow the place on the screen is the color.</p>
+          <button type="button" popovertarget="code-094">View code<span class="visually-hidden"> for Rising lights</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-094" popover aria-labelledby="code-094-title">
+        <header>
+          <h2 id="code-094-title">Rising lights code</h2>
+          <button type="button" popovertarget="code-094" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="lights" aria-hidden="true"&gt;&lt;/div&gt; &lt;!-- the script adds the lights here --&gt;
+
+  &lt;h1&gt;Rising lights&lt;/h1&gt;
+
+  &lt;form&gt;
+    &lt;input type="radio" name="color" value="forest" aria-label="Forest green" checked&gt;
+    &lt;input type="radio" name="color" value="ocean" aria-label="Ocean blue"&gt;
+    &lt;input type="radio" name="color" value="ember" aria-label="Ember orange"&gt;
+    &lt;input type="radio" name="color" value="berry" aria-label="Berry pink"&gt;
+    &lt;input type="radio" name="color" value="rainbow" aria-label="Rainbow"&gt;
+    &lt;label&gt;&lt;input type="checkbox"&gt; Pause&lt;/label&gt;
+  &lt;/form&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/094-rising-lights/style.css" title="CSS code: Rising lights" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/094-rising-lights/script.js" title="JavaScript code: Rising lights" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/094-rising-lights">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/095-northern-lights/index.html" title="Live demo: Northern lights" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Northern lights</h2>
+          <p>A curtain of light waves over a cabin in the snow. It is a row of 40 thin strips that go up and down, each a little later than the one before, so a wave runs along the row. A <code>blur()</code> melts them together. The snow takes its color from the sky.</p>
+          <button type="button" popovertarget="code-095">View code<span class="visually-hidden"> for Northern lights</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-095" popover aria-labelledby="code-095-title">
+        <header>
+          <h2 id="code-095-title">Northern lights code</h2>
+          <button type="button" popovertarget="code-095" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="stars"&gt;&lt;/div&gt;
+  &lt;div class="curtain far" aria-hidden="true"&gt;&lt;/div&gt; &lt;!-- the script adds the strips here --&gt;
+  &lt;div class="curtain" aria-hidden="true"&gt;&lt;/div&gt;
+
+  &lt;svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true"&gt;
+    &lt;defs&gt;
+      &lt;path id="pine" d="M0-60 16-36H9L22-14H12L26 8H3v8h-6V8h-23L-12-14h-10L-9-36h-7z"/&gt;
+    &lt;/defs&gt;
+    &lt;path class="peaks" d="M0 140 120 70l90 50 130-80 110 70 110-50 140 70L830 50l120 65 130-50 120 65v110H0z"/&gt;
+    &lt;path class="snow" d="M0 190c200-50 380-20 600-10s400-40 600 5v55H0z"/&gt;
+    &lt;g class="pines"&gt;
+      &lt;use href="#pine" x="60" y="172"/&gt;
+      &lt;use href="#pine" x="112" y="180"/&gt;
+      &lt;use href="#pine" x="250" y="170"/&gt;
+      &lt;use href="#pine" x="395" y="172"/&gt;
+      &lt;use href="#pine" x="440" y="182"/&gt;
+      &lt;use href="#pine" x="668" y="180"/&gt;
+      &lt;use href="#pine" x="838" y="172"/&gt;
+      &lt;use href="#pine" x="884" y="180"/&gt;
+      &lt;use href="#pine" x="1010" y="164"/&gt;
+      &lt;use href="#pine" x="1130" y="176"/&gt;
+    &lt;/g&gt;
+    &lt;path class="wall" d="M728 150h60v38h-60z"/&gt;
+    &lt;path class="roof" d="m718 154 40-32 40 32z"/&gt;
+    &lt;path class="window" d="M738 162h14v13h-14zM764 162h14v13h-14z"/&gt;
+  &lt;/svg&gt;
+
+  &lt;h1&gt;Northern lights&lt;/h1&gt;
+
+  &lt;form&gt;
+    &lt;input type="radio" name="color" value="green" aria-label="Green and violet" checked&gt;
+    &lt;input type="radio" name="color" value="rose" aria-label="Rose and gold"&gt;
+    &lt;input type="radio" name="color" value="ice" aria-label="Ice blue"&gt;
+    &lt;label&gt;&lt;input type="checkbox"&gt; Pause&lt;/label&gt;
+  &lt;/form&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/095-northern-lights/style.css" title="CSS code: Northern lights" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/095-northern-lights/script.js" title="JavaScript code: Northern lights" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/095-northern-lights">Open on GitHub</a>
+      </dialog>
+    </article>
+
+  </main>
+</body>
+</html>
+<!-- end marina -->
