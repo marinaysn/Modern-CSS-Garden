@@ -1,0 +1,224 @@
+/*
+  Keeper's list
+  The lighthouse points at the next job, or at the job under your pointer.
+  Only one number moves: --at, the row the light is on.
+  - atan2() turns that row into an angle for the beam
+  - every row compares --at with its own --i to see how much light it gets,
+    so the rows light up one by one while the beam passes over them.
+  No JavaScript.
+*/
+
+/* A registered number can be animated, so --at also stops at 1.3, 1.7... */
+@property --at {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  color-scheme: dark;
+  --light: #ffe08a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  contain: paint; /* the long beam must not make the page scroll */
+  margin: 0;
+  background: linear-gradient(#0a1130, #1d2c5c 70%, #33497f) fixed;
+  color: #dfe7ff;
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+.scene {
+  /* Where things are, so the beam can work out its angle */
+  --lamp-x: 3.4rem;
+  --lamp-y: 8.8rem;
+  --rows-x: 7rem;
+  --rows-y: 5.9rem;
+  --row: 2.6rem;
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 21rem);
+  height: 100vh;
+  min-height: 23rem;
+  max-height: 24rem;
+  margin: auto;
+  transition: --at 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* ---------- Which row? ---------- */
+
+/* The first job that is not ticked. The last rule wins, so count backwards. */
+.scene:has(li:nth-child(5) input:not(:checked)) { --at: 4; }
+.scene:has(li:nth-child(4) input:not(:checked)) { --at: 3; }
+.scene:has(li:nth-child(3) input:not(:checked)) { --at: 2; }
+.scene:has(li:nth-child(2) input:not(:checked)) { --at: 1; }
+.scene:has(li:nth-child(1) input:not(:checked)) { --at: 0; }
+
+/* Keyboard */
+.scene:has(li:nth-child(1) input:focus-visible) { --at: 0; }
+.scene:has(li:nth-child(2) input:focus-visible) { --at: 1; }
+.scene:has(li:nth-child(3) input:focus-visible) { --at: 2; }
+.scene:has(li:nth-child(4) input:focus-visible) { --at: 3; }
+.scene:has(li:nth-child(5) input:focus-visible) { --at: 4; }
+
+/* Mouse. A finger has no hover, so there the light stays on the next job. */
+@media (hover: hover) {
+  .scene:has(li:nth-child(1):hover input) { --at: 0; }
+  .scene:has(li:nth-child(2):hover input) { --at: 1; }
+  .scene:has(li:nth-child(3):hover input) { --at: 2; }
+  .scene:has(li:nth-child(4):hover input) { --at: 3; }
+  .scene:has(li:nth-child(5):hover input) { --at: 4; }
+}
+
+/* ---------- The light ---------- */
+
+.beam {
+  --down: calc(var(--rows-y) + (var(--at) + 0.5) * var(--row) - var(--lamp-y));
+  --across: calc(var(--rows-x) + 5.5rem - var(--lamp-x));
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--lamp-y) - 2.6rem);
+  left: var(--lamp-x);
+  width: 24rem;
+  height: 5.2rem;
+  background: linear-gradient(90deg, #ffe08acc, #ffe08a55 60%, transparent);
+  clip-path: polygon(0 47%, 100% 0, 100% 100%, 0 53%);
+  transform-origin: 0 50%;
+  rotate: atan2(var(--down), var(--across));
+}
+
+/* ---------- The list ---------- */
+
+h1 {
+  margin: 0;
+  padding-top: 1rem;
+  font: 700 1.6rem/1.1 Georgia, serif;
+  text-align: center;
+}
+
+.note {
+  display: grid;
+  margin: 0.25rem 0 0;
+  font-size: 0.9rem;
+  text-align: center;
+
+  span {
+    grid-area: 1 / 1;
+    transition: opacity 0.5s;
+  }
+
+  span:last-child { opacity: 0; }
+}
+
+ol {
+  position: absolute;
+  top: var(--rows-y);
+  left: var(--rows-x);
+  right: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  /* 1 when the beam is on this row, 0 when it is a whole row away */
+  --off: calc(var(--at) - var(--i));
+  --lit: clamp(0, 1 - max(var(--off), -1 * var(--off)), 1);
+  height: var(--row);
+  color: color-mix(in srgb, #fff calc(var(--lit) * 100%), #a9b8e2);
+  translate: calc(var(--lit) * 0.4rem);
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 100%;
+  cursor: pointer;
+}
+
+li:has(:checked) label { text-decoration: line-through; }
+
+input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--light);
+  cursor: pointer;
+}
+
+input:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* ---------- Lighthouse, sea and boat ---------- */
+
+.tower {
+  position: absolute;
+  top: calc(var(--lamp-y) - 2.88rem); /* puts the lamp on --lamp-y */
+  left: calc(var(--lamp-x) - 3rem);
+  width: 6rem;
+}
+
+.rock { fill: #121a38; }
+.wall { fill: #eef2ff; }
+.stripe { fill: #d8453e; }
+.door { fill: #2a3560; }
+.iron { fill: #2a3560; stroke: #7486c4; }
+.lamp { fill: var(--light); filter: drop-shadow(0 0 6px var(--light)); }
+
+.sea {
+  position: absolute;
+  top: calc(100% - 2.75rem);
+  left: 50%;
+  width: 100vw;
+  height: 100vh; /* deep enough for a tall window */
+  translate: -50%;
+  /* a row of circles cut out of the top edge makes the waves */
+  background: #14214d;
+  mask:
+    radial-gradient(1rem at 50% -0.45rem, transparent 97%, #000) 0 0 / 2rem 100%;
+  animation: waves 3s linear infinite;
+}
+
+@keyframes waves {
+  to { mask-position: 2rem 0; }
+}
+
+.boat {
+  position: absolute;
+  bottom: 2.05rem;
+  right: 1rem;
+  width: 2.75rem;
+  opacity: 0;
+  translate: 6rem;
+  transition: translate 3s ease-out, opacity 1s;
+}
+
+.hull { fill: #d8453e; }
+.sail { fill: #eef2ff; }
+
+/* ---------- Everything ticked: the light goes round and the boat comes in ---------- */
+
+.scene:not(:has(input:not(:checked))) {
+  .beam { animation: turn 5s linear infinite; }
+  .boat { opacity: 1; translate: -5rem; }
+  .note span:first-child { opacity: 0; }
+  .note span:last-child { opacity: 1; }
+  li { color: #dfe7ff; translate: 0; }
+}
+
+@keyframes turn {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene, .boat { transition: none; }
+  .sea { animation: none; }
+  .scene:not(:has(input:not(:checked))) .beam { animation: none; }
+}

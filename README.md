@@ -6,7 +6,7 @@ A small, growing collection of original designs in plain HTML and modern CSS. No
 
 ## Designs
 
-The front page lists the sections alphabetically: areas, backgrounds, buttons, cards, effects, images, inputs, lists, loaders, login pages, menus, password check, progress bar, scrollbars, sliders, text effects and textareas. Click a section to see its designs.
+The front page lists the sections alphabetically: areas, backgrounds, buttons, cards, effects, errors, images, inputs, lists, loaders, login pages, menus, password check, progress bar, scrollbars, sliders, text effects and textareas. Click a section to see its designs.
 
 | # | Section | Design | Main technique |
 |---|---|---|---|
@@ -121,6 +121,19 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 109 | Backgrounds | [Sleepless city](designs/109-sleepless-city) | windows from `conic-gradient()` tiles of different sizes (the cicada principle), `mask-composite`, one `--t` number for the sky, moon and lights, `sin()`, `color-mix()`, small script |
 | 110 | Effects | [Next year](designs/110-next-year) | local-time Date arithmetic, automatic year rollover, clock-aligned updates, CSS grid number tiles, tabular numerals, existing forest photograph, small script |
 | 111 | Sliders | [Pocket eclipse](designs/111-pocket-eclipse) | one @property number, derived light levels with max() and clamp(), color-mix(), masked conic corona, inline SVG landscape, native range, small script |
+| 113 | Lists | [Keeper's list](designs/113-keepers-list) | `atan2()` aims the beam, one animated `@property` number, light per row with `max()` and `clamp()`, `:has()` finds the next job, `mask` waves, no JavaScript |
+| 114 | Cards | [Rolled-up stories](designs/114-rolled-up-stories) | `interpolate-size` for `height: auto`, a paper roll from two gradients that turns with `background-position`, `scroll-snap` on phones, `:has()`, no JavaScript |
+| 112 | Text effects | [Video letters](designs/112-video-letters) | SVG text mask on a video, editable word, local Pexels city clip, poster fallback, offscreen pause, reduced motion, small script |
+| 115 | Lists | [Stitched list](designs/115-stitched-list) | one SVG path for box, tick and line, a moving part with `stroke-dasharray`, stitches from a striped `mask`, needle on `offset-path`, CSS counter, no JavaScript |
+| 116 | Text effects | [The tide](designs/116-the-tide) | animated `shape-outside` and `clip-path` with the same `polygon()`, `shape-margin`, wet sand from a delayed copy, no JavaScript |
+| 117 | Areas | [Slanted escape](designs/117-slanted-escape) | skewY() on pseudo-element backgrounds, tan() for the diagonal cut, upright content, local mountain photo, anchor scrolling, no JavaScript |
+| 118 | Buttons | [Matchbox share](designs/118-matchbox-share) | tray and flame opened with `:has()`, checkbox, radios and a reset button, `visibility` for the tab order, `@keyframes` flame, no JavaScript |
+| 119 | Images | [Since 1926](designs/119-since-1926) | slider value in CSS with `view-timeline` on the thumb and `timeline-scope`, `@property`, photo `filter`, year from a CSS counter, no JavaScript |
+| 122 | Cards | [Contact reveal](designs/122-contact-reveal) | icon scale and background transitions, max-height reveal, centred flex column, checkbox with :has(), responsive grid, inline SVG, no JavaScript |
+| 120 | Errors | [Missed stop](designs/120-missed-stop) | `background-clip: text` with five moving layers, parallax with `background-position`, `@property` night color, SVG tiles, no JavaScript |
+| 121 | Errors | [Mended plate](designs/121-mended-plate) | one SVG plate reused with `<use>` and `clip-path`, `@starting-style`, gold seams with `stroke-dashoffset`, `:has()`, no JavaScript |
+| 123 | Errors | [Last light](designs/123-last-light) | photo in the digits with `background-clip: text`, animated `background-size`, gradient in the colors of the photo, no JavaScript |
+| 124 | Buttons | [Crossing lines](designs/124-crossing-lines) | opposing transform origins, pseudo-element borders, hover and keyboard focus, reduced motion, no JavaScript |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -184,6 +197,30 @@ Next year is inspired by [Countdown to New Year 2020](https://www.youtube.com/wa
 
 Pocket eclipse is an original CSS experiment.
 
+Rolled-up stories is inspired by [Show and Hide Parts of Content with JQuery](https://www.youtube.com/watch?v=nJloybcYhLE) by Divinector, with its own code and design.
+
+Keeper's list is an original CSS experiment.
+
+Video letters is inspired by [How to Place VIDEO inside Text](https://www.youtube.com/watch?v=S1LyYnyqRRs) by Online Tutorials, with its own code. The default footage shows people walking through Times Square, by [Arbab Naseebullah Kasi on Pexels](https://www.pexels.com/video/people-walking-in-the-streets-in-the-center-of-a-city-3863156/), under the [Pexels License](https://www.pexels.com/license/). The local excerpt has no audio. The original [MDN CC0 flower sample](https://github.com/mdn/interactive-examples/tree/main/live-examples/media/cc0-videos) remains as an alternative; source details are in the media folder.
+
+Stitched list is inspired by [CSS3 Creative Check List](https://www.youtube.com/watch?v=paivur01Z78) by Online Tutorials, with its own code and design.
+
+The tide is an original CSS experiment.
+
+Slanted escape is inspired by [How to make Skewed / Slanted div using HTML and CSS](https://www.youtube.com/watch?v=DlUV97e51uc&t=7s) by Divinector, with its own code and an existing project photograph.
+
+Matchbox share is inspired by [Animated Share Button Using Only HTML & CSS](https://www.youtube.com/watch?v=uiBwb1MoRno) by DarkCode, with its own code and design.
+
+Since 1926 is an original CSS experiment. It uses the mountain photo from Next stop.
+
+Contact reveal is inspired by [Responsive Contact Info Section Using HTML & CSS](https://www.youtube.com/watch?v=7uEqQx4S50E&t=13s) by DarkCode, with its own code and inline SVG icons.
+
+Missed stop and Last light are inspired by [Create a 404 Error Page Using HTML & CSS](https://www.youtube.com/watch?v=wFXAjxpnD7c) by DarkCode, with their own code and design. Last light uses the mountain photo from Picture reel.
+
+Mended plate is an original CSS experiment.
+
+Crossing lines is inspired by [CSS button hover animation | Creative button Animation Effects](https://www.youtube.com/watch?v=3Ie7m1sLs8w) by Divinector, with its own code. The social labels reproduce the reference as a visual demo.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -197,7 +234,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/112-name/` with its own `index.html` and `style.css`.
+1. Create `designs/125-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

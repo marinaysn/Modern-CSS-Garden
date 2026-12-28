@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mended plate | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <svg viewBox="0 0 400 400" role="img" aria-label="A blue and white plate with the number 500">
+      <defs>
+        <!-- The whole plate, drawn once -->
+        <g id="plate">
+          <circle class="clay" cx="200" cy="200" r="168"/>
+          <circle class="ring" cx="200" cy="200" r="156"/>
+          <circle class="dots" cx="200" cy="200" r="138"/>
+          <circle class="ring" cx="200" cy="200" r="118"/>
+          <text x="200" y="232">500</text>
+        </g>
+
+        <!-- One cut for every piece -->
+        <clipPath id="cut-1"><path d="M188 214L248 229L428 220L323 394L237 264z"/></clipPath>
+        <clipPath id="cut-2"><path d="M188 214L237 264L323 394L125 417L156 262z"/></clipPath>
+        <clipPath id="cut-3"><path d="M188 214L156 262L125 417L-20 262L124 251z"/></clipPath>
+        <clipPath id="cut-4"><path d="M188 214L124 251L-20 262L11 69L142 167z"/></clipPath>
+        <clipPath id="cut-5"><path d="M188 214L142 167L11 69L182 -28L168 145z"/></clipPath>
+        <clipPath id="cut-6"><path d="M188 214L168 145L182 -28L367 42L239 182z"/></clipPath>
+        <clipPath id="cut-7"><path d="M188 214L239 182L367 42L428 220L248 229z"/></clipPath>
+      </defs>
+
+      <g class="shard" style="--x: 38px; --y: 25px; --turn: 7deg"><use href="#plate" clip-path="url(#cut-1)"/></g>
+      <g class="shard" style="--x: 4px; --y: 42px; --turn: -6deg"><use href="#plate" clip-path="url(#cut-2)"/></g>
+      <g class="shard" style="--x: -32px; --y: 31px; --turn: 8deg"><use href="#plate" clip-path="url(#cut-3)"/></g>
+      <g class="shard" style="--x: -44px; --y: -5px; --turn: -6deg"><use href="#plate" clip-path="url(#cut-4)"/></g>
+      <g class="shard" style="--x: -24px; --y: -37px; --turn: 7deg"><use href="#plate" clip-path="url(#cut-5)"/></g>
+      <g class="shard" style="--x: 15px; --y: -42px; --turn: -5deg"><use href="#plate" clip-path="url(#cut-6)"/></g>
+      <g class="shard" style="--x: 43px; --y: -13px; --turn: 8deg"><use href="#plate" clip-path="url(#cut-7)"/></g>
+
+      <g class="gold">
+        <path pathLength="1" d="M188 214L248 229L366 223"/>
+        <path pathLength="1" d="M188 214L237 264L289 342"/>
+        <path pathLength="1" d="M188 214L156 262L137 356"/>
+        <path pathLength="1" d="M188 214L124 251L42 257"/>
+        <path pathLength="1" d="M188 214L142 167L61 106"/>
+        <path pathLength="1" d="M188 214L168 145L177 34"/>
+        <path pathLength="1" d="M188 214L239 182L325 88"/>
+      </g>
+    </svg>
+
+    <div class="words">
+      <h1>We dropped it</h1>
+      <p class="broken">The server broke the page. It was not you.</p>
+      <p class="mended">All mended, and the cracks are the best part.</p>
+      <label>
+        <input type="checkbox">
+        <span class="broken">Mend it with gold</span>
+        <span class="mended">Drop it again</span>
+      </label>
+    </div>
+  </main>
+</body>
+</html>

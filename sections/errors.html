@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Errors | Modern CSS Garden</title>
+  <meta name="description" content="Original error page designs in plain HTML and modern CSS.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../theme.js"></script>
+</head>
+<body>
+  <header class="intro">
+    <div class="bar">
+      <a class="back" href="../index.html">All sections</a>
+      <button class="theme" type="button" hidden>Dark mode</button>
+    </div>
+    <h1>Errors</h1>
+    <p>Something went wrong, but at least it looks nice.</p>
+  </header>
+
+  <main class="garden roomy">
+
+    <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/123-last-light/index.html" title="Live demo: Last light" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Last light</h2>
+          <p>A quiet 404 page. The digits are cut out of a mountain photo with <code>background-clip: text</code>, and the soft gradient behind them uses the colors of the same photo. No JavaScript.</p>
+          <button type="button" popovertarget="code-123">View code<span class="visually-hidden"> for Last light</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-123" popover aria-labelledby="code-123-title">
+        <header>
+          <h2 id="code-123-title">Last light code</h2>
+          <button type="button" popovertarget="code-123" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1&gt;Page not found&lt;/h1&gt;
+  &lt;p class="code"&gt;404&lt;/p&gt;
+  &lt;p&gt;The page may have moved, or the link is out of date.&lt;/p&gt;
+  &lt;a href="../../index.html" target="_top"&gt;Back to home&lt;/a&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/123-last-light/style.css" title="CSS code: Last light" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/123-last-light">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/120-missed-stop/index.html" title="Live demo: Missed stop" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Missed stop</h2>
+          <p>A 404 page on a train. The digits are the windows, and trees, hills and mountains go by outside until it gets dark. <code>background-clip: text</code> with five backgrounds, each at its own speed. No JavaScript.</p>
+          <button type="button" popovertarget="code-120">View code<span class="visually-hidden"> for Missed stop</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-120" popover aria-labelledby="code-120-title">
+        <header>
+          <h2 id="code-120-title">Missed stop code</h2>
+          <button type="button" popovertarget="code-120" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;p class="window" data-code="404"&gt;&lt;span&gt;404&lt;/span&gt;&lt;/p&gt;
+  &lt;h1&gt;You slept past your stop&lt;/h1&gt;
+  &lt;p&gt;The page you want is not on this line.&lt;/p&gt;
+  &lt;a href="../../index.html" target="_top"&gt;Take the train home&lt;/a&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/120-missed-stop/style.css" title="CSS code: Missed stop" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/120-missed-stop">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/121-mended-plate/index.html" title="Live demo: Mended plate" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Mended plate</h2>
+          <p>A 500 page. The plate falls and breaks, and you mend it with gold. Every piece is the same whole plate again, and <code>clip-path</code> shows only one part of it. No JavaScript.</p>
+          <button type="button" popovertarget="code-121">View code<span class="visually-hidden"> for Mended plate</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-121" popover aria-labelledby="code-121-title">
+        <header>
+          <h2 id="code-121-title">Mended plate code</h2>
+          <button type="button" popovertarget="code-121" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;svg viewBox="0 0 400 400" role="img" aria-label="A blue and white plate with the number 500"&gt;
+    &lt;defs&gt;
+      &lt;!-- The whole plate, drawn once --&gt;
+      &lt;g id="plate"&gt;
+        &lt;circle class="clay" cx="200" cy="200" r="168"/&gt;
+        &lt;circle class="ring" cx="200" cy="200" r="156"/&gt;
+        &lt;circle class="dots" cx="200" cy="200" r="138"/&gt;
+        &lt;circle class="ring" cx="200" cy="200" r="118"/&gt;
+        &lt;text x="200" y="232"&gt;500&lt;/text&gt;
+      &lt;/g&gt;
+
+      &lt;!-- One cut for every piece --&gt;
+      &lt;clipPath id="cut-1"&gt;&lt;path d="M188 214L248 229L428 220L323 394L237 264z"/&gt;&lt;/clipPath&gt;
+      &lt;clipPath id="cut-2"&gt;&lt;path d="M188 214L237 264L323 394L125 417L156 262z"/&gt;&lt;/clipPath&gt;
+      &lt;clipPath id="cut-3"&gt;&lt;path d="M188 214L156 262L125 417L-20 262L124 251z"/&gt;&lt;/clipPath&gt;
+      &lt;clipPath id="cut-4"&gt;&lt;path d="M188 214L124 251L-20 262L11 69L142 167z"/&gt;&lt;/clipPath&gt;
+      &lt;clipPath id="cut-5"&gt;&lt;path d="M188 214L142 167L11 69L182 -28L168 145z"/&gt;&lt;/clipPath&gt;
+      &lt;clipPath id="cut-6"&gt;&lt;path d="M188 214L168 145L182 -28L367 42L239 182z"/&gt;&lt;/clipPath&gt;
+      &lt;clipPath id="cut-7"&gt;&lt;path d="M188 214L239 182L367 42L428 220L248 229z"/&gt;&lt;/clipPath&gt;
+    &lt;/defs&gt;
+
+    &lt;g class="shard" style="--x: 38px; --y: 25px; --turn: 7deg"&gt;&lt;use href="#plate" clip-path="url(#cut-1)"/&gt;&lt;/g&gt;
+    &lt;g class="shard" style="--x: 4px; --y: 42px; --turn: -6deg"&gt;&lt;use href="#plate" clip-path="url(#cut-2)"/&gt;&lt;/g&gt;
+    &lt;g class="shard" style="--x: -32px; --y: 31px; --turn: 8deg"&gt;&lt;use href="#plate" clip-path="url(#cut-3)"/&gt;&lt;/g&gt;
+    &lt;g class="shard" style="--x: -44px; --y: -5px; --turn: -6deg"&gt;&lt;use href="#plate" clip-path="url(#cut-4)"/&gt;&lt;/g&gt;
+    &lt;g class="shard" style="--x: -24px; --y: -37px; --turn: 7deg"&gt;&lt;use href="#plate" clip-path="url(#cut-5)"/&gt;&lt;/g&gt;
+    &lt;g class="shard" style="--x: 15px; --y: -42px; --turn: -5deg"&gt;&lt;use href="#plate" clip-path="url(#cut-6)"/&gt;&lt;/g&gt;
+    &lt;g class="shard" style="--x: 43px; --y: -13px; --turn: 8deg"&gt;&lt;use href="#plate" clip-path="url(#cut-7)"/&gt;&lt;/g&gt;
+
+    &lt;g class="gold"&gt;
+      &lt;path pathLength="1" d="M188 214L248 229L366 223"/&gt;
+      &lt;path pathLength="1" d="M188 214L237 264L289 342"/&gt;
+      &lt;path pathLength="1" d="M188 214L156 262L137 356"/&gt;
+      &lt;path pathLength="1" d="M188 214L124 251L42 257"/&gt;
+      &lt;path pathLength="1" d="M188 214L142 167L61 106"/&gt;
+      &lt;path pathLength="1" d="M188 214L168 145L177 34"/&gt;
+      &lt;path pathLength="1" d="M188 214L239 182L325 88"/&gt;
+    &lt;/g&gt;
+  &lt;/svg&gt;
+
+  &lt;div class="words"&gt;
+    &lt;h1&gt;We dropped it&lt;/h1&gt;
+    &lt;p class="broken"&gt;The server broke the page. It was not you.&lt;/p&gt;
+    &lt;p class="mended"&gt;All mended, and the cracks are the best part.&lt;/p&gt;
+    &lt;label&gt;
+      &lt;input type="checkbox"&gt;
+      &lt;span class="broken"&gt;Mend it with gold&lt;/span&gt;
+      &lt;span class="mended"&gt;Drop it again&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/121-mended-plate/style.css" title="CSS code: Mended plate" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/121-mended-plate">Open on GitHub</a>
+      </dialog>
+    </article>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,181 @@
+/*
+  Mended plate
+  A 500 page. The plate falls and breaks, and you can mend it with gold,
+  like in kintsugi, the Japanese art of repairing bowls.
+  The plate is drawn once. Every piece is the same whole plate again (<use>),
+  but its clip-path shows only one part. So the pieces always fit together.
+  The gold lines draw themselves with stroke-dashoffset. No JavaScript.
+*/
+
+:root {
+  color-scheme: light dark;
+  --table: light-dark(#e3d8c8, #1f2326);
+  --ink: light-dark(#26313f, #eef0ec);
+  --clay: #f7f5ee;
+  --blue: #2a4f96;
+  --fall: 0.55s; /* the plate goes up and down again, then it breaks */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overflow: clip;
+  background: var(--table);
+  color: var(--ink);
+  font: 1rem/1.45 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  place-content: center;
+  place-items: center;
+  gap: 0.5rem;
+  min-height: 100vh;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+/* ---------- The plate ---------- */
+
+svg {
+  display: block;
+  width: min(88vw, 100vh - 10.5rem, 34rem);
+  overflow: visible;
+  filter: drop-shadow(0 6px 5px #0005);
+}
+
+.clay { fill: var(--clay); }
+
+.ring {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 3;
+}
+
+/* A dotted line with round ends makes a ring of dots */
+.dots {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 13;
+  stroke-linecap: round;
+  stroke-dasharray: 0 24.09;
+}
+
+text {
+  fill: var(--blue);
+  font: 700 96px Georgia, serif;
+  font-variant-numeric: lining-nums;
+  text-anchor: middle;
+}
+
+/* ---------- Broken ---------- */
+
+.shard {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  translate: var(--x) var(--y);
+  rotate: var(--turn);
+  filter: drop-shadow(0 4px 0 #b7aa94); /* the thick edge of the clay */
+  /* waits for the plate to land, then flies apart */
+  transition: translate 0.5s var(--fall) cubic-bezier(0.1, 0.9, 0.3, 1), rotate 0.5s var(--fall) cubic-bezier(0.1, 0.9, 0.3, 1), filter 0.1s var(--fall);
+}
+
+/* When the page opens the plate is still in one piece */
+@starting-style {
+  .shard {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+}
+
+body:not(:has(:checked)) svg { animation: drop var(--fall) both; }
+
+@keyframes drop {
+  0% { translate: 0 0; animation-timing-function: ease-out; }
+  45% { translate: 0 -12%; animation-timing-function: ease-in; }
+  100% { translate: 0 0; }
+}
+
+.gold path {
+  fill: none;
+  stroke: #d9a227;
+  stroke-width: 6;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: 0s var(--fall); /* gone when the plate lands */
+}
+
+/* ---------- Mended ---------- */
+
+body:has(:checked) .shard {
+  translate: 0 0;
+  rotate: 0deg;
+  filter: drop-shadow(0 0 0 #b7aa94);
+  transition: translate 0.9s ease-in-out, rotate 0.9s ease-in-out, filter 0.9s ease-in;
+}
+
+body:has(:checked) .gold path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 1.2s 0.9s ease-in-out, opacity 0s 0.9s;
+}
+
+/* ---------- Words ---------- */
+
+h1 {
+  margin: 0;
+  font: 700 clamp(1.4rem, 5vw, 2.25rem)/1.2 Georgia, serif;
+}
+
+p { margin: 0.1rem 0 0.7rem; }
+
+body:has(:checked) .broken,
+body:not(:has(:checked)) .mended { display: none; }
+
+label {
+  position: relative;
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  border-radius: 9rem;
+  background: var(--ink);
+  color: var(--table);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+label:hover { background: color-mix(in srgb, var(--ink) 85%, #d9a227); }
+
+input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+label:has(:focus-visible) {
+  outline: 3px solid #d9a227;
+  outline-offset: 3px;
+}
+
+/* On a wide screen the words stand next to the plate */
+@media (min-aspect-ratio: 5 / 4) {
+  main {
+    grid-template-columns: auto minmax(0, 16rem);
+    gap: clamp(1.5rem, 6vw, 4rem);
+    text-align: left;
+  }
+
+  svg { width: min(48vw, 100vh - 5rem, 34rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  svg { animation: none !important; }
+  .shard, .gold path { transition: none !important; }
+}

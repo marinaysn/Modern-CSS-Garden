@@ -161,6 +161,8 @@ body {
 }
 
 /* For whole page areas: one in a row, with the text below a large demo */
+.full-row { grid-column: 1 / -1; }
+
 .single {
   --plot-min: 100%;
 

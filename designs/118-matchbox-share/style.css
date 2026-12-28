@@ -1,0 +1,256 @@
+/*
+  Matchbox share
+  A share button that is a matchbox. Click it and the tray slides out with
+  four matches, one for each way to share. Pick one and it burns.
+  A checkbox opens the box, radios are the matches, and a reset button
+  blows the flame out and closes the box again. No JavaScript.
+*/
+
+:root {
+  color-scheme: light dark;
+  --table: light-dark(#e8dcc6, #1d1a1c);
+  --ink: light-dark(#33231a, #f4e8d6);
+  --red: #c8321f;
+  --cream: #fff1d6;
+  --card: #d9b98a;
+  --slide: 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--table);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+form {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+/* ---------- The box ---------- */
+
+.box {
+  position: relative;
+  width: 14rem;
+  height: 6rem;
+  margin-top: 1rem;
+  transition: translate var(--slide);
+}
+
+/* Open: everything moves down a little, so box and tray stay centered */
+.box:has(.sleeve :checked) { translate: 0 2.5rem; }
+
+.sleeve {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  border-radius: 0.35rem;
+  border-bottom: 1.1rem solid #5b3a2e; /* the strip you strike on */
+  background:
+    linear-gradient(var(--red), var(--red)) center / calc(100% - 1rem) calc(100% - 1rem) no-repeat,
+    linear-gradient(var(--cream), var(--cream)) center / calc(100% - 0.6rem) calc(100% - 0.6rem) no-repeat,
+    var(--red);
+  box-shadow: 0 0.6rem 1rem #0005, inset 0 1px #fff6;
+  color: var(--cream);
+  text-align: center;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.sleeve:hover { filter: brightness(1.08); }
+
+/* Hover: the tray looks out, so you know that the box opens */
+@media (hover: hover) {
+  .box:not(:has(.sleeve :checked)):has(.sleeve:hover) .tray { translate: 0 -0.9rem; }
+}
+
+strong { font: 700 2rem/1 Georgia, serif; }
+
+small {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- The tray and its matches ---------- */
+
+.tray {
+  position: absolute;
+  inset: 0.3rem 0.4rem 0.6rem;
+  display: flex;
+  justify-content: space-evenly;
+  margin: 0;
+  padding: 0.5rem 0.4rem 0;
+  border: 0.25rem solid var(--card);
+  border-radius: 0.25rem;
+  background: #8c6a43;
+  box-shadow: inset 0 0.4rem 0.6rem #0006;
+  transition: translate var(--slide);
+}
+
+.box:has(.sleeve :checked) .tray { translate: 0 -4.7rem; }
+
+legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.match {
+  position: relative;
+  width: 2.75rem;
+  visibility: hidden; /* closed box: not in the tab order */
+  cursor: pointer;
+  transition: translate 0.25s, visibility 0.3s;
+}
+
+.box:has(.sleeve :checked) .match { visibility: visible; }
+
+/* the stick */
+.match::before {
+  content: "";
+  position: absolute;
+  top: 1.5rem;
+  left: calc(50% - 0.3rem);
+  width: 0.6rem;
+  height: 3.4rem;
+  background: linear-gradient(90deg, #f7e3b8, #e0bf85);
+}
+
+/* the head */
+.match svg {
+  position: relative;
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.65rem;
+  border-radius: 50% 50% 46% 46%;
+  background: radial-gradient(circle at 35% 28%, #fff5, transparent 45%), var(--head);
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: background-color 0.4s;
+}
+
+.match:nth-of-type(1) { --head: #c8321f; }
+.match:nth-of-type(2) { --head: #1f6f8b; }
+.match:nth-of-type(3) { --head: #3f7a35; }
+.match:nth-of-type(4) { --head: #7a3f8f; }
+
+.match:hover,
+.match:has(:checked) { translate: 0 -0.7rem; }
+
+/* ---------- Fire ---------- */
+
+.match::after {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 0.65rem);
+  left: calc(50% - 0.8rem);
+  width: 1.6rem;
+  height: 2.6rem;
+  border-radius: 50% 50% 50% 50% / 68% 68% 32% 32%;
+  background: radial-gradient(ellipse at 50% 85%, #7db7ff 8%, #fff6c4 22%, #ffc02e 50%, #ff6a1a);
+  box-shadow: 0 0 1.5rem 0.4rem #ff9a2e99;
+  transform-origin: 50% 100%;
+  scale: 0;
+  transition: scale 0.35s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+.box:has(.sleeve :checked) .match:has(:checked)::after {
+  scale: 1;
+  animation: flicker 0.9s 0.35s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  25% { scale: 0.92 1.06; rotate: -2deg; }
+  50% { scale: 1.04 0.95; rotate: 1.5deg; }
+  75% { scale: 0.95 1.1; rotate: 2deg; }
+}
+
+/* ---------- Inputs ---------- */
+
+input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.sleeve:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.match:has(:focus-visible) svg {
+  outline: 3px solid #fff;
+  outline-offset: 1px;
+}
+
+/* ---------- The line below ---------- */
+
+.say {
+  display: grid;
+  margin: 2.5rem 0 0;
+  text-align: center;
+}
+
+.say span {
+  grid-area: 1 / 1;
+  align-self: center;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+form:not(:has(.sleeve :checked)) .say span:nth-child(1),
+form:has(.sleeve :checked):not(:has(.match :checked)) .say span:nth-child(2),
+form:has(.sleeve :checked):has(.match :checked) .say span:nth-child(3) {
+  visibility: visible;
+  opacity: 1;
+}
+
+button {
+  min-height: 2.25rem;
+  margin-left: 0.4rem;
+  padding: 0 0.9rem;
+  border: 2px solid currentColor;
+  border-radius: 9rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

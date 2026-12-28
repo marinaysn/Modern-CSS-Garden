@@ -213,6 +213,37 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/119-since-1926/index.html" title="Live demo: Since 1926" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Since 1926</h2>
+          <p>Move the slider and the photo travels through a hundred years. No JavaScript: a <code>view-timeline</code> on the round thumb tells CSS where the slider is, and the color, the scratches and the year follow.</p>
+          <button type="button" popovertarget="code-119">View code<span class="visually-hidden"> for Since 1926</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-119" popover aria-labelledby="code-119-title">
+        <header>
+          <h2 id="code-119-title">Since 1926 code</h2>
+          <button type="button" popovertarget="code-119" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;figure&gt;
+    &lt;img src="images/mountain.webp" width="1200" height="794" alt="A snowy mountain peak above a dark blue valley"&gt;
+    &lt;figcaption&gt;Same mountain, new camera&lt;/figcaption&gt;
+  &lt;/figure&gt;
+
+  &lt;label for="year"&gt;Year of the photo&lt;/label&gt;
+  &lt;input type="range" id="year" min="1926" max="2026" value="1926"&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/119-since-1926/style.css" title="CSS code: Since 1926" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/119-since-1926">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

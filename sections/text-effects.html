@@ -164,6 +164,52 @@
       </dialog>
     </article>
 
+    <article class="plot single full-row">
+      <div class="card">
+        <iframe class="tall" src="../designs/112-video-letters/index.html" title="Live demo: Video letters" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Video letters</h2>
+          <p>People walk through Times Square inside bold letters. Type your own word, or pause on a frame. An SVG text mask cuts the footage into letter shapes. Includes a local Pexels clip, a still preview, and no audio. Reduced motion starts paused.</p>
+          <button type="button" popovertarget="code-112">View code<span class="visually-hidden"> for Video letters</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-112" popover aria-labelledby="code-112-title">
+        <header>
+          <h2 id="code-112-title">Video letters code</h2>
+          <button type="button" popovertarget="code-112" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>  &lt;main&gt;
+    &lt;p class="intro"&gt;A city in every letter.&lt;/p&gt;
+    &lt;h1 class="visually-hidden"&gt;CITY&lt;/h1&gt;
+    &lt;div class="letter-window" aria-hidden="true"&gt;
+      &lt;div class="letters"&gt;
+        &lt;video id="clip" muted loop playsinline preload="metadata" poster="media/city-poster.webp" tabindex="-1"&gt;
+          &lt;source src="media/city.mp4" type="video/mp4"&gt;
+        &lt;/video&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="controls"&gt;
+      &lt;label&gt;Your word&lt;input id="word" type="text" value="CITY" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false"&gt;&lt;/label&gt;
+      &lt;button class="play" type="button" aria-controls="clip"&gt;Play video&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="status" role="status"&gt;&lt;/p&gt;
+    &lt;a class="credit" href="https://www.pexels.com/video/people-walking-in-the-streets-in-the-center-of-a-city-3863156/" target="_blank" rel="noopener noreferrer"&gt;Times Square: Arbab Naseebullah Kasi / Pexels&lt;/a&gt;
+    &lt;noscript&gt;&lt;p&gt;Enable JavaScript to play the video.&lt;/p&gt;&lt;/noscript&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/112-video-letters/style.css" title="CSS code: Video letters" loading="lazy"></iframe>
+        <h3>SVG mask</h3>
+        <pre><code>&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 240" preserveAspectRatio="none"&gt;
+  &lt;text x="500" y="215" text-anchor="middle" fill="white" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="270" textLength="960" lengthAdjust="spacingAndGlyphs"&gt;CITY&lt;/text&gt;
+&lt;/svg&gt;</code></pre>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/112-video-letters/script.js" title="JavaScript code: Video letters" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/112-video-letters">Open on GitHub</a>
+      </dialog>
+    </article>
+
 
     <article class="plot">
       <div class="card">
@@ -278,6 +324,39 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/093-bouncing-text">Open on GitHub</a>
       </dialog>
     </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/116-the-tide/index.html" title="Live demo: The tide" loading="lazy"></iframe>
+        <div class="label">
+          <h2>The tide</h2>
+          <p>The sea comes up the beach, and every line of text steps out of its way. <code>shape-outside</code> moves the words with the same <code>polygon()</code> that cuts out the water. No JavaScript.</p>
+          <button type="button" popovertarget="code-116">View code<span class="visually-hidden"> for The tide</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-116" popover aria-labelledby="code-116-title">
+        <header>
+          <h2 id="code-116-title">The tide code</h2>
+          <button type="button" popovertarget="code-116" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="beach"&gt;
+  &lt;div class="wet"&gt;&lt;/div&gt;
+  &lt;div class="foam"&gt;&lt;/div&gt;
+  &lt;div class="sea"&gt;&lt;/div&gt;
+
+  &lt;h1&gt;The tide&lt;/h1&gt;
+  &lt;p&gt;I wrote you a letter in the sand. The sea came to read it, line by line, and every word took one step back to make room. Then the water went home, and the words came back to look for shells.&lt;/p&gt;
+
+  &lt;label&gt;&lt;input type="checkbox"&gt; Pause&lt;/label&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/116-the-tide/style.css" title="CSS code: The tide" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/116-the-tide">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

@@ -1,0 +1,93 @@
+/*
+  Last light
+  A quiet 404 page. The digits are cut out of a mountain photo:
+  background-clip: text shows the background only inside the letters.
+  When the page opens, the photo slowly settles inside the digits.
+  The gradient behind them uses the colors of the same photo. No JavaScript.
+*/
+
+:root {
+  color-scheme: light dark;
+  --from: light-dark(#9fb9c4, #16232a);
+  --to: light-dark(#f3dcc6, #4a3a36);
+  --ink: light-dark(#1c2a31, #f2ece6);
+  --soft: light-dark(#35464e, #d0c8c1);
+  --button: light-dark(#a8481f, #f0a273);
+  --button-ink: light-dark(#fff, #2a150b);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--from), var(--to));
+  color: var(--ink);
+  font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ---------- The photo in the digits ---------- */
+
+.code {
+  margin: 0;
+  padding: 0 0.04em;
+  background: #35424a url("images/peak.webp") 50% 62% / 108% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font: 900 min(36vw, 46vh, 20rem)/1.1 "Arial Black", "Segoe UI Black", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  animation: settle 3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes settle {
+  from {
+    background-position: 50% 30%;
+    background-size: 135% auto;
+  }
+}
+
+/* The night gradient is dark, so the photo gets more light */
+@media (prefers-color-scheme: dark) {
+  .code { filter: brightness(1.7); }
+}
+
+/* ---------- Words and button ---------- */
+
+.code + p {
+  margin: 0 0 1.25rem;
+  color: var(--soft);
+}
+
+a {
+  display: inline-block;
+  padding: 0.65rem 1.6rem;
+  border-radius: 9rem;
+  background: var(--button);
+  color: var(--button-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+a:hover { background: color-mix(in srgb, var(--button) 85%, var(--ink)); }
+
+a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code { animation: none; }
+}

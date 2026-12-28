@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stitched list | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="felt">
+    <!-- One thread for every row: the box, the tick, the line -->
+    <svg hidden><path id="thread" d="M21 21V30H3V12H21V21L4 20L9 29L22 12C27 6 29 22 36 21.5H250"/></svg>
+
+    <h1>Sunday list</h1>
+    <ul>
+      <li>
+        <label>
+          <input type="checkbox" checked>
+          <svg aria-hidden="true"><use href="#thread"/></svg>
+          <span>Water the plants</span>
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox">
+          <svg aria-hidden="true"><use href="#thread"/></svg>
+          <span>Call grandma</span>
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox">
+          <svg aria-hidden="true"><use href="#thread"/></svg>
+          <span>Sew on that button</span>
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox">
+          <svg aria-hidden="true"><use href="#thread"/></svg>
+          <span>Bake something</span>
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox">
+          <svg aria-hidden="true"><use href="#thread"/></svg>
+          <span>Do nothing at all</span>
+        </label>
+      </li>
+    </ul>
+    <p class="left"></p>
+  </main>
+</body>
+</html>

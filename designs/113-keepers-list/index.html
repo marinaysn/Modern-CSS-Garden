@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keeper's list | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="scene">
+    <h1>Keeper's list</h1>
+    <p class="note"><span>Before the fog comes in</span> <span>All done. The boat is home.</span></p>
+
+    <div class="beam" aria-hidden="true"></div>
+
+    <svg class="tower" viewBox="0 0 100 260" aria-hidden="true">
+      <path class="rock" d="M0 260 8 236 22 230 34 222H72L84 232 94 238 100 260z"/>
+      <path class="wall" d="M34 72H66L74 226H26z"/>
+      <path class="stripe" d="M32 104H68L70 134H30zM28 166H72L74 196H26z"/>
+      <path class="door" d="M42 226V210a8 8 0 0 1 16 0v16z"/>
+      <path class="iron" d="M26 66H74V73H26zM34 30H66L50 14zM48 6h4v10h-4zM36 30h3v36h-3zM61 30h3v36h-3z"/>
+      <circle class="lamp" cx="50" cy="48" r="10"/>
+    </svg>
+
+    <ol>
+      <li style="--i: 0"><label><input type="checkbox"> Fill the oil lamp</label></li>
+      <li style="--i: 1"><label><input type="checkbox"> Polish the glass</label></li>
+      <li style="--i: 2"><label><input type="checkbox"> Wind the clock</label></li>
+      <li style="--i: 3"><label><input type="checkbox"> Write the log</label></li>
+      <li style="--i: 4"><label><input type="checkbox"> Feed the cat</label></li>
+    </ol>
+
+    <svg class="boat" viewBox="0 0 60 40" aria-hidden="true">
+      <path class="hull" d="M4 28H56L48 38H12z"/>
+      <path class="sail" d="M29 2V25H10zM32 7V25H46z"/>
+    </svg>
+    <div class="sea" aria-hidden="true"></div>
+  </main>
+</body>
+</html>

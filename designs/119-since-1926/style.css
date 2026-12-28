@@ -1,0 +1,173 @@
+/*
+  Since 1926
+  The slider makes the photo older or newer, and there is no JavaScript.
+  How can CSS know where the slider is? The round thumb has a view timeline:
+  normally it says how far an element has scrolled through its container,
+  but here the thumb travels through the input.
+  That timeline plays one animation of --age, from 1 (1926) to 0 (2026),
+  and the photo and the year are calculated from it.
+*/
+
+@property --age {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.5;
+}
+
+/* A whole number, because counter() can only print whole numbers */
+@property --year {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 1976;
+}
+
+:root {
+  color-scheme: light dark;
+  --wall: light-dark(#dfe5e3, #181c1f);
+  --ink: light-dark(#1f2a2e, #eaf0ef);
+  --accent: light-dark(#a4481c, #ffb072);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  --year: calc(2026 - 100 * var(--age));
+  display: grid;
+  gap: 0.75rem;
+  align-content: center;
+  width: min(100%, 46rem, (100vh - 7rem) * 1.5);
+  min-width: min(100%, 17rem);
+  min-height: 100vh;
+  margin: auto;
+  padding: 1rem;
+  /* the thumb is deep inside the input, so its timeline gets a name up here */
+  timeline-scope: --thumb;
+}
+
+@supports (animation-timeline: view()) {
+  main {
+    animation: age linear both;
+    animation-timeline: --thumb;
+    animation-range: contain; /* from edge to edge of the track */
+  }
+}
+
+/* The timeline starts at the right end of the track, so the new photo is first */
+@keyframes age {
+  from { --age: 0; }
+  to { --age: 1; }
+}
+
+/* ---------- The photo ---------- */
+
+figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  /* old prints have a wide border */
+  border: calc(0.25rem + 0.6rem * var(--age)) solid color-mix(in srgb, #e9d9b4 calc(var(--age) * 100%), #fff);
+  border-radius: 0.25rem;
+  box-shadow: 0 0.75rem 1.75rem #0005;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  filter:
+    grayscale(var(--age))
+    sepia(calc(var(--age) * 0.75))
+    contrast(calc(1 - var(--age) * 0.22))
+    brightness(calc(1 + var(--age) * 0.22))
+    blur(calc(var(--age) * 0.9px));
+}
+
+/* Scratches and dark corners */
+figure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: var(--age);
+  background:
+    linear-gradient(91deg, transparent 22%, #fff9 22.1% 22.25%, transparent 22.4%),
+    linear-gradient(88.5deg, transparent 63%, #fff7 63.1% 63.2%, transparent 63.4%),
+    linear-gradient(90.7deg, transparent 81%, #3a240a55 81.1% 81.3%, transparent 81.5%),
+    radial-gradient(3px 9px at 35% 30%, #fffb 70%, transparent),
+    radial-gradient(5px 3px at 74% 66%, #fffa 70%, transparent),
+    radial-gradient(2px 4px at 52% 16%, #3a240a99 70%, transparent),
+    radial-gradient(closest-side, transparent 60%, #3a240a88 140%);
+}
+
+figcaption {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  padding: 2.5rem 1rem 0.6rem;
+  background: linear-gradient(transparent, #0b1116cc);
+  color: #fff;
+}
+
+figcaption::before {
+  counter-reset: year var(--year);
+  content: counter(year);
+  display: block;
+  font: 700 clamp(2.25rem, 9vw, 4rem)/1 Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ---------- The slider ---------- */
+
+label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+input {
+  --size: 1.75rem;
+  width: 100%;
+  height: var(--size);
+  margin: -0.35rem 0 0;
+  overflow: hidden; /* makes the input the container that the thumb travels in */
+  border-radius: 9rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / calc(100% - var(--size)) 3px no-repeat;
+  color: var(--ink);
+  appearance: none;
+  cursor: grab;
+}
+
+input:active { cursor: grabbing; }
+
+input::-webkit-slider-thumb {
+  width: var(--size);
+  height: var(--size);
+  border: 3px solid var(--wall);
+  border-radius: 50%;
+  background: var(--accent);
+  appearance: none;
+  view-timeline: --thumb inline;
+}
+
+input::-moz-range-thumb {
+  width: var(--size);
+  height: var(--size);
+  border: 3px solid var(--wall);
+  border-radius: 50%;
+  background: var(--accent);
+  view-timeline: --thumb inline;
+}
+
+input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}

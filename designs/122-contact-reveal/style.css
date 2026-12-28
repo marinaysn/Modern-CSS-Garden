@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f1f2f4, #171e29);
+  --ink: light-dark(#303443, #edf0f6);
+  --soft: light-dark(#606879, #b9c1d1);
+  --card: #303443;
+  --coral: #ff6b4b;
+}
+
+* { box-sizing: border-box; }
+html { scrollbar-width: none; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+main { display: grid; justify-items: center; align-content: center; min-height: 100vh; padding: 0.75rem; }
+h1 { margin: 0; font-size: 1.4rem; font-weight: 550; letter-spacing: -0.03em; }
+.contacts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; width: min(100%, 54rem); margin: 1rem 0; }
+.contact { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; min-height: 9rem; padding: 0.75rem; background: var(--card); color: #e6e8f0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.contact input { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.icon { display: grid; place-items: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--coral); color: #fff; transition: background 300ms ease, color 300ms ease, scale 300ms ease; }
+.icon svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.value { max-width: 100%; max-height: 0; margin-top: 0; overflow: hidden; opacity: 0; font-size: 0.75rem; letter-spacing: 0.015em; text-align: center; transition: max-height 300ms ease, margin-top 300ms ease, opacity 300ms ease; }
+
+/* The value joins the centred column, moving the icon gently upwards. */
+.contact:is(:hover, :has(input:focus-visible), :has(input:checked)) .icon { background: transparent; color: var(--coral); scale: 1.4; }
+.contact:is(:hover, :has(input:focus-visible), :has(input:checked)) .value { max-height: 3rem; margin-top: 0.75rem; opacity: 1; }
+.contact:has(input:focus-visible) { outline: 2px solid var(--coral); outline-offset: 4px; }
+.contact:has(input:checked) { box-shadow: inset 0 0 0 1px #ff6b4b66; }
+.hint { margin: 0; color: var(--soft); font-size: 0.6rem; text-align: center; }
+
+@media (max-width: 600px) {
+  .contacts { grid-template-columns: 1fr; max-width: 20rem; gap: 0.5rem; margin: 0.75rem 0; }
+  .contact { min-height: 5rem; padding: 0.5rem; }
+  .icon { width: 2rem; height: 2rem; }
+  .icon svg { width: 1.05rem; height: 1.05rem; }
+  .contact:is(:hover, :has(input:focus-visible), :has(input:checked)) .icon { scale: 1.25; }
+  .contact:is(:hover, :has(input:focus-visible), :has(input:checked)) .value { margin-top: 0.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .icon, .value { transition: none; }
+}

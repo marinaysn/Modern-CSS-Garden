@@ -224,6 +224,123 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/113-keepers-list/index.html" title="Live demo: Keeper's list" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Keeper's list</h2>
+          <p>The lighthouse points at the next job, or at the one under your pointer, and the rows light up as the beam passes. Tick everything to bring the boat home. <code>atan2()</code> works out the angle, no JavaScript.</p>
+          <button type="button" popovertarget="code-113">View code<span class="visually-hidden"> for Keeper's list</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-113" popover aria-labelledby="code-113-title">
+        <header>
+          <h2 id="code-113-title">Keeper's list code</h2>
+          <button type="button" popovertarget="code-113" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="scene"&gt;
+  &lt;h1&gt;Keeper's list&lt;/h1&gt;
+  &lt;p class="note"&gt;&lt;span&gt;Before the fog comes in&lt;/span&gt; &lt;span&gt;All done. The boat is home.&lt;/span&gt;&lt;/p&gt;
+
+  &lt;div class="beam" aria-hidden="true"&gt;&lt;/div&gt;
+
+  &lt;svg class="tower" viewBox="0 0 100 260" aria-hidden="true"&gt;
+    &lt;path class="rock" d="M0 260 8 236 22 230 34 222H72L84 232 94 238 100 260z"/&gt;
+    &lt;path class="wall" d="M34 72H66L74 226H26z"/&gt;
+    &lt;path class="stripe" d="M32 104H68L70 134H30zM28 166H72L74 196H26z"/&gt;
+    &lt;path class="door" d="M42 226V210a8 8 0 0 1 16 0v16z"/&gt;
+    &lt;path class="iron" d="M26 66H74V73H26zM34 30H66L50 14zM48 6h4v10h-4zM36 30h3v36h-3zM61 30h3v36h-3z"/&gt;
+    &lt;circle class="lamp" cx="50" cy="48" r="10"/&gt;
+  &lt;/svg&gt;
+
+  &lt;ol&gt;
+    &lt;li style="--i: 0"&gt;&lt;label&gt;&lt;input type="checkbox"&gt; Fill the oil lamp&lt;/label&gt;&lt;/li&gt;
+    &lt;li style="--i: 1"&gt;&lt;label&gt;&lt;input type="checkbox"&gt; Polish the glass&lt;/label&gt;&lt;/li&gt;
+    &lt;li style="--i: 2"&gt;&lt;label&gt;&lt;input type="checkbox"&gt; Wind the clock&lt;/label&gt;&lt;/li&gt;
+    &lt;li style="--i: 3"&gt;&lt;label&gt;&lt;input type="checkbox"&gt; Write the log&lt;/label&gt;&lt;/li&gt;
+    &lt;li style="--i: 4"&gt;&lt;label&gt;&lt;input type="checkbox"&gt; Feed the cat&lt;/label&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+
+  &lt;svg class="boat" viewBox="0 0 60 40" aria-hidden="true"&gt;
+    &lt;path class="hull" d="M4 28H56L48 38H12z"/&gt;
+    &lt;path class="sail" d="M29 2V25H10zM32 7V25H46z"/&gt;
+  &lt;/svg&gt;
+  &lt;div class="sea" aria-hidden="true"&gt;&lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/113-keepers-list/style.css" title="CSS code: Keeper's list" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/113-keepers-list">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/115-stitched-list/index.html" title="Live demo: Stitched list" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Stitched list</h2>
+          <p>Tick a job, and the thread of its box is pulled out, sews a tick and runs on through the words. It is one SVG line for every row: <code>stroke-dasharray</code> only moves the part you see. No JavaScript.</p>
+          <button type="button" popovertarget="code-115">View code<span class="visually-hidden"> for Stitched list</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-115" popover aria-labelledby="code-115-title">
+        <header>
+          <h2 id="code-115-title">Stitched list code</h2>
+          <button type="button" popovertarget="code-115" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="felt"&gt;
+  &lt;!-- One thread for every row: the box, the tick, the line --&gt;
+  &lt;svg hidden&gt;&lt;path id="thread" d="M21 21V30H3V12H21V21L4 20L9 29L22 12C27 6 29 22 36 21.5H250"/&gt;&lt;/svg&gt;
+
+  &lt;h1&gt;Sunday list&lt;/h1&gt;
+  &lt;ul&gt;
+    &lt;li&gt;
+      &lt;label&gt;
+        &lt;input type="checkbox" checked&gt;
+        &lt;svg aria-hidden="true"&gt;&lt;use href="#thread"/&gt;&lt;/svg&gt;
+        &lt;span&gt;Water the plants&lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;label&gt;
+        &lt;input type="checkbox"&gt;
+        &lt;svg aria-hidden="true"&gt;&lt;use href="#thread"/&gt;&lt;/svg&gt;
+        &lt;span&gt;Call grandma&lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;label&gt;
+        &lt;input type="checkbox"&gt;
+        &lt;svg aria-hidden="true"&gt;&lt;use href="#thread"/&gt;&lt;/svg&gt;
+        &lt;span&gt;Sew on that button&lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;label&gt;
+        &lt;input type="checkbox"&gt;
+        &lt;svg aria-hidden="true"&gt;&lt;use href="#thread"/&gt;&lt;/svg&gt;
+        &lt;span&gt;Bake something&lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;label&gt;
+        &lt;input type="checkbox"&gt;
+        &lt;svg aria-hidden="true"&gt;&lt;use href="#thread"/&gt;&lt;/svg&gt;
+        &lt;span&gt;Do nothing at all&lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p class="left"&gt;&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/115-stitched-list/style.css" title="CSS code: Stitched list" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/115-stitched-list">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

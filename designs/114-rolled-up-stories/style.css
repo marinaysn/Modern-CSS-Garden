@@ -1,0 +1,182 @@
+/*
+  Rolled-up stories
+  "Read more" cards made of paper. The paper grows from a fixed height to
+  height: auto, and the bar below looks like the rest of the roll:
+  its pattern and its words turn while the paper comes out.
+  A checkbox and :has(). No JavaScript.
+*/
+
+:root {
+  color-scheme: light dark;
+  /* Lets height animate to auto. Without support the paper opens at once. */
+  interpolate-size: allow-keywords;
+  --desk: light-dark(#b9cbbd, #1e2925);
+  --ink: light-dark(#22342b, #e6efe8);
+  --paper: light-dark(#fdf6e3, #e9dfc6);
+  --edge: light-dark(#e3d3ac, #c7b78f);
+  --print: #3a2e1c;
+  --time: 0.8s;
+  --ease: cubic-bezier(0.35, 0, 0.2, 1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 1rem/1.45 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  align-content: start;
+  gap: 1.1rem;
+  max-width: 56rem;
+  min-height: 100vh;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 2.5rem) 1.25rem;
+}
+
+h1 {
+  margin: 0;
+  font: 700 clamp(1.4rem, 5vw, 2.25rem)/1.1 Georgia, serif;
+  text-align: center;
+}
+
+.table {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start; /* every paper has its own length */
+  gap: clamp(1.1rem, 4vw, 2.5rem);
+}
+
+/* ---------- The paper ---------- */
+
+.paper {
+  position: relative;
+  display: flow-root; /* keeps the margin of the photo inside */
+  height: clamp(6.5rem, 14vw, 9rem);
+  overflow: clip;
+  background: var(--paper);
+  color: var(--print);
+  transition: height var(--time) var(--ease);
+}
+
+.scroll:has(:checked) .paper { height: auto; }
+
+/* The paper bends away from the light just above the roll */
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.75rem;
+  background: linear-gradient(transparent, #3a2e1c80);
+  transition: opacity var(--time);
+}
+
+.scroll:has(:checked) .paper::after { opacity: 0.35; }
+
+img {
+  display: block;
+  width: calc(100% - 1rem);
+  height: auto;
+  margin: 0.5rem 0.5rem 0.6rem;
+}
+
+h2,
+.paper p {
+  margin: 0;
+  padding: 0 0.7rem;
+}
+
+h2 { font: 700 1.05rem/1.2 Georgia, serif; }
+
+.paper p {
+  padding-block: 0.3rem 1.1rem;
+  font-size: 0.85rem;
+}
+
+/* ---------- The roll: a cylinder made of two gradients ---------- */
+
+.roll {
+  position: relative;
+  display: grid;
+  height: 2.5rem;
+  margin: -1px -0.3rem 0;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 0.35rem;
+  background:
+    linear-gradient(#0003, #fff9 28%, transparent 50%, #0005),
+    repeating-linear-gradient(var(--edge) 0 1px, var(--paper) 1px 0.5rem) 0 0;
+  box-shadow: 0 0.4rem 0.6rem #0004;
+  color: var(--print);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  /* the lines move: the roll turns */
+  transition: background-position var(--time) var(--ease), height var(--time) var(--ease);
+}
+
+/* Less paper on it, so it is thinner */
+.scroll:has(:checked) .roll {
+  height: 2rem;
+  background-position: 0 0, 0 -8rem;
+}
+
+.roll span {
+  grid-area: 1 / 1;
+  place-self: center;
+  transition: translate var(--time) var(--ease), scale var(--time) var(--ease), opacity calc(var(--time) / 2);
+}
+
+/* Words go around the edge: they move, get flatter and fade */
+.roll span:last-child,
+.scroll:has(:checked) .roll span:first-of-type {
+  translate: 0 1.75rem;
+  scale: 1 0.2;
+  opacity: 0;
+}
+
+.scroll:has(:checked) .roll span:first-of-type { translate: 0 -1.75rem; }
+
+.scroll:has(:checked) .roll span:last-child {
+  translate: 0;
+  scale: 1;
+  opacity: 1;
+}
+
+input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.roll:hover { filter: brightness(1.06); }
+
+.roll:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Narrow: the papers lie in a row that you can swipe */
+@media (max-width: 29rem) {
+  main { padding-inline: 0; }
+
+  .table {
+    grid-template-columns: repeat(3, 62vw);
+    padding: 0 1.25rem 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 1.25rem;
+  }
+
+  .scroll { scroll-snap-align: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --time: 0s; }
+}

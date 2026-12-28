@@ -596,6 +596,56 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/117-slanted-escape/index.html" title="Live demo: Slanted escape" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Slanted escape</h2>
+          <p>A mountain hero ends on a diagonal, followed by two sections slanting in opposite directions. Explore and Take another turn lead you down the page. The backgrounds use <code>skewY()</code>, while the photograph and text stay upright. Pure CSS, with no JavaScript.</p>
+          <button type="button" popovertarget="code-117">View code<span class="visually-hidden"> for Slanted escape</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-117" popover aria-labelledby="code-117-title">
+        <header>
+          <h2 id="code-117-title">Slanted escape code</h2>
+          <button type="button" popovertarget="code-117" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>  &lt;main&gt;
+    &lt;header class="hero" id="top"&gt;
+      &lt;div class="hero-copy"&gt;
+        &lt;p class="eyebrow"&gt;A DIFFERENT POINT OF VIEW&lt;/p&gt;
+        &lt;h1&gt;Take the&lt;br&gt;long way.&lt;/h1&gt;
+        &lt;a class="explore" href="#perspective"&gt;Explore &lt;span aria-hidden="true"&gt;↓&lt;/span&gt;&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;section class="slanted" id="perspective" aria-labelledby="perspective-title"&gt;
+      &lt;div class="copy"&gt;
+        &lt;p class="chapter"&gt;01 / CHANGE THE ANGLE&lt;/p&gt;
+        &lt;h2 id="perspective-title"&gt;A little perspective.&lt;/h2&gt;
+        &lt;p&gt;Leave the straight road for a while. Follow the ridge, stop where the light changes, and make room for the view you were not expecting.&lt;/p&gt;
+        &lt;a class="return" href="#detour"&gt;Take another turn &lt;span aria-hidden="true"&gt;↓&lt;/span&gt;&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;section class="slanted reverse" id="detour" aria-labelledby="detour-title"&gt;
+      &lt;div class="copy"&gt;
+        &lt;p class="chapter"&gt;02 / FOLLOW YOUR CURIOSITY&lt;/p&gt;
+        &lt;h2 id="detour-title"&gt;Turn the other way.&lt;/h2&gt;
+        &lt;p&gt;The same landscape can tell a different story from another angle. Keep wandering, look back once in a while, and see what you notice this time.&lt;/p&gt;
+        &lt;a class="return" href="#top"&gt;Back to the mountains &lt;span aria-hidden="true"&gt;↑&lt;/span&gt;&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;footer&gt;A small detour can change the whole day.&lt;/footer&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/117-slanted-escape/style.css" title="CSS code: Slanted escape" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/117-slanted-escape">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

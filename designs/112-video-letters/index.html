@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video letters | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="intro">A city in every letter.</p>
+    <h1 class="visually-hidden">CITY</h1>
+    <div class="letter-window" aria-hidden="true">
+      <div class="letters">
+        <video id="clip" muted loop playsinline preload="metadata" poster="media/city-poster.webp" tabindex="-1">
+          <source src="media/city.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+    <div class="controls">
+      <label>Your word<input id="word" type="text" value="CITY" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+      <button class="play" type="button" aria-controls="clip">Play video</button>
+    </div>
+    <p class="status" role="status"></p>
+    <a class="credit" href="https://www.pexels.com/video/people-walking-in-the-streets-in-the-center-of-a-city-3863156/" target="_blank" rel="noopener noreferrer">Times Square: Arbab Naseebullah Kasi / Pexels</a>
+    <noscript><p>Enable JavaScript to play the video.</p></noscript>
+  </main>
+</body>
+</html>

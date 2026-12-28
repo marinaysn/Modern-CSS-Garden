@@ -1,0 +1,162 @@
+/*
+  Missed stop
+  A 404 page. The digits are train windows, and a landscape goes by outside.
+  background-clip: text shows a background only inside the letters.
+  Here it is not one picture but five, one over the other. Each has its own
+  speed: trees are fast, mountains are slow, and that makes it look deep.
+  Sizes are in em, so the view grows with the digits. No JavaScript.
+*/
+
+/* A registered color can be animated */
+@property --night {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #0a103000;
+}
+
+:root {
+  color-scheme: light dark;
+  --wall: light-dark(#efe4cc, #26302d);
+  --panel: light-dark(#a8653a, #4b2e1f);
+  --line: light-dark(#7d4526, #331e14);
+  --ink: light-dark(#2f2119, #f3e9d6);
+  --brass: light-dark(#8a6420, #c79a45);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0.5rem 1rem 3.5rem;
+  background:
+    linear-gradient(transparent calc(100% - 3.25rem), var(--line) 0 calc(100% - 2.9rem), var(--panel) 0) fixed
+    var(--wall);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+  text-align: center;
+}
+
+main { animation: rattle 0.7s ease-in-out infinite; }
+
+/* The train is old, so everything shakes a little */
+@keyframes rattle {
+  25% { translate: 0 1px; }
+  50% { translate: 0 0; }
+  60% { translate: 0 -1px; rotate: 0.1deg; }
+}
+
+/* ---------- The windows ---------- */
+
+.window {
+  position: relative;
+  margin: 0;
+  font: 900 min(30vw, 37vh, 18rem)/1 "Arial Black", Impact, system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* The brass frame: the same digits below, with a thick outline */
+.window::before {
+  content: attr(data-code) / "";
+  position: absolute;
+  inset: 0;
+  color: var(--brass);
+  -webkit-text-stroke: 0.07em var(--brass);
+  paint-order: stroke;
+}
+
+.window span {
+  position: relative;
+  display: block;
+  color: transparent;
+  background:
+    linear-gradient(var(--night), var(--night)),
+    /* pole */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 100' preserveAspectRatio='none'%3E%3Cpath d='M240 20h5v80h-5zM229 27h27v3h-27z' fill='%233a2a20'/%3E%3Cpath d='M0 29Q120 48 242 29T500 29' fill='none' stroke='%233a2a20'/%3E%3C/svg%3E") 0 0 / 5em 1em repeat-x,
+    /* trees */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cpath d='M0 84H200V100H0z' fill='%231d4a34'/%3E%3Cpath d='M8 86 20 52 32 86zM38 86 47 64 56 86zM88 86 102 46 116 86zM112 86 122 60 132 86zM160 86 172 55 184 86z' fill='%231d4a34'/%3E%3C/svg%3E") 0 0 / 2em 1em repeat-x,
+    /* hills with a lake */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100'%3E%3Cpath d='M0 68C40 50 70 56 110 68S190 80 220 66 270 58 300 68V100H0z' fill='%235d9a5a'/%3E%3Cpath d='M95 78q40-7 85 0-40 7-85 0z' fill='%23bfe3ec'/%3E%3C/svg%3E") 0 0 / 3em 1em repeat-x,
+    /* mountains */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 100'%3E%3Cpath d='M0 66 45 34 75 54 120 22 170 60 205 42 250 66V100H0z' fill='%237f93b8'/%3E%3Cpath d='M120 22 104 34 114 32 120 38 127 32 136 34zM45 34 34 42 45 40 54 40z' fill='%23fff'/%3E%3C/svg%3E") 0 0 / 2.5em 1em repeat-x,
+    /* sky */
+    linear-gradient(#69b4e0 15%, #fbe0b0 65%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation:
+    ride 24s linear infinite,
+    evening 24s ease-in-out infinite;
+}
+
+/* Every layer moves by whole pictures, so the end looks like the start */
+@keyframes ride {
+  to { background-position: 0 0, -60em 0, -20em 0, -9em 0, -2.5em 0, 0 0; }
+}
+
+@keyframes evening {
+  0%, 35%, 100% { --night: #0a103000; }
+  60%, 80% { --night: #0a1030b8; }
+}
+
+/* ---------- Words ---------- */
+
+h1 {
+  margin: 0.25rem 0 0;
+  font: 700 clamp(1.35rem, 4.5vw, 2.5rem)/1.2 Georgia, serif;
+}
+
+main > p:not(.window) { margin: 0.25rem 0 0.9rem; }
+
+a {
+  display: inline-block;
+  padding: 0.6rem 1.25rem;
+  border-radius: 0.4rem;
+  background: var(--ink);
+  color: var(--wall);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+/* ---------- The brake ---------- */
+
+.brake {
+  position: fixed;
+  right: 0.75rem;
+  bottom: 0.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.4rem;
+  background: #b3261e;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.brake input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: #2f2119;
+}
+
+body:has(.brake :checked) :is(main, .window span) { animation-play-state: paused; }
+
+a:focus-visible,
+.brake:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.brake:has(:focus-visible) { outline-color: #fff; outline-offset: -5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  main, .window span { animation: none; }
+  .brake { display: none; }
+}
