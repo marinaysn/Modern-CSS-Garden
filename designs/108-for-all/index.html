@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For all | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <div class="panel"></div>
+
+    <header>
+      <h1>Plinth</h1>
+      <fieldset class="menu">
+        <legend>Choose a slide</legend>
+        <label><input type="radio" name="slide" id="liberty" checked> Liberty</label>
+        <label><input type="radio" name="slide" id="justice"> Justice</label>
+        <label><input type="radio" name="slide" id="daisy"> For all</label>
+      </fieldset>
+    </header>
+
+    <section class="slide for-liberty">
+      <img src="images/liberty.webp" width="960" height="610" alt="The head and raised arm of the Statue of Liberty">
+      <div class="text">
+        <h2>Liberty,</h2>
+        <p>She holds up a torch and never asks for a break.</p>
+        <div class="actions">
+          <button type="button" popovertarget="fact-liberty">One odd fact</button>
+          <label class="arrow" for="daisy"><span aria-hidden="true">←</span></label>
+          <label class="arrow" for="justice"><span aria-hidden="true">→</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide for-justice">
+      <img src="images/justice.webp" width="850" height="665" alt="A golden Lady Justice with a blindfold, a sword and scales">
+      <div class="text">
+        <h2>justice</h2>
+        <p>Scales to weigh it, a sword to finish it.</p>
+        <div class="actions">
+          <button type="button" popovertarget="fact-justice">One odd fact</button>
+          <label class="arrow" for="liberty"><span aria-hidden="true">←</span></label>
+          <label class="arrow" for="daisy"><span aria-hidden="true">→</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide for-daisy">
+      <img src="images/daisy.webp" width="624" height="590" alt="A purple daisy">
+      <div class="text">
+        <h2>for all.</h2>
+        <p>And a flower, because somebody should bring one.</p>
+        <div class="actions">
+          <button type="button" popovertarget="fact-daisy">One odd fact</button>
+          <label class="arrow" for="justice"><span aria-hidden="true">←</span></label>
+          <label class="arrow" for="liberty"><span aria-hidden="true">→</span></label>
+        </div>
+      </div>
+    </section>
+
+    <p class="fact" id="fact-liberty" popover>She was brown when she arrived in 1886. Her skin is copper, and the air slowly turned it green.</p>
+    <p class="fact" id="fact-justice" popover>The blindfold came late, around 1500, and it may have started as a joke about judges.</p>
+    <p class="fact" id="fact-daisy" popover>A daisy is not one flower. The middle alone is a crowd of tiny ones.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,221 @@
+/*
+  Sleepless city
+  No window is drawn by hand. Each building has eight background layers, and
+  each layer lights ONE window in a small tile. The tiles have different sizes
+  (5x3, 3x7, 4x5, 7x11 windows...), so together they repeat so rarely that
+  the lights look random. This is called the cicada principle.
+  One number, --t (hours after 18:00), moves the sky, the moon and the lights.
+*/
+
+:root {
+  color-scheme: dark;
+  --t: 2;
+  --cell: calc(100vw / 90);           /* 90 windows fit in one row */
+  --floor: calc(var(--cell) * 1.4);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: #fff;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.city {
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  min-height: 21rem;
+  overflow: clip;
+  background: linear-gradient(#2b2a63, #7a3b78 45%, #d9603f 80%); /* sunset */
+}
+
+/* ---------- Sky: night and dawn lie on top of the sunset and fade in ---------- */
+
+.sky {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+}
+
+.night {
+  opacity: clamp(0, var(--t) / 3, 1);
+  /* the stars use the same trick: three tiles with prime sizes */
+  background:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent) 0 0 / 71px 83px,
+    radial-gradient(1.5px 1.5px at 60px 90px, #cfe0ff, transparent) 0 0 / 113px 131px,
+    radial-gradient(2px 2px at 90px 40px, #fff6d8, transparent) 0 0 / 197px 167px,
+    linear-gradient(#050817, #131b40 60%, #2a2f63);
+}
+
+.dawn {
+  opacity: clamp(0, (var(--t) - 9) / 3, 1);
+  background: linear-gradient(#2c4a86, #b5688c 50%, #ffb27a 80%);
+}
+
+.moon {
+  --size: clamp(2.5rem, 7vw, 4.5rem);
+  position: absolute;
+  z-index: -1;
+  top: calc(52% - 40% * sin(var(--t) * 15deg)); /* 12 hours = half a circle */
+  left: calc(4% + 84% * var(--t) / 12);
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, #d9cfb0 12%, transparent 13%),
+    radial-gradient(circle at 65% 60%, #d9cfb0 16%, transparent 17%),
+    #fff3cf;
+  box-shadow: 0 0 2.5rem #fff3cf88;
+}
+
+/* ---------- Buildings ---------- */
+
+.buildings {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  display: grid;
+}
+
+.row {
+  --wall: #10142b;
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: end;
+}
+
+.far {
+  --wall: #1f2347;
+}
+
+.row i {
+  /* Buildings go to bed at slightly different times */
+  --hour: calc(var(--t) - var(--late));
+  --warm: #ffd27a;
+  --cool: #bfe0ff;
+
+  /* Light left in each layer: 100% before its bedtime, 0% an hour later */
+  --kids: color-mix(in srgb, var(--warm) calc(clamp(0, 4 - var(--hour), 1) * 100%), transparent);
+  --adults: color-mix(in srgb, var(--warm) calc(clamp(0, 6 - var(--hour), 1) * 100%), transparent);
+  --late-show: color-mix(in srgb, var(--cool) calc(clamp(0, 8 - var(--hour), 1) * 100%), transparent);
+  --early-birds: color-mix(in srgb, #fff0c2 calc(clamp(0, var(--hour) - 9.5, 1) * 100%), transparent);
+
+  position: relative;
+  flex: none;
+  width: calc(var(--cols) * var(--cell));
+  height: calc(var(--rows) * var(--floor));
+  background: var(--wall);
+}
+
+/* A quarter of a conic-gradient() is one filled rectangle: one lit window per tile */
+.row i::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    conic-gradient(from 270deg at var(--cell) var(--floor), var(--kids) 25%, transparent 0) calc(var(--cell) * (var(--shift) + 0)) calc(var(--floor) * 0) / calc(var(--cell) * 5) calc(var(--floor) * 3),
+    conic-gradient(from 270deg at var(--cell) var(--floor), var(--kids) 25%, transparent 0) calc(var(--cell) * (var(--shift) + 1)) calc(var(--floor) * 2) / calc(var(--cell) * 3) calc(var(--floor) * 7),
+    conic-gradient(from 270deg at var(--cell) var(--floor), var(--adults) 25%, transparent 0) calc(var(--cell) * (var(--shift) + 2)) calc(var(--floor) * 1) / calc(var(--cell) * 7) calc(var(--floor) * 3),
+    conic-gradient(from 270deg at var(--cell) var(--floor), var(--adults) 25%, transparent 0) calc(var(--cell) * (var(--shift) + 3)) calc(var(--floor) * 3) / calc(var(--cell) * 4) calc(var(--floor) * 5),
+    conic-gradient(from 270deg at var(--cell) var(--floor), var(--late-show) 25%, transparent 0) calc(var(--cell) * (var(--shift) + 2)) calc(var(--floor) * 5) / calc(var(--cell) * 5) calc(var(--floor) * 7),
+    conic-gradient(from 270deg at var(--cell) var(--floor), var(--early-birds) 25%, transparent 0) calc(var(--cell) * (var(--shift) + 4)) calc(var(--floor) * 1) / calc(var(--cell) * 5) calc(var(--floor) * 4),
+    conic-gradient(from 270deg at var(--cell) var(--floor), var(--early-birds) 25%, transparent 0) calc(var(--cell) * (var(--shift) + 1)) calc(var(--floor) * 3) / calc(var(--cell) * 3) calc(var(--floor) * 8),
+    /* and somebody who never sleeps */
+    conic-gradient(from 270deg at var(--cell) var(--floor), var(--warm) 25%, transparent 0) calc(var(--cell) * (var(--shift) + 3)) calc(var(--floor) * 4) / calc(var(--cell) * 7) calc(var(--floor) * 11);
+
+  /* The mask cuts the light into windows: gaps between columns and floors */
+  mask:
+    linear-gradient(90deg, transparent 25%, #000 0 75%, transparent 0) 0 0 / var(--cell) 100%,
+    linear-gradient(transparent 28%, #000 0 76%, transparent 0) 0 0 / 100% var(--floor);
+  mask-composite: intersect;
+}
+
+/* ---------- Words and controls ---------- */
+
+h1 {
+  position: absolute;
+  top: clamp(0.75rem, 4vh, 2rem);
+  left: clamp(1rem, 4vw, 3rem);
+  margin: 0;
+  font: 700 clamp(1.5rem, 5vw, 3rem)/1.1 Georgia, serif;
+  text-shadow: 0 1px 0.75rem #0008;
+}
+
+form {
+  position: absolute;
+  bottom: clamp(0.75rem, 4vh, 2rem);
+  left: 50%;
+  display: grid;
+  gap: 0.6rem;
+  width: min(20rem, 100% - 2rem);
+  padding: 0.9rem 1.1rem;
+  border-radius: 1rem;
+  background: #0a0d20e6;
+  translate: -50%;
+}
+
+form p {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0;
+}
+
+output {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+input {
+  width: 100%;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: #ffd27a;
+  cursor: pointer;
+}
+
+button {
+  min-height: 2.5rem;
+  border: 0;
+  border-radius: 9rem;
+  background: #ffd27a;
+  color: #10142b;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { background: #ffe0a3; }
+
+:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Narrow: half of the buildings, twice as big */
+@media (max-width: 40rem) {
+  :root {
+    --cell: calc(100vw / 45);
+    --floor: calc(var(--cell) * 1.1);
+  }
+  .row i:nth-child(n + 7) { display: none; }
+
+  /* The controls get their own dark ground, so they do not hide the city */
+  .buildings {
+    --ground: 8rem;
+    bottom: var(--ground);
+    box-shadow: 0 var(--ground) #10142b;
+  }
+
+  form {
+    bottom: 0;
+    gap: 0.35rem;
+    width: 100%;
+    padding: 0.5rem 1rem 0.75rem;
+    background: none;
+  }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sleepless city | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="city">
+    <div class="sky night" aria-hidden="true"></div>
+    <div class="sky dawn" aria-hidden="true"></div>
+    <div class="moon" aria-hidden="true"></div>
+
+    <div class="buildings" aria-hidden="true">
+      <div class="row far">
+        <i style="--cols: 7; --rows: 15; --late: 0; --shift: 0"></i>
+        <i style="--cols: 9; --rows: 19; --late: 1.2; --shift: 3"></i>
+        <i style="--cols: 6; --rows: 13; --late: 0.4; --shift: 6"></i>
+        <i style="--cols: 11; --rows: 17; --late: 1.6; --shift: 2"></i>
+        <i style="--cols: 8; --rows: 21; --late: 0.8; --shift: 5"></i>
+        <i style="--cols: 4; --rows: 12; --late: 0; --shift: 1"></i>
+        <i style="--cols: 9; --rows: 16; --late: 1.2; --shift: 4"></i>
+        <i style="--cols: 7; --rows: 20; --late: 0.4; --shift: 0"></i>
+        <i style="--cols: 10; --rows: 14; --late: 1.6; --shift: 3"></i>
+        <i style="--cols: 6; --rows: 18; --late: 0.8; --shift: 6"></i>
+        <i style="--cols: 8; --rows: 13; --late: 0; --shift: 2"></i>
+        <i style="--cols: 5; --rows: 17; --late: 1.2; --shift: 5"></i>
+      </div>
+      <div class="row">
+        <i style="--cols: 8; --rows: 9; --late: 0; --shift: 1"></i>
+        <i style="--cols: 11; --rows: 12; --late: 0.8; --shift: 4"></i>
+        <i style="--cols: 6; --rows: 7; --late: 1.6; --shift: 0"></i>
+        <i style="--cols: 9; --rows: 14; --late: 0.4; --shift: 3"></i>
+        <i style="--cols: 7; --rows: 10; --late: 1.2; --shift: 6"></i>
+        <i style="--cols: 4; --rows: 6; --late: 0; --shift: 2"></i>
+        <i style="--cols: 10; --rows: 11; --late: 0.8; --shift: 5"></i>
+        <i style="--cols: 6; --rows: 8; --late: 1.6; --shift: 1"></i>
+        <i style="--cols: 9; --rows: 13; --late: 0.4; --shift: 4"></i>
+        <i style="--cols: 7; --rows: 9; --late: 1.2; --shift: 0"></i>
+        <i style="--cols: 8; --rows: 12; --late: 0; --shift: 3"></i>
+        <i style="--cols: 5; --rows: 7; --late: 0.8; --shift: 6"></i>
+      </div>
+    </div>
+
+    <h1>Sleepless city</h1>
+
+    <form>
+      <p><output for="time" id="clock">20:00</output> <span id="mood">Dinner time</span></p>
+      <input type="range" id="time" min="0" max="12" step="0.05" value="2" aria-label="Time of the night">
+      <button type="button" id="play">Let the night pass</button>
+    </form>
+  </main>
+</body>
+</html>

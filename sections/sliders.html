@@ -240,6 +240,52 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/020-season-slider">Open on GitHub</a>
       </dialog>
     </article>
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/111-pocket-eclipse/index.html" title="Live demo: Pocket eclipse" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Pocket eclipse</h2>
+          <p>Slide the moon across the sun. The sky darkens, stars appear, and a soft corona blooms at totality. One animated CSS number controls the moon, sky and landscape together. See totality lines it up for you; the range works with arrow keys too.</p>
+          <button type="button" popovertarget="code-111">View code<span class="visually-hidden"> for Pocket eclipse</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-111" popover aria-labelledby="code-111-title">
+        <header>
+          <h2 id="code-111-title">Pocket eclipse code</h2>
+          <button type="button" popovertarget="code-111" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>  &lt;main&gt;
+    &lt;h1&gt;Borrow a little night.&lt;/h1&gt;
+    &lt;p class="intro"&gt;Slide the moon across the sun.&lt;/p&gt;
+    &lt;div class="scene" role="img" aria-label="Sun and moon over a mountain lake. Daylight."&gt;
+      &lt;div class="stars" aria-hidden="true"&gt;&lt;/div&gt;
+      &lt;div class="sun" aria-hidden="true"&gt;&lt;span class="corona"&gt;&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="moon" aria-hidden="true"&gt;&lt;/div&gt;
+      &lt;svg class="landscape" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"&gt;
+        &lt;path class="far" d="M0 120 65 57l55 43 85-79 80 85 63-56 69 51 89-77 94 97v79H0Z"/&gt;
+        &lt;path class="snow" d="m205 21-31 29 17-4 14 12 13-13 17 8zm301 3-29 25 16-3 12 11 13-11 17 8z"/&gt;
+        &lt;path class="near" d="M0 123c75-41 143-23 209 4s145 12 192-7 120-19 199 18v62H0Z"/&gt;
+        &lt;path class="lake" d="M0 165c89-35 150-8 224-18s157 12 233 7 107-4 143 8v38H0Z"/&gt;
+        &lt;g class="reflection"&gt;&lt;path d="M270 157h60m-75 11h90m-64 11h38m-71 10h104"/&gt;&lt;/g&gt;
+        &lt;path class="shore" d="M0 185c70-13 117 16 174 15H0Zm600-4c-64-4-95 16-162 19h162Z"/&gt;
+      &lt;/svg&gt;
+      &lt;span class="scene-caption" aria-hidden="true"&gt;A LITTLE BORROWED NIGHT&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class="controls"&gt;
+      &lt;div class="control-label"&gt;&lt;label for="position"&gt;Moon position&lt;/label&gt;&lt;output id="phase" for="position" aria-live="off"&gt;Daylight&lt;/output&gt;&lt;/div&gt;
+      &lt;input id="position" type="range" min="0" max="100" step="0.1" value="18"&gt;
+      &lt;button class="totality" type="button"&gt;See totality &lt;span aria-hidden="true"&gt;☾&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/111-pocket-eclipse/style.css" title="CSS code: Pocket eclipse" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/111-pocket-eclipse/script.js" title="JavaScript code: Pocket eclipse" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/111-pocket-eclipse">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

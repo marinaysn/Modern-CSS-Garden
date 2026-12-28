@@ -131,10 +131,8 @@ clockwise.addEventListener('keydown', event => {
 function motionPreference() {
   pointer.active = false;
   clockwise.disabled = reducedMotion.matches;
-  if (reducedMotion.matches) {
-    clockwise.checked = false;
-    stage.removeAttribute('data-running');
-  }
+  if (reducedMotion.matches) clockwise.checked = false;
+  stage.toggleAttribute('data-running', clockwise.checked);
   for (const dot of dots) dot.element.style.fill = '';
   settle();
   start();

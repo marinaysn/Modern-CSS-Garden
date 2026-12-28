@@ -518,6 +518,84 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/108-for-all/index.html" title="Live demo: For all" loading="lazy"></iframe>
+        <div class="label">
+          <h2>For all</h2>
+          <p>A full-page slider. The colored panel is one huge circle that rolls to the other side when the slide changes, and its edge is the curve. On a phone it becomes a hill in front of the statue. Radios and <code>:has()</code>, no JavaScript.</p>
+          <button type="button" popovertarget="code-108">View code<span class="visually-hidden"> for For all</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-108" popover aria-labelledby="code-108-title">
+        <header>
+          <h2 id="code-108-title">For all code</h2>
+          <button type="button" popovertarget="code-108" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="page"&gt;
+  &lt;div class="panel"&gt;&lt;/div&gt;
+
+  &lt;header&gt;
+    &lt;h1&gt;Plinth&lt;/h1&gt;
+    &lt;fieldset class="menu"&gt;
+      &lt;legend&gt;Choose a slide&lt;/legend&gt;
+      &lt;label&gt;&lt;input type="radio" name="slide" id="liberty" checked&gt; Liberty&lt;/label&gt;
+      &lt;label&gt;&lt;input type="radio" name="slide" id="justice"&gt; Justice&lt;/label&gt;
+      &lt;label&gt;&lt;input type="radio" name="slide" id="daisy"&gt; For all&lt;/label&gt;
+    &lt;/fieldset&gt;
+  &lt;/header&gt;
+
+  &lt;section class="slide for-liberty"&gt;
+    &lt;img src="images/liberty.webp" width="960" height="610" alt="The head and raised arm of the Statue of Liberty"&gt;
+    &lt;div class="text"&gt;
+      &lt;h2&gt;Liberty,&lt;/h2&gt;
+      &lt;p&gt;She holds up a torch and never asks for a break.&lt;/p&gt;
+      &lt;div class="actions"&gt;
+        &lt;button type="button" popovertarget="fact-liberty"&gt;One odd fact&lt;/button&gt;
+        &lt;label class="arrow" for="daisy"&gt;&lt;span aria-hidden="true"&gt;←&lt;/span&gt;&lt;/label&gt;
+        &lt;label class="arrow" for="justice"&gt;&lt;span aria-hidden="true"&gt;→&lt;/span&gt;&lt;/label&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class="slide for-justice"&gt;
+    &lt;img src="images/justice.webp" width="850" height="665" alt="A golden Lady Justice with a blindfold, a sword and scales"&gt;
+    &lt;div class="text"&gt;
+      &lt;h2&gt;justice&lt;/h2&gt;
+      &lt;p&gt;Scales to weigh it, a sword to finish it.&lt;/p&gt;
+      &lt;div class="actions"&gt;
+        &lt;button type="button" popovertarget="fact-justice"&gt;One odd fact&lt;/button&gt;
+        &lt;label class="arrow" for="liberty"&gt;&lt;span aria-hidden="true"&gt;←&lt;/span&gt;&lt;/label&gt;
+        &lt;label class="arrow" for="daisy"&gt;&lt;span aria-hidden="true"&gt;→&lt;/span&gt;&lt;/label&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class="slide for-daisy"&gt;
+    &lt;img src="images/daisy.webp" width="624" height="590" alt="A purple daisy"&gt;
+    &lt;div class="text"&gt;
+      &lt;h2&gt;for all.&lt;/h2&gt;
+      &lt;p&gt;And a flower, because somebody should bring one.&lt;/p&gt;
+      &lt;div class="actions"&gt;
+        &lt;button type="button" popovertarget="fact-daisy"&gt;One odd fact&lt;/button&gt;
+        &lt;label class="arrow" for="justice"&gt;&lt;span aria-hidden="true"&gt;←&lt;/span&gt;&lt;/label&gt;
+        &lt;label class="arrow" for="liberty"&gt;&lt;span aria-hidden="true"&gt;→&lt;/span&gt;&lt;/label&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;p class="fact" id="fact-liberty" popover&gt;She was brown when she arrived in 1886. Her skin is copper, and the air slowly turned it green.&lt;/p&gt;
+  &lt;p class="fact" id="fact-justice" popover&gt;The blindfold came late, around 1500, and it may have started as a joke about judges.&lt;/p&gt;
+  &lt;p class="fact" id="fact-daisy" popover&gt;A daisy is not one flower. The middle alone is a crowd of tiny ones.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/108-for-all/style.css" title="CSS code: For all" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/108-for-all">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

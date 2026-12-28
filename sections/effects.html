@@ -500,7 +500,7 @@
         <iframe class="tall" src="../designs/107-particle-ring/index.html" title="Live demo: Particle ring" loading="lazy"></iframe>
         <div class="label">
           <h2>Particle ring</h2>
-          <p>A green particle ring scatters only where your pointer passes, then springs back together. Check Clockwise motion to send a scattering point around the circle. Tab focuses the checkbox without disturbing the ring; Escape settles it.</p>
+          <p>A green particle ring scatters only where your pointer passes, then springs back together. A scattering point also travels around the circle; untick Clockwise motion to stop it. Tab focuses the checkbox without disturbing the ring; Escape settles it.</p>
           <button type="button" popovertarget="code-107">View code<span class="visually-hidden"> for Particle ring</span></button>
         </div>
       </div>
@@ -521,8 +521,8 @@
         &lt;circle class="runner" cx="200" cy="68" r="3"&gt;&lt;/circle&gt;
       &lt;/svg&gt;
     &lt;/div&gt;
-    &lt;label class="motion"&gt;&lt;input class="clockwise" type="checkbox" aria-controls="ring-stage"&gt; Clockwise motion&lt;/label&gt;
-    &lt;p id="hint"&gt;Hover over the dots.&lt;/p&gt;
+    &lt;label class="motion"&gt;&lt;input class="clockwise" type="checkbox" checked aria-controls="ring-stage"&gt; Clockwise motion&lt;/label&gt;
+    &lt;p id="hint"&gt;Move across the dots.&lt;/p&gt;
     &lt;p class="motion-note"&gt;Reduced motion: color only.&lt;/p&gt;
     &lt;noscript&gt;&lt;p&gt;This particle playground needs JavaScript.&lt;/p&gt;&lt;/noscript&gt;
   &lt;/main&gt;</code></pre>
@@ -531,6 +531,43 @@
         <h3>JavaScript</h3>
         <iframe src="../designs/107-particle-ring/script.js" title="JavaScript code: Particle ring" loading="lazy"></iframe>
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/107-particle-ring">Open on GitHub</a>
+      </dialog>
+    </article>
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/110-next-year/index.html" title="Live demo: Next year" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Next year</h2>
+          <p>A forest-backed countdown to January 1, with dark number tiles and bright yellow labels. It always targets the next year in your local time, even when midnight arrives while the page is open. No date to update by hand.</p>
+          <button type="button" popovertarget="code-110">View code<span class="visually-hidden"> for Next year</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-110" popover aria-labelledby="code-110-title">
+        <header>
+          <h2 id="code-110-title">Next year code</h2>
+          <button type="button" popovertarget="code-110" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>  &lt;main class="scene"&gt;
+    &lt;section class="panel" aria-labelledby="countdown-label year"&gt;
+      &lt;p id="countdown-label"&gt;Countdown to New Year&lt;/p&gt;
+      &lt;h1 id="year"&gt;—&lt;/h1&gt;
+      &lt;div class="countdown" role="timer" aria-live="off" aria-labelledby="countdown-label year"&gt;
+        &lt;div class="unit"&gt;&lt;span class="number" id="days"&gt;—&lt;/span&gt;&lt;span class="caption"&gt;Days&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="unit"&gt;&lt;span class="number" id="hours"&gt;—&lt;/span&gt;&lt;span class="caption"&gt;Hours&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="unit"&gt;&lt;span class="number" id="minutes"&gt;—&lt;/span&gt;&lt;span class="caption"&gt;Minutes&lt;/span&gt;&lt;/div&gt;
+        &lt;div class="unit"&gt;&lt;span class="number" id="seconds"&gt;—&lt;/span&gt;&lt;span class="caption"&gt;Seconds&lt;/span&gt;&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;p class="zone"&gt;January 1 · your local midnight&lt;/p&gt;
+      &lt;noscript&gt;&lt;p&gt;Enable JavaScript for the live countdown.&lt;/p&gt;&lt;/noscript&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/110-next-year/style.css" title="CSS code: Next year" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/110-next-year/script.js" title="JavaScript code: Next year" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/110-next-year">Open on GitHub</a>
       </dialog>
     </article>
   </main>

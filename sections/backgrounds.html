@@ -121,6 +121,74 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/109-sleepless-city/index.html" title="Live demo: Sleepless city" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Sleepless city</h2>
+          <p>Move the slider through one night: the moon crosses the sky and the lights go out, except for the night owls. No window is placed by hand. Layers of gradients with tiles of different sizes only look random.</p>
+          <button type="button" popovertarget="code-109">View code<span class="visually-hidden"> for Sleepless city</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-109" popover aria-labelledby="code-109-title">
+        <header>
+          <h2 id="code-109-title">Sleepless city code</h2>
+          <button type="button" popovertarget="code-109" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="city"&gt;
+  &lt;div class="sky night" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;div class="sky dawn" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;div class="moon" aria-hidden="true"&gt;&lt;/div&gt;
+
+  &lt;div class="buildings" aria-hidden="true"&gt;
+    &lt;div class="row far"&gt;
+      &lt;i style="--cols: 7; --rows: 15; --late: 0; --shift: 0"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 9; --rows: 19; --late: 1.2; --shift: 3"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 6; --rows: 13; --late: 0.4; --shift: 6"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 11; --rows: 17; --late: 1.6; --shift: 2"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 8; --rows: 21; --late: 0.8; --shift: 5"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 4; --rows: 12; --late: 0; --shift: 1"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 9; --rows: 16; --late: 1.2; --shift: 4"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 7; --rows: 20; --late: 0.4; --shift: 0"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 10; --rows: 14; --late: 1.6; --shift: 3"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 6; --rows: 18; --late: 0.8; --shift: 6"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 8; --rows: 13; --late: 0; --shift: 2"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 5; --rows: 17; --late: 1.2; --shift: 5"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;div class="row"&gt;
+      &lt;i style="--cols: 8; --rows: 9; --late: 0; --shift: 1"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 11; --rows: 12; --late: 0.8; --shift: 4"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 6; --rows: 7; --late: 1.6; --shift: 0"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 9; --rows: 14; --late: 0.4; --shift: 3"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 7; --rows: 10; --late: 1.2; --shift: 6"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 4; --rows: 6; --late: 0; --shift: 2"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 10; --rows: 11; --late: 0.8; --shift: 5"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 6; --rows: 8; --late: 1.6; --shift: 1"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 9; --rows: 13; --late: 0.4; --shift: 4"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 7; --rows: 9; --late: 1.2; --shift: 0"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 8; --rows: 12; --late: 0; --shift: 3"&gt;&lt;/i&gt;
+      &lt;i style="--cols: 5; --rows: 7; --late: 0.8; --shift: 6"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;h1&gt;Sleepless city&lt;/h1&gt;
+
+  &lt;form&gt;
+    &lt;p&gt;&lt;output for="time" id="clock"&gt;20:00&lt;/output&gt; &lt;span id="mood"&gt;Dinner time&lt;/span&gt;&lt;/p&gt;
+    &lt;input type="range" id="time" min="0" max="12" step="0.05" value="2" aria-label="Time of the night"&gt;
+    &lt;button type="button" id="play"&gt;Let the night pass&lt;/button&gt;
+  &lt;/form&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/109-sleepless-city/style.css" title="CSS code: Sleepless city" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/109-sleepless-city/script.js" title="JavaScript code: Sleepless city" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/109-sleepless-city">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

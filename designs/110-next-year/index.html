@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next year | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="scene">
+    <section class="panel" aria-labelledby="countdown-label year">
+      <p id="countdown-label">Countdown to New Year</p>
+      <h1 id="year">—</h1>
+      <div class="countdown" role="timer" aria-live="off" aria-labelledby="countdown-label year">
+        <div class="unit"><span class="number" id="days">—</span><span class="caption">Days</span></div>
+        <div class="unit"><span class="number" id="hours">—</span><span class="caption">Hours</span></div>
+        <div class="unit"><span class="number" id="minutes">—</span><span class="caption">Minutes</span></div>
+        <div class="unit"><span class="number" id="seconds">—</span><span class="caption">Seconds</span></div>
+      </div>
+      <p class="zone">January 1 · your local midnight</p>
+      <noscript><p>Enable JavaScript for the live countdown.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>

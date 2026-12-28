@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pocket eclipse | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Borrow a little night.</h1>
+    <p class="intro">Slide the moon across the sun.</p>
+    <div class="scene" role="img" aria-label="Sun and moon over a mountain lake. Daylight.">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="sun" aria-hidden="true"><span class="corona"></span></div>
+      <div class="moon" aria-hidden="true"></div>
+      <svg class="landscape" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true">
+        <path class="far" d="M0 120 65 57l55 43 85-79 80 85 63-56 69 51 89-77 94 97v79H0Z"/>
+        <path class="snow" d="m205 21-31 29 17-4 14 12 13-13 17 8zm301 3-29 25 16-3 12 11 13-11 17 8z"/>
+        <path class="near" d="M0 123c75-41 143-23 209 4s145 12 192-7 120-19 199 18v62H0Z"/>
+        <path class="lake" d="M0 165c89-35 150-8 224-18s157 12 233 7 107-4 143 8v38H0Z"/>
+        <g class="reflection"><path d="M270 157h60m-75 11h90m-64 11h38m-71 10h104"/></g>
+        <path class="shore" d="M0 185c70-13 117 16 174 15H0Zm600-4c-64-4-95 16-162 19h162Z"/>
+      </svg>
+      <span class="scene-caption" aria-hidden="true">A LITTLE BORROWED NIGHT</span>
+    </div>
+    <div class="controls">
+      <div class="control-label"><label for="position">Moon position</label><output id="phase" for="position" aria-live="off">Daylight</output></div>
+      <input id="position" type="range" min="0" max="100" step="0.1" value="18">
+      <button class="totality" type="button">See totality <span aria-hidden="true">☾</span></button>
+    </div>
+  </main>
+</body>
+</html>

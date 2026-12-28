@@ -1,0 +1,59 @@
+@property --position {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 18;
+}
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f1eee7, #202432);
+  --ink: light-dark(#414b59, #e8e7df);
+  --soft: light-dark(#626d79, #bac2d1);
+}
+
+* { box-sizing: border-box; }
+html { scrollbar-width: none; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+main { display: grid; justify-items: center; align-content: center; min-height: 100vh; padding: 0.75rem; }
+h1 { margin: 0; font: 500 clamp(1.35rem, 4.5vw, 1.7rem)/1.15 Georgia, serif; }
+.intro { margin: 0.4rem 0 0; color: var(--soft); font-size: 0.65rem; }
+
+/* One number moves the moon and changes the sky, stars, water and corona. */
+.scene {
+  --distance: max(calc(50 - var(--position)), calc(var(--position) - 50));
+  --night: clamp(0, calc(1 - var(--distance) / 25), 1);
+  --total: clamp(0, calc(1 - var(--distance) / 0.65), 1);
+  --sky: color-mix(in oklab, #a8d5e0, #10182d calc(var(--night) * 100%));
+  --sun: clamp(3rem, 22cqw, 7rem);
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 30rem, max(10rem, calc((100svh - 9rem) * 1.65)));
+  aspect-ratio: 1.65;
+  margin: 0.75rem 0;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  background: var(--sky);
+  box-shadow: inset 0 0 0 1px #ffffff20, 0 0.6rem 1rem #0000000d;
+  transition: --position 650ms ease;
+}
+.scene[data-scrubbing] { transition: none; }
+.stars { position: absolute; inset: 0; opacity: clamp(0, calc((var(--night) - 0.6) * 2.5), 1); background: radial-gradient(circle at 12% 14%, #fff 1px, transparent 1.5px), radial-gradient(circle at 24% 34%, #fff 0.8px, transparent 1.3px), radial-gradient(circle at 38% 9%, #fff 0.8px, transparent 1.3px), radial-gradient(circle at 72% 17%, #fff 1.2px, transparent 1.8px), radial-gradient(circle at 87% 38%, #fff 1px, transparent 1.5px), radial-gradient(circle at 61% 11%, #fff 0.8px, transparent 1.3px), radial-gradient(circle at 9% 46%, #fff 0.8px, transparent 1.3px), radial-gradient(circle at 93% 12%, #fff 0.8px, transparent 1.3px); }
+.sun { position: absolute; top: 37%; left: 50%; width: var(--sun); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff4b7, #ffce68 70%, #e6a64b); box-shadow: 0 0 2rem #ffdc8a55; }
+.corona { position: absolute; inset: -45%; border-radius: 50%; background: repeating-conic-gradient(#f3e9d5aa 0deg 4deg, #d9dff122 9deg 15deg); mask: radial-gradient(circle, transparent 29%, #000 37%, transparent 69%); filter: blur(5px); opacity: var(--total); }
+.moon { position: absolute; top: 37%; left: 50%; width: calc(var(--sun) * 1.08); aspect-ratio: 1; border-radius: 50%; background: var(--sky); transform: translate(calc(-50% + (var(--position) - 50) * 0.06 * var(--sun)), -50%); box-shadow: inset 0 0 0 1px #ffffff05; }
+.landscape { position: absolute; bottom: 0; width: 100%; height: 46%; }
+.far { fill: color-mix(in oklab, #78918f, #27314d calc(var(--night) * 100%)); }
+.snow { fill: color-mix(in oklab, #e1e4d6, #7e8ca8 calc(var(--night) * 100%)); }
+.near { fill: color-mix(in oklab, #59796c, #14233a calc(var(--night) * 100%)); }
+.lake { fill: color-mix(in oklab, #a0bec0, #233650 calc(var(--night) * 100%)); }
+.shore { fill: color-mix(in oklab, #395b51, #0c1728 calc(var(--night) * 100%)); }
+.reflection { stroke: #fff0ba; stroke-width: 2; stroke-linecap: round; opacity: calc(0.6 * (1 - var(--night))); }
+.scene-caption { position: absolute; bottom: 0.5rem; left: 0.7rem; color: #f7f0df; font-size: 0.4rem; letter-spacing: 0.12em; }
+.controls { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.25rem 0.75rem; width: min(100%, 30rem); }
+.control-label { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 1rem; font-size: 0.6rem; color: var(--soft); }
+#position { width: 100%; min-width: 0; height: 1.5rem; margin: 0; accent-color: var(--ink); cursor: ew-resize; }
+.totality { min-height: 2.4rem; padding: 0.4rem 0.7rem; border: 1px solid var(--soft); border-radius: 2rem; background: transparent; color: var(--ink); font: 0.65rem/1.4 system-ui, sans-serif; cursor: pointer; }
+:is(#position, .totality):focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .scene { transition: none; }
+}
