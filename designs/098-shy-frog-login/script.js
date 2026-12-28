@@ -1,4 +1,3 @@
-// marina
 const form = document.querySelector("form");
 const inputs = [...form.querySelectorAll("input")];
 const pond = document.querySelector(".pond");
@@ -62,4 +61,3 @@ form.addEventListener("submit", () => {
   text.textContent = "Welcome!";
   status.textContent = "A prince, all along! Nothing was sent.";
 });
-// end marina

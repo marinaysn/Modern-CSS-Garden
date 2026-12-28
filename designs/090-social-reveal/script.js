@@ -1,4 +1,3 @@
-//marina
 const social = document.querySelector(".social");
 const follow = document.querySelector(".follow");
 const networks = document.querySelector("nav");
@@ -41,4 +40,3 @@ social.addEventListener("keydown", (event) => {
   follow.setAttribute("aria-expanded", "false");
   networks.inert = true;
 });
-//end marina

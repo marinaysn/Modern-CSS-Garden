@@ -1,4 +1,3 @@
-// marina
 const login = document.querySelector(".login");
 const signup = document.querySelector(".signup");
 const back = document.querySelector(".back");
@@ -25,4 +24,3 @@ for (const form of [login, signup]) {
     form.querySelector("[role=status]").textContent = "It works! Nothing was sent.";
   });
 }
-// end marina

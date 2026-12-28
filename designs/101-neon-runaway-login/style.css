@@ -1,4 +1,3 @@
-/* marina */
 /*
   Neon runaway login
   One number, --power, is the electricity: 0, 0.5 or 1. Every correct field adds a half.
@@ -277,4 +276,3 @@ p {
     transition: none !important;
   }
 }
-/* end marina */

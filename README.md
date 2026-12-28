@@ -6,12 +6,7 @@ A small, growing collection of original designs in plain HTML and modern CSS. No
 
 ## Designs
 
-<!-- marina - deleted - new section
-The front page lists the sections alphabetically: areas, buttons, cards, effects, images, inputs, lists, loaders, login pages, menus, password check, progress bar, scrollbars, sliders, text effects and textareas. Click a section to see its designs.
-marina - end delete -->
-<!-- marina -->
 The front page lists the sections alphabetically: areas, backgrounds, buttons, cards, effects, images, inputs, lists, loaders, login pages, menus, password check, progress bar, scrollbars, sliders, text effects and textareas. Click a section to see its designs.
-<!-- end marina -->
 
 | # | Section | Design | Main technique |
 |---|---|---|---|
@@ -104,18 +99,18 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 087 | Text effects | [Ghost text](designs/087-ghost-text) | per-letter `filter: blur()`, layered `text-shadow`, asymmetric transitions, staggered Web Animations replay |
 | 088 | Login Pages | [Lamp login](designs/088-lamp-login) | one animated `@property` number for all the light, `color-mix()`, `:has()` with `:checked` and `:valid`, `clip-path` light beam, small script |
 | 089 | Password Check | [Cabin lock](designs/089-cabin-lock) | rules added up with `:has()` and `calc()`, one `@property` score for color, bar and lock, `counter()` percent, small script |
-| 090 | Text effects | <!-- marina -->[Social reveal](designs/090-social-reveal) | expanding line, staggered icon transitions, inline SVG, keyboard and touch disclosure<!-- end marina --> |
-| 091 | Login Pages | <!-- marina -->[Liquid login](designs/091-liquid-login) | `clip-path: shape()` with two wavy edges, four `@property` percentages with their own delays, `:has()` with `[inert]`, container units, small script<!-- end marina --> |
-| 092 | Images | <!-- marina -->[Fairy light photos](designs/092-fairy-light-photos) | View Transitions API with `view-transition-name` and `view-transition-class`, photos on a curve with `calc()`, `em` as zoom, container units, small script<!-- end marina --> |
+| 090 | Text effects | [Social reveal](designs/090-social-reveal) | expanding line, staggered icon transitions, inline SVG, keyboard and touch disclosure |
+| 091 | Login Pages | [Liquid login](designs/091-liquid-login) | `clip-path: shape()` with two wavy edges, four `@property` percentages with their own delays, `:has()` with `[inert]`, container units, small script |
+| 092 | Images | [Fairy light photos](designs/092-fairy-light-photos) | View Transitions API with `view-transition-name` and `view-transition-class`, photos on a curve with `calc()`, `em` as zoom, container units, small script |
 | 093 | Text effects | [Bouncing text](designs/093-bouncing-text) | staggered CSS keyframes, animated `::after` underline, `translate`, pause with `:has()`, no JavaScript |
-| 094 | Backgrounds | <!-- marina -->[Rising lights](designs/094-rising-lights) | one `@keyframes` with random custom properties, `::after` tails with `currentColor`, palettes with `:has()`, `oklch()` hue from the position, small script<!-- end marina --> |
-| 095 | Backgrounds | <!-- marina -->[Northern lights](designs/095-northern-lights) | a wave from negative `animation-delay`, separate `translate` and `scale` rhythms, `blur()`, `mix-blend-mode`, `@property` colors, `color-mix()`, inline SVG, small script<!-- end marina --> |
+| 094 | Backgrounds | [Rising lights](designs/094-rising-lights) | one `@keyframes` with random custom properties, `::after` tails with `currentColor`, palettes with `:has()`, `oklch()` hue from the position, small script |
+| 095 | Backgrounds | [Northern lights](designs/095-northern-lights) | a wave from negative `animation-delay`, separate `translate` and `scale` rhythms, `blur()`, `mix-blend-mode`, `@property` colors, `color-mix()`, inline SVG, small script |
 | 096 | Menus | [Sidebar menu](designs/096-sidebar-menu) | animated grid columns, fading labels, icon tooltips, inline SVG, aria-expanded, hash navigation, small script |
 | 097 | Effects | [Pocket sunshine](designs/097-pocket-sunshine) | 3D flap with rotate and backface-visibility, sequenced transitions, SVG flowers, transform-box, checkbox with :has(), no JavaScript |
-| 098 | Login Pages | <!-- marina -->[Shy frog login](designs/098-shy-frog-login) | a hop from a sideways `transition` plus an up and down `@keyframes`, container units, `:has()` with `:valid`, eyes that follow the pointer, small script<!-- end marina --> |
-| 099 | Effects | <!-- marina -->[Snow globe](designs/099-snow-globe) | one `@property` number as weather with a fast and a slow `transition`, `cos()` and `sin()` orbits, `clamp()` for late flakes, `linear()` spring, inline SVG, small script<!-- end marina --> |
+| 098 | Login Pages | [Shy frog login](designs/098-shy-frog-login) | a hop from a sideways `transition` plus an up and down `@keyframes`, container units, `:has()` with `:valid`, eyes that follow the pointer, small script |
+| 099 | Effects | [Snow globe](designs/099-snow-globe) | one `@property` number as weather with a fast and a slow `transition`, `cos()` and `sin()` orbits, `clamp()` for late flakes, `linear()` spring, inline SVG, small script |
 | 100 | Areas | [Follow the line](designs/100-follow-the-line) | SVG stroke-dashoffset, measured path lengths, scroll progress with requestAnimationFrame, responsive curves, opening headings, inline SVG icons, small script |
-| 101 | Login Pages | <!-- marina -->[Neon runaway login](designs/101-neon-runaway-login) | one `@property` number as power for all the neon, turning `conic-gradient()` border cut with `mask`, `:has()` with `:valid`, a button pushed by the pointer, small script<!-- end marina --> |
+| 101 | Login Pages | [Neon runaway login](designs/101-neon-runaway-login) | one `@property` number as power for all the neon, turning `conic-gradient()` border cut with `mask`, `:has()` with `:valid`, a button pushed by the pointer, small script |
 | 102 | Effects | [Bubble wishes](designs/102-bubble-wishes) | layered radial and conic gradients, radial mask, pointer-controlled light, cos() and sin() droplets, pop and reset script |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
@@ -144,17 +139,11 @@ Foldout menu is inspired by [Dropdown Menu on hover Animation](https://www.youtu
 
 Designs work by keyboard and touch, and respect `prefers-reduced-motion`. Each one supports dark and light mode through `color-scheme` and `light-dark()`.
 
-<!-- marina -->
 Social reveal is inspired by [Social Media Buttons With Cool Hover Effect Using Only HTML & CSS](https://www.youtube.com/watch?v=bxyxuLwTRPY&t=13s) by DarkCode, with its own code and design.
-<!-- end marina -->
 
-<!-- marina -->
 Liquid login is inspired by [Liquid Login Form Animation](https://www.youtube.com/shorts/hnqKqj1rNUE) by CodeByGaurav, with its own code and design.
-<!-- end marina -->
 
-<!-- marina -->
 Rising lights is inspired by [Javascript Animated Background](https://www.youtube.com/watch?v=2ldPznczgYg&t=447s) by Online Tutorials, with its own code and design.
-<!-- end marina -->
 
 Bouncing text is inspired by [Animated Text using only HTML and CSS](https://www.youtube.com/shorts/p8tdyHU_sBY) by DarkCode, with its own code.
 
@@ -162,11 +151,9 @@ Sidebar menu is inspired by [Amazing Sidebar Menu using HTML CSS JAVASCRIPT](htt
 
 Pocket sunshine is an original CSS experiment.
 
-<!-- marina -->
 Shy frog login is inspired by [Runaway Login Button](https://www.youtube.com/shorts/-bBryH82sNU) by CodeByGaurav, with its own code and design.
 
 Neon runaway login is inspired by [Runaway Login Button](https://www.youtube.com/shorts/-bBryH82sNU) by CodeByGaurav, with its own code.
-<!-- end marina -->
 
 Follow the line is inspired by [ScrollTrigger Taught This SVG Path to Snake Down the Page Without Ever Losing Your Place (GSAP)](https://www.youtube.com/watch?v=PTD7t7IUE0Q) by Codegrid, with its own code and design, without external animation libraries.
 
@@ -185,24 +172,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-<!-- marina - deleted - next available design number
-1. Create `designs/090-name/` with its own `index.html` and `style.css`.
-marina - end delete -->
-<!-- marina - deleted - next available design number
-1. Create `designs/091-name/` with its own `index.html` and `style.css`.
-marina - end delete -->
-<!-- marina - deleted - next available design number
-1. Create `designs/094-name/` with its own `index.html` and `style.css`.
-marina - end delete -->
-<!-- marina - deleted - next available design number
-1. Create `designs/098-name/` with its own `index.html` and `style.css`.
-marina - end delete -->
-<!-- marina - deleted - next available design number
-1. Create `designs/100-name/` with its own `index.html` and `style.css`.
-marina - end delete -->
-<!-- marina -->
 1. Create `designs/103-name/` with its own `index.html` and `style.css`.
-<!-- end marina -->
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

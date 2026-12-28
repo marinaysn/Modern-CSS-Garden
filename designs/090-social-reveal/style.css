@@ -1,4 +1,3 @@
-/* marina */
 :root {
   color-scheme: light dark;
   --paper: light-dark(#ded5ee, #221d30);
@@ -36,4 +35,3 @@ nav a:hover { background: light-dark(#cbbce0, #413351); }
   .line, nav, nav a { transition: none; }
   nav a { transform: none; }
 }
-/* end marina */

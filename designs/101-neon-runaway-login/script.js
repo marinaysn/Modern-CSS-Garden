@@ -1,4 +1,3 @@
-// marina
 const form = document.querySelector("form");
 const inputs = [...form.querySelectorAll("input")];
 const track = document.querySelector(".track");
@@ -78,4 +77,3 @@ function sparks() {
     track.append(spark);
   }
 }
-// end marina

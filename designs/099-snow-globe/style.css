@@ -1,4 +1,3 @@
-/* marina */
 /*
   Snow globe
   One number, --storm, is the weather: 1 is a storm, 0 is calm.
@@ -202,4 +201,3 @@ i {
 @media (prefers-reduced-motion: reduce) {
   .globe.rattle, .snow, .lamps circle { animation: none; }
 }
-/* end marina */

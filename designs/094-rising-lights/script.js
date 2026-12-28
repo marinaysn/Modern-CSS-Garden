@@ -1,4 +1,3 @@
-// marina
 const lights = document.querySelector(".lights");
 const count = 60;
 const random = (from, to) => from + Math.random() * (to - from);
@@ -14,4 +13,3 @@ for (let n = 0; n < count; n++) {
   light.style.setProperty("--start", Math.random()); // so the screen is full from the first second
   lights.append(light);
 }
-// end marina

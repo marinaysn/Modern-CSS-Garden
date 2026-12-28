@@ -1,4 +1,3 @@
-// marina
 const photos = [...document.querySelectorAll("button")];
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 let flight = null;
@@ -43,4 +42,3 @@ document.addEventListener("keydown", (event) => {
     show(next);
   }
 });
-// end marina

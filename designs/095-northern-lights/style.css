@@ -1,4 +1,3 @@
-/* marina */
 /*
   Northern lights
   40 strips stand side by side and go up and down with one animation.
@@ -198,4 +197,3 @@ label {
   i, .stars::before, .stars::after { animation-play-state: paused; }
   main { transition: none; }
 }
-/* end marina */

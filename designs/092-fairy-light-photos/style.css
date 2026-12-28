@@ -1,4 +1,3 @@
-/* marina */
 /*
   Fairy light photos
   A click changes only one attribute. There is no code for the flight:
@@ -244,4 +243,3 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   button, li::before, li::after { animation: none; }
 }
-/* end marina */

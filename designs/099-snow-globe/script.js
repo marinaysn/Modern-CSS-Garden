@@ -1,4 +1,3 @@
-// marina
 const globe = document.querySelector(".globe");
 const snow = document.querySelector(".snow");
 const random = (from, to) => from + Math.random() * (to - from);
@@ -66,4 +65,3 @@ globe.addEventListener("click", (event) => {
 globe.addEventListener("animationend", (event) => {
   if (event.animationName === "rattle") globe.classList.remove("rattle");
 });
-// end marina
