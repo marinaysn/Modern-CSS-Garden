@@ -134,6 +134,9 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 121 | Errors | [Mended plate](designs/121-mended-plate) | one SVG plate reused with `<use>` and `clip-path`, `@starting-style`, gold seams with `stroke-dashoffset`, `:has()`, no JavaScript |
 | 123 | Errors | [Last light](designs/123-last-light) | photo in the digits with `background-clip: text`, animated `background-size`, gradient in the colors of the photo, no JavaScript |
 | 124 | Buttons | [Crossing lines](designs/124-crossing-lines) | opposing transform origins, pseudo-element borders, hover and keyboard focus, reduced motion, no JavaScript |
+| 125 | Images | [Pocket views](designs/125-pocket-views) | `scroll-snap`, `view-timeline` for size and light, `::scroll-button()`, `::scroll-marker`, `scroll-initial-target`, no JavaScript |
+| 126 | Images | [Fine print](designs/126-fine-print) | halftone dots from a `radial-gradient()` and `contrast()`, ink and paper with `mix-blend-mode`, `@property` dot size, no JavaScript |
+| 127 | Buttons | [Recessed toggle](designs/127-recessed-toggle) | native checkbox switch, inset shadows, transform, :has(), reduced motion, no JavaScript |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -221,6 +224,12 @@ Mended plate is an original CSS experiment.
 
 Crossing lines is inspired by [CSS button hover animation | Creative button Animation Effects](https://www.youtube.com/watch?v=3Ie7m1sLs8w) by Divinector, with its own code. The social labels reproduce the reference as a visual demo.
 
+Pocket views is inspired by [3D Swipe Slider Using Materialize](https://www.youtube.com/watch?v=-4m8bhSZgww) by Online Tutorials, with its own code and design. It uses photos from earlier designs.
+
+Fine print is an original CSS experiment. It uses the statue photo from For all.
+
+Recessed toggle is inspired by [Checkbox design using HTML and CSS](https://www.youtube.com/watch?v=WNMAS-dAclI&t=12s) by Divinector, with its own code.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -234,7 +243,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/125-name/` with its own `index.html` and `style.css`.
+1. Create `designs/128-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

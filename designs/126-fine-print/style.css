@@ -1,0 +1,177 @@
+/*
+  Fine print
+  A photo turns into printed dots, like in a newspaper. How it works:
+  1. A pattern of soft gray dots lies over the photo, half see-through.
+  2. A very strong contrast() makes every pixel black or white.
+  Where the photo is dark, more of each soft dot falls on the black side,
+  so the dot is bigger. The browser does this live, the photo is not changed.
+  Then two flat colors on top give the ink and the paper. No JavaScript.
+*/
+
+/* Registered, so the dots can grow and shrink smoothly */
+@property --dot {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 5px;
+}
+
+:root {
+  color-scheme: light dark;
+  --wall: light-dark(#e6e4df, #1b1c1e);
+  --ink-ui: light-dark(#222427, #efeeea);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink-ui);
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+/* ---------- The print ---------- */
+
+.print {
+  --dot: 5px;
+  --ink: #1d1b19;
+  --paper: #f1ebdd;
+  --on: 1; /* 1 is printed, 0 is the photo */
+  position: relative;
+  isolation: isolate;
+  width: min(100vw - 2rem, (100vh - 8.5rem) * 1.5, 48rem);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border: clamp(0.4rem, 2vw, 1rem) solid var(--paper);
+  background: var(--paper);
+  box-shadow: 0 0.75rem 2rem #0004;
+  transition: --dot 0.8s, border-color 0.5s;
+}
+
+.dots {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(#8fa3a6, #f4f6f4);
+  filter: grayscale(var(--on)) contrast(calc(1 + 14 * var(--on)));
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(calc(1 + 0.25 * var(--on))) brightness(calc(1 + 0.1 * var(--on)));
+}
+
+/* Step 1: the soft dots. They are turned, as in a real print */
+.dots::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  rotate: 30deg;
+  opacity: calc(0.5 * var(--on));
+  background: radial-gradient(circle, #000, #fff) 0 0 / var(--dot) var(--dot);
+}
+
+/* lighten: only the black dots take the color of the ink */
+.print::before,
+.print::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  opacity: var(--on);
+  background: var(--ink);
+  mix-blend-mode: lighten;
+  transition: background-color 0.5s;
+}
+
+/* multiply: only the white parts take the color of the paper */
+.print::after {
+  background: var(--paper);
+  mix-blend-mode: multiply;
+}
+
+/* ---------- The four prints ---------- */
+
+main:has([value="photo"]:checked) .print { --on: 0; --paper: #fff; }
+
+main:has([value="poster"]:checked) .print {
+  --dot: 11px;
+  --ink: #d2321e;
+  --paper: #fbe3b4;
+}
+
+main:has([value="blueprint"]:checked) .print {
+  --dot: 7px;
+  --ink: #123f8c;
+  --paper: #dcecf7;
+}
+
+/* ---------- The choice ---------- */
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+label {
+  position: relative;
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+label:hover { background: color-mix(in srgb, var(--ink-ui) 12%, transparent); }
+
+label:has(:checked) {
+  background: var(--ink-ui);
+  color: var(--wall);
+}
+
+input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+label:has(:focus-visible) {
+  outline: 3px solid var(--ink-ui);
+  outline-offset: 2px;
+}
+
+@media (max-width: 400px) {
+  label { padding-inline: 0.5rem; font-size: 0.85rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

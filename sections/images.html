@@ -244,6 +244,99 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/125-pocket-views/index.html" title="Live demo: Pocket views" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Pocket views</h2>
+          <p>Swipe the photos through the phone. The one inside is bright, the others wait in the dark. It is normal scrolling with <code>scroll-snap</code>, and even the arrows and dots are made by CSS. No JavaScript.</p>
+          <button type="button" popovertarget="code-125">View code<span class="visually-hidden"> for Pocket views</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-125" popover aria-labelledby="code-125-title">
+        <header>
+          <h2 id="code-125-title">Pocket views code</h2>
+          <button type="button" popovertarget="code-125" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;ul class="photos" role="list" tabindex="0" aria-label="Photos"&gt;
+    &lt;li&gt;
+      &lt;img src="images/valley.webp" alt="Sunlight falling across a dark mountain valley"&gt;
+      &lt;p&gt;Morning valley&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;img src="images/stones.webp" alt="Two rows of stones leading out to sea"&gt;
+      &lt;p&gt;Low tide&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;img src="images/forest.webp" alt="People walking between tall trees in blue mist"&gt;
+      &lt;p&gt;Forest walk&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;img src="images/cabin.webp" alt="A lit cabin behind a fire pit in the snow"&gt;
+      &lt;p&gt;Winter cabin&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;img src="images/clouds.webp" alt="Blue mountain ridges above a layer of cloud"&gt;
+      &lt;p&gt;Above the clouds&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;img src="images/boat.webp" alt="A small boat on a lake at sunset"&gt;
+      &lt;p&gt;Last boat&lt;/p&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;img src="images/peak.webp" alt="Orange evening sun on a mountain peak"&gt;
+      &lt;p&gt;Last sun&lt;/p&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;div class="phone" aria-hidden="true"&gt;&lt;time&gt;9:41&lt;/time&gt;&lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/125-pocket-views/style.css" title="CSS code: Pocket views" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/125-pocket-views">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/126-fine-print/index.html" title="Live demo: Fine print" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Fine print</h2>
+          <p>A photo becomes printed dots, like in a newspaper. A pattern of soft dots lies over it, and a very strong <code>contrast()</code> makes them bigger where the photo is dark. Then CSS adds the ink and the paper. No JavaScript.</p>
+          <button type="button" popovertarget="code-126">View code<span class="visually-hidden"> for Fine print</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-126" popover aria-labelledby="code-126-title">
+        <header>
+          <h2 id="code-126-title">Fine print code</h2>
+          <button type="button" popovertarget="code-126" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="print"&gt;
+    &lt;div class="dots"&gt;
+      &lt;img src="images/liberty.webp" width="960" height="611" alt="The head and crown of the Statue of Liberty"&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;Print it as&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="as" value="photo"&gt; Photo&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="as" value="news" checked&gt; Newspaper&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="as" value="poster"&gt; Poster&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="as" value="blueprint"&gt; Blueprint&lt;/label&gt;
+  &lt;/fieldset&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/126-fine-print/style.css" title="CSS code: Fine print" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/126-fine-print">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

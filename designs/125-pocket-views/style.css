@@ -1,0 +1,210 @@
+/*
+  Pocket views
+  Swipe the photos through the phone. The one inside is bright, the others
+  wait in the dark. The swipe is normal scrolling with scroll-snap, and
+  every photo has a view timeline: its place on the way through the list
+  sets its size and its light. The arrows and the dots are made by CSS too:
+  ::scroll-button() and ::scroll-marker. No JavaScript.
+*/
+
+:root {
+  color-scheme: dark;
+  --high: min(66vh, 34rem, 130vw); /* the screen of the phone */
+  --wide: calc(var(--high) * 0.48);
+  --corner: calc(var(--high) * 0.065);
+  --frame: calc(var(--high) * 0.022);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(circle at 50% 42%, #23272c, #08090a 70%);
+  color: #f1f1ee;
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  position: relative;
+  width: 100%;
+  overflow-x: clip; /* a small screen shows only the middle of the list */
+}
+
+/* ---------- The photos ---------- */
+
+/* Five photos fit in the list, so the one in the phone is the third */
+.photos {
+  display: flex;
+  width: calc(var(--wide) * 5);
+  margin: 0 0 0 calc(50% - var(--wide) * 2.5);
+  padding: var(--frame) calc(var(--wide) * 2) 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  scroll-marker-group: after;
+  list-style: none;
+  outline: none;
+}
+
+li {
+  flex: 0 0 var(--wide);
+  scroll-snap-align: center;
+  scroll-snap-stop: always; /* one photo at a time */
+  view-timeline: --way inline;
+  text-align: center;
+}
+
+/* Start in the middle of the list */
+li:nth-child(4) { scroll-initial-target: nearest; }
+
+img {
+  display: block;
+  width: 100%;
+  height: var(--high);
+  object-fit: cover;
+  border-radius: var(--corner);
+}
+
+p {
+  margin: calc(var(--frame) + 0.5rem) 0 0;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+/*
+  The way is 6 photos long: 5 in the list and one more to leave it.
+  So one step is 16.67%, and 50% is the place inside the phone.
+*/
+@supports (animation-timeline: view()) {
+  img {
+    animation: pass linear both;
+    animation-timeline: --way;
+  }
+
+  p {
+    animation: name linear both;
+    animation-timeline: --way;
+  }
+}
+
+@keyframes pass {
+  0% { translate: -70% 0; scale: 0.55; filter: brightness(0); }
+  16.67% { translate: -31% 0; scale: 0.7; filter: brightness(0.22); }
+  33.33% { translate: -7% 0; scale: 0.84; filter: brightness(0.45); }
+  50% { translate: 0 0; scale: 1; filter: brightness(1); }
+  66.67% { translate: 7% 0; scale: 0.84; filter: brightness(0.45); }
+  83.33% { translate: 31% 0; scale: 0.7; filter: brightness(0.22); }
+  100% { translate: 70% 0; scale: 0.55; filter: brightness(0); }
+}
+
+@keyframes name {
+  0%, 42% { opacity: 0; }
+  50% { opacity: 1; }
+  58%, 100% { opacity: 0; }
+}
+
+/* ---------- The phone ---------- */
+
+.phone {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: calc(var(--wide) + var(--frame) * 2);
+  height: calc(var(--high) + var(--frame) * 2);
+  translate: -50% 0;
+  border: var(--frame) solid #0b0b0c;
+  border-radius: calc(var(--corner) + var(--frame));
+  /* the metal edge, and a light line on it */
+  box-shadow:
+    0 0 0 2px #8d8a85,
+    0 0 0 3px #3b3a38;
+  pointer-events: none;
+}
+
+/* The camera */
+.phone::before {
+  content: "";
+  position: absolute;
+  top: 2.2%;
+  left: 50%;
+  width: 30%;
+  height: 4.2%;
+  translate: -50% 0;
+  border-radius: 9rem;
+  background: #0b0b0c;
+}
+
+time {
+  position: absolute;
+  inset: 11% 0 auto;
+  font-size: calc(var(--high) * 0.115);
+  font-weight: 600;
+  line-height: 1;
+  text-align: center;
+  text-shadow: 0 0.05em 0.4em #0006;
+}
+
+/* ---------- Arrows and dots, made by the browser ---------- */
+
+.photos::scroll-button(*) {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--high) / 2 + var(--frame) - 1.4rem);
+  width: 2.8rem;
+  height: 2.8rem;
+  padding: 0;
+  border: 1px solid #fff5;
+  border-radius: 50%;
+  background: #15171ad9;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.photos::scroll-button(left) {
+  content: "\2190" / "Previous photo";
+  right: calc(50% + var(--wide) / 2 + 1.25rem);
+}
+
+.photos::scroll-button(right) {
+  content: "\2192" / "Next photo";
+  left: calc(50% + var(--wide) / 2 + 1.25rem);
+}
+
+.photos::scroll-button(*):hover { background: #3a3e44; }
+.photos::scroll-button(*):disabled { opacity: 0; }
+
+.photos::scroll-marker-group {
+  display: flex;
+  justify-content: center;
+}
+
+li::scroll-marker {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 0.5rem solid transparent; /* more room for a finger */
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: #fff5 padding-box;
+}
+
+li::scroll-marker:target-current { background-color: #fff; }
+
+.photos:focus-visible ~ .phone { outline: 3px solid #ffb35c; outline-offset: 6px; }
+
+.photos::scroll-button(*):focus-visible,
+li::scroll-marker:focus-visible {
+  outline: 3px solid #ffb35c;
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photos { scroll-behavior: auto; }
+}
