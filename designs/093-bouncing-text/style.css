@@ -1,0 +1,106 @@
+/* A continuous wave: neighbouring letters are one eighth of a lap apart. */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#344c62, #1d2e40);
+  --ink: #f8f5f0;
+  --accent: #ff624d;
+  --lap: 1.2s;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 3rem;
+  padding: 1.25rem;
+}
+
+.word {
+  position: relative;
+  display: flex;
+  gap: 0.12em;
+  margin: 0;
+  font: 900 clamp(2.5rem, 15vw, 5rem)/1.2 system-ui, sans-serif;
+}
+
+.word span {
+  display: block;
+  width: 0.72em;
+  text-align: center;
+  animation: wave var(--lap) ease-in-out infinite;
+  animation-delay: calc(var(--i) * var(--lap) / 8 - var(--lap));
+}
+
+/* A repeating dash wraps from right to left without reversing direction. */
+.word::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.12em;
+  width: 100%;
+  height: 0.12em;
+  background: linear-gradient(to right, var(--accent) 0 0.6em, transparent 0.6em) 0.06em 0 / 3.36em 100% repeat-x;
+  animation: underline var(--lap) linear infinite;
+}
+
+@keyframes wave {
+  0%, 100% { translate: 0 0.08em; }
+  50% { translate: 0 -0.18em; }
+}
+
+@keyframes underline {
+  from { background-position: 0.06em 0; }
+  to { background-position: 3.42em 0; }
+}
+
+.pause {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #ffffff40;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.pause input {
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.pause:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+main:has(#pause:checked) .word span,
+main:has(#pause:checked) .word::after {
+  animation-play-state: paused;
+}
+
+.motion-note { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .word span, .word::after { animation: none; }
+  .pause { display: none; }
+  .motion-note {
+    display: block;
+    margin: 0;
+    font-size: 0.8rem;
+  }
+}

@@ -171,6 +171,50 @@
       </dialog>
     </article>
 
+    <!-- marina -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/092-fairy-light-photos/index.html" title="Live demo: Fairy light photos" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Fairy light photos</h2>
+          <p>Take a photo off the string: it flies to you, and flies back when you are done. The script changes only one attribute. The flight is a view transition: the browser finds the old and new place by <code>view-transition-name</code> and moves the photo in between.</p>
+          <button type="button" popovertarget="code-092">View code<span class="visually-hidden"> for Fairy light photos</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-092" popover aria-labelledby="code-092-title">
+        <header>
+          <h2 id="code-092-title">Fairy light photos code</h2>
+          <button type="button" popovertarget="code-092" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;svg class="string" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"&gt;&lt;path d="M0 0 Q50 200 100 0"/&gt;&lt;/svg&gt;
+  &lt;svg class="string" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"&gt;&lt;path d="M0 0 Q50 200 100 0"/&gt;&lt;/svg&gt;
+
+  &lt;!-- Each li is a clothes peg with two light bulbs --&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;button type="button" aria-pressed="false"&gt;&lt;img src="images/wings.webp" alt="A child and a woman play airplanes on a hill"&gt;&lt;span&gt;Ready to fly&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" aria-pressed="false"&gt;&lt;img src="images/friends.webp" alt="Four friends, arm in arm, look over a wheat field"&gt;&lt;span&gt;The four of us&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" aria-pressed="false"&gt;&lt;img src="images/heart.webp" alt="Two people sit inside a big heart made of plants"&gt;&lt;span&gt;Our spot&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" aria-pressed="false"&gt;&lt;img src="images/dawn.webp" alt="A group of people under tall trees in blue morning light"&gt;&lt;span&gt;Up too early&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;button type="button" aria-pressed="false"&gt;&lt;img src="images/sun.webp" alt="Two people sit on a rock and look at the sunset"&gt;&lt;span&gt;Last light&lt;/span&gt;&lt;/button&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;div class="words"&gt;
+    &lt;h1&gt;Good days&lt;/h1&gt;
+    &lt;p&gt;Take one down for a closer look.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/092-fairy-light-photos/style.css" title="CSS code: Fairy light photos" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/092-fairy-light-photos/script.js" title="JavaScript code: Fairy light photos" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/092-fairy-light-photos">Open on GitHub</a>
+      </dialog>
+    </article>
+    <!-- end marina -->
+
   </main>
 </body>
 </html>

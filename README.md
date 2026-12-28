@@ -100,6 +100,9 @@ The front page lists the sections alphabetically: areas, buttons, cards, effects
 | 088 | Login Pages | [Lamp login](designs/088-lamp-login) | one animated `@property` number for all the light, `color-mix()`, `:has()` with `:checked` and `:valid`, `clip-path` light beam, small script |
 | 089 | Password Check | [Cabin lock](designs/089-cabin-lock) | rules added up with `:has()` and `calc()`, one `@property` score for color, bar and lock, `counter()` percent, small script |
 | 090 | Text effects | <!-- marina -->[Social reveal](designs/090-social-reveal) | expanding line, staggered icon transitions, inline SVG, keyboard and touch disclosure<!-- end marina --> |
+| 091 | Login Pages | <!-- marina -->[Liquid login](designs/091-liquid-login) | `clip-path: shape()` with two wavy edges, four `@property` percentages with their own delays, `:has()` with `[inert]`, container units, small script<!-- end marina --> |
+| 092 | Images | <!-- marina -->[Fairy light photos](designs/092-fairy-light-photos) | View Transitions API with `view-transition-name` and `view-transition-class`, photos on a curve with `calc()`, `em` as zoom, container units, small script<!-- end marina --> |
+| 093 | Text effects | [Bouncing text](designs/093-bouncing-text) | staggered CSS keyframes, animated `::after` underline, `translate`, pause with `:has()`, no JavaScript |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -131,6 +134,12 @@ Designs work by keyboard and touch, and respect `prefers-reduced-motion`. Each o
 Social reveal is inspired by [Social Media Buttons With Cool Hover Effect Using Only HTML & CSS](https://www.youtube.com/watch?v=bxyxuLwTRPY&t=13s) by DarkCode, with its own code and design.
 <!-- end marina -->
 
+<!-- marina -->
+Liquid login is inspired by [Liquid Login Form Animation](https://www.youtube.com/shorts/hnqKqj1rNUE) by CodeByGaurav, with its own code and design.
+<!-- end marina -->
+
+Bouncing text is inspired by [Animated Text using only HTML and CSS](https://www.youtube.com/shorts/p8tdyHU_sBY) by DarkCode, with its own code.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -147,8 +156,11 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 <!-- marina - deleted - next available design number
 1. Create `designs/090-name/` with its own `index.html` and `style.css`.
 marina - end delete -->
-<!-- marina -->
+<!-- marina - deleted - next available design number
 1. Create `designs/091-name/` with its own `index.html` and `style.css`.
+marina - end delete -->
+<!-- marina -->
+1. Create `designs/094-name/` with its own `index.html` and `style.css`.
 <!-- end marina -->
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.

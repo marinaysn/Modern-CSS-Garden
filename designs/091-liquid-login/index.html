@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<!-- marina -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liquid login | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <!-- method="dialog" sends nothing: this is only a demo -->
+    <form class="login" method="dialog">
+      <h1 tabindex="-1">Log in</h1>
+      <label>Email <input type="email" autocomplete="username" required></label>
+      <label>Password <input type="password" autocomplete="current-password" required></label>
+      <button type="submit">Log in</button>
+      <p role="status">Demo only. Make up a password.</p>
+    </form>
+
+    <form class="signup" method="dialog" inert>
+      <h1 tabindex="-1">Sign up</h1>
+      <label>Name <input type="text" autocomplete="name" required></label>
+      <label>Email <input type="email" autocomplete="username" required></label>
+      <label>Password <input type="password" autocomplete="new-password" required></label>
+      <button type="submit">Sign up</button>
+      <p role="status">Demo only. Make up a password.</p>
+    </form>
+
+    <!-- The liquid lies over the forms and hides them while it passes -->
+    <div class="liquid"></div>
+    <span class="drop"></span>
+    <span class="drop"></span>
+    <span class="drop"></span>
+
+    <div class="hello back">
+      <strong>Welcome back</strong>
+      <p>The water is just as you left it.</p>
+      <button type="button">New here? Sign up</button>
+    </div>
+    <div class="hello new" inert>
+      <strong>Dive in</strong>
+      <p>One minute, and you are in.</p>
+      <button type="button">Been here? Log in</button>
+    </div>
+  </main>
+</body>
+</html>
+<!-- end marina -->

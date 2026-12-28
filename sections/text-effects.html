@@ -249,6 +249,37 @@
       </dialog>
     </article>
     <!-- end marina -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/093-bouncing-text/index.html" title="Live demo: Bouncing text" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Bouncing text</h2>
+          <p>Four letters rise and fall in a continuous wave while a coral underline travels beneath them. One shared animation duration, staggered delays and a moving pseudo-element keep the rhythm. Pause at any point. No JavaScript.</p>
+          <button type="button" popovertarget="code-093">View code<span class="visually-hidden"> for Bouncing text</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-093" popover aria-labelledby="code-093-title">
+        <header>
+          <h2 id="code-093-title">Bouncing text code</h2>
+          <button type="button" popovertarget="code-093" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>  &lt;main&gt;
+    &lt;h1 class="word" aria-label="text"&gt;
+      &lt;span aria-hidden="true" style="--i: 0"&gt;t&lt;/span&gt;
+      &lt;span aria-hidden="true" style="--i: 1"&gt;e&lt;/span&gt;
+      &lt;span aria-hidden="true" style="--i: 2"&gt;x&lt;/span&gt;
+      &lt;span aria-hidden="true" style="--i: 3"&gt;t&lt;/span&gt;
+    &lt;/h1&gt;
+    &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+    &lt;p class="motion-note"&gt;Reduced motion: the letters stay still.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/093-bouncing-text/style.css" title="CSS code: Bouncing text" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/093-bouncing-text">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

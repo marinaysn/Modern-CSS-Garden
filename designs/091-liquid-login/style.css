@@ -1,0 +1,348 @@
+/* marina */
+/*
+  Liquid login
+  The liquid is one shape with two wavy edges: a start edge and an end edge.
+  Each edge has two numbers, one for each of its ends (a and b).
+  The front edge runs ahead and floods the card. The forms swap under the liquid.
+  Then the back edge follows, and the liquid drains to the other side.
+*/
+
+/* Registered, so the browser can animate each number on its own */
+@property --start-a { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+@property --start-b { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+@property --end-a { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+@property --end-b { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#fbfcff, #141b2b);
+  --ink: light-dark(#14213d, #e8eefc);
+  --field: light-dark(#e9eef8, #222c42);
+  --accent: light-dark(#1a5fc4, #8dbbff);
+  --on-accent: light-dark(#fff, #0d1a33);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1rem;
+  background: light-dark(#c9d8f0, #0a0f1a);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  container-type: size; /* the drops measure the card with cqw and cqh */
+  position: relative;
+  width: min(100%, 54rem);
+  height: min(32rem, 100vh - 2rem);
+  overflow: hidden;
+  border-radius: 1.25rem;
+  background: var(--paper);
+  box-shadow: 0 1.5rem 3rem #0a1f4d40;
+}
+
+/* ---------- The liquid ---------- */
+
+.liquid {
+  /* Where the wavy edge rests, and how far it bulges */
+  --a: 46%;
+  --b: 14%;
+  --bulge-a: 12%;
+  --bulge-b: 34%;
+
+  --start-a: -20%;
+  --start-b: -20%;
+  --end-a: var(--a);
+  --end-b: var(--b);
+
+  --rush: cubic-bezier(0.5, 0, 0.6, 1);
+  --settle: cubic-bezier(0.35, 1.35, 0.55, 1); /* goes too far, then swings back */
+
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  /* Flowing left: the start edge leads */
+  transition:
+    --start-a 0.5s var(--rush), --start-b 0.62s var(--rush),
+    --end-a 0.9s var(--settle) 0.55s, --end-b 1.1s var(--settle) 0.6s;
+
+  main:has(.login[inert]) & {
+    --start-a: calc(100% - var(--a));
+    --start-b: calc(100% - var(--b));
+    --end-a: 120%;
+    --end-b: 120%;
+
+    /* Flowing right: the end edge leads */
+    transition:
+      --end-a 0.5s var(--rush), --end-b 0.62s var(--rush),
+      --start-a 0.9s var(--settle) 0.55s, --start-b 1.1s var(--settle) 0.6s;
+  }
+
+  /* The same shape twice: a pale, slightly wider one behind the blue one */
+  &::before,
+  &::after {
+    --more: 0%;
+    --sa: calc(var(--start-a) - var(--more));
+    --sb: calc(var(--start-b) - var(--more));
+    --ea: calc(var(--end-a) + var(--more));
+    --eb: calc(var(--end-b) + var(--more));
+
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(160deg, #1d6ad0, #0d3b96);
+    clip-path: shape(
+      from var(--sa) 0%,
+      hline to var(--ea),
+      curve to var(--eb) 100% with calc(var(--ea) + var(--bulge-a)) 45% / calc(var(--eb) + var(--bulge-b)) 95%,
+      hline to var(--sb),
+      curve to var(--sa) 0% with calc(var(--sb) - var(--bulge-b)) 95% / calc(var(--sa) - var(--bulge-a)) 45%,
+      close
+    );
+  }
+
+  &::before {
+    --more: 3%;
+    opacity: 0.25;
+  }
+}
+
+/* ---------- The drops ---------- */
+
+.drop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, #b5d3ff, #4a8bec 28%, #1c57c2 62%, #0c3182);
+  box-shadow: 0 0.75rem 1.5rem #08235c59;
+  translate: calc(var(--x) * 1cqw - 50%) calc(var(--y) * 1cqh - 50%);
+  transition: translate var(--time) cubic-bezier(0.6, 0, 0.3, 1.1) 0.1s;
+  animation: wobble 5s ease-in-out infinite alternate;
+  pointer-events: none;
+
+  &:nth-of-type(1) { --size: 7.5rem; --time: 1.3s; --x: 39; --y: 76; }
+  &:nth-of-type(2) { --size: 11rem; --time: 1.1s; --x: 3; --y: 100; animation-delay: -2s; }
+  &:nth-of-type(3) { --size: 4.5rem; --time: 1.5s; --x: 98; --y: 98; animation-delay: -4s; }
+
+  main:has(.login[inert]) &:nth-of-type(1) { --x: 61; }
+  main:has(.login[inert]) &:nth-of-type(2) { --x: 97; }
+  main:has(.login[inert]) &:nth-of-type(3) { --x: 2; }
+}
+
+@keyframes wobble {
+  from { scale: 1.03 0.97; }
+  to { scale: 0.97 1.03; }
+}
+
+/* ---------- The forms and the words ---------- */
+
+form,
+.hello {
+  position: absolute;
+  inset-block: 0;
+  display: grid;
+  align-content: center;
+}
+
+form {
+  gap: 0.7rem;
+  width: 48%;
+  padding-inline: 8%;
+
+  &.login { right: 0; }
+  &.signup { left: 0; }
+
+  > * {
+    /* The fields come up one after another when the liquid drains */
+    transition: opacity 0.45s, translate 0.45s;
+    transition-delay: calc(0.85s + var(--i, 0) * 0.07s);
+  }
+
+  > :nth-child(2) { --i: 1; }
+  > :nth-child(3) { --i: 2; }
+  > :nth-child(4) { --i: 3; }
+  > :nth-child(n + 5) { --i: 4; }
+
+  &[inert] > * {
+    opacity: 0;
+    translate: 0 1rem;
+    transition: 0s 0.6s; /* disappears when the liquid covers it */
+  }
+}
+
+.hello {
+  align-content: start;
+  justify-items: start;
+  gap: 0.6rem;
+  width: 42%;
+  padding: 10cqh 0 0 clamp(1.5rem, 4.6cqw, 2.5rem);
+  color: #fff;
+  pointer-events: none; /* only its button can be clicked */
+  transition: opacity 0.5s 0.95s;
+
+  &.new {
+    right: 0;
+    padding: 10cqh clamp(1.5rem, 4.6cqw, 2.5rem) 0 0;
+    justify-items: end;
+    text-align: end;
+  }
+
+  &[inert] {
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  strong {
+    font-size: clamp(1.6rem, 4.2cqw, 2.3rem);
+    line-height: 1.1;
+  }
+
+  button {
+    margin-top: 0.4rem;
+    border: 2px solid #fff;
+    background: #0000;
+    color: #fff;
+    pointer-events: auto;
+
+    &:hover { background: #ffffff2e; }
+    &:focus-visible { outline-color: #fff; }
+  }
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 1.2;
+  outline: 0; /* gets focus only from the script */
+}
+
+p { margin: 0; }
+
+[role="status"] {
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+label {
+  padding: 0.4rem 0.85rem 0.35rem;
+  border-radius: 0.7rem;
+  background: var(--field);
+  font-size: 0.75rem;
+
+  &:focus-within { outline: 2px solid var(--accent); }
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0; /* the label shows the focus */
+  background: none;
+  color: inherit;
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+button {
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- A phone: the same four numbers, but the liquid flows up and down ---------- */
+
+@media (max-width: 36rem) {
+  main { height: min(38rem, 100vh - 2rem); }
+
+  .liquid {
+    --a: 34%;
+    --b: 26%;
+    --bulge-a: 6%;
+    --bulge-b: 12%;
+
+    &::before,
+    &::after {
+      clip-path: shape(
+        from 0% var(--sa),
+        vline to var(--ea),
+        curve to 100% var(--eb) with 45% calc(var(--ea) + var(--bulge-a)) / 95% calc(var(--eb) + var(--bulge-b)),
+        vline to var(--sb),
+        curve to 0% var(--sa) with 95% calc(var(--sb) - var(--bulge-b)) / 45% calc(var(--sa) - var(--bulge-a)),
+        close
+      );
+    }
+  }
+
+  .drop {
+    &:nth-of-type(1) { --size: 4.5rem; --x: 86; --y: 32; }
+    &:nth-of-type(2) { --size: 6rem; --x: 100; --y: 3; }
+    &:nth-of-type(3) { --size: 3rem; --x: 2; --y: 99; }
+
+    main:has(.login[inert]) &:nth-of-type(1) { --x: 14; --y: 68; }
+    main:has(.login[inert]) &:nth-of-type(2) { --x: 0; --y: 97; }
+    main:has(.login[inert]) &:nth-of-type(3) { --x: 98; --y: 1; }
+  }
+
+  form {
+    gap: 0.55rem;
+    width: 100%;
+    height: 62%;
+
+    &.login { inset-block: auto 0; }
+    &.signup { inset-block: 0 auto; }
+  }
+
+  .hello {
+    width: 100%;
+    height: 34%;
+    padding: 1.5rem 1.5rem 0;
+
+    &.new {
+      inset-block: auto 0;
+      align-content: end;
+      padding: 0 1.5rem 1.25rem;
+    }
+  }
+}
+
+/* A browser without shape(): the liquid has straight edges */
+@supports not (clip-path: shape(from 0 0, close)) {
+  .liquid::before,
+  .liquid::after {
+    clip-path: inset(0 calc(100% - var(--ea)) 0 max(0%, var(--sa)));
+  }
+
+  @media (max-width: 36rem) {
+    .liquid::before,
+    .liquid::after {
+      clip-path: inset(max(0%, var(--sa)) 0 calc(100% - var(--ea)) 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* end marina */
