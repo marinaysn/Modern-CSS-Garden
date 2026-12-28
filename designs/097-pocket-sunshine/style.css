@@ -2,33 +2,73 @@
   color-scheme: light dark;
   --page: light-dark(#f5eee3, #252d29);
   --ink: light-dark(#475b49, #e5eadf);
+  /* marina - deleted - darker, easier to read
   --soft: light-dark(#707967, #b4beae);
+  marina - end delete */
+  /* marina */
+  --soft: light-dark(#5f6857, #b4beae);
+  /* end marina */
   --paper: #fffbef;
 }
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+/* marina - deleted - less padding, so it fits the gallery card
 main { display: grid; justify-items: center; align-content: center; min-height: 100vh; padding: 2.5rem 1.25rem; text-align: center; overflow: clip; }
+marina - end delete */
+/* marina */
+main { display: grid; justify-items: center; align-content: center; min-height: 100vh; padding: 1.5rem 1.25rem; text-align: center; overflow: clip; }
+/* end marina */
+/* marina - deleted - bigger text
 .eyebrow { margin: 0 0 0.75rem; font-size: 0.56rem; letter-spacing: 0.22em; color: var(--soft); }
+marina - end delete */
+/* marina */
+.eyebrow { margin: 0 0 0.75rem; font-size: 0.7rem; letter-spacing: 0.22em; color: var(--soft); }
+/* end marina */
 h1 { margin: 0; font: 500 clamp(1.65rem, 7vw, 2.7rem)/1.15 Georgia, serif; }
 .intro { max-width: 19rem; margin: 0.8rem 0 0; font-size: 0.8rem; color: var(--soft); }
+/* marina - deleted - more room, the open letter covered the line above it
 .scene { display: block; width: min(18rem, 82vw); margin: 7.5rem 0 2rem; perspective: 900px; cursor: pointer; border-radius: 0.5rem; }
+marina - end delete */
+/* marina */
+.scene { display: block; width: min(18rem, 82vw); margin: 8.75rem 0 2rem; perspective: 900px; cursor: pointer; border-radius: 0.5rem; }
+/* end marina */
 .envelope { position: relative; display: block; height: 11rem; filter: drop-shadow(0 1.2rem 1rem #0002); }
 .back { position: absolute; inset: 0; border-radius: 0.5rem; background: #b58248; }
 .letter { position: absolute; z-index: 1; inset: auto 0.65rem 0.5rem; display: grid; justify-items: center; align-content: start; height: 10.2rem; padding: 0.6rem 0.75rem; border-radius: 0.4rem; background: var(--paper); color: #4c5d45; translate: 0 0; transition: translate 650ms cubic-bezier(.22,.8,.25,1), height 650ms ease; }
 .flowers { width: 11rem; height: 5.2rem; overflow: visible; }
 .bloom { transform-box: fill-box; transform-origin: center bottom; scale: 0.65; opacity: 0; transition: scale 650ms cubic-bezier(.18,.8,.3,1.25), opacity 250ms ease; }
 .letter-title { font: italic 1.5rem/1.15 Georgia, serif; }
+/* marina - deleted - bigger and darker text
 .letter-note { margin-top: 0.6rem; font-size: 0.56rem; color: #7f8169; }
+marina - end delete */
+/* marina */
+.letter-note { margin-top: 0.15rem; font-size: 0.65rem; color: #686a54; }
+/* end marina */
+/* marina - deleted - the open flap stays visible, behind the letter
 .flap { position: absolute; z-index: 4; inset: 0; background: linear-gradient(#e7bd7c, #dca866); clip-path: polygon(0 0, 100% 0, 50% 65%); transform-origin: center top; rotate: x 0deg; backface-visibility: hidden; transition: rotate 450ms ease 500ms; }
+marina - end delete */
+/* marina */
+.flap { position: absolute; z-index: 4; inset: 0; background: linear-gradient(#e7bd7c, #dca866); clip-path: polygon(0 0, 100% 0, 50% 65%); transform-origin: center top; rotate: x 0deg; transition: rotate 450ms ease 500ms, z-index 0s 725ms; }
+/* end marina */
 .pocket { position: absolute; z-index: 3; inset: 0; border-radius: 0 0 0.5rem 0.5rem; background: conic-gradient(from 90deg at 50% 52%, #e5b77b 0deg 90deg, #edc58c 90deg 180deg, #dfab6a 180deg); clip-path: polygon(0 0, 50% 53%, 100% 0, 100% 100%, 0 100%); }
 .seal { position: absolute; z-index: 5; top: 45%; left: calc(50% - 1.2rem); display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: #b9684d; box-shadow: inset 0 0 0 3px #ffffff26, 0 2px 4px #603c3026; color: #f8ddad; font-size: 1.7rem; transition: opacity 200ms ease 650ms, scale 300ms ease 650ms; }
 .control { display: grid; place-items: center; min-height: 2.75rem; padding: 0.5rem 1.1rem; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); border-radius: 2rem; font-size: 0.75rem; cursor: pointer; }
 .opened { display: none; }
+/* marina - deleted - bigger text
 .hint { margin: 0.8rem 0 0; font-size: 0.65rem; color: var(--soft); }
+marina - end delete */
+/* marina */
+.hint { margin: 0.8rem 0 0; font-size: 0.75rem; color: var(--soft); }
+/* end marina */
 
 /* The flap opens first, then the letter rises, then the flowers grow. */
+/* marina - deleted - halfway up, the flap moves behind the letter
 main:has(#open:checked) .flap { rotate: x 180deg; transition-delay: 0s; }
+marina - end delete */
+/* marina */
+main:has(#open:checked) .flap { rotate: x 180deg; z-index: 0; transition-delay: 0s, 225ms; }
+/* end marina */
 main:has(#open:checked) .letter { translate: 0 -6.5rem; height: 12rem; transition-delay: 250ms; }
 main:has(#open:checked) .bloom { scale: 1; opacity: 1; transition-delay: calc(650ms + var(--i) * 130ms); }
 main:has(#open:checked) .seal { opacity: 0; scale: 0.7; transition-delay: 0s; }

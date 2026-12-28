@@ -45,7 +45,13 @@ h1 { margin: 0 0 0.7rem; font-size: clamp(1.25rem, 5vw, 2.5rem); overflow-wrap: 
   .workspace[data-expanded="true"] { --rail: 11.75rem; }
   .brand { gap: 0.5rem; font-size: 0.9rem; }
   .content { padding: 3rem 1rem; }
+  /* marina - deleted - smaller title, so long names stay on one line
   .workspace[data-expanded="true"] .preview { display: none; }
+  marina - end delete */
+  /* marina */
+  .workspace[data-expanded="true"] .preview { display: none; }
+  .workspace[data-expanded="true"] h1 { font-size: 1rem; }
+  /* end marina */
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::after { transition: none !important; }
