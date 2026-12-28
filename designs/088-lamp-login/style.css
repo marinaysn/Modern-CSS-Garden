@@ -1,0 +1,252 @@
+/*
+  Lamp login
+  One number, --on, is the light: 0 is off, 1 is on.
+  Everything that glows reads this number, so one animation flickers it all.
+*/
+
+@property --on {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ffc46b;
+}
+
+:root { color-scheme: dark; } /* it is always night in this room */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #15171c;
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  --lit: calc(var(--on) * 100%);
+  /* from grey to the colour of the light */
+  --glow: color-mix(in oklab, var(--light) var(--lit), #b5b2ac);
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 10.5rem 1rem 1rem;
+  overflow: hidden;
+  color: var(--glow);
+  transition: --on 0.25s, --light 0.6s;
+
+  &:has(.cord:checked) {
+    --on: 1;
+    animation: flicker 0.9s linear;
+  }
+
+  /* Both fields are fine: green light */
+  &:has(form:valid) { --light: #8ff0a4; }
+}
+
+@keyframes flicker {
+  0%, 22%, 48% { --on: 0; }
+  10%, 30% { --on: 0.75; }
+  36% { --on: 0.2; }
+  70%, 100% { --on: 1; }
+}
+
+/* ---------- The lamp ---------- */
+
+.lamp {
+  position: absolute;
+  inset: 0;
+  z-index: 1; /* the light falls on the form too */
+  transform-origin: 50% 0;
+  pointer-events: none;
+
+  &:has(:checked) { animation: swing 2.4s ease-out; }
+
+  /* The wire */
+  &::before {
+    content: "";
+    position: absolute;
+    left: calc(50% - 1px);
+    width: 2px;
+    height: 2.5rem;
+    background: #6d6a66;
+  }
+}
+
+@keyframes swing {
+  15% { rotate: 3deg; }
+  40% { rotate: -2deg; }
+  65% { rotate: 1deg; }
+  85% { rotate: -0.4deg; }
+}
+
+.shade {
+  position: absolute;
+  top: 2.25rem;
+  left: calc(50% - 4rem);
+  width: 8rem;
+  height: 3.75rem;
+
+  /* The bulb */
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: -0.6rem;
+    left: calc(50% - 0.8rem);
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: color-mix(in oklab, #fff8e6 var(--lit), #55534f);
+    box-shadow: 0 0 calc(var(--on) * 2.5rem) calc(var(--on) * 0.5rem) var(--light);
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, #2f6d68, #4b9a92 35%, #1f4c49);
+    clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%);
+  }
+}
+
+.beam {
+  position: absolute;
+  inset: 6rem 0 0;
+  background: linear-gradient(var(--light), transparent 95%);
+  clip-path: polygon(calc(50% - 3.9rem) 0, calc(50% + 3.9rem) 0, 100% 100%, 0 100%);
+  opacity: calc(var(--on) * 0.24);
+}
+
+/* ---------- The cord is a checkbox ---------- */
+
+.cord {
+  appearance: none;
+  position: absolute;
+  top: 5.9rem;
+  left: calc(50% + 1.5rem);
+  width: 2.75rem; /* easy to hit with a finger */
+  height: 4.1rem;
+  margin: 0;
+  border-radius: 0.5rem;
+  background:
+    radial-gradient(circle at 50% calc(100% - 0.7rem), var(--glow) 0.42rem, #0000 0.47rem),
+    linear-gradient(#8d8983 0 0) 50% 0 / 2px calc(100% - 0.8rem) no-repeat;
+  cursor: pointer;
+  pointer-events: auto;
+  transform-origin: 50% 0;
+  transition: scale 0.35s cubic-bezier(0.3, 2.2, 0.5, 1);
+
+  &:active {
+    scale: 1 1.2; /* pull it down, it jumps back */
+    transition-duration: 0.08s;
+  }
+
+  &:focus-visible { outline: 2px solid var(--glow); }
+}
+
+/* ---------- The form ---------- */
+
+form {
+  display: grid;
+  gap: 1.1rem;
+  width: min(100%, 20rem);
+  padding: 1.5rem;
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--light) calc(var(--on) * 7%), #1f2127);
+  box-shadow: 0 1.5rem 2.5rem #0006;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  text-align: center;
+  text-shadow: 0 0 calc(var(--on) * 1.2rem) var(--light);
+}
+
+.field {
+  position: relative;
+
+  input {
+    width: 100%;
+    padding: 1.3rem 0 0.4rem;
+    border: 0;
+    border-bottom: 2px solid var(--glow);
+    border-radius: 0;
+    outline: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+
+    &:focus {
+      border-color: #fff;
+      box-shadow: 0 2px #fff;
+    }
+  }
+
+  span {
+    position: absolute;
+    top: 1.15rem;
+    left: 0;
+    transform-origin: 0 0;
+    pointer-events: none;
+    transition: translate 0.2s, scale 0.2s;
+  }
+
+  /* The label goes up when you type */
+  input:is(:focus, :not(:placeholder-shown)) + span {
+    translate: 0 -1.15rem;
+    scale: 0.8;
+  }
+
+  input:user-invalid { border-bottom-style: dashed; }
+}
+
+button {
+  margin-top: 0.3rem;
+  padding: 0.7rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--glow);
+  box-shadow: 0 0 calc(var(--on) * 1.4rem) color-mix(in srgb, var(--light) 60%, #0000);
+  color: #17181c;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+}
+
+p {
+  min-height: 1.25rem;
+  margin: 0;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+/* ---------- A low screen: the lamp hangs higher ---------- */
+
+@media (max-height: 34rem) {
+  main { padding-top: 7.75rem; }
+  .lamp { top: -1.75rem; }
+  .cord { height: 3.2rem; }
+
+  form {
+    gap: 0.8rem;
+    padding: 1.1rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, main:has(.cord:checked), .lamp:has(:checked) {
+    animation: none;
+    transition: none;
+  }
+}

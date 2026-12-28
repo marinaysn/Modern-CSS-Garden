@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lamp login | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="lamp">
+      <span class="beam"></span>
+      <span class="shade"></span>
+      <input class="cord" type="checkbox" aria-label="Lamp: turn on the light and show the password">
+    </div>
+
+    <!-- method="dialog" sends nothing: this is only a demo -->
+    <form method="dialog">
+      <h1>Log in</h1>
+
+      <label class="field">
+        <input type="email" placeholder=" " autocomplete="username" required>
+        <span>Email</span>
+      </label>
+
+      <label class="field">
+        <input id="password" type="password" placeholder=" " autocomplete="current-password" minlength="6" required>
+        <span>Password (6 or more)</span>
+      </label>
+
+      <button type="submit">Log in</button>
+      <p role="status">Too dark? Pull the cord.</p>
+    </form>
+  </main>
+</body>
+</html>

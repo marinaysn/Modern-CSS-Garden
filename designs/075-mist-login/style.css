@@ -71,9 +71,9 @@ main {
   box-shadow: 0 1.5rem 3rem #0006;
 }
 
-/* Enough space: move to the side, so the boat is free */
+/* Enough space: the form is in the middle, and the photo fills the page */
 @media (min-width: 40rem) {
-  main { align-items: center; justify-items: start; padding-left: 7%; }
+  main { align-items: center; }
   .photo { object-position: 100% 50%; translate: none; mask: none; }
 }
 

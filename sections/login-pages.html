@@ -19,7 +19,7 @@
     <p>Click, tap or use the keyboard to try them. Nothing you type is sent anywhere.</p>
   </header>
 
-  <main class="garden">
+  <main class="garden rows">
 
     <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
     <article class="plot">
@@ -85,7 +85,7 @@
         <iframe class="taller" src="../designs/075-mist-login/index.html" title="Live demo: Mist login" loading="lazy"></iframe>
         <div class="label">
           <h2>Mist login</h2>
-          <p>A glass form in front of a sunset in mist. Every correct field clears the view a little, until you see the boat. CSS reads the form with <code>:has()</code> and <code>:valid</code>.</p>
+          <p>A glass form in front of a sunset in mist. Every correct field clears the view a little, until the sunset is sharp. CSS reads the form with <code>:has()</code> and <code>:valid</code>.</p>
           <button type="button" popovertarget="code-075">View code<span class="visually-hidden"> for Mist login</span></button>
         </div>
       </div>
@@ -125,6 +125,55 @@
         <h3>JavaScript</h3>
         <iframe src="../designs/075-mist-login/script.js" title="JavaScript code: Mist login" loading="lazy"></iframe>
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/075-mist-login">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/088-lamp-login/index.html" title="Live demo: Lamp login" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Lamp login</h2>
+          <p>Pull the cord: the lamp flickers on and lights the form, and the password becomes visible. One animated number, <code>--on</code>, drives every glow. When both fields are fine, the light turns green.</p>
+          <button type="button" popovertarget="code-088">View code<span class="visually-hidden"> for Lamp login</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-088" popover aria-labelledby="code-088-title">
+        <header>
+          <h2 id="code-088-title">Lamp login code</h2>
+          <button type="button" popovertarget="code-088" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="lamp"&gt;
+    &lt;span class="beam"&gt;&lt;/span&gt;
+    &lt;span class="shade"&gt;&lt;/span&gt;
+    &lt;input class="cord" type="checkbox" aria-label="Lamp: turn on the light and show the password"&gt;
+  &lt;/div&gt;
+
+  &lt;!-- method="dialog" sends nothing: this is only a demo --&gt;
+  &lt;form method="dialog"&gt;
+    &lt;h1&gt;Log in&lt;/h1&gt;
+
+    &lt;label class="field"&gt;
+      &lt;input type="email" placeholder=" " autocomplete="username" required&gt;
+      &lt;span&gt;Email&lt;/span&gt;
+    &lt;/label&gt;
+
+    &lt;label class="field"&gt;
+      &lt;input id="password" type="password" placeholder=" " autocomplete="current-password" minlength="6" required&gt;
+      &lt;span&gt;Password (6 or more)&lt;/span&gt;
+    &lt;/label&gt;
+
+    &lt;button type="submit"&gt;Log in&lt;/button&gt;
+    &lt;p role="status"&gt;Too dark? Pull the cord.&lt;/p&gt;
+  &lt;/form&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/088-lamp-login/style.css" title="CSS code: Lamp login" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/088-lamp-login/script.js" title="JavaScript code: Lamp login" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/088-lamp-login">Open on GitHub</a>
       </dialog>
     </article>
 

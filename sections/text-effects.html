@@ -164,6 +164,40 @@
       </dialog>
     </article>
 
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/087-ghost-text/index.html" title="Live demo: Ghost text" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Ghost text</h2>
+          <p>Red letters soften into a ghostly blur as you move across them, then slowly sharpen again. Haunt the line sends the effect through every letter in sequence. Reduced motion keeps the lettering sharp.</p>
+          <button type="button" popovertarget="code-087">View code<span class="visually-hidden"> for Ghost text</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-087" popover aria-labelledby="code-087-title">
+        <header>
+          <h2 id="code-087-title">Ghost text code</h2>
+          <button type="button" popovertarget="code-087" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;p class="eyebrow"&gt;Here, then almost gone.&lt;/p&gt;
+    &lt;h1 aria-label="Ghost text"&gt;
+      &lt;span class="word"&gt;&lt;span class="letter" aria-hidden="true"&gt;G&lt;/span&gt;&lt;span class="letter" aria-hidden="true"&gt;H&lt;/span&gt;&lt;span class="letter" aria-hidden="true"&gt;O&lt;/span&gt;&lt;span class="letter" aria-hidden="true"&gt;S&lt;/span&gt;&lt;span class="letter" aria-hidden="true"&gt;T&lt;/span&gt;&lt;/span&gt;
+      &lt;span class="word"&gt;&lt;span class="letter" aria-hidden="true"&gt;T&lt;/span&gt;&lt;span class="letter" aria-hidden="true"&gt;E&lt;/span&gt;&lt;span class="letter" aria-hidden="true"&gt;X&lt;/span&gt;&lt;span class="letter" aria-hidden="true"&gt;T&lt;/span&gt;&lt;/span&gt;
+    &lt;/h1&gt;
+    &lt;p class="hint"&gt;Move across the letters, or send a ghost through the line.&lt;/p&gt;
+    &lt;button class="haunt" type="button"&gt;Haunt the line &lt;span aria-hidden="true"&gt;↝&lt;/span&gt;&lt;/button&gt;
+    &lt;p class="motion-note"&gt;Reduced motion: the letters stay sharp.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/087-ghost-text/style.css" title="CSS code: Ghost text" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/087-ghost-text/script.js" title="JavaScript code: Ghost text" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/087-ghost-text">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>
