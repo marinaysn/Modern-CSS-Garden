@@ -416,7 +416,7 @@
     </article>
     <article class="plot">
       <div class="card">
-        <iframe class="tall" src="../designs/102-bubble-wishes/index.html" title="Live demo: Bubble wishes" loading="lazy"></iframe>
+        <iframe class="taller" src="../designs/102-bubble-wishes/index.html" title="Live demo: Bubble wishes" loading="lazy"></iframe>
         <div class="label">
           <h2>Bubble wishes</h2>
           <p>A soap bubble catches a rainbow as you move the light across its surface. Tap it to scatter twelve tiny droplets and let a little wish go. Make another whenever you like. The glass is layered CSS gradients, with a radial mask for the thin film.</p>
@@ -454,6 +454,45 @@
         <h3>JavaScript</h3>
         <iframe src="../designs/102-bubble-wishes/script.js" title="JavaScript code: Bubble wishes" loading="lazy"></iframe>
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/102-bubble-wishes">Open on GitHub</a>
+      </dialog>
+    </article>
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/105-rising-cubes/index.html" title="Live demo: Rising cubes" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Rising cubes</h2>
+          <p>An isometric field of white cubes lifts into color beneath your pointer. Nearby cubes follow with a soft falloff, then settle behind you. Tap to send a ripple, try wandering cubes, or use the arrow keys. Each cube is just three SVG polygons.</p>
+          <button type="button" popovertarget="code-105">View code<span class="visually-hidden"> for Rising cubes</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-105" popover aria-labelledby="code-105-title">
+        <header>
+          <h2 id="code-105-title">Rising cubes code</h2>
+          <button type="button" popovertarget="code-105" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>  &lt;main&gt;
+    &lt;p class="eyebrow"&gt;A LITTLE PLAYGROUND IN THREE FACES&lt;/p&gt;
+    &lt;h1&gt;Rise to the occasion.&lt;/h1&gt;
+    &lt;div class="board" tabindex="0" role="group" aria-label="Interactive field of cubes" aria-describedby="hint"&gt;
+      &lt;svg viewBox="0 0 720 500" aria-hidden="true"&gt;
+        &lt;g class="cubes"&gt;&lt;/g&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+    &lt;div class="controls"&gt;
+      &lt;button class="wave" type="button"&gt;Send a wave &lt;span aria-hidden="true"&gt;↗&lt;/span&gt;&lt;/button&gt;
+      &lt;label&gt;&lt;input class="wander" type="checkbox" checked&gt; Wander&lt;/label&gt;
+    &lt;/div&gt;
+    &lt;p id="hint"&gt;Move across the cubes. Tap to send a ripple.&lt;br&gt;Tab into the field and try the arrow keys. Escape settles it.&lt;/p&gt;
+    &lt;p class="motion-note"&gt;Reduced motion: color follows you while the cubes stay still.&lt;/p&gt;
+    &lt;noscript&gt;&lt;p&gt;This playground needs JavaScript to build the cubes.&lt;/p&gt;&lt;/noscript&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/105-rising-cubes/style.css" title="CSS code: Rising cubes" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/105-rising-cubes/script.js" title="JavaScript code: Rising cubes" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/105-rising-cubes">Open on GitHub</a>
       </dialog>
     </article>
   </main>

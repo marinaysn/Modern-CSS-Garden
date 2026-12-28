@@ -1,0 +1,213 @@
+/*
+  Next stop
+  Every photo has one number: --place. CSS turns it into a position and a size.
+  --card is 0 for the big photo and 1 for a small card, so one formula makes both:
+  big size + --card * (small size - big size).
+  The script only gives out new numbers, and every photo flies to its new place.
+*/
+
+:root {
+  color-scheme: dark; /* white text on photos, so it looks the same in light mode */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #10161c;
+  color: #fff;
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  container-type: size; /* 100cqw and 100cqh are the size of this box */
+  position: relative;
+  height: 100vh;
+  min-height: 20rem;
+  overflow: clip;
+}
+
+.stops {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  touch-action: pan-y;
+}
+
+li {
+  /* The small cards. The queue starts at --left, --top. */
+  --gap: 0.75rem;
+  --wide: clamp(5.5rem, 17cqw, 13rem);
+  --high: calc(var(--wide) * 1.35);
+  --left: calc(100cqw - 2.6 * (var(--wide) + var(--gap)));
+  --top: calc(100cqh - var(--high) - 1.5rem);
+
+  --card: clamp(0, var(--place), 1);
+
+  position: absolute;
+  z-index: calc(var(--place) + 1);
+  left: calc(var(--card) * (var(--left) + (var(--place) - 1) * (var(--wide) + var(--gap))));
+  top: calc(var(--card) * var(--top));
+  width: calc(100cqw + var(--card) * (var(--wide) - 100cqw));
+  height: calc(100cqh + var(--card) * (var(--high) - 100cqh));
+  overflow: hidden;
+  border-radius: calc(var(--card) * 1rem);
+  box-shadow: 0 0.6rem 1.6rem rgb(0 0 0 / calc(var(--card) * 0.45));
+  transition: 0.8s cubic-bezier(0.3, 0.75, 0.2, 1);
+  transition-property: left, top, width, height, border-radius;
+
+  &.jump { transition: none; }
+
+  /* A tall, narrow screen: bigger cards that start on the left, with the text above them */
+  @container (max-aspect-ratio: 1) {
+    --wide: calc((100cqw - 1.25rem) / 2.6 - var(--gap));
+    --high: calc(var(--wide) * 1.1);
+    --left: 1.25rem;
+  }
+
+  /* A shade under the text */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(20deg, #0a0f14d9, #0a0f1466 40%, #0000 65%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s;
+  }
+
+  &.now::after { opacity: 1; }
+
+  button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: none;
+    cursor: pointer;
+
+    /* Inside, because the card cuts everything outside */
+    &:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: -6px;
+    }
+  }
+
+  &.now button { cursor: default; }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: scale 0.6s;
+  }
+
+  &:not(.now) button:hover img { scale: 1.08; }
+}
+
+/* ---------- The text comes when the photo has landed ---------- */
+
+.about {
+  position: absolute;
+  z-index: 1;
+  bottom: 1.5rem;
+  left: clamp(1.25rem, 5cqw, 4rem);
+  width: min(26rem, 100cqw - 2.6 * (var(--wide) + var(--gap)) - 7cqw);
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 1.2rem;
+  pointer-events: none;
+
+  .now & {
+    visibility: visible;
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity 0.5s 0.45s, translate 0.6s 0.45s ease-out;
+  }
+
+  @container (max-aspect-ratio: 1) {
+    bottom: calc(var(--high) + 2.5rem);
+    width: auto;
+    right: 1.25rem;
+  }
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(1.7rem, 6cqw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p { margin: 0.5rem 0 0; }
+
+/* ---------- The arrows ---------- */
+
+nav {
+  position: absolute;
+  z-index: 9;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  p {
+    margin: 0 0.4rem 0 0;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 0.5rem #000, 0 0 0.2rem #000;
+  }
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid #ffffff80;
+    border-radius: 50%;
+    background: #10161c99;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover { background: #10161c; }
+
+    &:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 2px;
+    }
+
+    /* The arrow: two sides of a turned square */
+    &::before {
+      content: "";
+      width: 0.6rem;
+      height: 0.6rem;
+      border: solid #fff;
+      border-width: 2.5px 2.5px 0 0;
+      rotate: 45deg;
+      translate: -0.12rem 0;
+    }
+
+    &.back::before {
+      rotate: -135deg;
+      translate: 0.12rem 0;
+    }
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

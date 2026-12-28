@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rotary phone | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <!-- method="dialog" sends nothing: this is only a demo -->
+    <form class="phone" method="dialog">
+      <div class="paper">
+        <input type="tel" inputmode="numeric" maxlength="10" placeholder="Dial a number" aria-label="Phone number" autocomplete="off">
+        <button class="erase" type="button" aria-label="Erase the last digit">⌫</button>
+      </div>
+
+      <div class="dial">
+        <!-- The digits stay still. Only the wheel with the holes turns. -->
+        <button class="digit" type="button" style="--n: 1">1</button>
+        <button class="digit" type="button" style="--n: 2">2</button>
+        <button class="digit" type="button" style="--n: 3">3</button>
+        <button class="digit" type="button" style="--n: 4">4</button>
+        <button class="digit" type="button" style="--n: 5">5</button>
+        <button class="digit" type="button" style="--n: 6">6</button>
+        <button class="digit" type="button" style="--n: 7">7</button>
+        <button class="digit" type="button" style="--n: 8">8</button>
+        <button class="digit" type="button" style="--n: 9">9</button>
+        <button class="digit" type="button" style="--n: 10">0</button>
+
+        <svg class="wheel" viewBox="-50 -50 100 100" aria-hidden="true">
+          <mask id="holes">
+            <circle r="50" fill="#fff"/>
+            <circle cx="31.2" cy="-18" r="8"/><circle cx="18" cy="-31.2" r="8"/>
+            <circle cy="-36" r="8"/><circle cx="-18" cy="-31.2" r="8"/>
+            <circle cx="-31.2" cy="-18" r="8"/><circle cx="-36" r="8"/>
+            <circle cx="-31.2" cy="18" r="8"/><circle cx="-18" cy="31.2" r="8"/>
+            <circle cy="36" r="8"/><circle cx="18" cy="31.2" r="8"/>
+          </mask>
+          <circle class="metal" r="48" mask="url(#holes)"/>
+        </svg>
+
+        <span class="stop"></span>
+        <button class="call" type="submit">Call</button>
+      </div>
+
+      <p role="status">Pull a hole round to the metal stop.</p>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next stop | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <!-- --place: 0 is the big photo, 1 to 4 wait in the queue, -1 hides behind the big photo -->
+    <ul class="stops">
+      <li class="now" style="--place: 0">
+        <button type="button" aria-label="Golden peak"><img src="images/peak.webp" alt=""></button>
+        <div class="about"><h2>Golden peak</h2><p>The first light gets up here before you do.</p></div>
+      </li>
+      <li style="--place: 1">
+        <button type="button" aria-label="Sea of clouds"><img src="images/clouds.webp" alt=""></button>
+        <div class="about"><h2>Sea of clouds</h2><p>The map says hills. The morning says islands.</p></div>
+      </li>
+      <li style="--place: 2">
+        <button type="button" aria-label="Evening boat"><img src="images/boat.webp" alt=""></button>
+        <div class="about"><h2>Evening boat</h2><p>Nobody is in a hurry to row home.</p></div>
+      </li>
+      <li style="--place: 3">
+        <button type="button" aria-label="Stone wall"><img src="images/wall.webp" alt=""></button>
+        <div class="about"><h2>Stone wall</h2><p>Snow on the ledges, sun on all the rest.</p></div>
+      </li>
+      <li style="--place: 4" inert>
+        <button type="button" aria-label="Warm cabin"><img src="images/cabin.webp" alt=""></button>
+        <div class="about"><h2>Warm cabin</h2><p>Someone has already lit the fire.</p></div>
+      </li>
+      <li style="--place: -1" inert>
+        <button type="button" aria-label="Blue valley"><img src="images/valley.webp" alt=""></button>
+        <div class="about"><h2>Blue valley</h2><p>Walk in the shade, look at the light.</p></div>
+      </li>
+    </ul>
+
+    <nav aria-label="Photos">
+      <p role="status"><span class="visually-hidden">Golden peak, </span>1 / 6</p>
+      <button class="back" type="button" aria-label="Previous photo"></button>
+      <button class="next" type="button" aria-label="Next photo"></button>
+    </nav>
+  </main>
+</body>
+</html>

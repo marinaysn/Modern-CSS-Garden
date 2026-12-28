@@ -19,7 +19,7 @@
     <p>Drag, tap or use the arrow keys.</p>
   </header>
 
-  <main class="garden">
+  <main class="garden roomy">
 
     <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
     <article class="plot">
@@ -74,6 +74,65 @@
         <h3>CSS</h3>
         <iframe src="../designs/021-car-showroom/style.css" title="CSS code: Car showroom" loading="lazy"></iframe>
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/021-car-showroom">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/103-next-stop/index.html" title="Live demo: Next stop" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Next stop</h2>
+          <p>Small photos wait in a queue, and the next one grows until it fills the whole picture. Pick any card, use the arrows or swipe. Every photo has one number, <code>--place</code>, and one CSS formula turns it into a position and a size.</p>
+          <button type="button" popovertarget="code-103">View code<span class="visually-hidden"> for Next stop</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-103" popover aria-labelledby="code-103-title">
+        <header>
+          <h2 id="code-103-title">Next stop code</h2>
+          <button type="button" popovertarget="code-103" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;!-- --place: 0 is the big photo, 1 to 4 wait in the queue, -1 hides behind the big photo --&gt;
+  &lt;ul class="stops"&gt;
+    &lt;li class="now" style="--place: 0"&gt;
+      &lt;button type="button" aria-label="Golden peak"&gt;&lt;img src="images/peak.webp" alt=""&gt;&lt;/button&gt;
+      &lt;div class="about"&gt;&lt;h2&gt;Golden peak&lt;/h2&gt;&lt;p&gt;The first light gets up here before you do.&lt;/p&gt;&lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li style="--place: 1"&gt;
+      &lt;button type="button" aria-label="Sea of clouds"&gt;&lt;img src="images/clouds.webp" alt=""&gt;&lt;/button&gt;
+      &lt;div class="about"&gt;&lt;h2&gt;Sea of clouds&lt;/h2&gt;&lt;p&gt;The map says hills. The morning says islands.&lt;/p&gt;&lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li style="--place: 2"&gt;
+      &lt;button type="button" aria-label="Evening boat"&gt;&lt;img src="images/boat.webp" alt=""&gt;&lt;/button&gt;
+      &lt;div class="about"&gt;&lt;h2&gt;Evening boat&lt;/h2&gt;&lt;p&gt;Nobody is in a hurry to row home.&lt;/p&gt;&lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li style="--place: 3"&gt;
+      &lt;button type="button" aria-label="Stone wall"&gt;&lt;img src="images/wall.webp" alt=""&gt;&lt;/button&gt;
+      &lt;div class="about"&gt;&lt;h2&gt;Stone wall&lt;/h2&gt;&lt;p&gt;Snow on the ledges, sun on all the rest.&lt;/p&gt;&lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li style="--place: 4" inert&gt;
+      &lt;button type="button" aria-label="Warm cabin"&gt;&lt;img src="images/cabin.webp" alt=""&gt;&lt;/button&gt;
+      &lt;div class="about"&gt;&lt;h2&gt;Warm cabin&lt;/h2&gt;&lt;p&gt;Someone has already lit the fire.&lt;/p&gt;&lt;/div&gt;
+    &lt;/li&gt;
+    &lt;li style="--place: -1" inert&gt;
+      &lt;button type="button" aria-label="Blue valley"&gt;&lt;img src="images/valley.webp" alt=""&gt;&lt;/button&gt;
+      &lt;div class="about"&gt;&lt;h2&gt;Blue valley&lt;/h2&gt;&lt;p&gt;Walk in the shade, look at the light.&lt;/p&gt;&lt;/div&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;nav aria-label="Photos"&gt;
+    &lt;p role="status"&gt;&lt;span class="visually-hidden"&gt;Golden peak, &lt;/span&gt;1 / 6&lt;/p&gt;
+    &lt;button class="back" type="button" aria-label="Previous photo"&gt;&lt;/button&gt;
+    &lt;button class="next" type="button" aria-label="Next photo"&gt;&lt;/button&gt;
+  &lt;/nav&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/103-next-stop/style.css" title="CSS code: Next stop" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/103-next-stop/script.js" title="JavaScript code: Next stop" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/103-next-stop">Open on GitHub</a>
       </dialog>
     </article>
 
@@ -181,7 +240,6 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/020-season-slider">Open on GitHub</a>
       </dialog>
     </article>
-
   </main>
 </body>
 </html>

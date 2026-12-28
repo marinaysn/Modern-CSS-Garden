@@ -129,6 +129,69 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/104-rotary-phone/index.html" title="Live demo: Rotary phone" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Rotary phone</h2>
+          <p>Fill in a number the old way: pull a hole round to the metal stop and let go. Tapping and typing work too. <code>atan2()</code> finds the angle of your finger, and an SVG <code>mask</code> cuts the holes in the wheel.</p>
+          <button type="button" popovertarget="code-104">View code<span class="visually-hidden"> for Rotary phone</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-104" popover aria-labelledby="code-104-title">
+        <header>
+          <h2 id="code-104-title">Rotary phone code</h2>
+          <button type="button" popovertarget="code-104" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;!-- method="dialog" sends nothing: this is only a demo --&gt;
+  &lt;form class="phone" method="dialog"&gt;
+    &lt;div class="paper"&gt;
+      &lt;input type="tel" inputmode="numeric" maxlength="10" placeholder="Dial a number" aria-label="Phone number" autocomplete="off"&gt;
+      &lt;button class="erase" type="button" aria-label="Erase the last digit"&gt;⌫&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;div class="dial"&gt;
+      &lt;!-- The digits stay still. Only the wheel with the holes turns. --&gt;
+      &lt;button class="digit" type="button" style="--n: 1"&gt;1&lt;/button&gt;
+      &lt;button class="digit" type="button" style="--n: 2"&gt;2&lt;/button&gt;
+      &lt;button class="digit" type="button" style="--n: 3"&gt;3&lt;/button&gt;
+      &lt;button class="digit" type="button" style="--n: 4"&gt;4&lt;/button&gt;
+      &lt;button class="digit" type="button" style="--n: 5"&gt;5&lt;/button&gt;
+      &lt;button class="digit" type="button" style="--n: 6"&gt;6&lt;/button&gt;
+      &lt;button class="digit" type="button" style="--n: 7"&gt;7&lt;/button&gt;
+      &lt;button class="digit" type="button" style="--n: 8"&gt;8&lt;/button&gt;
+      &lt;button class="digit" type="button" style="--n: 9"&gt;9&lt;/button&gt;
+      &lt;button class="digit" type="button" style="--n: 10"&gt;0&lt;/button&gt;
+
+      &lt;svg class="wheel" viewBox="-50 -50 100 100" aria-hidden="true"&gt;
+        &lt;mask id="holes"&gt;
+          &lt;circle r="50" fill="#fff"/&gt;
+          &lt;circle cx="31.2" cy="-18" r="8"/&gt;&lt;circle cx="18" cy="-31.2" r="8"/&gt;
+          &lt;circle cy="-36" r="8"/&gt;&lt;circle cx="-18" cy="-31.2" r="8"/&gt;
+          &lt;circle cx="-31.2" cy="-18" r="8"/&gt;&lt;circle cx="-36" r="8"/&gt;
+          &lt;circle cx="-31.2" cy="18" r="8"/&gt;&lt;circle cx="-18" cy="31.2" r="8"/&gt;
+          &lt;circle cy="36" r="8"/&gt;&lt;circle cx="18" cy="31.2" r="8"/&gt;
+        &lt;/mask&gt;
+        &lt;circle class="metal" r="48" mask="url(#holes)"/&gt;
+      &lt;/svg&gt;
+
+      &lt;span class="stop"&gt;&lt;/span&gt;
+      &lt;button class="call" type="submit"&gt;Call&lt;/button&gt;
+    &lt;/div&gt;
+
+    &lt;p role="status"&gt;Pull a hole round to the metal stop.&lt;/p&gt;
+  &lt;/form&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/104-rotary-phone/style.css" title="CSS code: Rotary phone" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/104-rotary-phone/script.js" title="JavaScript code: Rotary phone" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/104-rotary-phone">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

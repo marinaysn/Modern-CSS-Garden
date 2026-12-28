@@ -1,0 +1,37 @@
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#e2e5e8, #30343b);
+  --ink: light-dark(#313d4c, #f1f3f7);
+  --soft: light-dark(#566274, #cad1dc);
+  --neutral: light-dark(#fff, #e5e9f1);
+}
+
+* { box-sizing: border-box; }
+html { scrollbar-width: none; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+main { display: grid; justify-items: center; align-content: center; min-height: 100vh; padding: 1.25rem 0.75rem; }
+.eyebrow { margin: 0 0 0.6rem; color: var(--soft); font-size: 0.5rem; letter-spacing: 0.17em; text-align: center; }
+h1 { margin: 0; font: 550 clamp(1.5rem, 5vw, 2.5rem)/1.1 system-ui, sans-serif; letter-spacing: -0.045em; text-align: center; }
+.board { width: min(100%, 48rem); margin: 0.2rem 0; border-radius: 1rem; touch-action: pan-y; }
+.board svg { display: block; width: 100%; height: auto; overflow: visible; }
+.cubes { pointer-events: none; }
+
+/* Three polygons, three shades: the cube is an isometric drawing. */
+.cube { --energy: 0; --lift: 0px; --paint: color-mix(in oklab, var(--neutral), var(--tint) calc(var(--energy) * 100%)); transform: translateY(calc(-1 * var(--lift))); }
+.top { fill: var(--paint); }
+.left { fill: color-mix(in oklab, var(--paint), #000 11%); }
+.right { fill: color-mix(in oklab, var(--paint), #000 23%); }
+.shadow { fill: #18202b; opacity: 0.15; transform-box: fill-box; transform-origin: center; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.8rem; }
+.wave { min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid var(--soft); border-radius: 2rem; background: transparent; color: var(--ink); font: 0.75rem/1.4 system-ui, sans-serif; cursor: pointer; }
+.controls label { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.4rem; color: var(--ink); font-size: 0.75rem; cursor: pointer; }
+.wander { width: 1rem; height: 1rem; margin: 0; accent-color: var(--ink); cursor: pointer; }
+:is(.board, .wave, .wander):focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
+#hint, .motion-note, noscript { max-width: 29rem; margin: 0.8rem 0 0; color: var(--soft); font-size: 0.65rem; line-height: 1.6; text-align: center; }
+.motion-note { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .motion-note { display: block; }
+  .cube { transform: none; }
+  .wave { display: none; }
+  .controls label { display: none; }
+}

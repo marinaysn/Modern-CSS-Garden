@@ -20,7 +20,7 @@ body {
 
 .comparison {
   --reveal: 50%;
-  width: min(100%, 30rem);
+  width: min(100%, 30rem, max(17rem, (100vh - 8.75rem) * 1.6)); /* also fits a low window */
 }
 
 h1 {

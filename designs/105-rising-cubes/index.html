@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rising cubes | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">A LITTLE PLAYGROUND IN THREE FACES</p>
+    <h1>Rise to the occasion.</h1>
+    <div class="board" tabindex="0" role="group" aria-label="Interactive field of cubes" aria-describedby="hint">
+      <svg viewBox="0 0 720 500" aria-hidden="true">
+        <g class="cubes"></g>
+      </svg>
+    </div>
+    <div class="controls">
+      <button class="wave" type="button">Send a wave <span aria-hidden="true">↗</span></button>
+      <label><input class="wander" type="checkbox" checked> Wander</label>
+    </div>
+    <p id="hint">Move across the cubes. Tap to send a ripple.<br>Tab into the field and try the arrow keys. Escape settles it.</p>
+    <p class="motion-note">Reduced motion: color follows you while the cubes stay still.</p>
+    <noscript><p>This playground needs JavaScript to build the cubes.</p></noscript>
+  </main>
+</body>
+</html>

@@ -112,6 +112,9 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 100 | Areas | [Follow the line](designs/100-follow-the-line) | SVG stroke-dashoffset, measured path lengths, scroll progress with requestAnimationFrame, responsive curves, opening headings, inline SVG icons, small script |
 | 101 | Login Pages | [Neon runaway login](designs/101-neon-runaway-login) | one `@property` number as power for all the neon, turning `conic-gradient()` border cut with `mask`, `:has()` with `:valid`, a button pushed by the pointer, small script |
 | 102 | Effects | [Bubble wishes](designs/102-bubble-wishes) | layered radial and conic gradients, radial mask, pointer-controlled light, cos() and sin() droplets, pop and reset script |
+| 103 | Sliders | [Next stop](designs/103-next-stop) | one `--place` number per photo, position and size with `clamp()` and `calc()`, container units, `inert`, swipe, small script |
+| 104 | Inputs | [Rotary phone](designs/104-rotary-phone) | digits on a circle with `sin()` and `cos()`, SVG `mask` holes, `Math.atan2()` drag, Web Animations, small script |
+| 105 | Effects | [Rising cubes](designs/105-rising-cubes) | isometric SVG polygons, pointer distance falloff, color-mix(), exponential easing, delayed ripple, requestAnimationFrame, keyboard control, small script |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -159,6 +162,10 @@ Follow the line is inspired by [ScrollTrigger Taught This SVG Path to Snake Down
 
 Bubble wishes is an original CSS experiment.
 
+Next stop is inspired by [How To Create Responsive Image Slider In HTML CSS & Javascript](https://www.youtube.com/watch?v=lrONTkMdSOg&t=34s) by Online Tutorials, with its own code and design.
+
+Rising cubes is inspired by [Awesome Cubes Animation using CSS & Javascript](https://www.youtube.com/watch?v=NyBCJaqde-I&t=25s) by Online Tutorials, with its own code and a pointer-following lift.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -172,7 +179,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/103-name/` with its own `index.html` and `style.css`.
+1. Create `designs/106-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

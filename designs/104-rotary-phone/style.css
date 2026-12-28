@@ -1,0 +1,192 @@
+/*
+  Rotary phone
+  The digits never move. The wheel on top is an SVG circle with ten holes cut out by a mask,
+  so you see the digits through it when it turns.
+  sin() and cos() put each digit on the circle from one number, --n.
+*/
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f2e3cc, #1c2224);
+  --body: light-dark(#1f7f7b, #1a6360);
+  --paper: #fff8e7;
+  --ink: #26332f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 0.75rem;
+  overflow: hidden;
+}
+
+.phone {
+  --size: clamp(13rem, min(100vw - 5rem, 100vh - 10.5rem), 24rem);
+
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.4rem 0.8rem;
+  border-radius: 2.2rem 2.2rem 3rem 3rem;
+  background: linear-gradient(#ffffff38, #0000 30%, #0000002e) var(--body);
+  box-shadow: inset 0 2px #ffffff59, inset 0 -0.4rem #0003, 0 1.2rem 2rem -0.5rem #0006;
+
+  &.ring { animation: ring 0.09s linear 9 alternate, ring 0.09s linear 1.3s 9 alternate; }
+}
+
+@keyframes ring {
+  from { rotate: -1deg; translate: -2px 0; }
+  to { rotate: 1deg; translate: 2px 0; }
+}
+
+/* ---------- The paper with the number ---------- */
+
+.paper {
+  display: flex;
+  width: var(--size);
+  border-radius: 0.6rem;
+  background: var(--paper);
+  box-shadow: inset 0 2px 4px #0004;
+
+  &:focus-within { outline: 3px solid #ffd36b; }
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0 0 0 0.9rem;
+  border: 0;
+  outline: 0; /* the paper shows the focus */
+  background: none;
+  color: var(--ink);
+  font: 600 1.15rem/1 ui-monospace, Consolas, monospace;
+  letter-spacing: 0.08em;
+
+  &::placeholder {
+    color: #6b736a;
+    font: 400 1rem/1 system-ui, sans-serif;
+    letter-spacing: 0;
+  }
+}
+
+.erase {
+  width: 2.75rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: none;
+  color: var(--ink);
+  font-size: 1.1rem;
+  cursor: pointer;
+
+  &:hover { background: #0000000f; }
+}
+
+/* ---------- The dial ---------- */
+
+.dial {
+  position: relative;
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#fff8e7 60%, #e6d8b8);
+  box-shadow: 0 0 0 0.3rem #0003, inset 0 0 0.6rem #0005;
+  touch-action: none; /* a finger turns the wheel, it does not scroll */
+  user-select: none;
+}
+
+.digit {
+  /* 1 sits at 60 degrees, and every next digit 30 degrees further back */
+  --angle: calc(90deg - var(--n) * 30deg);
+
+  position: absolute;
+  top: calc(50% - cos(var(--angle)) * 36%);
+  left: calc(50% + sin(var(--angle)) * 36%);
+  width: 16%;
+  height: 16%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  font: 700 calc(var(--size) * 0.075)/1 system-ui, sans-serif;
+  translate: -50% -50%;
+  cursor: grab;
+
+  &:hover { background: #ffd36b80; }
+  &:active { cursor: grabbing; }
+
+  &:focus-visible {
+    z-index: 2;
+    outline: 3px solid #b3261e;
+  }
+}
+
+.wheel {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px #0007);
+  pointer-events: none; /* you touch the digits through the holes */
+}
+
+.metal { fill: #2b3b3a; }
+
+/* The metal stop, 120 degrees from the top. It stays still, on top of the wheel. */
+.stop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4.5%;
+  height: 23%;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #f4f4f2, #9fa5a5);
+  box-shadow: 0 2px 3px #0008;
+  transform: translate(-50%, -50%) rotate(120deg) translateY(-175%);
+  pointer-events: none;
+  transition: background 0.2s;
+
+  .caught & { background: #ffd36b; }
+}
+
+.call {
+  position: absolute;
+  inset: 32%;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #ffffff66, #0000 50%) #c23b2e;
+  box-shadow: 0 2px 5px #0008, inset 0 -0.25rem #0003;
+  color: #fff;
+  font: 700 calc(var(--size) * 0.075)/1 system-ui, sans-serif;
+  cursor: pointer;
+
+  &:hover { background-color: #a92f24; }
+  &:active { scale: 0.96; }
+
+  &:focus-visible {
+    outline: 3px solid #ffd36b;
+    outline-offset: 2px;
+  }
+}
+
+p {
+  max-width: var(--size);
+  min-height: 1.3rem;
+  margin: 0;
+  color: #fff;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone.ring { animation: none; }
+}

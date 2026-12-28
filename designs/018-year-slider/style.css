@@ -34,7 +34,7 @@ body {
 }
 
 .year {
-  width: min(100%, 30rem);
+  width: min(100%, 30rem, max(17rem, (100vh - 8.75rem) * 1.6)); /* also fits a low window */
   overflow: hidden;
   border-radius: 1.2rem;
   background: light-dark(#fffdf7, #18261f);
