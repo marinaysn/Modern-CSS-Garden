@@ -137,6 +137,12 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 125 | Images | [Pocket views](designs/125-pocket-views) | `scroll-snap`, `view-timeline` for size and light, `::scroll-button()`, `::scroll-marker`, `scroll-initial-target`, no JavaScript |
 | 126 | Images | [Fine print](designs/126-fine-print) | halftone dots from a `radial-gradient()` and `contrast()`, ink and paper with `mix-blend-mode`, `@property` dot size, no JavaScript |
 | 127 | Buttons | [Recessed toggle](designs/127-recessed-toggle) | native checkbox switch, inset shadows, transform, :has(), reduced motion, no JavaScript |
+| 128 | Buttons | [Snake border](designs/128-snake-border) | SVG pathLength, stroke-dasharray, animated stroke-dashoffset, pause with :has(), reduced motion, no JavaScript |
+| 129 | Cards | [Desk plans](designs/129-desk-plans) | prices that count with an `@property` integer and a CSS counter, `subgrid` rows, `:has()` with radio buttons, no JavaScript |
+| 130 | Inputs | [Paint deck](designs/130-paint-deck) | customizable `<select>` with `appearance: base-select` and `::picker(select)`, fan with `sibling-index()`, `@starting-style`, no JavaScript |
+| 131 | Buttons | [Reverse fill](designs/131-reverse-fill) | changing transform-origin, scaleX fill, pseudo-element, keyboard focus, reduced motion, no JavaScript |
+| 132 | Buttons | [Travelling gaps](designs/132-travelling-gaps) | pseudo-element border gaps, skewX, opposite position transitions, keyboard focus, reduced motion, no JavaScript |
+| 133 | Buttons | [Contact split](designs/133-contact-split) | border-radius and scale transitions, SVG icons, inert options, aria-expanded, pointer and keyboard events, small script |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -230,6 +236,18 @@ Fine print is an original CSS experiment. It uses the statue photo from For all.
 
 Recessed toggle is inspired by [Checkbox design using HTML and CSS](https://www.youtube.com/watch?v=WNMAS-dAclI&t=12s) by Divinector, with its own code.
 
+Snake border is inspired by [SVG Creative Button Animation Effects | CSS Snake Border Animation](https://www.youtube.com/watch?v=7DEGDqhjyrM) by Online Tutorials, with its own code.
+
+Desk plans is inspired by [Bootstrap 4 pricing table](https://www.youtube.com/watch?v=PoqQJoZHfZA) by Divinector, with its own code and design.
+
+Paint deck is an original CSS experiment.
+
+Reverse fill is inspired by [Reverse Direction Button Hover Effects](https://www.youtube.com/watch?v=3zTa2RgrXyk) by Online Tutorials, with its own code.
+
+Travelling gaps is inspired by [Button With Awesome Hover Effects Using HTML & CSS](https://www.youtube.com/watch?v=SP0wAmjbaQ4) by DarkCode, with its own code.
+
+Contact split is inspired by [Awesome Social Media Icon hover effect using HTML CSS](https://www.youtube.com/watch?v=u6KvM0m3a8U) by Divinector, with its own code and inline icons. Contact choices are local demonstrations.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -243,7 +261,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/128-name/` with its own `index.html` and `style.css`.
+1. Create `designs/134-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desk plans | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <fieldset class="billing">
+      <legend>Billing</legend>
+      <label><input type="radio" name="billing" value="monthly" checked> Monthly</label>
+      <label><input type="radio" name="billing" value="yearly"> Yearly <b>-20%</b></label>
+    </fieldset>
+
+    <fieldset class="plans">
+      <legend>Plan</legend>
+      <label class="plan" id="flex">
+        <input type="radio" name="plan" value="flex">
+        <strong>Flex</strong>
+        <span class="price">$</span>
+        <small><span class="monthly">per month</span><span class="yearly">per month, yearly</span></small>
+        <span class="list">
+          <span>Any free desk</span>
+          <span>8 days a month</span>
+          <span>Fast Wi-Fi</span>
+          <span>Coffee and tea</span>
+        </span>
+        <span class="choose"></span>
+      </label>
+
+      <label class="plan" id="desk">
+        <input type="radio" name="plan" value="desk" checked>
+        <strong>Own desk</strong>
+        <span class="price">$</span>
+        <small><span class="monthly">per month</span><span class="yearly">per month, yearly</span></small>
+        <span class="list">
+          <span>Your own desk</span>
+          <span>Open 24 hours</span>
+          <span>Locker and mail</span>
+          <span>4 meeting hours</span>
+        </span>
+        <span class="choose"></span>
+      </label>
+
+      <label class="plan" id="studio">
+        <input type="radio" name="plan" value="studio">
+        <strong>Studio</strong>
+        <span class="price">$</span>
+        <small><span class="monthly">per month</span><span class="yearly">per month, yearly</span></small>
+        <span class="list">
+          <span>A closed room</span>
+          <span>Up to 6 people</span>
+          <span>Your name outside</span>
+          <span>20 meeting hours</span>
+        </span>
+        <span class="choose"></span>
+      </label>
+    </fieldset>
+  </main>
+</body>
+</html>

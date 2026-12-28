@@ -1,0 +1,99 @@
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f8fbfd, #192831);
+  --ink: light-dark(#25495b, #e0f2fb);
+  --blue: #007da9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
+  width: 100%;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+h1 { margin: 0; font: 500 1.7rem/1.2 Georgia, serif; }
+p { margin: 0; font-size: 0.8rem; }
+
+.split {
+  position: relative;
+  width: min(100%, 21rem);
+  height: 5.25rem;
+  margin-block: 0.5rem;
+}
+
+button {
+  border: 0;
+  background: var(--blue);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.trigger {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 0.3rem 0.7rem #00344b30;
+  transition: opacity 0.2s;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  height: 100%;
+}
+
+.option {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  max-height: 100%;
+  padding: 0;
+  border-radius: 0;
+  font: 700 1.8rem/1 Arial, sans-serif;
+  transition: border-radius 0.4s ease, scale 0.4s ease, box-shadow 0.4s, background-color 0.2s;
+}
+
+.option svg { width: 1.7rem; height: 1.7rem; fill: currentColor; }
+.option .mail { fill: none; stroke: currentColor; stroke-width: 2; }
+.linkedin { font-size: 1.4rem; }
+
+.split[data-open="true"] .trigger { opacity: 0; pointer-events: none; }
+.split[data-open="true"] .option {
+  border-radius: 50%;
+  scale: 0.87;
+  box-shadow: 0 0.25rem 0.65rem #00344b40;
+}
+
+.option:hover { background: #064963; }
+.option:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.split:has(.trigger:focus-visible) { outline: 3px solid var(--ink); outline-offset: 6px; }
+.status { min-height: 1.5em; opacity: 0.75; }
+
+@media (prefers-reduced-motion: reduce) {
+  .trigger, .option { transition: none; }
+}

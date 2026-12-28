@@ -24,6 +24,136 @@
     <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
     <article class="plot">
       <div class="card">
+        <iframe class="tall" src="../designs/133-contact-split/index.html" title="Live demo: Contact split" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Contact split</h2>
+          <p>One large Contact us button divides into four round options on hover. Tap to open, use Tab to explore, and Escape to close. Selecting an option shows a local demo message.</p>
+          <button type="button" popovertarget="code-133">View code<span class="visually-hidden"> for Contact split</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-133" popover aria-labelledby="code-133-title">
+        <header>
+          <h2 id="code-133-title">Contact split code</h2>
+          <button type="button" popovertarget="code-133" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;h1&gt;One hello. Four ways.&lt;/h1&gt;
+    &lt;div class="split" data-open="false"&gt;
+      &lt;button class="trigger" type="button" aria-expanded="false" aria-controls="contact-options"&gt;Contact us&lt;/button&gt;
+      &lt;div class="options" id="contact-options" role="group" aria-label="Contact options" inert&gt;
+        &lt;button class="option" type="button" aria-label="Facebook"&gt;&lt;span aria-hidden="true"&gt;f&lt;/span&gt;&lt;/button&gt;
+        &lt;button class="option" type="button" aria-label="Twitter"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M21 6a7 7 0 0 1-2 .5A3.5 3.5 0 0 0 20.5 4a7 7 0 0 1-2.3.9A3.5 3.5 0 0 0 12.3 8a10 10 0 0 1-7.2-3.7 3.5 3.5 0 0 0 1.1 4.6A3.5 3.5 0 0 1 4.6 8.5a3.5 3.5 0 0 0 2.8 3.5 3.5 3.5 0 0 1-1.6.1 3.5 3.5 0 0 0 3.3 2.4A7 7 0 0 1 4 16a10 10 0 0 0 15.3-8.5A7 7 0 0 0 21 6z"/&gt;&lt;/svg&gt;&lt;/button&gt;
+        &lt;button class="option" type="button" aria-label="LinkedIn"&gt;&lt;span class="linkedin" aria-hidden="true"&gt;in&lt;/span&gt;&lt;/button&gt;
+        &lt;button class="option" type="button" aria-label="Email"&gt;&lt;svg class="mail" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;rect x="3" y="5" width="18" height="14" rx="2"/&gt;&lt;path d="m4 7 8 6 8-6"/&gt;&lt;/svg&gt;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;p class="hint"&gt;Hover to split. Tap or tab to explore.&lt;/p&gt;
+    &lt;p class="status" role="status"&gt;Choose a way to say hello.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/133-contact-split/style.css" title="CSS code: Contact split" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/133-contact-split/script.js" title="JavaScript code: Contact split" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/133-contact-split">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/132-travelling-gaps/index.html" title="Live demo: Travelling gaps" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Travelling gaps</h2>
+          <p>Small slanted gaps slide along the top and bottom borders in opposite directions. Four color variations, two CSS pseudo-elements, and matching keyboard focus.</p>
+          <button type="button" popovertarget="code-132">View code<span class="visually-hidden"> for Travelling gaps</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-132" popover aria-labelledby="code-132-title">
+        <header>
+          <h2 id="code-132-title">Travelling gaps code</h2>
+          <button type="button" popovertarget="code-132" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;h1&gt;A little room to move.&lt;/h1&gt;
+    &lt;div class="buttons" role="group" aria-label="Travelling border gap color variations"&gt;
+      &lt;button class="gap azure" type="button"&gt;Azure&lt;/button&gt;
+      &lt;button class="gap mint" type="button"&gt;Mint&lt;/button&gt;
+      &lt;button class="gap coral" type="button"&gt;Coral&lt;/button&gt;
+      &lt;button class="gap orchid" type="button"&gt;Orchid&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p&gt;Hover, tab or press.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/132-travelling-gaps/style.css" title="CSS code: Travelling gaps" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/132-travelling-gaps">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/131-reverse-fill/index.html" title="Live demo: Reverse fill" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Reverse fill</h2>
+          <p>The fill retreats to the right on hover and returns from the left when you leave. Switching the transform origin creates the direction change with one CSS pseudo-element. Keyboard focus works too.</p>
+          <button type="button" popovertarget="code-131">View code<span class="visually-hidden"> for Reverse fill</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-131" popover aria-labelledby="code-131-title">
+        <header>
+          <h2 id="code-131-title">Reverse fill code</h2>
+          <button type="button" popovertarget="code-131" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;h1&gt;A change of direction.&lt;/h1&gt;
+    &lt;button class="reverse" type="button"&gt;Discover&lt;/button&gt;
+    &lt;p&gt;Hover, tab or press.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/131-reverse-fill/style.css" title="CSS code: Reverse fill" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/131-reverse-fill">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/128-snake-border/index.html" title="Live demo: Snake border" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Snake border</h2>
+          <p>Two blue strokes chase each other around an SVG rectangle. Hover or focus to reveal a soft fill and glow. Pause the border whenever you like; reduced motion keeps it still.</p>
+          <button type="button" popovertarget="code-128">View code<span class="visually-hidden"> for Snake border</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-128" popover aria-labelledby="code-128-title">
+        <header>
+          <h2 id="code-128-title">Snake border code</h2>
+          <button type="button" popovertarget="code-128" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;h1&gt;Keep it moving.&lt;/h1&gt;
+    &lt;button class="snake" type="button"&gt;
+      &lt;svg viewBox="0 0 280 90" aria-hidden="true"&gt;
+        &lt;rect x="2" y="2" width="276" height="86" pathLength="100"/&gt;
+      &lt;/svg&gt;
+      &lt;span&gt;Explore&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;label class="pause"&gt;&lt;input type="checkbox"&gt; Pause motion&lt;/label&gt;
+    &lt;p&gt;Hover, tab or press.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/128-snake-border/style.css" title="CSS code: Snake border" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/128-snake-border">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
         <iframe class="tall" src="../designs/127-recessed-toggle/index.html" title="Live demo: Recessed toggle" loading="lazy"></iframe>
         <div class="label">
           <h2>Recessed toggle</h2>

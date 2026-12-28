@@ -1,0 +1,230 @@
+/*
+  Desk plans
+  Three price cards. Switch to yearly and the prices count down.
+  CSS can't animate text, but it can animate a registered number:
+  --price is an <integer>, and a counter prints it. While the number moves
+  from 240 to 192, the counter prints every step on the way.
+  subgrid keeps the rows of all three cards in line. No JavaScript.
+*/
+
+@property --price {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#e4e2de, #131416);
+  --ink: light-dark(#232427, #eeece8);
+  --card: light-dark(#232427, #212327);
+  --text: #f3f1ed;
+  --soft: #a9a8a5;
+  --accent: #f0a868;
+  --on-accent: #2a1a0c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(0.75rem, 3vh, 2rem);
+  min-height: 100vh;
+  padding: 0.75rem 0;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ---------- Monthly or yearly ---------- */
+
+.billing {
+  display: flex;
+  padding: 0.2rem;
+  border-radius: 9rem;
+  background: color-mix(in srgb, var(--ink) 12%, transparent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.billing label {
+  position: relative;
+  padding: 0.3rem 1rem;
+  border-radius: 9rem;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.billing label:has(:checked) {
+  background: var(--ink);
+  color: var(--page);
+}
+
+/* ---------- The cards ---------- */
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 17rem));
+  grid-template-rows: repeat(5, auto);
+  column-gap: clamp(0.6rem, 2vw, 1.75rem);
+  justify-content: center;
+  width: 100%;
+  padding: 0.5rem clamp(0.75rem, 3vw, 2rem);
+}
+
+.plan {
+  --price: var(--month);
+  position: relative;
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid; /* the same five rows for all cards */
+  justify-items: center;
+  overflow: hidden;
+  padding: clamp(0.75rem, 3.5vh, 2rem) 0.5rem;
+  border-radius: 0.5rem;
+  background: var(--card);
+  color: var(--text);
+  text-align: center;
+  transition: --price 0.9s ease-out, translate 0.3s, box-shadow 0.3s;
+}
+
+/* The prices, for a month and for a month in a yearly plan */
+#flex { --month: 90; --year: 72; }
+#desk { --month: 240; --year: 192; }
+#studio { --month: 850; --year: 680; }
+
+main:has([value="yearly"]:checked) .plan { --price: var(--year); }
+
+.plan:hover { translate: 0 -0.25rem; }
+
+.plan:has(:checked) {
+  translate: 0 -0.25rem;
+  box-shadow: 0 0 0 2px var(--accent), 0 0.9rem 1.75rem #0005;
+}
+
+strong {
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.price {
+  counter-reset: price var(--price);
+  font-size: clamp(2rem, 7vw, 3.25rem);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+}
+
+.price::after { content: counter(price); }
+
+small {
+  color: var(--soft);
+  font-size: 0.8rem;
+}
+
+main:has([value="yearly"]:checked) .monthly,
+main:has([value="monthly"]:checked) .yearly { display: none; }
+
+.list {
+  display: grid;
+  gap: clamp(0.15rem, 1.2vh, 0.6rem);
+  align-content: start;
+  margin: clamp(0.5rem, 2.5vh, 1.5rem) 0;
+  font-size: clamp(0.82rem, 1.6vw, 0.95rem);
+}
+
+/* ---------- The button ---------- */
+
+/* The whole card is the radio button, this only shows its state */
+.choose {
+  align-self: end;
+  min-width: 6.5rem;
+  padding: 0.4rem 1rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 0.3rem;
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.choose::before { content: "Choose"; }
+
+.plan:has(:checked) .choose {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.plan:has(:checked) .choose::before { content: "Chosen"; }
+
+/* ---------- The ribbon ---------- */
+
+#desk::after {
+  content: "Popular";
+  position: absolute;
+  top: 0.8rem;
+  right: -1.95rem;
+  width: 6.5rem;
+  padding: 0.1rem 0;
+  background: #c93a48;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  rotate: 45deg;
+  pointer-events: none;
+}
+
+label:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* On a phone the cards become a row that you swipe */
+@media (max-width: 480px) {
+  .plans {
+    grid-template-columns: repeat(3, 13.5rem);
+    justify-content: start;
+    overflow-x: auto;
+    padding-inline: calc(50% - 6.75rem);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .plan { scroll-snap-align: center; }
+  #desk { scroll-initial-target: nearest; }
+  .price { font-size: 2.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

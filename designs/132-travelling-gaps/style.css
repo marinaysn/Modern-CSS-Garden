@@ -1,0 +1,83 @@
+:root {
+  color-scheme: dark;
+  --paper: #353b48;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--paper);
+  color: #edf0f6;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  width: min(100%, 29rem);
+  padding: 1.5rem;
+  text-align: center;
+}
+
+h1 { margin: 0; font: 500 1.7rem/1.2 Georgia, serif; }
+p { margin: 0; color: #c4cbd8; font-size: 0.8rem; }
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+  width: 100%;
+}
+
+.gap {
+  position: relative;
+  min-height: 3.8rem;
+  padding: 0.8rem 0.5rem;
+  border: 2px solid currentColor;
+  background: transparent;
+  color: var(--color);
+  font: 600 0.9rem/1.2 system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.azure { --color: #66c7ff; }
+.mint { --color: #64e4ac; }
+.coral { --color: #ff8a80; }
+.orchid { --color: #d5a0ef; }
+
+/* These two small covers cut gaps into the otherwise complete border. */
+.gap::before,
+.gap::after {
+  content: "";
+  position: absolute;
+  width: 0.7rem;
+  height: 4px;
+  background: var(--paper);
+  transform: skewX(45deg);
+  transition: left 0.45s ease, right 0.45s ease;
+  pointer-events: none;
+}
+
+.gap::before { top: -3px; left: 10%; }
+.gap::after { bottom: -3px; right: 10%; }
+
+.gap:is(:hover, :focus-visible, :active)::before { left: 80%; }
+.gap:is(:hover, :focus-visible, :active)::after { right: 80%; }
+
+.gap:focus-visible {
+  outline: 2px solid #edf0f6;
+  outline-offset: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gap::before, .gap::after { transition: none; }
+}

@@ -977,6 +977,81 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/122-contact-reveal">Open on GitHub</a>
       </dialog>
     </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/129-desk-plans/index.html" title="Live demo: Desk plans" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Desk plans</h2>
+          <p>Three price cards for a shared office. Switch to yearly and the prices count down: CSS animates a registered whole number, and a counter prints it. <code>subgrid</code> keeps the rows in line. No JavaScript.</p>
+          <button type="button" popovertarget="code-129">View code<span class="visually-hidden"> for Desk plans</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-129" popover aria-labelledby="code-129-title">
+        <header>
+          <h2 id="code-129-title">Desk plans code</h2>
+          <button type="button" popovertarget="code-129" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;fieldset class="billing"&gt;
+    &lt;legend&gt;Billing&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="billing" value="monthly" checked&gt; Monthly&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="billing" value="yearly"&gt; Yearly &lt;b&gt;-20%&lt;/b&gt;&lt;/label&gt;
+  &lt;/fieldset&gt;
+
+  &lt;fieldset class="plans"&gt;
+    &lt;legend&gt;Plan&lt;/legend&gt;
+    &lt;label class="plan" id="flex"&gt;
+      &lt;input type="radio" name="plan" value="flex"&gt;
+      &lt;strong&gt;Flex&lt;/strong&gt;
+      &lt;span class="price"&gt;$&lt;/span&gt;
+      &lt;small&gt;&lt;span class="monthly"&gt;per month&lt;/span&gt;&lt;span class="yearly"&gt;per month, yearly&lt;/span&gt;&lt;/small&gt;
+      &lt;span class="list"&gt;
+        &lt;span&gt;Any free desk&lt;/span&gt;
+        &lt;span&gt;8 days a month&lt;/span&gt;
+        &lt;span&gt;Fast Wi-Fi&lt;/span&gt;
+        &lt;span&gt;Coffee and tea&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class="choose"&gt;&lt;/span&gt;
+    &lt;/label&gt;
+
+    &lt;label class="plan" id="desk"&gt;
+      &lt;input type="radio" name="plan" value="desk" checked&gt;
+      &lt;strong&gt;Own desk&lt;/strong&gt;
+      &lt;span class="price"&gt;$&lt;/span&gt;
+      &lt;small&gt;&lt;span class="monthly"&gt;per month&lt;/span&gt;&lt;span class="yearly"&gt;per month, yearly&lt;/span&gt;&lt;/small&gt;
+      &lt;span class="list"&gt;
+        &lt;span&gt;Your own desk&lt;/span&gt;
+        &lt;span&gt;Open 24 hours&lt;/span&gt;
+        &lt;span&gt;Locker and mail&lt;/span&gt;
+        &lt;span&gt;4 meeting hours&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class="choose"&gt;&lt;/span&gt;
+    &lt;/label&gt;
+
+    &lt;label class="plan" id="studio"&gt;
+      &lt;input type="radio" name="plan" value="studio"&gt;
+      &lt;strong&gt;Studio&lt;/strong&gt;
+      &lt;span class="price"&gt;$&lt;/span&gt;
+      &lt;small&gt;&lt;span class="monthly"&gt;per month&lt;/span&gt;&lt;span class="yearly"&gt;per month, yearly&lt;/span&gt;&lt;/small&gt;
+      &lt;span class="list"&gt;
+        &lt;span&gt;A closed room&lt;/span&gt;
+        &lt;span&gt;Up to 6 people&lt;/span&gt;
+        &lt;span&gt;Your name outside&lt;/span&gt;
+        &lt;span&gt;20 meeting hours&lt;/span&gt;
+      &lt;/span&gt;
+      &lt;span class="choose"&gt;&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/fieldset&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/129-desk-plans/style.css" title="CSS code: Desk plans" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/129-desk-plans">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

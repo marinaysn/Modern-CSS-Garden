@@ -1,0 +1,206 @@
+/*
+  Paint deck
+  This is a real <select>, so the keyboard, the phone and the screen reader
+  know what to do with it. appearance: base-select lets CSS style all of it,
+  also the open list. Here the options are paint cards that open like a fan:
+  sibling-index() gives every card its own angle.
+  A browser that doesn't know this shows a normal list. No JavaScript.
+*/
+
+@property --wall {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5b725d;
+}
+
+:root {
+  color-scheme: light;
+  --clay: #a04f36;
+  --ochre: #8a641a;
+  --moss: #4d5b33;
+  --sage: #5b725d;
+  --slate: #4a6276;
+  --ink: #2d3a4f;
+  --plum: #6e4460;
+
+  --wall: var(--sage);
+  transition: --wall 0.9s;
+}
+
+:root:has([value="clay"]:checked) { --wall: var(--clay); }
+:root:has([value="ochre"]:checked) { --wall: var(--ochre); }
+:root:has([value="moss"]:checked) { --wall: var(--moss); }
+:root:has([value="slate"]:checked) { --wall: var(--slate); }
+:root:has([value="ink"]:checked) { --wall: var(--ink); }
+:root:has([value="plum"]:checked) { --wall: var(--plum); }
+
+[value="clay"] { --paint: var(--clay); }
+[value="ochre"] { --paint: var(--ochre); }
+[value="moss"] { --paint: var(--moss); }
+[value="sage"] { --paint: var(--sage); }
+[value="slate"] { --paint: var(--slate); }
+[value="ink"] { --paint: var(--ink); }
+[value="plum"] { --paint: var(--plum); }
+
+* { box-sizing: border-box; }
+
+/* ---------- The wall ---------- */
+
+body {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  margin: 0;
+  overflow: clip;
+  contain: paint;
+  background: radial-gradient(130% 130% at 25% 15%, #fff2, #0000 45%, #0005) var(--wall);
+  color: #fff;
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+/* Sunlight from a window with six panes */
+body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 6vh;
+  left: 12vw;
+  width: min(46vw, 60vh);
+  height: 62vh;
+  background:
+    linear-gradient(90deg, #0000 48%, #0003 0 52%, #0000 0),
+    linear-gradient(#0000 31%, #0003 0 34%, #0000 0 65%, #0003 0 68%, #0000 0),
+    #ffeccb;
+  opacity: 0.2;
+  transform: skewY(14deg) skewX(-8deg);
+  filter: blur(5px);
+}
+
+main {
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  gap: 0.5rem;
+  min-height: 100vh;
+  padding: 1rem 1rem max(1.25rem, 14vh);
+}
+
+label { font-weight: 600; }
+
+/* ---------- The select, closed ---------- */
+
+select {
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #23272b;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+select:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) { appearance: base-select; }
+
+  select {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 9.5rem;
+    box-shadow: 0 0.5rem 1.25rem #0004;
+  }
+
+  /* A small sample of the chosen paint */
+  select::before {
+    content: "";
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 0.2rem;
+    background: var(--wall);
+  }
+
+  select::picker-icon {
+    margin-left: auto;
+    transition: rotate 0.3s;
+  }
+
+  select:open::picker-icon { rotate: 180deg; }
+
+  /* ---------- The select, open ---------- */
+
+  /* The list itself has no look, it is only the place for the cards */
+  ::picker(select) {
+    position-area: block-start;
+    position-try-fallbacks: none;
+    width: 19rem;
+    height: 13rem;
+    margin: 0 0 2.7rem;
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+
+  option {
+    /* The <button> is the first child, so the cards are number 2 to 8 */
+    --turn: calc((sibling-index() - 5) * 16.5deg);
+    position: absolute;
+    bottom: 0;
+    left: calc(50% - 1.6rem);
+    display: block;
+    width: 3.2rem;
+    height: 11rem;
+    padding: 0;
+    border-radius: 0.3rem;
+    background: var(--paint);
+    border: 0.2rem solid #fff;
+    box-shadow: 0 0.15rem 0.6rem #0006;
+    transform-origin: 50% calc(100% - 0.6rem);
+    rotate: var(--turn);
+    outline: none;
+    cursor: pointer;
+    transition: rotate 0.5s cubic-bezier(0.3, 1.4, 0.5, 1), translate 0.2s;
+  }
+
+  /* All cards start in one pile */
+  @starting-style {
+    option { rotate: 0deg; }
+  }
+
+  /* The name is at the outer end, where the cards cover each other least */
+  option span {
+    display: block;
+    margin-top: 0.4rem;
+    padding-left: 0.3rem;
+    background: #fff;
+    color: #23272b;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  /* translate comes before rotate, so the way out is made with sin and cos */
+  option:is(:hover, :focus-visible) {
+    translate: calc(sin(var(--turn)) * 0.9rem) calc(cos(var(--turn)) * -0.9rem);
+  }
+
+  option:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+  option::checkmark {
+    position: absolute;
+    top: 1.8rem;
+    left: 0.9rem;
+    color: #fff;
+  }
+
+  selectedcontent span { all: unset; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, :root { transition: none !important; }
+}
