@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagonal login | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="auth" data-mode="login" aria-label="Login and registration demo">
+      <div class="sweep" aria-hidden="true"></div>
+      <div class="hinge hinge-login" aria-hidden="true"></div>
+      <div class="hinge hinge-register" aria-hidden="true"></div>
+      <form class="panel login" method="dialog" aria-labelledby="login-title">
+        <h1 id="login-title" tabindex="-1">Login</h1>
+        <label class="field"><input type="text" name="username" autocomplete="username" placeholder=" " required><span>Username</span></label>
+        <label class="field"><input type="password" name="password" autocomplete="current-password" placeholder=" " required><span>Password</span></label>
+        <button class="submit" type="submit">Login</button>
+        <p class="switch">Don't have an account? <button type="button" data-switch="register">Sign up</button></p>
+        <p class="status" role="status"></p>
+      </form>
+      <form class="panel register" method="dialog" aria-labelledby="register-title" aria-hidden="true" inert>
+        <h1 id="register-title" tabindex="-1">Register</h1>
+        <label class="field"><input type="text" name="username" autocomplete="username" placeholder=" " required><span>Username</span></label>
+        <label class="field"><input type="email" name="email" autocomplete="email" placeholder=" " required><span>Email</span></label>
+        <label class="field"><input type="password" name="password" autocomplete="new-password" minlength="6" placeholder=" " required><span>Password</span></label>
+        <button class="submit" type="submit">Register</button>
+        <p class="switch">Already have an account? <button type="button" data-switch="login">Sign in</button></p>
+        <p class="status" role="status"></p>
+      </form>
+      <div class="welcome back" aria-hidden="true"><strong>Welcome<br>back!</strong><p>Your next chapter starts here.</p></div>
+      <div class="welcome hello" aria-hidden="true"><strong>Hello,<br>friend!</strong><p>Make a little room for something new.</p></div>
+    </section>
+    <p class="note">Visual demo. Try made-up details.</p>
+  </main>
+</body>
+</html>
