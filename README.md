@@ -149,6 +149,7 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 137 | Effects | [Square echo](designs/137-square-echo) | staggered rotate animation, alternating layers, :has() pause, responsive sizing, reduced motion, no JavaScript |
 | 138 | Buttons | [Glow switch](designs/138-glow-switch) | native checkbox switch, :has(), per-letter opacity and blur transitions, reversed delays, reduced motion, no JavaScript |
 | 139 | Buttons | [Ticket punch](designs/139-ticket-punch) | @property length, repeating radial mask, tear-away transform, stamp transition, aria-pressed, small script |
+| 140 | Effects | [Spotlight notes](designs/140-spotlight-notes) | radial-gradient overlay, local pointer coordinates, keyboard movement, size range, checkbox toggle, small script |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -266,6 +267,8 @@ Glow switch is inspired by [CSS Fading Text Animation Effects](https://www.youtu
 
 Ticket punch is an original CSS experiment.
 
+Spotlight notes is inspired by [Spotlight Effect using CSS & Javascript](https://www.youtube.com/watch?v=IF2pmBLXZMM&t=14s) by Online Tutorials, with its own code and text.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -279,7 +282,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/140-name/` with its own `index.html` and `style.css`.
+1. Create `designs/141-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

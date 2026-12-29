@@ -605,6 +605,45 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/137-square-echo">Open on GitHub</a>
       </dialog>
     </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/140-spotlight-notes/index.html" title="Live demo: Spotlight notes" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Spotlight notes</h2>
+          <p>A circular spotlight follows your pointer across a darkened page. Adjust its size or switch the overlay off. Tab into the reading area and use the arrow keys to explore; Home centres the light.</p>
+          <button type="button" popovertarget="code-140">View code<span class="visually-hidden"> for Spotlight notes</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-140" popover aria-labelledby="code-140-title">
+        <header>
+          <h2 id="code-140-title">Spotlight notes code</h2>
+          <button type="button" popovertarget="code-140" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;section class="scene" tabindex="0" aria-label="Spotlight reading area. Move your pointer or use the arrow keys to move the light. Home centres it."&gt;
+      &lt;article class="paper"&gt;
+        &lt;p class="eyebrow"&gt;Field notes / 01&lt;/p&gt;
+        &lt;h1&gt;Look closer.&lt;/h1&gt;
+        &lt;p&gt;A small detail. A different angle. There is always something hiding in plain sight. Let curiosity lead the light.&lt;/p&gt;
+        &lt;footer&gt;OBSERVE &lt;span&gt;EXPLORE&lt;/span&gt; DISCOVER&lt;/footer&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+    &lt;form class="controls"&gt;
+      &lt;label class="toggle"&gt;&lt;input id="light" type="checkbox" checked&gt; Spotlight&lt;/label&gt;
+      &lt;label class="size" for="size"&gt;Size &lt;input id="size" type="range" min="60" max="150" value="95" aria-label="Spotlight radius"&gt;&lt;/label&gt;
+      &lt;p&gt;Move or drag. Arrow keys work too.&lt;/p&gt;
+    &lt;/form&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/140-spotlight-notes/style.css" title="CSS code: Spotlight notes" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/140-spotlight-notes/script.js" title="JavaScript code: Spotlight notes" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/140-spotlight-notes">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>
