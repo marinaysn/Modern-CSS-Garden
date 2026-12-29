@@ -1,0 +1,110 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #010306;
+  color: #e2edf6;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: clip;
+  background: radial-gradient(ellipse at center, #10192670, transparent 65%);
+}
+
+.bubbles { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+
+.bubble {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  aspect-ratio: 1;
+  margin: calc(var(--size) / -2);
+  border: 1px solid #c4e5f575;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 30% 24%, #ffffffb0, #ffffff12 12%, transparent 34%),
+    radial-gradient(ellipse at 76% 80%, #acefff30, transparent 35%),
+    radial-gradient(circle, transparent 46%, #a6dfff12 65%, #d0f5ff70 94%, transparent);
+  box-shadow: inset 0 0 0.25rem #cff5, inset 0.2rem -0.2rem 0.6rem #bb8dc52b, 0 0 0.2rem #aff2;
+  filter: hue-rotate(var(--hue));
+  animation: drift var(--duration) var(--delay) linear infinite;
+}
+
+/* A thin rainbow film leaves the centre of each sphere transparent. */
+.bubble::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: conic-gradient(from 30deg, #80f5ff, #9696ff, #f2a6e2, #e9d9a2, #8bdfbd, #80f5ff);
+  mask: radial-gradient(circle, transparent 48%, #0003 65%, #000a 88%, #000 98%);
+  opacity: 0.55;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  inset: 11%;
+  border: 0.12rem solid transparent;
+  border-top-color: #ffffff9c;
+  border-left-color: #ffffff40;
+  border-radius: inherit;
+  rotate: -25deg;
+  mask: conic-gradient(#000 0deg 55deg, transparent 95deg 280deg, #000 330deg);
+  filter: blur(0.5px);
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(calc(var(--x) * 0.025), calc(var(--y) * 0.025)) scale(0.06);
+    opacity: 0;
+  }
+  10% { opacity: 0.3; }
+  70% { opacity: 0.8; }
+  100% { transform: translate(var(--x), var(--y)) scale(1.65); opacity: 0; }
+}
+
+h1 {
+  position: absolute;
+  left: clamp(1.5rem, 5vw, 4rem);
+  bottom: 1.6rem;
+  margin: 0;
+  font: italic 400 clamp(1.8rem, 5vw, 3.5rem)/1.15 Georgia, serif;
+  text-shadow: 0 2px 12px #000;
+  pointer-events: none;
+}
+
+.pause {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid #c4e5f536;
+  border-radius: 2rem;
+  background: #03080edb;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.pause input { width: 1rem; height: 1rem; margin: 0; accent-color: #b4e4ed; }
+.pause:has(:focus-visible) { outline: 2px solid #e2edf6; outline-offset: 4px; }
+main:has(.pause :checked) .bubble,
+:root[data-sleeping] .bubble { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    animation: none;
+    transform: translate(var(--rest-x), var(--rest-y)) scale(0.8);
+    opacity: 0.55;
+  }
+}

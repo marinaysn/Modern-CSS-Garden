@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gliding menu | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <nav aria-label="Main">
+      <strong>Northbound</strong>
+      <ul>
+        <li>
+          <button type="button" aria-expanded="false">Trips</button>
+          <div class="panel trips">
+            <a href="#"><img src="images/peak.webp" alt=""><b>Fishtail trail</b> 6 days</a>
+            <a href="#"><img src="images/boat.webp" alt=""><b>Evening lake</b> 2 days</a>
+            <a href="#"><img src="images/clouds.webp" alt=""><b>Cloud ridge</b> 4 days</a>
+          </div>
+        </li>
+        <li>
+          <button type="button" aria-expanded="false">Plan</button>
+          <div class="panel plan">
+            <p><b>Before you go</b> <a href="#">Packing list</a> <a href="#">Permits</a> <a href="#">Insurance</a> <a href="#">Getting fit</a></p>
+            <p><b>On the way</b> <a href="#">Huts</a> <a href="#">Weather</a> <a href="#">Guides</a> <a href="#">Emergency</a></p>
+          </div>
+        </li>
+        <li>
+          <button type="button" aria-expanded="false">About</button>
+          <div class="panel about">
+            <p><a href="#">Our guides</a> <a href="#">Journal</a> <a href="#">Contact</a></p>
+          </div>
+        </li>
+      </ul>
+      <!-- One sheet and one marker for the whole menu -->
+      <span class="sheet"></span>
+      <span class="marker"></span>
+    </nav>
+
+    <h1>Walk slowly, see more</h1>
+  </main>
+</body>
+</html>

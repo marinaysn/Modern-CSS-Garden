@@ -143,6 +143,12 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 131 | Buttons | [Reverse fill](designs/131-reverse-fill) | changing transform-origin, scaleX fill, pseudo-element, keyboard focus, reduced motion, no JavaScript |
 | 132 | Buttons | [Travelling gaps](designs/132-travelling-gaps) | pseudo-element border gaps, skewX, opposite position transitions, keyboard focus, reduced motion, no JavaScript |
 | 133 | Buttons | [Contact split](designs/133-contact-split) | border-radius and scale transitions, SVG icons, inert options, aria-expanded, pointer and keyboard events, small script |
+| 134 | Areas | [Ink weather](designs/134-ink-weather) | liquid from `blur()` and `contrast()`, `mix-blend-mode: difference` and `multiply`, relative colors with `rgb(from …)`, canvas drops with swirls, small script |
+| 135 | Menus | [Gliding menu](designs/135-gliding-menu) | moving `anchor-name`, `anchor()` and `anchor-size()` transitions, a million-second delay that remembers a place, `:has()`, small script |
+| 136 | Backgrounds | [Bubble drift](designs/136-bubble-drift) | layered gradients, masked soap film, staggered translate and scale, pause control, visibility observer, reduced motion |
+| 137 | Effects | [Square echo](designs/137-square-echo) | staggered rotate animation, alternating layers, :has() pause, responsive sizing, reduced motion, no JavaScript |
+| 138 | Buttons | [Glow switch](designs/138-glow-switch) | native checkbox switch, :has(), per-letter opacity and blur transitions, reversed delays, reduced motion, no JavaScript |
+| 139 | Buttons | [Ticket punch](designs/139-ticket-punch) | @property length, repeating radial mask, tear-away transform, stamp transition, aria-pressed, small script |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -248,6 +254,18 @@ Travelling gaps is inspired by [Button With Awesome Hover Effects Using HTML & C
 
 Contact split is inspired by [Awesome Social Media Icon hover effect using HTML CSS](https://www.youtube.com/watch?v=u6KvM0m3a8U) by Divinector, with its own code and inline icons. Contact choices are local demonstrations.
 
+Ink weather is inspired by [Building the Most Satisfying Cursor Trail on the Web](https://www.youtube.com/watch?v=6QDdUm6eISE) by Codegrid, with its own code and design.
+
+Gliding menu is an original CSS experiment.
+
+Bubble drift is inspired by [Css Bubbles | Css animation Transition | cool css effects](https://www.youtube.com/watch?v=TRSpd5-U2v8) by Amazing Techno Tutorials, with its own code and CSS bubble artwork.
+
+Square echo is inspired by [CSS Creative Shape Animation Effects](https://www.youtube.com/watch?v=4iP2m68x-gs) by Online Tutorials, with its own code.
+
+Glow switch is inspired by [CSS Fading Text Animation Effects](https://www.youtube.com/watch?v=DmZ228AmKDQ) by Online Tutorials, with its own code and greeting.
+
+Ticket punch is an original CSS experiment.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -261,7 +279,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/134-name/` with its own `index.html` and `style.css`.
+1. Create `designs/140-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

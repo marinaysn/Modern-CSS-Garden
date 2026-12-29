@@ -1,0 +1,125 @@
+@property --punch {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f3ecd9, #202c2a);
+  --grid: light-dark(#264d3b0c, #d3e2bb09);
+  --ink: light-dark(#264c42, #e8e5cc);
+  --cream: #f8e9b9;
+  --ticket: #234e4b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 2rem 2rem,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 2rem 2rem,
+    var(--paper);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main { width: min(100%, 29rem); padding: 1rem 1.5rem; text-align: center; }
+h1 { margin: 0; font: italic 400 1.3rem/1.2 Georgia, serif; }
+
+.ticket {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  width: min(100%, 23rem);
+  min-height: 8rem;
+  margin: 1.25rem auto 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.admission {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.8rem 1rem 1rem;
+  border-radius: 0.5rem 0 0 0.5rem;
+  background:
+    linear-gradient(#ffffff05, transparent 55%),
+    var(--ticket);
+  /* Five true holes repeat down the edge; the page remains visible through them. */
+  mask: radial-gradient(circle at calc(100% - 0.65rem) 50%, transparent var(--punch), #000 calc(var(--punch) + 0.5px)) 0 0 / 100% 20% repeat-y;
+  transition: --punch 0.35s ease, rotate 0.45s ease;
+}
+
+.venue { font: 0.52rem/1.3 monospace; letter-spacing: 0.08em; text-transform: uppercase; }
+.title { display: grid; font: 700 clamp(1.35rem, 6vw, 2rem)/1 Georgia, serif; text-transform: uppercase; }
+.title > span { grid-area: 1 / 1; transition: opacity 0.2s; }
+.after { opacity: 0; }
+.serial { display: flex; justify-content: space-between; gap: 0.4rem; font: 0.48rem/1.2 monospace; letter-spacing: 0.05em; }
+.serial > span { opacity: 0.65; }
+
+.stamp {
+  position: absolute;
+  right: 1.65rem;
+  bottom: 1.9rem;
+  padding: 0.25rem 0.5rem;
+  border: 2px solid #ffc18a;
+  color: #ffc18a;
+  font: 700 0.65rem/1 monospace;
+  letter-spacing: 0.12em;
+  rotate: -16deg;
+  scale: 1.5;
+  opacity: 0;
+  transition: opacity 0.15s, scale 0.2s;
+}
+
+.stub {
+  display: grid;
+  justify-items: center;
+  align-content: space-between;
+  padding: 1rem 0.5rem;
+  border-left: 2px dashed #234e4b70;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: #edbe69;
+  color: #234e4b;
+  font: 700 0.7rem/1 monospace;
+  letter-spacing: 0.12em;
+  transform-origin: top left;
+  transition: translate 0.55s ease, rotate 0.55s ease, opacity 0.4s ease;
+}
+
+.barcode {
+  width: 2.2rem;
+  height: 2.2rem;
+  background: repeating-linear-gradient(90deg, #234e4b 0 2px, transparent 2px 4px, #234e4b 4px 5px, transparent 5px 8px);
+}
+
+.ticket[aria-pressed="true"] .admission { --punch: 0.28rem; rotate: -2deg; }
+.ticket[aria-pressed="true"] .stub {
+  translate: 1.25rem 3rem;
+  rotate: 22deg;
+  opacity: 0;
+  transition-delay: 0.35s;
+}
+
+.ticket[aria-pressed="true"] .before { opacity: 0; }
+.ticket[aria-pressed="true"] .after { opacity: 1; transition-delay: 0.25s; }
+.ticket[aria-pressed="true"] .stamp { opacity: 1; scale: 1; transition-delay: 0.45s; }
+.ticket:focus-visible { outline: 3px solid var(--ink); outline-offset: 9px; border-radius: 0.5rem; }
+.status { min-height: 3em; margin: 0; font-size: 0.8rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .admission, .stub, .stamp, .title > span { transition: none !important; }
+}

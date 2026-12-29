@@ -1,0 +1,178 @@
+/*
+  Ink weather
+  The cursor pulls ink across the page, and everything under it turns around:
+  black letters become white, the photo becomes a negative.
+  1. The script paints soft white drops on a black canvas.
+  2. blur() melts the drops together, and contrast() makes the edge sharp
+     again. Now it looks like one liquid.
+  3. mix-blend-mode: difference puts the canvas on the page. Black changes
+     nothing, white turns the colors around.
+*/
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f6f4ef, #111214);
+  --text: light-dark(#0d0e10, #f3f1ec);
+
+  /* The color you want to see on the paper */
+  --ink: light-dark(#000, #fff);
+  /* Difference turns a color around, so on light paper we give it the opposite */
+  --turned: light-dark(
+    rgb(from var(--ink) calc(255 - r) calc(255 - g) calc(255 - b)),
+    var(--ink));
+}
+
+.blue { --swatch: #2438c9; }
+.rust { --swatch: #c43d1d; }
+.pine { --swatch: #12664e; }
+.mono { --swatch: light-dark(#000, #fff); }
+
+:root:has(.blue :checked) { --ink: #2438c9; }
+:root:has(.rust :checked) { --ink: #c43d1d; }
+:root:has(.pine :checked) { --ink: #12664e; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--text);
+  font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: clamp(1rem, 3vw, 2.25rem);
+  overflow: clip;
+  background: var(--paper);
+  touch-action: pan-y; /* a finger paints sideways and scrolls up and down */
+  user-select: none; /* painting must not select the text */
+}
+
+/* ---------- The page ---------- */
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+fieldset {
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.9rem;
+}
+
+legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  cursor: pointer;
+}
+
+input {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--swatch);
+  cursor: pointer;
+}
+
+input:checked {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+input:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 4px;
+}
+
+h1 {
+  margin: auto 0 0;
+  font-size: clamp(3.1rem, 14.2vw, 15rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.88;
+}
+
+h1 span { display: block; }
+
+p {
+  max-width: 22rem;
+  margin: clamp(1rem, 3vw, 2rem) 0 auto;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+}
+
+/* The sky of the photo becomes white, and multiply hides white on paper */
+.mountains {
+  position: absolute;
+  z-index: -1;
+  inset: 38% 0 0;
+  background: url("images/mountains.webp") 50% 30% / cover;
+  filter: grayscale(1) brightness(1.55) contrast(1.5);
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(#0000, #000 45%);
+  opacity: 0.55;
+}
+
+/* ---------- The ink ---------- */
+
+.ink {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
+/* Bigger than the page, because blur() makes the outer edge transparent */
+canvas {
+  position: absolute;
+  inset: -60px;
+  width: calc(100% + 120px);
+  height: calc(100% + 120px);
+  background: #000;
+  filter: blur(9px) contrast(28);
+}
+
+/* Multiply gives the white parts a color, black stays black */
+.ink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--turned);
+  mix-blend-mode: multiply;
+  transition: background-color 0.4s;
+}
+
+/* On dark paper the photo starts as a negative, and the ink shows the real one */
+@media (prefers-color-scheme: dark) {
+  .mountains {
+    filter: grayscale(1) brightness(1.55) contrast(1.5) invert(1);
+    mix-blend-mode: screen;
+  }
+}
+
+@media (max-width: 480px) {
+  fieldset { gap: 0.8rem; font-size: 0.85rem; }
+}

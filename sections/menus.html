@@ -422,6 +422,64 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/096-sidebar-menu">Open on GitHub</a>
       </dialog>
     </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/135-gliding-menu/index.html" title="Live demo: Gliding menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Gliding menu</h2>
+          <p>One sheet glides from menu to menu and changes its size on the way. The open panel gets an <code>anchor-name</code>, and the sheet takes its place and size from it with <code>anchor()</code> and <code>anchor-size()</code>. The small script is only for screen readers and Escape.</p>
+          <button type="button" popovertarget="code-135">View code<span class="visually-hidden"> for Gliding menu</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-135" popover aria-labelledby="code-135-title">
+        <header>
+          <h2 id="code-135-title">Gliding menu code</h2>
+          <button type="button" popovertarget="code-135" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;nav aria-label="Main"&gt;
+    &lt;strong&gt;Northbound&lt;/strong&gt;
+    &lt;ul&gt;
+      &lt;li&gt;
+        &lt;button type="button" aria-expanded="false"&gt;Trips&lt;/button&gt;
+        &lt;div class="panel trips"&gt;
+          &lt;a href="#"&gt;&lt;img src="images/peak.webp" alt=""&gt;&lt;b&gt;Fishtail trail&lt;/b&gt; 6 days&lt;/a&gt;
+          &lt;a href="#"&gt;&lt;img src="images/boat.webp" alt=""&gt;&lt;b&gt;Evening lake&lt;/b&gt; 2 days&lt;/a&gt;
+          &lt;a href="#"&gt;&lt;img src="images/clouds.webp" alt=""&gt;&lt;b&gt;Cloud ridge&lt;/b&gt; 4 days&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;button type="button" aria-expanded="false"&gt;Plan&lt;/button&gt;
+        &lt;div class="panel plan"&gt;
+          &lt;p&gt;&lt;b&gt;Before you go&lt;/b&gt; &lt;a href="#"&gt;Packing list&lt;/a&gt; &lt;a href="#"&gt;Permits&lt;/a&gt; &lt;a href="#"&gt;Insurance&lt;/a&gt; &lt;a href="#"&gt;Getting fit&lt;/a&gt;&lt;/p&gt;
+          &lt;p&gt;&lt;b&gt;On the way&lt;/b&gt; &lt;a href="#"&gt;Huts&lt;/a&gt; &lt;a href="#"&gt;Weather&lt;/a&gt; &lt;a href="#"&gt;Guides&lt;/a&gt; &lt;a href="#"&gt;Emergency&lt;/a&gt;&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;button type="button" aria-expanded="false"&gt;About&lt;/button&gt;
+        &lt;div class="panel about"&gt;
+          &lt;p&gt;&lt;a href="#"&gt;Our guides&lt;/a&gt; &lt;a href="#"&gt;Journal&lt;/a&gt; &lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;!-- One sheet and one marker for the whole menu --&gt;
+    &lt;span class="sheet"&gt;&lt;/span&gt;
+    &lt;span class="marker"&gt;&lt;/span&gt;
+  &lt;/nav&gt;
+
+  &lt;h1&gt;Walk slowly, see more&lt;/h1&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/135-gliding-menu/style.css" title="CSS code: Gliding menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/135-gliding-menu/script.js" title="JavaScript code: Gliding menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/135-gliding-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

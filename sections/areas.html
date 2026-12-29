@@ -646,6 +646,50 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/117-slanted-escape">Open on GitHub</a>
       </dialog>
     </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/134-ink-weather/index.html" title="Live demo: Ink weather" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Ink weather</h2>
+          <p>Move over the page and pull ink behind you. Letters turn white under it and the photo becomes a negative. A small script moves soft drops, <code>blur()</code> and <code>contrast()</code> melt them into a liquid, and <code>mix-blend-mode: difference</code> turns the colors around. Pick an ink color at the top.</p>
+          <button type="button" popovertarget="code-134">View code<span class="visually-hidden"> for Ink weather</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-134" popover aria-labelledby="code-134-title">
+        <header>
+          <h2 id="code-134-title">Ink weather code</h2>
+          <button type="button" popovertarget="code-134" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;header&gt;
+    &lt;strong&gt;Ridge Hut&lt;/strong&gt;
+    &lt;fieldset&gt;
+      &lt;legend&gt;Ink color&lt;/legend&gt;
+      &lt;label class="mono"&gt;&lt;input type="radio" name="ink" checked&gt; Mono&lt;/label&gt;
+      &lt;label class="blue"&gt;&lt;input type="radio" name="ink"&gt; Blue&lt;/label&gt;
+      &lt;label class="rust"&gt;&lt;input type="radio" name="ink"&gt; Rust&lt;/label&gt;
+      &lt;label class="pine"&gt;&lt;input type="radio" name="ink"&gt; Pine&lt;/label&gt;
+    &lt;/fieldset&gt;
+  &lt;/header&gt;
+
+  &lt;h1&gt;Bring your &lt;span&gt;own weather&lt;/span&gt;&lt;/h1&gt;
+  &lt;p&gt;Four quiet rooms at 2,300 metres. Storms are included in the price.&lt;/p&gt;
+  &lt;div class="mountains"&gt;&lt;/div&gt;
+
+  &lt;!-- The ink lies on top of the whole page and turns its colors around --&gt;
+  &lt;div class="ink" aria-hidden="true"&gt;&lt;canvas&gt;&lt;/canvas&gt;&lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/134-ink-weather/style.css" title="CSS code: Ink weather" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/134-ink-weather/script.js" title="JavaScript code: Ink weather" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/134-ink-weather">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

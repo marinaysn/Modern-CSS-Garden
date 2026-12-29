@@ -570,6 +570,41 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/110-next-year">Open on GitHub</a>
       </dialog>
     </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/137-square-echo/index.html" title="Live demo: Square echo" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Square echo</h2>
+          <p>Seven alternating squares turn with slightly staggered timing, forming a shifting geometric spiral. Pure CSS, with a pause checkbox and a still composition for reduced motion.</p>
+          <button type="button" popovertarget="code-137">View code<span class="visually-hidden"> for Square echo</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-137" popover aria-labelledby="code-137-title">
+        <header>
+          <h2 id="code-137-title">Square echo code</h2>
+          <button type="button" popovertarget="code-137" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;h1 class="visually-hidden"&gt;Square echo&lt;/h1&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;i style="--i: 0"&gt;&lt;/i&gt;
+      &lt;i style="--i: 1"&gt;&lt;/i&gt;
+      &lt;i style="--i: 2"&gt;&lt;/i&gt;
+      &lt;i style="--i: 3"&gt;&lt;/i&gt;
+      &lt;i style="--i: 4"&gt;&lt;/i&gt;
+      &lt;i style="--i: 5"&gt;&lt;/i&gt;
+      &lt;i style="--i: 6"&gt;&lt;/i&gt;
+    &lt;/div&gt;
+    &lt;label class="pause"&gt;&lt;input type="checkbox"&gt; Pause rotation&lt;/label&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/137-square-echo/style.css" title="CSS code: Square echo" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/137-square-echo">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

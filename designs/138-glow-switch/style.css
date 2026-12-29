@@ -1,0 +1,109 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background: #030503;
+  color: #f2f6f2;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  width: 100%;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.3rem;
+  border-radius: 2rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.switch input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.track {
+  position: relative;
+  width: 5rem;
+  height: 2.6rem;
+  border-radius: 2rem;
+  background: #181c18;
+  box-shadow: inset 0 2px 5px #0008;
+}
+
+.track::before {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  left: 0.3rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: #677067;
+  transition: translate 0.35s ease, background-color 0.35s, box-shadow 0.35s;
+}
+
+.state { display: grid; width: 2.5rem; font-weight: 600; letter-spacing: 0.06em; }
+.state span { grid-area: 1 / 1; transition: opacity 0.2s; }
+.on { opacity: 0; }
+
+.switch:has(:checked) .track::before {
+  translate: 2.4rem 0;
+  background: #16ee70;
+  box-shadow: 0 0 1.25rem #16ee7045;
+}
+
+.switch:has(:checked) .off { opacity: 0; }
+.switch:has(:checked) .on { opacity: 1; }
+.switch:has(:focus-visible) { outline: 2px solid #c8e8d0; outline-offset: 6px; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.3rem, 6.3vw, 3.3rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+/* Each character gets its own delay; switching off reverses their order. */
+h1 span {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(5px);
+  transition: opacity 0.65s, filter 0.65s;
+  transition-delay: calc((10 - var(--i)) * 0.055s);
+}
+
+main:has(.switch :checked) h1 span {
+  opacity: 1;
+  filter: blur(0);
+  transition-delay: calc(var(--i) * 0.055s);
+}
+
+p { margin: 0; color: #9ba99e; font-size: 0.8rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  .track::before, .state span, h1 span { transition: none; }
+}

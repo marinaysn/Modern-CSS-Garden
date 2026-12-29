@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticket punch | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>One for the collection.</h1>
+    <button class="ticket" type="button" aria-pressed="false" aria-label="Punch the ticket">
+      <span class="admission" aria-hidden="true">
+        <span class="venue">CSS Garden · Private show</span>
+        <span class="title"><span class="before">Admit one</span><span class="after">You're in</span></span>
+        <span class="serial">NO. 000139 <span>KEEP THIS PART</span></span>
+        <span class="stamp">VALID</span>
+      </span>
+      <span class="stub" aria-hidden="true"><span>ONE</span><span class="barcode"></span><span>139</span></span>
+    </button>
+    <p class="status" role="status">Click to punch your ticket.</p>
+  </main>
+</body>
+</html>

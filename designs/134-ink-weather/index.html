@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ink weather | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <strong>Ridge Hut</strong>
+      <fieldset>
+        <legend>Ink color</legend>
+        <label class="mono"><input type="radio" name="ink" checked> Mono</label>
+        <label class="blue"><input type="radio" name="ink"> Blue</label>
+        <label class="rust"><input type="radio" name="ink"> Rust</label>
+        <label class="pine"><input type="radio" name="ink"> Pine</label>
+      </fieldset>
+    </header>
+
+    <h1>Bring your <span>own weather</span></h1>
+    <p>Four quiet rooms at 2,300 metres. Storms are included in the price.</p>
+    <div class="mountains"></div>
+
+    <!-- The ink lies on top of the whole page and turns its colors around -->
+    <div class="ink" aria-hidden="true"><canvas></canvas></div>
+  </main>
+</body>
+</html>
