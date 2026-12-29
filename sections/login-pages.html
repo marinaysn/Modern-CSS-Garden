@@ -24,6 +24,57 @@
     <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
     <article class="plot">
       <div class="card">
+        <iframe class="taller" src="../designs/141-diagonal-login/index.html" title="Live demo: Diagonal login" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Diagonal login</h2>
+          <p>Two diagonal panels pivot around the lower corners, briefly filling the card with soft teal before revealing the other form. Floating labels follow your input, the hidden form leaves the tab order, and focus moves to the new heading. Submissions stay local.</p>
+          <button type="button" popovertarget="code-141">View code<span class="visually-hidden"> for Diagonal login</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-141" popover aria-labelledby="code-141-title">
+        <header>
+          <h2 id="code-141-title">Diagonal login code</h2>
+          <button type="button" popovertarget="code-141" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;section class="auth" data-mode="login" aria-label="Login and registration demo"&gt;
+      &lt;div class="sweep" aria-hidden="true"&gt;&lt;/div&gt;
+      &lt;div class="hinge hinge-login" aria-hidden="true"&gt;&lt;/div&gt;
+      &lt;div class="hinge hinge-register" aria-hidden="true"&gt;&lt;/div&gt;
+      &lt;form class="panel login" method="dialog" aria-labelledby="login-title"&gt;
+        &lt;h1 id="login-title" tabindex="-1"&gt;Login&lt;/h1&gt;
+        &lt;label class="field"&gt;&lt;input type="text" name="username" autocomplete="username" placeholder=" " required&gt;&lt;span&gt;Username&lt;/span&gt;&lt;/label&gt;
+        &lt;label class="field"&gt;&lt;input type="password" name="password" autocomplete="current-password" placeholder=" " required&gt;&lt;span&gt;Password&lt;/span&gt;&lt;/label&gt;
+        &lt;button class="submit" type="submit"&gt;Login&lt;/button&gt;
+        &lt;p class="switch"&gt;Don't have an account? &lt;button type="button" data-switch="register"&gt;Sign up&lt;/button&gt;&lt;/p&gt;
+        &lt;p class="status" role="status"&gt;&lt;/p&gt;
+      &lt;/form&gt;
+      &lt;form class="panel register" method="dialog" aria-labelledby="register-title" aria-hidden="true" inert&gt;
+        &lt;h1 id="register-title" tabindex="-1"&gt;Register&lt;/h1&gt;
+        &lt;label class="field"&gt;&lt;input type="text" name="username" autocomplete="username" placeholder=" " required&gt;&lt;span&gt;Username&lt;/span&gt;&lt;/label&gt;
+        &lt;label class="field"&gt;&lt;input type="email" name="email" autocomplete="email" placeholder=" " required&gt;&lt;span&gt;Email&lt;/span&gt;&lt;/label&gt;
+        &lt;label class="field"&gt;&lt;input type="password" name="password" autocomplete="new-password" minlength="6" placeholder=" " required&gt;&lt;span&gt;Password&lt;/span&gt;&lt;/label&gt;
+        &lt;button class="submit" type="submit"&gt;Register&lt;/button&gt;
+        &lt;p class="switch"&gt;Already have an account? &lt;button type="button" data-switch="login"&gt;Sign in&lt;/button&gt;&lt;/p&gt;
+        &lt;p class="status" role="status"&gt;&lt;/p&gt;
+      &lt;/form&gt;
+      &lt;div class="welcome back" aria-hidden="true"&gt;&lt;strong&gt;Welcome&lt;br&gt;back!&lt;/strong&gt;&lt;p&gt;Your next chapter starts here.&lt;/p&gt;&lt;/div&gt;
+      &lt;div class="welcome hello" aria-hidden="true"&gt;&lt;strong&gt;Welcome!&lt;/strong&gt;&lt;p&gt;Make a little room for something new.&lt;/p&gt;&lt;/div&gt;
+    &lt;/section&gt;
+    &lt;p class="note"&gt;Visual demo. Try made-up details.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/141-diagonal-login/style.css" title="CSS code: Diagonal login" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/141-diagonal-login/script.js" title="JavaScript code: Diagonal login" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/141-diagonal-login">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
         <iframe class="taller" src="../designs/091-liquid-login/index.html" title="Live demo: Liquid login" loading="lazy"></iframe>
         <div class="label">
           <h2>Liquid login</h2>
@@ -320,57 +371,6 @@
         <h3>JavaScript</h3>
         <iframe src="../designs/101-neon-runaway-login/script.js" title="JavaScript code: Neon runaway login" loading="lazy"></iframe>
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/101-neon-runaway-login">Open on GitHub</a>
-      </dialog>
-    </article>
-
-    <article class="plot">
-      <div class="card">
-        <iframe class="taller" src="../designs/141-diagonal-login/index.html" title="Live demo: Diagonal login" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Diagonal login</h2>
-          <p>Two diagonal panels pivot around the lower corners, briefly filling the card with soft teal before revealing the other form. Floating labels follow your input, the hidden form leaves the tab order, and focus moves to the new heading. Submissions stay local.</p>
-          <button type="button" popovertarget="code-141">View code<span class="visually-hidden"> for Diagonal login</span></button>
-        </div>
-      </div>
-
-      <dialog class="code" id="code-141" popover aria-labelledby="code-141-title">
-        <header>
-          <h2 id="code-141-title">Diagonal login code</h2>
-          <button type="button" popovertarget="code-141" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>&lt;main&gt;
-    &lt;section class="auth" data-mode="login" aria-label="Login and registration demo"&gt;
-      &lt;div class="sweep" aria-hidden="true"&gt;&lt;/div&gt;
-      &lt;div class="hinge hinge-login" aria-hidden="true"&gt;&lt;/div&gt;
-      &lt;div class="hinge hinge-register" aria-hidden="true"&gt;&lt;/div&gt;
-      &lt;form class="panel login" method="dialog" aria-labelledby="login-title"&gt;
-        &lt;h1 id="login-title" tabindex="-1"&gt;Login&lt;/h1&gt;
-        &lt;label class="field"&gt;&lt;input type="text" name="username" autocomplete="username" placeholder=" " required&gt;&lt;span&gt;Username&lt;/span&gt;&lt;/label&gt;
-        &lt;label class="field"&gt;&lt;input type="password" name="password" autocomplete="current-password" placeholder=" " required&gt;&lt;span&gt;Password&lt;/span&gt;&lt;/label&gt;
-        &lt;button class="submit" type="submit"&gt;Login&lt;/button&gt;
-        &lt;p class="switch"&gt;Don't have an account? &lt;button type="button" data-switch="register"&gt;Sign up&lt;/button&gt;&lt;/p&gt;
-        &lt;p class="status" role="status"&gt;&lt;/p&gt;
-      &lt;/form&gt;
-      &lt;form class="panel register" method="dialog" aria-labelledby="register-title" aria-hidden="true" inert&gt;
-        &lt;h1 id="register-title" tabindex="-1"&gt;Register&lt;/h1&gt;
-        &lt;label class="field"&gt;&lt;input type="text" name="username" autocomplete="username" placeholder=" " required&gt;&lt;span&gt;Username&lt;/span&gt;&lt;/label&gt;
-        &lt;label class="field"&gt;&lt;input type="email" name="email" autocomplete="email" placeholder=" " required&gt;&lt;span&gt;Email&lt;/span&gt;&lt;/label&gt;
-        &lt;label class="field"&gt;&lt;input type="password" name="password" autocomplete="new-password" minlength="6" placeholder=" " required&gt;&lt;span&gt;Password&lt;/span&gt;&lt;/label&gt;
-        &lt;button class="submit" type="submit"&gt;Register&lt;/button&gt;
-        &lt;p class="switch"&gt;Already have an account? &lt;button type="button" data-switch="login"&gt;Sign in&lt;/button&gt;&lt;/p&gt;
-        &lt;p class="status" role="status"&gt;&lt;/p&gt;
-      &lt;/form&gt;
-      &lt;div class="welcome back" aria-hidden="true"&gt;&lt;strong&gt;Welcome&lt;br&gt;back!&lt;/strong&gt;&lt;p&gt;Your next chapter starts here.&lt;/p&gt;&lt;/div&gt;
-      &lt;div class="welcome hello" aria-hidden="true"&gt;&lt;strong&gt;Welcome!&lt;/strong&gt;&lt;p&gt;Make a little room for something new.&lt;/p&gt;&lt;/div&gt;
-    &lt;/section&gt;
-    &lt;p class="note"&gt;Visual demo. Try made-up details.&lt;/p&gt;
-  &lt;/main&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/141-diagonal-login/style.css" title="CSS code: Diagonal login" loading="lazy"></iframe>
-        <h3>JavaScript</h3>
-        <iframe src="../designs/141-diagonal-login/script.js" title="JavaScript code: Diagonal login" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/141-diagonal-login">Open on GitHub</a>
       </dialog>
     </article>
   </main>
