@@ -18,11 +18,15 @@ main { width: min(100%, 54rem); padding: 1rem; }
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(135deg, #304a60, #479cb2);
+  /* Starts in the same dark color as the planes, so their edge melts into it. */
+  background: linear-gradient(to top right, var(--paper), #226781 50%, #2fa9c6);
 }
 
 /* Oversized dark planes hinge down around the two lower corners.
-   Order of the change: text leaves, old plane swings away, new plane swings in, text arrives. */
+   Order of the change: text leaves, old plane swings away, new plane swings in, text arrives.
+   Each plane turns only until its slanted edge lies flat, so the whole swing is visible.
+   It moves like a rolling ball: the old plane gains speed, the new one takes over
+   at the same speed and slowly comes to rest. */
 .hinge {
   position: absolute;
   z-index: 0;
@@ -31,7 +35,8 @@ main { width: min(100%, 54rem); padding: 1rem; }
   height: 300%;
   background: var(--paper);
   pointer-events: none;
-  transition: rotate 0.7s cubic-bezier(0.45, 0, 0.35, 1);
+  --leave: rotate 0.5s cubic-bezier(0.5, 0, 0.8, 0.7) 0.2s;
+  --land: rotate 0.6s cubic-bezier(0.2, 0.36, 0.4, 1) 0.67s;
 }
 
 .hinge-login {
@@ -39,19 +44,19 @@ main { width: min(100%, 54rem); padding: 1rem; }
   transform-origin: bottom right;
   transform: skewX(atan2(52cqw, 100cqh));
   rotate: 0deg;
-  transition-delay: 0.38s;
+  transition: var(--land);
 }
 
 .hinge-register {
   left: 16%;
   transform-origin: bottom left;
   transform: skewX(atan2(-49cqw, 100cqh));
-  rotate: 90deg;
-  transition-delay: 0.3s;
+  rotate: calc(atan2(100cqh, 49cqw) + 2deg);
+  transition: var(--leave);
 }
 
-.auth[data-mode="register"] .hinge-login { rotate: -90deg; transition-delay: 0.3s; }
-.auth[data-mode="register"] .hinge-register { rotate: 0deg; transition-delay: 0.38s; }
+.auth[data-mode="register"] .hinge-login { rotate: calc(-1 * atan2(100cqh, 52cqw) - 2deg); transition: var(--leave); }
+.auth[data-mode="register"] .hinge-register { rotate: 0deg; transition: var(--land); }
 
 .panel {
   position: absolute;
@@ -73,11 +78,11 @@ main { width: min(100%, 54rem); padding: 1rem; }
 .auth[data-mode="register"] .register { pointer-events: auto; }
 
 /* Rows blur and fade as they slide, one after another. */
-.panel > * { transition: translate 0.6s ease, opacity 0.6s ease, filter 0.6s ease; }
-.login > * { translate: 0; transition-delay: calc(0.7s + var(--order, 0) * 0.06s); }
-.register > * { translate: 60cqw 0; opacity: 0; filter: blur(8px); transition-delay: calc(var(--order, 0) * 0.05s); }
-.auth[data-mode="register"] .login > * { translate: -60cqw 0; opacity: 0; filter: blur(8px); transition-delay: calc(var(--order, 0) * 0.05s); }
-.auth[data-mode="register"] .register > * { translate: 0; opacity: 1; filter: none; transition-delay: calc(0.7s + var(--order, 0) * 0.06s); }
+.panel > * { transition: translate 0.5s ease, opacity 0.5s ease, filter 0.5s ease; }
+.login > * { translate: 0; transition-delay: calc(0.85s + var(--order, 0) * 0.04s); }
+.register > * { translate: 60cqw 0; opacity: 0; filter: blur(8px); transition-delay: calc(var(--order, 0) * 0.04s); }
+.auth[data-mode="register"] .login > * { translate: -60cqw 0; opacity: 0; filter: blur(8px); transition-delay: calc(var(--order, 0) * 0.04s); }
+.auth[data-mode="register"] .register > * { translate: 0; opacity: 1; filter: none; transition-delay: calc(0.85s + var(--order, 0) * 0.04s); }
 .panel > :nth-child(1) { --order: 0; }
 .panel > :nth-child(2) { --order: 1; }
 .panel > :nth-child(3) { --order: 2; }
@@ -123,15 +128,15 @@ button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
   width: 28%;
   translate: 0 -50%;
   text-align: center;
-  transition: transform 0.6s ease, opacity 0.6s ease, filter 0.6s ease;
+  transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease;
   pointer-events: none;
 }
-.back { right: 2%; transition-delay: 0.7s; }
+.back { right: 2%; transition-delay: 0.85s; }
 .hello { left: 2%; transform: translateX(-60cqw); opacity: 0; filter: blur(8px); transition-delay: 0s; }
 .welcome strong { font-size: clamp(1.2rem, 3vw, 2rem); line-height: 1.15; text-transform: uppercase; }
 .welcome p { max-width: 16ch; margin: 0.7rem auto 0; font-size: 0.7rem; }
 .auth[data-mode="register"] .back { transform: translateX(60cqw); opacity: 0; filter: blur(8px); transition-delay: 0s; }
-.auth[data-mode="register"] .hello { transform: translateX(0); opacity: 1; filter: none; transition-delay: 0.7s; }
+.auth[data-mode="register"] .hello { transform: translateX(0); opacity: 1; filter: none; transition-delay: 0.85s; }
 .note { margin: 0.6rem 0 0; color: #a3b1c5; font-size: 0.65rem; text-align: center; }
 
 @media (max-width: 26rem) {

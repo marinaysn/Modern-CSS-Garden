@@ -24,7 +24,7 @@ for (const button of auth.querySelectorAll('[data-switch]')) {
       active.querySelector('h1').focus({ preventScroll: true });
       auth.removeAttribute('aria-busy');
       changing = false;
-    }, 1700);
+    }, 1600);
   });
 }
 
