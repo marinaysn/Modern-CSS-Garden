@@ -1,0 +1,116 @@
+/*
+  Off the map
+  Nobody drew this map. The page only has a white 404 on black.
+  An SVG filter reads white as high and black as low, adds some hills,
+  and draws a line at every height, like on a real hiking map.
+  Change the digits or the "seed" in the HTML and you get another land.
+*/
+
+:root {
+  color-scheme: light dark;
+  --low: light-dark(#dfe8cf, #17231f);
+  --high: light-dark(#c98f57, #7f6a48);
+  --line: light-dark(#8a5a34, #b99a6b);
+  --paper: light-dark(#fffdf6, #101815);
+  --ink: light-dark(#26301f, #eef2e6);
+  --trail: light-dark(#b3261e, #ff8a73);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--low);
+  color: var(--ink);
+  font: 1rem/1.45 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: clip;
+}
+
+/* ---------- The map ---------- */
+
+.code {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding-bottom: 8rem;
+  background: #000;
+  color: #fff;
+  font: 800 clamp(9rem, 44vw, 20rem)/1 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  filter: url("#map");
+}
+
+.tools { position: absolute; }
+.low { flood-color: var(--low); }
+.high { flood-color: var(--high); }
+.line { flood-color: var(--line); flood-opacity: 0.9; }
+
+/* ---------- The trail ---------- */
+
+.trail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - 7rem);
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+}
+
+.dashes { stroke: var(--trail); stroke-width: 3; stroke-dasharray: 7 7; }
+
+/* The mask is one long dash. It grows, and the small dashes appear under it. */
+mask path {
+  stroke: #fff;
+  stroke-width: 12;
+  stroke-dasharray: 1;
+  animation: walk 3.5s 0.4s ease-in-out backwards;
+}
+
+.end {
+  stroke: var(--trail);
+  stroke-width: 4;
+  animation: end 0.3s 3.8s backwards;
+}
+
+@keyframes walk { from { stroke-dashoffset: 1; } }
+@keyframes end { from { opacity: 0; } }
+
+/* ---------- The legend ---------- */
+
+.legend {
+  position: relative;
+  margin: 1rem;
+  padding: 0.9rem 1.1rem 1rem;
+  max-width: 26rem;
+  border: 1px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: -5px;
+  background: var(--paper);
+}
+
+h1 { margin: 0; font-size: 1.35rem; line-height: 1.25; }
+.legend p { margin: 0.15rem 0 0.5rem; }
+
+a {
+  color: var(--trail);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+
+  &:hover { text-decoration-thickness: 2px; }
+  &:focus-visible { outline: 2px solid; outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }
+}

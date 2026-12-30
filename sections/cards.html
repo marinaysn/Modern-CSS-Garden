@@ -1164,7 +1164,56 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/157-airlock/index.html" title="Live demo: Airlock" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Airlock</h2>
+          <p>Light shines through the gap of a steel door. Hover, and its three plates slide away one after another to show the Moon, Mars or Titan. Click to keep a door open. Each plate is a full card cut with <code>clip-path</code>, and a style query opens everything at once. No JavaScript.</p>
+          <button type="button" popovertarget="code-157">View code<span class="visually-hidden"> for Airlock</span></button>
+        </div>
+      </div>
 
+      <dialog class="code" id="code-157" popover aria-labelledby="code-157-title">
+        <header>
+          <h2 id="code-157-title">Airlock code</h2>
+          <button type="button" popovertarget="code-157" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1&gt;Choose a landing&lt;/h1&gt;
+
+  &lt;div class="cards"&gt;
+    &lt;article class="moon"&gt;
+      &lt;input type="checkbox" aria-label="Keep Moon open"&gt;
+      &lt;div class="planet"&gt;&lt;/div&gt;
+      &lt;h2&gt;Moon&lt;/h2&gt;
+      &lt;p&gt;&lt;b&gt;3 days&lt;/b&gt; Quiet, gray and close to home.&lt;/p&gt;
+      &lt;div class="door" aria-hidden="true"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+    &lt;/article&gt;
+
+    &lt;article class="mars"&gt;
+      &lt;input type="checkbox" aria-label="Keep Mars open"&gt;
+      &lt;div class="planet"&gt;&lt;/div&gt;
+      &lt;h2&gt;Mars&lt;/h2&gt;
+      &lt;p&gt;&lt;b&gt;7 months&lt;/b&gt; Red dust and a blue sunset.&lt;/p&gt;
+      &lt;div class="door" aria-hidden="true"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+    &lt;/article&gt;
+
+    &lt;article class="titan"&gt;
+      &lt;input type="checkbox" aria-label="Keep Titan open"&gt;
+      &lt;div class="planet"&gt;&lt;/div&gt;
+      &lt;h2&gt;Titan&lt;/h2&gt;
+      &lt;p&gt;&lt;b&gt;7 years&lt;/b&gt; Lakes of methane, thick orange air.&lt;/p&gt;
+      &lt;div class="door" aria-hidden="true"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/157-airlock/style.css" title="CSS code: Airlock" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/157-airlock">Open on GitHub</a>
+      </dialog>
+    </article>
 
   </main>
 </body>

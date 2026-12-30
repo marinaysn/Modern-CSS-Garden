@@ -24,63 +24,53 @@
     <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
     <article class="plot">
       <div class="card">
-        <iframe class="tall" src="../designs/019-hungry-caterpillar/index.html" title="Live demo: Hungry caterpillar" loading="lazy"></iframe>
+        <iframe class="tall" src="../designs/154-quiet-shelf/index.html" title="Live demo: Quiet shelf" loading="lazy"></iframe>
         <div class="label">
-          <h2>Hungry caterpillar</h2>
-          <p>It eats every letter you type and grows one segment longer. Press Enter and it flies away as a butterfly. New segments grow with <code>@starting-style</code>, and the label moves with <code>:placeholder-shown</code>.</p>
-          <button type="button" popovertarget="code-019">View code<span class="visually-hidden"> for Hungry caterpillar</span></button>
+          <h2>Quiet shelf</h2>
+          <p>Type &ldquo;sea&rdquo; or &ldquo;Austen&rdquo;: the other books leave the shelf, and the rest glide together. The script only hides books. A view transition finds the way from the old place to the new one for each of them.</p>
+          <button type="button" popovertarget="code-154">View code<span class="visually-hidden"> for Quiet shelf</span></button>
         </div>
       </div>
 
-      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
-      <dialog class="code" id="code-019" popover aria-labelledby="code-019-title">
+      <dialog class="code" id="code-154" popover aria-labelledby="code-154-title">
         <header>
-          <h2 id="code-019-title">Hungry caterpillar code</h2>
-          <button type="button" popovertarget="code-019" popovertargetaction="hide" autofocus>Close</button>
+          <h2 id="code-154-title">Quiet shelf code</h2>
+          <button type="button" popovertarget="code-154" popovertargetaction="hide" autofocus>Close</button>
         </header>
         <h3>HTML</h3>
-        <pre><code>&lt;form class="card"&gt;
-  &lt;output for="name"&gt;Feed me your name, one letter at a time.&lt;/output&gt;
-
-  &lt;div class="field"&gt;
-    &lt;div class="caterpillar" aria-hidden="true"&gt;
-      &lt;!-- the script puts one &lt;span&gt; per letter here --&gt;
-      &lt;svg class="head" viewBox="0 0 40 52"&gt;
-        &lt;path class="line" d="M14 14 Q12 6 6 4 M26 14 Q28 6 34 4" /&gt;
-        &lt;circle class="tip" cx="6" cy="4" r="3" /&gt;
-        &lt;circle class="tip" cx="34" cy="4" r="3" /&gt;
-        &lt;circle class="face" cx="20" cy="31" r="19" /&gt;
-        &lt;g class="eyes"&gt;
-          &lt;circle cx="13" cy="28" r="3" /&gt;
-          &lt;circle cx="27" cy="28" r="3" /&gt;
-        &lt;/g&gt;
-        &lt;path class="line mouth" d="M13 37 Q20 44 27 37" /&gt;
-      &lt;/svg&gt;
-    &lt;/div&gt;
-
-    &lt;input id="name" type="text" placeholder=" " maxlength="12" required pattern=".*\S.*" title="Type at least one letter" autocomplete="off" spellcheck="false"&gt;
-    &lt;label for="name"&gt;Your name&lt;/label&gt;
-
-    &lt;svg class="butterfly" viewBox="0 0 60 48" aria-hidden="true"&gt;
-      &lt;g class="wing left"&gt;
-        &lt;path d="M29 23 C20 0 2 2 3 15 C4 24 18 27 29 25 Z" /&gt;
-        &lt;path class="low" d="M29 25 C14 26 8 36 13 43 C19 49 28 38 29 27 Z" /&gt;
-      &lt;/g&gt;
-      &lt;g class="wing right"&gt;
-        &lt;path d="M31 23 C40 0 58 2 57 15 C56 24 42 27 31 25 Z" /&gt;
-        &lt;path class="low" d="M31 25 C46 26 52 36 47 43 C41 49 32 38 31 27 Z" /&gt;
-      &lt;/g&gt;
-      &lt;path class="line" d="M30 16 V38 M30 16 Q28 9 24 8 M30 16 Q32 9 36 8" /&gt;
-    &lt;/svg&gt;
+        <pre><code>&lt;main&gt;
+  &lt;div class="top"&gt;
+    &lt;label&gt;Find a book &lt;input type="search" placeholder="Title, author or topic" autocomplete="off" spellcheck="false"&gt;&lt;/label&gt;
+    &lt;p role="status"&gt;&lt;/p&gt;
   &lt;/div&gt;
 
-  &lt;button&gt;Say hello&lt;/button&gt;
-&lt;/form&gt;</code></pre>
+  &lt;ul&gt;
+    &lt;!-- --w and --h: width and height, --c: color. data-about: the words you can also search for. --&gt;
+    &lt;li style="--w: 2.3; --h: 7.2; --c: #1f3a52" data-by="Herman Melville" data-about="sea whale ship travel"&gt;Moby-Dick&lt;/li&gt;
+    &lt;li style="--w: 1.7; --h: 6; --c: #b5533c" data-by="Jane Austen" data-about="love england"&gt;Emma&lt;/li&gt;
+    &lt;li style="--w: 2; --h: 6.6; --c: #2f2a33" data-by="Bram Stoker" data-about="night fear"&gt;Dracula&lt;/li&gt;
+    &lt;li style="--w: 1.8; --h: 6.3; --c: #567257" data-by="Henry D. Thoreau" data-about="forest nature lake"&gt;Walden&lt;/li&gt;
+    &lt;li style="--w: 2.5; --h: 7; --c: #8a6a35" data-by="George Eliot" data-about="love england village"&gt;Middlemarch&lt;/li&gt;
+    &lt;li style="--w: 1.6; --h: 5.6; --c: #d8c9a8" class="pale" data-by="Rudyard Kipling" data-about="travel india"&gt;Kim&lt;/li&gt;
+    &lt;li style="--w: 1.9; --h: 6.8; --c: #7a2f3b" data-by="Jane Austen" data-about="love sea england"&gt;Persuasion&lt;/li&gt;
+    &lt;li style="--w: 2.2; --h: 7.3; --c: #3f6d7d" data-by="R. L. Stevenson" data-about="sea ship travel gold"&gt;Treasure Island&lt;/li&gt;
+    &lt;li style="--w: 1.7; --h: 7.1; --c: #c7a24a" class="pale" data-by="Mary Shelley" data-about="night fear science"&gt;Frankenstein&lt;/li&gt;
+    &lt;li style="--w: 2; --h: 5.9; --c: #4b4668" data-by="Charlotte Brontë" data-about="love night england"&gt;Jane Eyre&lt;/li&gt;
+    &lt;li style="--w: 2.4; --h: 7.3; --c: #a8432f" data-by="Homer" data-about="sea ship travel greece"&gt;The Odyssey&lt;/li&gt;
+    &lt;li style="--w: 1.6; --h: 6.8; --c: #e3ddcf" class="pale" data-by="H. G. Wells" data-about="science travel"&gt;Time Machine&lt;/li&gt;
+    &lt;li style="--w: 1.9; --h: 6.7; --c: #35574a" data-by="J. M. Barrie" data-about="night sea ship london"&gt;Peter Pan&lt;/li&gt;
+    &lt;li style="--w: 2.1; --h: 6.7; --c: #27475f" data-by="Jack London" data-about="sea ship travel"&gt;The Sea-Wolf&lt;/li&gt;
+    &lt;li style="--w: 1.8; --h: 6.9; --c: #93553f" data-by="Johanna Spyri" data-about="nature mountains"&gt;Heidi&lt;/li&gt;
+    &lt;li style="--w: 1.7; --h: 5.8; --c: #6d7f8c" data-by="Anton Chekhov" data-about="sea bird theatre love"&gt;The Seagull&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;p class="none" hidden&gt;No book like that. Try &amp;ldquo;sea&amp;rdquo;, &amp;ldquo;night&amp;rdquo; or &amp;ldquo;Austen&amp;rdquo;.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
         <h3>CSS</h3>
-        <iframe src="../designs/019-hungry-caterpillar/style.css" title="CSS code: Hungry caterpillar" loading="lazy"></iframe>
+        <iframe src="../designs/154-quiet-shelf/style.css" title="CSS code: Quiet shelf" loading="lazy"></iframe>
         <h3>JavaScript</h3>
-        <iframe src="../designs/019-hungry-caterpillar/script.js" title="JavaScript code: Hungry caterpillar" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/019-hungry-caterpillar">Open on GitHub</a>
+        <iframe src="../designs/154-quiet-shelf/script.js" title="JavaScript code: Quiet shelf" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/154-quiet-shelf">Open on GitHub</a>
       </dialog>
     </article>
 
@@ -126,6 +116,43 @@
         <h3>JavaScript</h3>
         <iframe src="../designs/037-departure-board/script.js" title="JavaScript code: Departure board" loading="lazy"></iframe>
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/037-departure-board">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/130-paint-deck/index.html" title="Live demo: Paint deck" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Paint deck</h2>
+          <p>A real <code>&lt;select&gt;</code> that opens like a fan of paint cards. Pick one and the wall gets that color. <code>appearance: base-select</code> lets CSS style the open list, and the keyboard still works. No JavaScript.</p>
+          <button type="button" popovertarget="code-130">View code<span class="visually-hidden"> for Paint deck</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-130" popover aria-labelledby="code-130-title">
+        <header>
+          <h2 id="code-130-title">Paint deck code</h2>
+          <button type="button" popovertarget="code-130" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;label for="paint"&gt;Color for this wall&lt;/label&gt;
+  &lt;select id="paint"&gt;
+    &lt;button&gt;
+      &lt;selectedcontent&gt;&lt;/selectedcontent&gt;
+    &lt;/button&gt;
+    &lt;option value="clay"&gt;&lt;span&gt;Clay&lt;/span&gt;&lt;/option&gt;
+    &lt;option value="ochre"&gt;&lt;span&gt;Ochre&lt;/span&gt;&lt;/option&gt;
+    &lt;option value="moss"&gt;&lt;span&gt;Moss&lt;/span&gt;&lt;/option&gt;
+    &lt;option value="sage" selected&gt;&lt;span&gt;Sage&lt;/span&gt;&lt;/option&gt;
+    &lt;option value="slate"&gt;&lt;span&gt;Slate&lt;/span&gt;&lt;/option&gt;
+    &lt;option value="ink"&gt;&lt;span&gt;Ink&lt;/span&gt;&lt;/option&gt;
+    &lt;option value="plum"&gt;&lt;span&gt;Plum&lt;/span&gt;&lt;/option&gt;
+  &lt;/select&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/130-paint-deck/style.css" title="CSS code: Paint deck" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/130-paint-deck">Open on GitHub</a>
       </dialog>
     </article>
 
@@ -195,90 +222,63 @@
 
     <article class="plot">
       <div class="card">
-        <iframe class="tall" src="../designs/130-paint-deck/index.html" title="Live demo: Paint deck" loading="lazy"></iframe>
+        <iframe class="tall" src="../designs/019-hungry-caterpillar/index.html" title="Live demo: Hungry caterpillar" loading="lazy"></iframe>
         <div class="label">
-          <h2>Paint deck</h2>
-          <p>A real <code>&lt;select&gt;</code> that opens like a fan of paint cards. Pick one and the wall gets that color. <code>appearance: base-select</code> lets CSS style the open list, and the keyboard still works. No JavaScript.</p>
-          <button type="button" popovertarget="code-130">View code<span class="visually-hidden"> for Paint deck</span></button>
+          <h2>Hungry caterpillar</h2>
+          <p>It eats every letter you type and grows one segment longer. Press Enter and it flies away as a butterfly. New segments grow with <code>@starting-style</code>, and the label moves with <code>:placeholder-shown</code>.</p>
+          <button type="button" popovertarget="code-019">View code<span class="visually-hidden"> for Hungry caterpillar</span></button>
         </div>
       </div>
 
-      <dialog class="code" id="code-130" popover aria-labelledby="code-130-title">
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-019" popover aria-labelledby="code-019-title">
         <header>
-          <h2 id="code-130-title">Paint deck code</h2>
-          <button type="button" popovertarget="code-130" popovertargetaction="hide" autofocus>Close</button>
+          <h2 id="code-019-title">Hungry caterpillar code</h2>
+          <button type="button" popovertarget="code-019" popovertargetaction="hide" autofocus>Close</button>
         </header>
         <h3>HTML</h3>
-        <pre><code>&lt;main&gt;
-  &lt;label for="paint"&gt;Color for this wall&lt;/label&gt;
-  &lt;select id="paint"&gt;
-    &lt;button&gt;
-      &lt;selectedcontent&gt;&lt;/selectedcontent&gt;
-    &lt;/button&gt;
-    &lt;option value="clay"&gt;&lt;span&gt;Clay&lt;/span&gt;&lt;/option&gt;
-    &lt;option value="ochre"&gt;&lt;span&gt;Ochre&lt;/span&gt;&lt;/option&gt;
-    &lt;option value="moss"&gt;&lt;span&gt;Moss&lt;/span&gt;&lt;/option&gt;
-    &lt;option value="sage" selected&gt;&lt;span&gt;Sage&lt;/span&gt;&lt;/option&gt;
-    &lt;option value="slate"&gt;&lt;span&gt;Slate&lt;/span&gt;&lt;/option&gt;
-    &lt;option value="ink"&gt;&lt;span&gt;Ink&lt;/span&gt;&lt;/option&gt;
-    &lt;option value="plum"&gt;&lt;span&gt;Plum&lt;/span&gt;&lt;/option&gt;
-  &lt;/select&gt;
-&lt;/main&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/130-paint-deck/style.css" title="CSS code: Paint deck" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/130-paint-deck">Open on GitHub</a>
-      </dialog>
-    </article>
+        <pre><code>&lt;form class="card"&gt;
+  &lt;output for="name"&gt;Feed me your name, one letter at a time.&lt;/output&gt;
 
-    <article class="plot">
-      <div class="card">
-        <iframe class="tall" src="../designs/154-quiet-shelf/index.html" title="Live demo: Quiet shelf" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Quiet shelf</h2>
-          <p>Type &ldquo;sea&rdquo; or &ldquo;Austen&rdquo;: the other books leave the shelf, and the rest glide together. The script only hides books. A view transition finds the way from the old place to the new one for each of them.</p>
-          <button type="button" popovertarget="code-154">View code<span class="visually-hidden"> for Quiet shelf</span></button>
-        </div>
-      </div>
+  &lt;div class="field"&gt;
+    &lt;div class="caterpillar" aria-hidden="true"&gt;
+      &lt;!-- the script puts one &lt;span&gt; per letter here --&gt;
+      &lt;svg class="head" viewBox="0 0 40 52"&gt;
+        &lt;path class="line" d="M14 14 Q12 6 6 4 M26 14 Q28 6 34 4" /&gt;
+        &lt;circle class="tip" cx="6" cy="4" r="3" /&gt;
+        &lt;circle class="tip" cx="34" cy="4" r="3" /&gt;
+        &lt;circle class="face" cx="20" cy="31" r="19" /&gt;
+        &lt;g class="eyes"&gt;
+          &lt;circle cx="13" cy="28" r="3" /&gt;
+          &lt;circle cx="27" cy="28" r="3" /&gt;
+        &lt;/g&gt;
+        &lt;path class="line mouth" d="M13 37 Q20 44 27 37" /&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
 
-      <dialog class="code" id="code-154" popover aria-labelledby="code-154-title">
-        <header>
-          <h2 id="code-154-title">Quiet shelf code</h2>
-          <button type="button" popovertarget="code-154" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>&lt;main&gt;
-  &lt;div class="top"&gt;
-    &lt;label&gt;Find a book &lt;input type="search" placeholder="Title, author or topic" autocomplete="off" spellcheck="false"&gt;&lt;/label&gt;
-    &lt;p role="status"&gt;&lt;/p&gt;
+    &lt;input id="name" type="text" placeholder=" " maxlength="12" required pattern=".*\S.*" title="Type at least one letter" autocomplete="off" spellcheck="false"&gt;
+    &lt;label for="name"&gt;Your name&lt;/label&gt;
+
+    &lt;svg class="butterfly" viewBox="0 0 60 48" aria-hidden="true"&gt;
+      &lt;g class="wing left"&gt;
+        &lt;path d="M29 23 C20 0 2 2 3 15 C4 24 18 27 29 25 Z" /&gt;
+        &lt;path class="low" d="M29 25 C14 26 8 36 13 43 C19 49 28 38 29 27 Z" /&gt;
+      &lt;/g&gt;
+      &lt;g class="wing right"&gt;
+        &lt;path d="M31 23 C40 0 58 2 57 15 C56 24 42 27 31 25 Z" /&gt;
+        &lt;path class="low" d="M31 25 C46 26 52 36 47 43 C41 49 32 38 31 27 Z" /&gt;
+      &lt;/g&gt;
+      &lt;path class="line" d="M30 16 V38 M30 16 Q28 9 24 8 M30 16 Q32 9 36 8" /&gt;
+    &lt;/svg&gt;
   &lt;/div&gt;
 
-  &lt;ul&gt;
-    &lt;!-- --w and --h: width and height, --c: color. data-about: the words you can also search for. --&gt;
-    &lt;li style="--w: 2.3; --h: 7.2; --c: #1f3a52" data-by="Herman Melville" data-about="sea whale ship travel"&gt;Moby-Dick&lt;/li&gt;
-    &lt;li style="--w: 1.7; --h: 6; --c: #b5533c" data-by="Jane Austen" data-about="love england"&gt;Emma&lt;/li&gt;
-    &lt;li style="--w: 2; --h: 6.6; --c: #2f2a33" data-by="Bram Stoker" data-about="night fear"&gt;Dracula&lt;/li&gt;
-    &lt;li style="--w: 1.8; --h: 6.3; --c: #567257" data-by="Henry D. Thoreau" data-about="forest nature lake"&gt;Walden&lt;/li&gt;
-    &lt;li style="--w: 2.5; --h: 7; --c: #8a6a35" data-by="George Eliot" data-about="love england village"&gt;Middlemarch&lt;/li&gt;
-    &lt;li style="--w: 1.6; --h: 5.6; --c: #d8c9a8" class="pale" data-by="Rudyard Kipling" data-about="travel india"&gt;Kim&lt;/li&gt;
-    &lt;li style="--w: 1.9; --h: 6.8; --c: #7a2f3b" data-by="Jane Austen" data-about="love sea england"&gt;Persuasion&lt;/li&gt;
-    &lt;li style="--w: 2.2; --h: 7.3; --c: #3f6d7d" data-by="R. L. Stevenson" data-about="sea ship travel gold"&gt;Treasure Island&lt;/li&gt;
-    &lt;li style="--w: 1.7; --h: 7.1; --c: #c7a24a" class="pale" data-by="Mary Shelley" data-about="night fear science"&gt;Frankenstein&lt;/li&gt;
-    &lt;li style="--w: 2; --h: 5.9; --c: #4b4668" data-by="Charlotte Brontë" data-about="love night england"&gt;Jane Eyre&lt;/li&gt;
-    &lt;li style="--w: 2.4; --h: 7.3; --c: #a8432f" data-by="Homer" data-about="sea ship travel greece"&gt;The Odyssey&lt;/li&gt;
-    &lt;li style="--w: 1.6; --h: 6.8; --c: #e3ddcf" class="pale" data-by="H. G. Wells" data-about="science travel"&gt;Time Machine&lt;/li&gt;
-    &lt;li style="--w: 1.9; --h: 6.7; --c: #35574a" data-by="J. M. Barrie" data-about="night sea ship london"&gt;Peter Pan&lt;/li&gt;
-    &lt;li style="--w: 2.1; --h: 6.7; --c: #27475f" data-by="Jack London" data-about="sea ship travel"&gt;The Sea-Wolf&lt;/li&gt;
-    &lt;li style="--w: 1.8; --h: 6.9; --c: #93553f" data-by="Johanna Spyri" data-about="nature mountains"&gt;Heidi&lt;/li&gt;
-    &lt;li style="--w: 1.7; --h: 5.8; --c: #6d7f8c" data-by="Anton Chekhov" data-about="sea bird theatre love"&gt;The Seagull&lt;/li&gt;
-  &lt;/ul&gt;
-
-  &lt;p class="none" hidden&gt;No book like that. Try &amp;ldquo;sea&amp;rdquo;, &amp;ldquo;night&amp;rdquo; or &amp;ldquo;Austen&amp;rdquo;.&lt;/p&gt;
-&lt;/main&gt;</code></pre>
+  &lt;button&gt;Say hello&lt;/button&gt;
+&lt;/form&gt;</code></pre>
         <h3>CSS</h3>
-        <iframe src="../designs/154-quiet-shelf/style.css" title="CSS code: Quiet shelf" loading="lazy"></iframe>
+        <iframe src="../designs/019-hungry-caterpillar/style.css" title="CSS code: Hungry caterpillar" loading="lazy"></iframe>
         <h3>JavaScript</h3>
-        <iframe src="../designs/154-quiet-shelf/script.js" title="JavaScript code: Quiet shelf" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/154-quiet-shelf">Open on GitHub</a>
+        <iframe src="../designs/019-hungry-caterpillar/script.js" title="JavaScript code: Hungry caterpillar" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/019-hungry-caterpillar">Open on GitHub</a>
       </dialog>
     </article>
 

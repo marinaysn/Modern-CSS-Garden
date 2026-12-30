@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Off the map | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p class="code">404</p>
+
+    <!-- The trail, and the place where it ends -->
+    <svg class="trail" viewBox="0 0 450 260" aria-hidden="true">
+      <mask id="walked"><path pathLength="1" d="M-10 236C50 214 66 246 112 226S168 176 214 190 268 214 306 196 338 160 366 168"/></mask>
+      <path class="dashes" mask="url(#walked)" d="M-10 236C50 214 66 246 112 226S168 176 214 190 268 214 306 196 338 160 366 168"/>
+      <path class="end" d="m359 161 14 14m0-14-14 14"/>
+    </svg>
+
+    <div class="legend">
+      <h1>You walked off the map</h1>
+      <p>This page isn&rsquo;t here. The trail ends at 404&nbsp;m.</p>
+      <a href="../../index.html" target="_top">Back to the start</a>
+    </div>
+  </main>
+
+  <!-- Makes a map out of anything white: white is high, black is low -->
+  <svg class="tools" width="0" height="0" aria-hidden="true">
+    <filter id="map" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <!-- 1. The land: soft hills from noise, and the digits as mountains -->
+      <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="mountains"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.007 0.009" numOctaves="2" seed="8"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.5 0 0 0 -0.35" result="hills"/>
+      <feColorMatrix in="mountains" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="digits"/>
+      <feComposite in="hills" in2="digits" operator="arithmetic" k2="0.5" k3="0.55"/>
+      <feGaussianBlur stdDeviation="3" result="height"/>
+
+      <!-- 2. The colors: the higher, the more of the second color -->
+      <feComponentTransfer in="height" result="steps">
+        <feFuncA type="discrete" tableValues="0 0 0.1 0.2 0.3 0.42 0.54 0.66 0.8 1"/>
+      </feComponentTransfer>
+      <feFlood class="low" result="low"/>
+      <feFlood class="high"/>
+      <feComposite operator="in" in2="steps" result="high"/>
+
+      <!-- 3. The lines: stripes of 0 and 1, and only their outline stays -->
+      <feComponentTransfer in="height" result="stripes">
+        <feFuncA type="discrete" tableValues="0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1 0 1"/>
+      </feComponentTransfer>
+      <feMorphology operator="dilate" radius="1" result="wider"/>
+      <feComposite in="wider" in2="stripes" operator="out"/>
+      <feGaussianBlur stdDeviation="0.3" result="outline"/>
+      <feFlood class="line"/>
+      <feComposite operator="in" in2="outline" result="lines"/>
+
+      <feMerge>
+        <feMergeNode in="low"/>
+        <feMergeNode in="high"/>
+        <feMergeNode in="lines"/>
+      </feMerge>
+    </filter>
+  </svg>
+</body>
+</html>

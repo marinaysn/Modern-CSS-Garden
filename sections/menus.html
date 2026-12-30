@@ -24,402 +24,42 @@
     <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
     <article class="plot">
       <div class="card">
-        <iframe class="tall" src="../designs/045-dropdown-menu/index.html" title="Live demo: Dropdown menu" loading="lazy"></iframe>
+        <iframe class="tall" src="../designs/153-four-horizons/index.html" title="Live demo: Four horizons" loading="lazy"></iframe>
         <div class="label">
-          <h2>Dropdown menu</h2>
-          <p>A charcoal navigation bar with a coral dropdown. Each row unfolds after the one above it. Hover or tap Services, or open it with Enter. Esc and a click outside close it.</p>
-          <button type="button" popovertarget="code-045">View code<span class="visually-hidden"> for Dropdown menu</span></button>
+          <h2>Four horizons</h2>
+          <p>A white pill flows from link to link, and the photo travels with it. The pill is a second copy of the bar, cut with <code>clip-path</code>, so every letter changes its color exactly at the edge. A quick number and a slow one stretch it on the way. No JavaScript.</p>
+          <button type="button" popovertarget="code-153">View code<span class="visually-hidden"> for Four horizons</span></button>
         </div>
       </div>
 
-      <dialog class="code" id="code-045" popover aria-labelledby="code-045-title">
+      <dialog class="code" id="code-153" popover aria-labelledby="code-153-title">
         <header>
-          <h2 id="code-045-title">Dropdown menu code</h2>
-          <button type="button" popovertarget="code-045" popovertargetaction="hide" autofocus>Close</button>
+          <h2 id="code-153-title">Four horizons code</h2>
+          <button type="button" popovertarget="code-153" popovertargetaction="hide" autofocus>Close</button>
         </header>
         <h3>HTML</h3>
         <pre><code>&lt;main&gt;
-    &lt;nav class=&quot;menu&quot; aria-label=&quot;Main navigation&quot;&gt;
-      &lt;a href=&quot;#home&quot; aria-current=&quot;page&quot;&gt;Home&lt;/a&gt;
-      &lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;
-      &lt;div class=&quot;dropdown&quot;&gt;
-        &lt;button type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;services&quot;&gt;Services &lt;span aria-hidden=&quot;true&quot;&gt;⌄&lt;/span&gt;&lt;/button&gt;
-        &lt;ul id=&quot;services&quot; inert&gt;
-          &lt;li style=&quot;--i: 0&quot;&gt;&lt;a href=&quot;#web-design&quot;&gt;Web design&lt;/a&gt;&lt;/li&gt;
-          &lt;li style=&quot;--i: 1&quot;&gt;&lt;a href=&quot;#graphic-design&quot;&gt;Graphic design&lt;/a&gt;&lt;/li&gt;
-          &lt;li style=&quot;--i: 2&quot;&gt;&lt;a href=&quot;#digital-marketing&quot;&gt;Digital marketing&lt;/a&gt;&lt;/li&gt;
-          &lt;li style=&quot;--i: 3&quot;&gt;&lt;a href=&quot;#interior-design&quot;&gt;Interior design&lt;/a&gt;&lt;/li&gt;
-          &lt;li style=&quot;--i: 4&quot;&gt;&lt;a href=&quot;#fashion-design&quot;&gt;Fashion design&lt;/a&gt;&lt;/li&gt;
-          &lt;li style=&quot;--i: 5&quot;&gt;&lt;a href=&quot;#seo&quot;&gt;SEO&lt;/a&gt;&lt;/li&gt;
-        &lt;/ul&gt;
-      &lt;/div&gt;
-      &lt;a href=&quot;#portfolio&quot;&gt;Portfolio&lt;/a&gt;
-      &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;
-    &lt;/nav&gt;
-    &lt;div class=&quot;caption&quot;&gt;
-      &lt;p class=&quot;eyebrow&quot;&gt;A little room to explore&lt;/p&gt;
-      &lt;h1&gt;Good things&lt;br&gt;are a click away.&lt;/h1&gt;
-      &lt;p class=&quot;place&quot; aria-live=&quot;polite&quot;&gt;You are here: &lt;strong&gt;Home&lt;/strong&gt;&lt;/p&gt;
-      &lt;p class=&quot;hint&quot;&gt;Hover or tap Services. Keyboard? Tab, then Enter.&lt;/p&gt;
-    &lt;/div&gt;
-  &lt;/main&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/045-dropdown-menu/style.css" title="CSS code: Dropdown menu" loading="lazy"></iframe>
-        <h3>JavaScript</h3>
-        <iframe src="../designs/045-dropdown-menu/script.js" title="JavaScript code: Dropdown menu" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/045-dropdown-menu">Open on GitHub</a>
-      </dialog>
-    </article>
+  &lt;div class="views"&gt;
+    &lt;section class="sea"&gt;&lt;h2&gt;Down by the sea&lt;/h2&gt;&lt;p&gt;Salt air and slow mornings.&lt;/p&gt;&lt;/section&gt;
+    &lt;section class="valley"&gt;&lt;h2&gt;In the valley&lt;/h2&gt;&lt;p&gt;Follow the river to the next village.&lt;/p&gt;&lt;/section&gt;
+    &lt;section class="forest"&gt;&lt;h2&gt;Under the trees&lt;/h2&gt;&lt;p&gt;Leave the path, but not for long.&lt;/p&gt;&lt;/section&gt;
+    &lt;section class="peak"&gt;&lt;h2&gt;Up on the peak&lt;/h2&gt;&lt;p&gt;Start early and take a warm coat.&lt;/p&gt;&lt;/section&gt;
+  &lt;/div&gt;
 
-    <article class="plot">
-      <div class="card">
-        <iframe class="tall" src="../designs/055-foldout-menu/index.html" title="Live demo: Foldout menu" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Foldout menu</h2>
-          <p>A compact menu over a mountain photograph. Hover or tap Menu and the dark dropdown unfolds from its top edge, with red highlights on the links. Enter opens it; Esc or a click outside closes it.</p>
-          <button type="button" popovertarget="code-055">View code<span class="visually-hidden"> for Foldout menu</span></button>
-        </div>
-      </div>
+  &lt;fieldset&gt;
+    &lt;legend&gt;Choose a view&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="view" checked&gt; Sea&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="view"&gt; Valley&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="view"&gt; Forest&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="view"&gt; Peak&lt;/label&gt;
 
-      <dialog class="code" id="code-055" popover aria-labelledby="code-055-title">
-        <header>
-          <h2 id="code-055-title">Foldout menu code</h2>
-          <button type="button" popovertarget="code-055" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>&lt;main&gt;
-    &lt;img class="landscape" src="images/mountains.webp" alt="Snow-covered mountain cliffs in soft evening light"&gt;
-    &lt;nav class="foldout" aria-label="Mountain journal"&gt;
-      &lt;button class="toggle" type="button" aria-expanded="false" aria-controls="links"&gt;
-        Menu &lt;span class="hamburger" aria-hidden="true"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
-      &lt;/button&gt;
-      &lt;ul id="links" inert&gt;
-        &lt;li&gt;&lt;a href="#home" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#portfolio"&gt;Portfolio&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#services"&gt;Services&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
-      &lt;/ul&gt;
-    &lt;/nav&gt;
-    &lt;div class="caption"&gt;
-      &lt;p class="eyebrow"&gt;Field notes / No. 055&lt;/p&gt;
-      &lt;h1&gt;A quieter&lt;br&gt;altitude.&lt;/h1&gt;
-      &lt;p class="place" aria-live="polite"&gt;You are here: &lt;strong&gt;Home&lt;/strong&gt;&lt;/p&gt;
-    &lt;/div&gt;
-    &lt;p class="hint"&gt;Hover or tap Menu. Enter opens it. Esc closes it.&lt;/p&gt;
-  &lt;/main&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/055-foldout-menu/style.css" title="CSS code: Foldout menu" loading="lazy"></iframe>
-        <h3>JavaScript</h3>
-        <iframe src="../designs/055-foldout-menu/script.js" title="JavaScript code: Foldout menu" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/055-foldout-menu">Open on GitHub</a>
-      </dialog>
-    </article>
-
-    <article class="plot">
-      <div class="card">
-        <iframe class="tall" src="../designs/051-perspective-menu/index.html" title="Live demo: Perspective menu" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Perspective menu</h2>
-          <p>Alternating gradient panels tilt in 3D and come forward on hover or focus, returning when you leave. Click or tap for a little nudge. Choose Blue, Violet, Coral or Forest with native radio buttons; CSS changes the whole palette.</p>
-          <button type="button" popovertarget="code-051">View code<span class="visually-hidden"> for Perspective menu</span></button>
-        </div>
-      </div>
-
-      <dialog class="code" id="code-051" popover aria-labelledby="code-051-title">
-        <header>
-          <h2 id="code-051-title">Perspective menu code</h2>
-          <button type="button" popovertarget="code-051" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>&lt;main&gt;
-    &lt;nav class="menu" aria-label="Perspective menu"&gt;
-      &lt;ul role="list"&gt;
-        &lt;li&gt;&lt;a href="#home"&gt;&lt;span&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#products"&gt;&lt;span&gt;Products&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#services"&gt;&lt;span&gt;Services&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-        &lt;li&gt;&lt;a href="#contact"&gt;&lt;span&gt;Contact&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-      &lt;/ul&gt;
-    &lt;/nav&gt;
-    &lt;fieldset class="colors"&gt;
-      &lt;legend&gt;Choose a color&lt;/legend&gt;
-      &lt;label style="--swatch: #294bff"&gt;&lt;input type="radio" name="color" value="blue" checked&gt;&lt;span&gt;Blue&lt;/span&gt;&lt;/label&gt;
-      &lt;label style="--swatch: #8b39c9"&gt;&lt;input type="radio" name="color" value="violet"&gt;&lt;span&gt;Violet&lt;/span&gt;&lt;/label&gt;
-      &lt;label style="--swatch: #c73e40"&gt;&lt;input type="radio" name="color" value="coral"&gt;&lt;span&gt;Coral&lt;/span&gt;&lt;/label&gt;
-      &lt;label style="--swatch: #24734f"&gt;&lt;input type="radio" name="color" value="forest"&gt;&lt;span&gt;Forest&lt;/span&gt;&lt;/label&gt;
-    &lt;/fieldset&gt;
-    &lt;p class="place" aria-live="polite"&gt;Hover or tab to bring a panel forward.&lt;/p&gt;
-    &lt;p class="hint"&gt;Click or tap for a little nudge.&lt;/p&gt;
-  &lt;/main&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/051-perspective-menu/style.css" title="CSS code: Perspective menu" loading="lazy"></iframe>
-        <h3>JavaScript</h3>
-        <iframe src="../designs/051-perspective-menu/script.js" title="JavaScript code: Perspective menu" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/051-perspective-menu">Open on GitHub</a>
-      </dialog>
-    </article>
-
-    <article class="plot">
-      <div class="card">
-        <iframe class="tall" src="../designs/050-trail-signs/index.html" title="Live demo: Trail signs" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Trail signs</h2>
-          <p>Wooden arrows on a post. Point at one and it swings toward you in 3D, while the bird turns its head to see where you want to go. Click it for a small push.</p>
-          <button type="button" popovertarget="code-050">View code<span class="visually-hidden"> for Trail signs</span></button>
-        </div>
-      </div>
-
-      <dialog class="code" id="code-050" popover aria-labelledby="code-050-title">
-        <header>
-          <h2 id="code-050-title">Trail signs code</h2>
-          <button type="button" popovertarget="code-050" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>&lt;main&gt;
-  &lt;svg class="scenery" viewBox="0 0 800 450" preserveAspectRatio="xMidYMax slice" aria-hidden="true"&gt;
-    &lt;defs&gt;&lt;path id="fir" d="M0-70 15-44H8l14 23H11l16 25H4V14H-4V4h-23l16-25h-11l14-23h-7z" /&gt;&lt;/defs&gt;
-    &lt;path class="far" d="M0 300Q120 200 260 280T520 250T800 270V450H0Z" /&gt;
-    &lt;g class="firs"&gt;
-      &lt;use href="#fir" x="90" y="345" /&gt;&lt;use href="#fir" x="145" y="355" /&gt;&lt;use href="#fir" x="250" y="350" /&gt;
-      &lt;use href="#fir" x="560" y="382" /&gt;&lt;use href="#fir" x="650" y="386" /&gt;&lt;use href="#fir" x="715" y="376" /&gt;
-    &lt;/g&gt;
-    &lt;path class="near" d="M0 350Q200 320 400 365T800 345V450H0Z" /&gt;
-  &lt;/svg&gt;
-
-  &lt;nav class="post" aria-label="Trails"&gt;
-    &lt;svg class="bird" viewBox="0 0 48 40" aria-hidden="true"&gt;
-      &lt;path class="legs" d="M22 30v10M28 30v10" /&gt;
-      &lt;path class="feathers" d="M2 22 14 20C16 8 25 3 33 5c7 1 10 6 9 12-1 10-9 16-18 16-8 0-13-4-14-8z" /&gt;
-      &lt;path class="chest" d="M42 17c-1 10-8 15-15 16-1-8 5-15 15-16z" /&gt;
-      &lt;path class="beak" d="m41 10 7 3-7 3z" /&gt;
-      &lt;circle cx="35" cy="11" r="1.8" /&gt;
-    &lt;/svg&gt;
-    &lt;ul role="list"&gt;
-      &lt;li&gt;&lt;a href="#lake"&gt;&lt;span&gt;Lake&lt;/span&gt; &lt;small&gt;2 km&lt;/small&gt;&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href="#old-mill"&gt;&lt;span&gt;Old mill&lt;/span&gt; &lt;small&gt;3 km&lt;/small&gt;&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href="#berry-hill"&gt;&lt;span&gt;Berry hill&lt;/span&gt; &lt;small&gt;5 km&lt;/small&gt;&lt;/a&gt;&lt;/li&gt;
-      &lt;li&gt;&lt;a href="#tea-house"&gt;&lt;span&gt;Tea house&lt;/span&gt; &lt;small&gt;1 km&lt;/small&gt;&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-  &lt;/nav&gt;
+    &lt;!-- The same words again, dark on white. Only the part under the pill is visible. --&gt;
+    &lt;div class="pill" aria-hidden="true"&gt;&lt;span&gt;Sea&lt;/span&gt;&lt;span&gt;Valley&lt;/span&gt;&lt;span&gt;Forest&lt;/span&gt;&lt;span&gt;Peak&lt;/span&gt;&lt;/div&gt;
+  &lt;/fieldset&gt;
 &lt;/main&gt;</code></pre>
         <h3>CSS</h3>
-        <iframe src="../designs/050-trail-signs/style.css" title="CSS code: Trail signs" loading="lazy"></iframe>
-        <h3>JavaScript</h3>
-        <iframe src="../designs/050-trail-signs/script.js" title="JavaScript code: Trail signs" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/050-trail-signs">Open on GitHub</a>
-      </dialog>
-    </article>
-
-    <article class="plot">
-      <div class="card">
-        <iframe class="tall" src="../designs/046-gelato-menu/index.html" title="Live demo: Gelato menu" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Gelato menu</h2>
-          <p>Every link is a flavor. Point at one: the page takes its color, ice cream melts from the top, and a giant word closes its letters together. Look away and the page is plain again. No JavaScript.</p>
-          <button type="button" popovertarget="code-046">View code<span class="visually-hidden"> for Gelato menu</span></button>
-        </div>
-      </div>
-
-      <dialog class="code" id="code-046" popover aria-labelledby="code-046-title">
-        <header>
-          <h2 id="code-046-title">Gelato menu code</h2>
-          <button type="button" popovertarget="code-046" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>&lt;main&gt;
-  &lt;!-- data-word is the giant word, --n is how many letters it has --&gt;
-  &lt;nav class="menu" aria-label="Gelato flavors"&gt;
-    &lt;a href="#vanilla" data-word="Vanilla" style="--n: 7"&gt;Vanilla&lt;/a&gt;
-    &lt;a href="#mint" data-word="Mint" style="--n: 4"&gt;Mint&lt;/a&gt;
-    &lt;a href="#plum" data-word="Plum" style="--n: 4"&gt;Plum&lt;/a&gt;
-    &lt;a href="#peach" data-word="Peach" style="--n: 5"&gt;Peach&lt;/a&gt;
-    &lt;a href="#cherry" data-word="Cherry" style="--n: 6"&gt;Cherry&lt;/a&gt;
-    &lt;a href="#cocoa" data-word="Cocoa" style="--n: 5"&gt;Cocoa&lt;/a&gt;
-  &lt;/nav&gt;
-&lt;/main&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/046-gelato-menu/style.css" title="CSS code: Gelato menu" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/046-gelato-menu">Open on GitHub</a>
-      </dialog>
-    </article>
-
-    <article class="plot">
-      <div class="card">
-        <iframe class="tall" src="../designs/041-glow-menu/index.html" title="Live demo: Glow menu" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Glow menu</h2>
-          <p>Outlined links light up with a glowing border and text. Hover or tab to try it, then click or tap to keep your chosen link lit.</p>
-          <button type="button" popovertarget="code-041">View code<span class="visually-hidden"> for Glow menu</span></button>
-        </div>
-      </div>
-
-      <dialog class="code" id="code-041" popover aria-labelledby="code-041-title">
-        <header>
-          <h2 id="code-041-title">Glow menu code</h2>
-          <button type="button" popovertarget="code-041" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>&lt;main&gt;
-  &lt;nav class="menu" aria-label="Glow menu"&gt;
-    &lt;a href="#home" aria-current="page"&gt;Home&lt;/a&gt;
-    &lt;a href="#about"&gt;About&lt;/a&gt;
-    &lt;a href="#portfolio"&gt;Portfolio&lt;/a&gt;
-    &lt;a href="#services"&gt;Services&lt;/a&gt;
-    &lt;a href="#contact"&gt;Contact&lt;/a&gt;
-  &lt;/nav&gt;
-  &lt;p class="place" aria-live="polite"&gt;You are here: &lt;strong&gt;Home&lt;/strong&gt;&lt;/p&gt;
-  &lt;p class="hint"&gt;Hover or tab to glow. Click or tap to keep it lit.&lt;/p&gt;
-&lt;/main&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/041-glow-menu/style.css" title="CSS code: Glow menu" loading="lazy"></iframe>
-        <h3>JavaScript</h3>
-        <iframe src="../designs/041-glow-menu/script.js" title="JavaScript code: Glow menu" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/041-glow-menu">Open on GitHub</a>
-      </dialog>
-    </article>
-
-    <article class="plot">
-      <div class="card">
-        <iframe class="tall" src="../designs/007-firefly-menu/index.html" title="Live demo: Firefly menu" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Firefly menu</h2>
-          <p>A firefly flies to the link you point at, then goes home to the current page. CSS anchor positioning shows it the way, in a column or a row.</p>
-          <button type="button" popovertarget="code-007">View code<span class="visually-hidden"> for Firefly menu</span></button>
-        </div>
-      </div>
-
-      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
-      <dialog class="code" id="code-007" popover aria-labelledby="code-007-title">
-        <header>
-          <h2 id="code-007-title">Firefly menu code</h2>
-          <button type="button" popovertarget="code-007" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>&lt;nav class="menu" aria-label="Night garden"&gt;
-  &lt;a href="#roses" aria-current="page"&gt;Roses&lt;/a&gt;
-  &lt;a href="#herbs"&gt;Wild herbs&lt;/a&gt;
-  &lt;a href="#moss"&gt;Moss&lt;/a&gt;
-  &lt;a href="#orchids"&gt;Night orchids&lt;/a&gt;
-  &lt;a href="#pond"&gt;Pond&lt;/a&gt;
-&lt;/nav&gt;
-
-&lt;fieldset class="layout"&gt;
-  &lt;legend&gt;Menu layout&lt;/legend&gt;
-  &lt;label&gt;&lt;input type="radio" name="layout" checked&gt; Vertical&lt;/label&gt;
-  &lt;label&gt;&lt;input type="radio" name="layout" id="horizontal"&gt; Horizontal&lt;/label&gt;
-&lt;/fieldset&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/007-firefly-menu/style.css" title="CSS code: Firefly menu" loading="lazy"></iframe>
-        <h3>JavaScript</h3>
-        <iframe src="../designs/007-firefly-menu/script.js" title="JavaScript code: Firefly menu" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/007-firefly-menu">Open on GitHub</a>
-      </dialog>
-    </article>
-
-    <article class="plot">
-      <div class="card">
-        <iframe class="tall" src="../designs/030-flower-menu/index.html" title="Live demo: Flower menu" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Flower menu</h2>
-          <p>Open the bud and every petal is a link. A bee flies to the one you point at, with <code>sin()</code> and <code>cos()</code>. It is a native popover, so Esc and a click outside close it.</p>
-          <button type="button" popovertarget="code-030">View code<span class="visually-hidden"> for Flower menu</span></button>
-        </div>
-      </div>
-
-      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
-      <dialog class="code" id="code-030" popover aria-labelledby="code-030-title">
-        <header>
-          <h2 id="code-030-title">Flower menu code</h2>
-          <button type="button" popovertarget="code-030" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>&lt;main&gt;
-  &lt;p class="place" aria-live="polite"&gt;You are here: &lt;strong&gt;Home&lt;/strong&gt;&lt;/p&gt;
-
-  &lt;div class="stem" aria-hidden="true"&gt;&lt;/div&gt;
-  &lt;button class="bud" type="button" popovertarget="menu"&gt;Menu&lt;/button&gt;
-
-  &lt;nav id="menu" popover aria-label="Garden"&gt;
-    &lt;button class="bud close" type="button" popovertarget="menu" popovertargetaction="hide"&gt;Close&lt;/button&gt;
-    &lt;ul role="list"&gt;
-      &lt;li style="--i: 0"&gt;&lt;a href="#home" aria-current="page"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /&gt;&lt;/svg&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-      &lt;li style="--i: 1"&gt;&lt;a href="#water"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" /&gt;&lt;/svg&gt;Water&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-      &lt;li style="--i: 2"&gt;&lt;a href="#sun"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5" /&gt;&lt;/svg&gt;Sun&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-      &lt;li style="--i: 3"&gt;&lt;a href="#night"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10z" /&gt;&lt;/svg&gt;Night&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-      &lt;li style="--i: 4"&gt;&lt;a href="#saved"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 20C5 15 3 12 3 9a4.5 4.5 0 0 1 9-1.5A4.5 4.5 0 0 1 21 9c0 3-2 6-9 11z" /&gt;&lt;/svg&gt;Saved&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-      &lt;li style="--i: 5"&gt;&lt;a href="#ideas"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.4l6.1-.8z" /&gt;&lt;/svg&gt;Ideas&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
-    &lt;/ul&gt;
-    &lt;div class="bee" aria-hidden="true"&gt;
-      &lt;svg viewBox="0 0 32 28"&gt;
-        &lt;g class="wings"&gt;&lt;ellipse cx="12" cy="8" rx="5" ry="7" /&gt;&lt;ellipse cx="20" cy="8" rx="5" ry="7" /&gt;&lt;/g&gt;
-        &lt;ellipse class="body" cx="16" cy="18" rx="11" ry="8" /&gt;
-        &lt;path class="stripes" d="M12 11v14M17 10.5v15M22 12v12" /&gt;
-        &lt;circle cx="7.5" cy="16.5" r="1.2" /&gt;
-      &lt;/svg&gt;
-    &lt;/div&gt;
-  &lt;/nav&gt;
-&lt;/main&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/030-flower-menu/style.css" title="CSS code: Flower menu" loading="lazy"></iframe>
-        <h3>JavaScript</h3>
-        <iframe src="../designs/030-flower-menu/script.js" title="JavaScript code: Flower menu" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/030-flower-menu">Open on GitHub</a>
-      </dialog>
-    </article>
-
-
-    <article class="plot">
-      <div class="card">
-        <iframe class="taller" src="../designs/096-sidebar-menu/index.html" title="Live demo: Sidebar menu" loading="lazy"></iframe>
-        <div class="label">
-          <h2>Sidebar menu</h2>
-          <p>A dark sidebar folds into a slim icon rail. Labels fade away, the edge arrow turns, and tooltips appear on hover or keyboard focus. Choose a page, or press Escape to collapse. Inline SVG icons, no library.</p>
-          <button type="button" popovertarget="code-096">View code<span class="visually-hidden"> for Sidebar menu</span></button>
-        </div>
-      </div>
-
-      <dialog class="code" id="code-096" popover aria-labelledby="code-096-title">
-        <header>
-          <h2 id="code-096-title">Sidebar menu code</h2>
-          <button type="button" popovertarget="code-096" popovertargetaction="hide" autofocus>Close</button>
-        </header>
-        <h3>HTML</h3>
-        <pre><code>  &lt;div class="workspace" data-expanded="true"&gt;
-    &lt;aside class="sidebar" aria-label="Workspace sidebar"&gt;
-      &lt;a class="brand" href="#dashboard" aria-label="Garden Studio home"&gt;
-        &lt;svg class="logo" viewBox="0 0 32 32" aria-hidden="true"&gt;&lt;circle cx="16" cy="16" r="16" fill="#f5f1e7"/&gt;&lt;path d="M16 16C4 15 7 4 16 9c9-5 12 6 0 7Zm0 0c12 1 9 12 0 7-9 5-12-6 0-7Z" fill="#88b6a0"/&gt;&lt;circle cx="16" cy="16" r="3" fill="#e8b664"/&gt;&lt;/svg&gt;
-        &lt;span class="caption"&gt;Garden Studio&lt;/span&gt;
-      &lt;/a&gt;
-      &lt;button class="toggle" type="button" aria-expanded="true" aria-controls="navigation" aria-label="Collapse sidebar"&gt;
-        &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="m14 7-5 5 5 5m5-10-5 5 5 5"/&gt;&lt;/svg&gt;
-      &lt;/button&gt;
-      &lt;nav id="navigation" aria-label="Studio"&gt;
-        &lt;a href="#dashboard" data-label="Dashboard" aria-current="page"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 13a8 8 0 1 1 16 0v6H4zM12 6v2M6 12h2m8 0h2m-6 2 3-4"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Dashboard&lt;/span&gt;&lt;/a&gt;
-        &lt;a href="#analytics" data-label="Analytics"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M5 19V11m7 8V5m7 14V8"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Analytics&lt;/span&gt;&lt;/a&gt;
-        &lt;a href="#earn" data-label="Earn"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3v18m5-14c-6-4-13 3-5 5s1 9-5 5"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Earn&lt;/span&gt;&lt;/a&gt;
-        &lt;a href="#notifications" data-label="Notifications"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M5 17h14l-2-4V9a5 5 0 0 0-10 0v4zm5 3h4"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Notifications&lt;/span&gt;&lt;/a&gt;
-        &lt;a href="#shop" data-label="Shop"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 10h16l-2-6H6zm1 0v10h14V10M9 20v-6h6v6"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Shop&lt;/span&gt;&lt;/a&gt;
-        &lt;a href="#wallet" data-label="Wallet"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M20 8H4V5h14v3m2 0v12H4V8m16 4h-6v4h6m-3-2h.1"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Wallet&lt;/span&gt;&lt;/a&gt;
-        &lt;div class="bottom"&gt;
-          &lt;a href="#settings" data-label="Settings"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="m9 4 1-2h4l1 2 3 2h2l2 4-2 2v3l-2 3-3 1-1 3h-4l-1-3-3-1-2-3v-3l-2-2 2-4h2z"/&gt;&lt;circle cx="12" cy="12" r="3"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Settings&lt;/span&gt;&lt;/a&gt;
-          &lt;button class="logout" type="button" data-label="Log out"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M10 4H4v16h6m-1-8h12m-4-4 4 4-4 4"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Log out&lt;/span&gt;&lt;/button&gt;
-        &lt;/div&gt;
-      &lt;/nav&gt;
-    &lt;/aside&gt;
-    &lt;main class="content"&gt;
-      &lt;p class="eyebrow"&gt;YOUR LITTLE WORKSPACE&lt;/p&gt;
-      &lt;h1&gt;Dashboard&lt;/h1&gt;
-      &lt;p class="description"&gt;A little room for your next big idea.&lt;/p&gt;
-      &lt;div class="preview" aria-hidden="true"&gt;&lt;span&gt;THIS WEEK&lt;/span&gt;&lt;strong&gt;Growing nicely.&lt;/strong&gt;&lt;div class="chart"&gt;&lt;i style="--height: 32%"&gt;&lt;/i&gt;&lt;i style="--height: 50%"&gt;&lt;/i&gt;&lt;i style="--height: 42%"&gt;&lt;/i&gt;&lt;i style="--height: 68%"&gt;&lt;/i&gt;&lt;i style="--height: 58%"&gt;&lt;/i&gt;&lt;i style="--height: 80%"&gt;&lt;/i&gt;&lt;i style="--height: 96%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
-      &lt;p class="hint"&gt;Try the arrow on the sidebar.&lt;/p&gt;
-      &lt;p class="status" role="status"&gt;&lt;/p&gt;
-    &lt;/main&gt;
-  &lt;/div&gt;</code></pre>
-        <h3>CSS</h3>
-        <iframe src="../designs/096-sidebar-menu/style.css" title="CSS code: Sidebar menu" loading="lazy"></iframe>
-        <h3>JavaScript</h3>
-        <iframe src="../designs/096-sidebar-menu/script.js" title="JavaScript code: Sidebar menu" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/096-sidebar-menu">Open on GitHub</a>
+        <iframe src="../designs/153-four-horizons/style.css" title="CSS code: Four horizons" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/153-four-horizons">Open on GitHub</a>
       </dialog>
     </article>
 
@@ -482,42 +122,444 @@
 
     <article class="plot">
       <div class="card">
-        <iframe class="tall" src="../designs/153-four-horizons/index.html" title="Live demo: Four horizons" loading="lazy"></iframe>
+        <iframe class="tall" src="../designs/055-foldout-menu/index.html" title="Live demo: Foldout menu" loading="lazy"></iframe>
         <div class="label">
-          <h2>Four horizons</h2>
-          <p>A white pill flows from link to link, and the photo travels with it. The pill is a second copy of the bar, cut with <code>clip-path</code>, so every letter changes its color exactly at the edge. A quick number and a slow one stretch it on the way. No JavaScript.</p>
-          <button type="button" popovertarget="code-153">View code<span class="visually-hidden"> for Four horizons</span></button>
+          <h2>Foldout menu</h2>
+          <p>A compact menu over a mountain photograph. Hover or tap Menu and the dark dropdown unfolds from its top edge, with red highlights on the links. Enter opens it; Esc or a click outside closes it.</p>
+          <button type="button" popovertarget="code-055">View code<span class="visually-hidden"> for Foldout menu</span></button>
         </div>
       </div>
 
-      <dialog class="code" id="code-153" popover aria-labelledby="code-153-title">
+      <dialog class="code" id="code-055" popover aria-labelledby="code-055-title">
         <header>
-          <h2 id="code-153-title">Four horizons code</h2>
-          <button type="button" popovertarget="code-153" popovertargetaction="hide" autofocus>Close</button>
+          <h2 id="code-055-title">Foldout menu code</h2>
+          <button type="button" popovertarget="code-055" popovertargetaction="hide" autofocus>Close</button>
         </header>
         <h3>HTML</h3>
         <pre><code>&lt;main&gt;
-  &lt;div class="views"&gt;
-    &lt;section class="sea"&gt;&lt;h2&gt;Down by the sea&lt;/h2&gt;&lt;p&gt;Salt air and slow mornings.&lt;/p&gt;&lt;/section&gt;
-    &lt;section class="valley"&gt;&lt;h2&gt;In the valley&lt;/h2&gt;&lt;p&gt;Follow the river to the next village.&lt;/p&gt;&lt;/section&gt;
-    &lt;section class="forest"&gt;&lt;h2&gt;Under the trees&lt;/h2&gt;&lt;p&gt;Leave the path, but not for long.&lt;/p&gt;&lt;/section&gt;
-    &lt;section class="peak"&gt;&lt;h2&gt;Up on the peak&lt;/h2&gt;&lt;p&gt;Start early and take a warm coat.&lt;/p&gt;&lt;/section&gt;
-  &lt;/div&gt;
+    &lt;img class="landscape" src="images/mountains.webp" alt="Snow-covered mountain cliffs in soft evening light"&gt;
+    &lt;nav class="foldout" aria-label="Mountain journal"&gt;
+      &lt;button class="toggle" type="button" aria-expanded="false" aria-controls="links"&gt;
+        Menu &lt;span class="hamburger" aria-hidden="true"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;ul id="links" inert&gt;
+        &lt;li&gt;&lt;a href="#home" aria-current="page"&gt;Home&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#portfolio"&gt;Portfolio&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#services"&gt;Services&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;div class="caption"&gt;
+      &lt;p class="eyebrow"&gt;Field notes / No. 055&lt;/p&gt;
+      &lt;h1&gt;A quieter&lt;br&gt;altitude.&lt;/h1&gt;
+      &lt;p class="place" aria-live="polite"&gt;You are here: &lt;strong&gt;Home&lt;/strong&gt;&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;p class="hint"&gt;Hover or tap Menu. Enter opens it. Esc closes it.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/055-foldout-menu/style.css" title="CSS code: Foldout menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/055-foldout-menu/script.js" title="JavaScript code: Foldout menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/055-foldout-menu">Open on GitHub</a>
+      </dialog>
+    </article>
 
-  &lt;fieldset&gt;
-    &lt;legend&gt;Choose a view&lt;/legend&gt;
-    &lt;label&gt;&lt;input type="radio" name="view" checked&gt; Sea&lt;/label&gt;
-    &lt;label&gt;&lt;input type="radio" name="view"&gt; Valley&lt;/label&gt;
-    &lt;label&gt;&lt;input type="radio" name="view"&gt; Forest&lt;/label&gt;
-    &lt;label&gt;&lt;input type="radio" name="view"&gt; Peak&lt;/label&gt;
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/096-sidebar-menu/index.html" title="Live demo: Sidebar menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Sidebar menu</h2>
+          <p>A dark sidebar folds into a slim icon rail. Labels fade away, the edge arrow turns, and tooltips appear on hover or keyboard focus. Choose a page, or press Escape to collapse. Inline SVG icons, no library.</p>
+          <button type="button" popovertarget="code-096">View code<span class="visually-hidden"> for Sidebar menu</span></button>
+        </div>
+      </div>
 
-    &lt;!-- The same words again, dark on white. Only the part under the pill is visible. --&gt;
-    &lt;div class="pill" aria-hidden="true"&gt;&lt;span&gt;Sea&lt;/span&gt;&lt;span&gt;Valley&lt;/span&gt;&lt;span&gt;Forest&lt;/span&gt;&lt;span&gt;Peak&lt;/span&gt;&lt;/div&gt;
-  &lt;/fieldset&gt;
+      <dialog class="code" id="code-096" popover aria-labelledby="code-096-title">
+        <header>
+          <h2 id="code-096-title">Sidebar menu code</h2>
+          <button type="button" popovertarget="code-096" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>  &lt;div class="workspace" data-expanded="true"&gt;
+    &lt;aside class="sidebar" aria-label="Workspace sidebar"&gt;
+      &lt;a class="brand" href="#dashboard" aria-label="Garden Studio home"&gt;
+        &lt;svg class="logo" viewBox="0 0 32 32" aria-hidden="true"&gt;&lt;circle cx="16" cy="16" r="16" fill="#f5f1e7"/&gt;&lt;path d="M16 16C4 15 7 4 16 9c9-5 12 6 0 7Zm0 0c12 1 9 12 0 7-9 5-12-6 0-7Z" fill="#88b6a0"/&gt;&lt;circle cx="16" cy="16" r="3" fill="#e8b664"/&gt;&lt;/svg&gt;
+        &lt;span class="caption"&gt;Garden Studio&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;button class="toggle" type="button" aria-expanded="true" aria-controls="navigation" aria-label="Collapse sidebar"&gt;
+        &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="m14 7-5 5 5 5m5-10-5 5 5 5"/&gt;&lt;/svg&gt;
+      &lt;/button&gt;
+      &lt;nav id="navigation" aria-label="Studio"&gt;
+        &lt;a href="#dashboard" data-label="Dashboard" aria-current="page"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 13a8 8 0 1 1 16 0v6H4zM12 6v2M6 12h2m8 0h2m-6 2 3-4"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Dashboard&lt;/span&gt;&lt;/a&gt;
+        &lt;a href="#analytics" data-label="Analytics"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M5 19V11m7 8V5m7 14V8"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Analytics&lt;/span&gt;&lt;/a&gt;
+        &lt;a href="#earn" data-label="Earn"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3v18m5-14c-6-4-13 3-5 5s1 9-5 5"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Earn&lt;/span&gt;&lt;/a&gt;
+        &lt;a href="#notifications" data-label="Notifications"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M5 17h14l-2-4V9a5 5 0 0 0-10 0v4zm5 3h4"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Notifications&lt;/span&gt;&lt;/a&gt;
+        &lt;a href="#shop" data-label="Shop"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 10h16l-2-6H6zm1 0v10h14V10M9 20v-6h6v6"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Shop&lt;/span&gt;&lt;/a&gt;
+        &lt;a href="#wallet" data-label="Wallet"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M20 8H4V5h14v3m2 0v12H4V8m16 4h-6v4h6m-3-2h.1"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Wallet&lt;/span&gt;&lt;/a&gt;
+        &lt;div class="bottom"&gt;
+          &lt;a href="#settings" data-label="Settings"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="m9 4 1-2h4l1 2 3 2h2l2 4-2 2v3l-2 3-3 1-1 3h-4l-1-3-3-1-2-3v-3l-2-2 2-4h2z"/&gt;&lt;circle cx="12" cy="12" r="3"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Settings&lt;/span&gt;&lt;/a&gt;
+          &lt;button class="logout" type="button" data-label="Log out"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M10 4H4v16h6m-1-8h12m-4-4 4 4-4 4"/&gt;&lt;/svg&gt;&lt;span class="caption"&gt;Log out&lt;/span&gt;&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/nav&gt;
+    &lt;/aside&gt;
+    &lt;main class="content"&gt;
+      &lt;p class="eyebrow"&gt;YOUR LITTLE WORKSPACE&lt;/p&gt;
+      &lt;h1&gt;Dashboard&lt;/h1&gt;
+      &lt;p class="description"&gt;A little room for your next big idea.&lt;/p&gt;
+      &lt;div class="preview" aria-hidden="true"&gt;&lt;span&gt;THIS WEEK&lt;/span&gt;&lt;strong&gt;Growing nicely.&lt;/strong&gt;&lt;div class="chart"&gt;&lt;i style="--height: 32%"&gt;&lt;/i&gt;&lt;i style="--height: 50%"&gt;&lt;/i&gt;&lt;i style="--height: 42%"&gt;&lt;/i&gt;&lt;i style="--height: 68%"&gt;&lt;/i&gt;&lt;i style="--height: 58%"&gt;&lt;/i&gt;&lt;i style="--height: 80%"&gt;&lt;/i&gt;&lt;i style="--height: 96%"&gt;&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;
+      &lt;p class="hint"&gt;Try the arrow on the sidebar.&lt;/p&gt;
+      &lt;p class="status" role="status"&gt;&lt;/p&gt;
+    &lt;/main&gt;
+  &lt;/div&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/096-sidebar-menu/style.css" title="CSS code: Sidebar menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/096-sidebar-menu/script.js" title="JavaScript code: Sidebar menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/096-sidebar-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/007-firefly-menu/index.html" title="Live demo: Firefly menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Firefly menu</h2>
+          <p>A firefly flies to the link you point at, then goes home to the current page. CSS anchor positioning shows it the way, in a column or a row.</p>
+          <button type="button" popovertarget="code-007">View code<span class="visually-hidden"> for Firefly menu</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-007" popover aria-labelledby="code-007-title">
+        <header>
+          <h2 id="code-007-title">Firefly menu code</h2>
+          <button type="button" popovertarget="code-007" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;nav class="menu" aria-label="Night garden"&gt;
+  &lt;a href="#roses" aria-current="page"&gt;Roses&lt;/a&gt;
+  &lt;a href="#herbs"&gt;Wild herbs&lt;/a&gt;
+  &lt;a href="#moss"&gt;Moss&lt;/a&gt;
+  &lt;a href="#orchids"&gt;Night orchids&lt;/a&gt;
+  &lt;a href="#pond"&gt;Pond&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;fieldset class="layout"&gt;
+  &lt;legend&gt;Menu layout&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="radio" name="layout" checked&gt; Vertical&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="layout" id="horizontal"&gt; Horizontal&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/007-firefly-menu/style.css" title="CSS code: Firefly menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/007-firefly-menu/script.js" title="JavaScript code: Firefly menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/007-firefly-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/045-dropdown-menu/index.html" title="Live demo: Dropdown menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Dropdown menu</h2>
+          <p>A charcoal navigation bar with a coral dropdown. Each row unfolds after the one above it. Hover or tap Services, or open it with Enter. Esc and a click outside close it.</p>
+          <button type="button" popovertarget="code-045">View code<span class="visually-hidden"> for Dropdown menu</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-045" popover aria-labelledby="code-045-title">
+        <header>
+          <h2 id="code-045-title">Dropdown menu code</h2>
+          <button type="button" popovertarget="code-045" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;nav class=&quot;menu&quot; aria-label=&quot;Main navigation&quot;&gt;
+      &lt;a href=&quot;#home&quot; aria-current=&quot;page&quot;&gt;Home&lt;/a&gt;
+      &lt;a href=&quot;#about&quot;&gt;About&lt;/a&gt;
+      &lt;div class=&quot;dropdown&quot;&gt;
+        &lt;button type=&quot;button&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;services&quot;&gt;Services &lt;span aria-hidden=&quot;true&quot;&gt;⌄&lt;/span&gt;&lt;/button&gt;
+        &lt;ul id=&quot;services&quot; inert&gt;
+          &lt;li style=&quot;--i: 0&quot;&gt;&lt;a href=&quot;#web-design&quot;&gt;Web design&lt;/a&gt;&lt;/li&gt;
+          &lt;li style=&quot;--i: 1&quot;&gt;&lt;a href=&quot;#graphic-design&quot;&gt;Graphic design&lt;/a&gt;&lt;/li&gt;
+          &lt;li style=&quot;--i: 2&quot;&gt;&lt;a href=&quot;#digital-marketing&quot;&gt;Digital marketing&lt;/a&gt;&lt;/li&gt;
+          &lt;li style=&quot;--i: 3&quot;&gt;&lt;a href=&quot;#interior-design&quot;&gt;Interior design&lt;/a&gt;&lt;/li&gt;
+          &lt;li style=&quot;--i: 4&quot;&gt;&lt;a href=&quot;#fashion-design&quot;&gt;Fashion design&lt;/a&gt;&lt;/li&gt;
+          &lt;li style=&quot;--i: 5&quot;&gt;&lt;a href=&quot;#seo&quot;&gt;SEO&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+      &lt;/div&gt;
+      &lt;a href=&quot;#portfolio&quot;&gt;Portfolio&lt;/a&gt;
+      &lt;a href=&quot;#contact&quot;&gt;Contact&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;div class=&quot;caption&quot;&gt;
+      &lt;p class=&quot;eyebrow&quot;&gt;A little room to explore&lt;/p&gt;
+      &lt;h1&gt;Good things&lt;br&gt;are a click away.&lt;/h1&gt;
+      &lt;p class=&quot;place&quot; aria-live=&quot;polite&quot;&gt;You are here: &lt;strong&gt;Home&lt;/strong&gt;&lt;/p&gt;
+      &lt;p class=&quot;hint&quot;&gt;Hover or tap Services. Keyboard? Tab, then Enter.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/045-dropdown-menu/style.css" title="CSS code: Dropdown menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/045-dropdown-menu/script.js" title="JavaScript code: Dropdown menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/045-dropdown-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/051-perspective-menu/index.html" title="Live demo: Perspective menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Perspective menu</h2>
+          <p>Alternating gradient panels tilt in 3D and come forward on hover or focus, returning when you leave. Click or tap for a little nudge. Choose Blue, Violet, Coral or Forest with native radio buttons; CSS changes the whole palette.</p>
+          <button type="button" popovertarget="code-051">View code<span class="visually-hidden"> for Perspective menu</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-051" popover aria-labelledby="code-051-title">
+        <header>
+          <h2 id="code-051-title">Perspective menu code</h2>
+          <button type="button" popovertarget="code-051" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;nav class="menu" aria-label="Perspective menu"&gt;
+      &lt;ul role="list"&gt;
+        &lt;li&gt;&lt;a href="#home"&gt;&lt;span&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#products"&gt;&lt;span&gt;Products&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#services"&gt;&lt;span&gt;Services&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#contact"&gt;&lt;span&gt;Contact&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+    &lt;fieldset class="colors"&gt;
+      &lt;legend&gt;Choose a color&lt;/legend&gt;
+      &lt;label style="--swatch: #294bff"&gt;&lt;input type="radio" name="color" value="blue" checked&gt;&lt;span&gt;Blue&lt;/span&gt;&lt;/label&gt;
+      &lt;label style="--swatch: #8b39c9"&gt;&lt;input type="radio" name="color" value="violet"&gt;&lt;span&gt;Violet&lt;/span&gt;&lt;/label&gt;
+      &lt;label style="--swatch: #c73e40"&gt;&lt;input type="radio" name="color" value="coral"&gt;&lt;span&gt;Coral&lt;/span&gt;&lt;/label&gt;
+      &lt;label style="--swatch: #24734f"&gt;&lt;input type="radio" name="color" value="forest"&gt;&lt;span&gt;Forest&lt;/span&gt;&lt;/label&gt;
+    &lt;/fieldset&gt;
+    &lt;p class="place" aria-live="polite"&gt;Hover or tab to bring a panel forward.&lt;/p&gt;
+    &lt;p class="hint"&gt;Click or tap for a little nudge.&lt;/p&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/051-perspective-menu/style.css" title="CSS code: Perspective menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/051-perspective-menu/script.js" title="JavaScript code: Perspective menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/051-perspective-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/046-gelato-menu/index.html" title="Live demo: Gelato menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Gelato menu</h2>
+          <p>Every link is a flavor. Point at one: the page takes its color, ice cream melts from the top, and a giant word closes its letters together. Look away and the page is plain again. No JavaScript.</p>
+          <button type="button" popovertarget="code-046">View code<span class="visually-hidden"> for Gelato menu</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-046" popover aria-labelledby="code-046-title">
+        <header>
+          <h2 id="code-046-title">Gelato menu code</h2>
+          <button type="button" popovertarget="code-046" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;!-- data-word is the giant word, --n is how many letters it has --&gt;
+  &lt;nav class="menu" aria-label="Gelato flavors"&gt;
+    &lt;a href="#vanilla" data-word="Vanilla" style="--n: 7"&gt;Vanilla&lt;/a&gt;
+    &lt;a href="#mint" data-word="Mint" style="--n: 4"&gt;Mint&lt;/a&gt;
+    &lt;a href="#plum" data-word="Plum" style="--n: 4"&gt;Plum&lt;/a&gt;
+    &lt;a href="#peach" data-word="Peach" style="--n: 5"&gt;Peach&lt;/a&gt;
+    &lt;a href="#cherry" data-word="Cherry" style="--n: 6"&gt;Cherry&lt;/a&gt;
+    &lt;a href="#cocoa" data-word="Cocoa" style="--n: 5"&gt;Cocoa&lt;/a&gt;
+  &lt;/nav&gt;
 &lt;/main&gt;</code></pre>
         <h3>CSS</h3>
-        <iframe src="../designs/153-four-horizons/style.css" title="CSS code: Four horizons" loading="lazy"></iframe>
-        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/153-four-horizons">Open on GitHub</a>
+        <iframe src="../designs/046-gelato-menu/style.css" title="CSS code: Gelato menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/046-gelato-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/041-glow-menu/index.html" title="Live demo: Glow menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Glow menu</h2>
+          <p>Outlined links light up with a glowing border and text. Hover or tab to try it, then click or tap to keep your chosen link lit.</p>
+          <button type="button" popovertarget="code-041">View code<span class="visually-hidden"> for Glow menu</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-041" popover aria-labelledby="code-041-title">
+        <header>
+          <h2 id="code-041-title">Glow menu code</h2>
+          <button type="button" popovertarget="code-041" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;nav class="menu" aria-label="Glow menu"&gt;
+    &lt;a href="#home" aria-current="page"&gt;Home&lt;/a&gt;
+    &lt;a href="#about"&gt;About&lt;/a&gt;
+    &lt;a href="#portfolio"&gt;Portfolio&lt;/a&gt;
+    &lt;a href="#services"&gt;Services&lt;/a&gt;
+    &lt;a href="#contact"&gt;Contact&lt;/a&gt;
+  &lt;/nav&gt;
+  &lt;p class="place" aria-live="polite"&gt;You are here: &lt;strong&gt;Home&lt;/strong&gt;&lt;/p&gt;
+  &lt;p class="hint"&gt;Hover or tab to glow. Click or tap to keep it lit.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/041-glow-menu/style.css" title="CSS code: Glow menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/041-glow-menu/script.js" title="JavaScript code: Glow menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/041-glow-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/050-trail-signs/index.html" title="Live demo: Trail signs" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Trail signs</h2>
+          <p>Wooden arrows on a post. Point at one and it swings toward you in 3D, while the bird turns its head to see where you want to go. Click it for a small push.</p>
+          <button type="button" popovertarget="code-050">View code<span class="visually-hidden"> for Trail signs</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-050" popover aria-labelledby="code-050-title">
+        <header>
+          <h2 id="code-050-title">Trail signs code</h2>
+          <button type="button" popovertarget="code-050" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;svg class="scenery" viewBox="0 0 800 450" preserveAspectRatio="xMidYMax slice" aria-hidden="true"&gt;
+    &lt;defs&gt;&lt;path id="fir" d="M0-70 15-44H8l14 23H11l16 25H4V14H-4V4h-23l16-25h-11l14-23h-7z" /&gt;&lt;/defs&gt;
+    &lt;path class="far" d="M0 300Q120 200 260 280T520 250T800 270V450H0Z" /&gt;
+    &lt;g class="firs"&gt;
+      &lt;use href="#fir" x="90" y="345" /&gt;&lt;use href="#fir" x="145" y="355" /&gt;&lt;use href="#fir" x="250" y="350" /&gt;
+      &lt;use href="#fir" x="560" y="382" /&gt;&lt;use href="#fir" x="650" y="386" /&gt;&lt;use href="#fir" x="715" y="376" /&gt;
+    &lt;/g&gt;
+    &lt;path class="near" d="M0 350Q200 320 400 365T800 345V450H0Z" /&gt;
+  &lt;/svg&gt;
+
+  &lt;nav class="post" aria-label="Trails"&gt;
+    &lt;svg class="bird" viewBox="0 0 48 40" aria-hidden="true"&gt;
+      &lt;path class="legs" d="M22 30v10M28 30v10" /&gt;
+      &lt;path class="feathers" d="M2 22 14 20C16 8 25 3 33 5c7 1 10 6 9 12-1 10-9 16-18 16-8 0-13-4-14-8z" /&gt;
+      &lt;path class="chest" d="M42 17c-1 10-8 15-15 16-1-8 5-15 15-16z" /&gt;
+      &lt;path class="beak" d="m41 10 7 3-7 3z" /&gt;
+      &lt;circle cx="35" cy="11" r="1.8" /&gt;
+    &lt;/svg&gt;
+    &lt;ul role="list"&gt;
+      &lt;li&gt;&lt;a href="#lake"&gt;&lt;span&gt;Lake&lt;/span&gt; &lt;small&gt;2 km&lt;/small&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#old-mill"&gt;&lt;span&gt;Old mill&lt;/span&gt; &lt;small&gt;3 km&lt;/small&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#berry-hill"&gt;&lt;span&gt;Berry hill&lt;/span&gt; &lt;small&gt;5 km&lt;/small&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#tea-house"&gt;&lt;span&gt;Tea house&lt;/span&gt; &lt;small&gt;1 km&lt;/small&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/050-trail-signs/style.css" title="CSS code: Trail signs" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/050-trail-signs/script.js" title="JavaScript code: Trail signs" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/050-trail-signs">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/030-flower-menu/index.html" title="Live demo: Flower menu" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Flower menu</h2>
+          <p>Open the bud and every petal is a link. A bee flies to the one you point at, with <code>sin()</code> and <code>cos()</code>. It is a native popover, so Esc and a click outside close it.</p>
+          <button type="button" popovertarget="code-030">View code<span class="visually-hidden"> for Flower menu</span></button>
+        </div>
+      </div>
+
+      <!-- Code popup. The iframe shows the real style.css, so the code is never copied by hand. -->
+      <dialog class="code" id="code-030" popover aria-labelledby="code-030-title">
+        <header>
+          <h2 id="code-030-title">Flower menu code</h2>
+          <button type="button" popovertarget="code-030" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;p class="place" aria-live="polite"&gt;You are here: &lt;strong&gt;Home&lt;/strong&gt;&lt;/p&gt;
+
+  &lt;div class="stem" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;button class="bud" type="button" popovertarget="menu"&gt;Menu&lt;/button&gt;
+
+  &lt;nav id="menu" popover aria-label="Garden"&gt;
+    &lt;button class="bud close" type="button" popovertarget="menu" popovertargetaction="hide"&gt;Close&lt;/button&gt;
+    &lt;ul role="list"&gt;
+      &lt;li style="--i: 0"&gt;&lt;a href="#home" aria-current="page"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" /&gt;&lt;/svg&gt;Home&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li style="--i: 1"&gt;&lt;a href="#water"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" /&gt;&lt;/svg&gt;Water&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li style="--i: 2"&gt;&lt;a href="#sun"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M5 19l1.4-1.4M17.6 6.4 19 5" /&gt;&lt;/svg&gt;Sun&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li style="--i: 3"&gt;&lt;a href="#night"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10z" /&gt;&lt;/svg&gt;Night&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li style="--i: 4"&gt;&lt;a href="#saved"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 20C5 15 3 12 3 9a4.5 4.5 0 0 1 9-1.5A4.5 4.5 0 0 1 21 9c0 3-2 6-9 11z" /&gt;&lt;/svg&gt;Saved&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+      &lt;li style="--i: 5"&gt;&lt;a href="#ideas"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.4l6.1-.8z" /&gt;&lt;/svg&gt;Ideas&lt;/span&gt;&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;div class="bee" aria-hidden="true"&gt;
+      &lt;svg viewBox="0 0 32 28"&gt;
+        &lt;g class="wings"&gt;&lt;ellipse cx="12" cy="8" rx="5" ry="7" /&gt;&lt;ellipse cx="20" cy="8" rx="5" ry="7" /&gt;&lt;/g&gt;
+        &lt;ellipse class="body" cx="16" cy="18" rx="11" ry="8" /&gt;
+        &lt;path class="stripes" d="M12 11v14M17 10.5v15M22 12v12" /&gt;
+        &lt;circle cx="7.5" cy="16.5" r="1.2" /&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/030-flower-menu/style.css" title="CSS code: Flower menu" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/030-flower-menu/script.js" title="JavaScript code: Flower menu" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/030-flower-menu">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/158-curve-tabs/index.html" title="Live demo: Curve tabs" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Curve tabs</h2>
+          <p>A blue sidebar bends outward around the selected icon. Its white circle slides to the side while the curved join follows it down the rail. Pick a tab or use the arrow keys, Home and End. CSS outside corners and a small script, with reduced-motion support.</p>
+          <button type="button" popovertarget="code-158">View code<span class="visually-hidden"> for Curve tabs</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-158" popover aria-labelledby="code-158-title">
+        <header>
+          <h2 id="code-158-title">Curve tabs code</h2>
+          <button type="button" popovertarget="code-158" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="workspace"&gt;
+    &lt;div class="rail" role="tablist" aria-label="Workspace" aria-orientation="vertical"&gt;
+      &lt;span class="curve" aria-hidden="true"&gt;&lt;/span&gt;
+      &lt;button type="button" role="tab" id="tab-0" aria-label="Home" aria-selected="true" aria-controls="view" tabindex="0"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;button type="button" role="tab" id="tab-1" aria-label="Profile" aria-selected="false" aria-controls="view" tabindex="-1"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M5 21v-2a7 7 0 0 1 14 0v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;button type="button" role="tab" id="tab-2" aria-label="Messages" aria-selected="false" aria-controls="view" tabindex="-1"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M21 11a9 9 0 0 1-9 9H4l-2 2 1-7a9 9 0 1 1 18-4Z"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;button type="button" role="tab" id="tab-3" aria-label="Photos" aria-selected="false" aria-controls="view" tabindex="-1"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M3 7h4l2-3h6l2 3h4v14H3ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;button type="button" role="tab" id="tab-4" aria-label="Settings" aria-selected="false" aria-controls="view" tabindex="-1"&gt;&lt;span&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="m9 3-1 3-3 1-2 5 2 5 3 1 1 3h6l1-3 3-1 2-5-2-5-3-1-1-3ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;section id="view" role="tabpanel" aria-labelledby="tab-0" tabindex="0"&gt;
+      &lt;p class="eyebrow"&gt;YOUR LITTLE WORKSPACE&lt;/p&gt;
+      &lt;h1&gt;Home&lt;/h1&gt;
+      &lt;p class="description"&gt;A little place to begin.&lt;/p&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+  &lt;p class="hint"&gt;Pick an icon. Tab and arrow keys work too.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/158-curve-tabs/style.css" title="CSS code: Curve tabs" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/158-curve-tabs/script.js" title="JavaScript code: Curve tabs" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/158-curve-tabs">Open on GitHub</a>
       </dialog>
     </article>
 

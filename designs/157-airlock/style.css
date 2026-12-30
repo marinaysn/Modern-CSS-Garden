@@ -1,0 +1,221 @@
+/*
+  Airlock
+  The door is three plates. Each one is as big as the card, but clip-path cuts it
+  to a triangle. They don't quite touch, so the light behind them shines through as a Y.
+  On hover they slide out one after another, and come back in the opposite order.
+*/
+
+:root { color-scheme: dark; } /* it is always dark out there */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0a0d13;
+  color: #f3f5f8;
+  font: 0.95rem/1.35 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 1rem 0;
+  background: radial-gradient(90% 70% at 50% 0, #1b2230, #0000);
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(7.9rem, 13rem));
+  justify-content: safe center;
+  gap: clamp(0.75rem, 2.5vw, 1.25rem);
+  overflow-x: auto;
+  padding: 0.5rem 1.25rem 1.75rem;
+  scrollbar-width: none;
+}
+
+/* ---------- The card ---------- */
+
+article {
+  position: relative;
+  display: grid;
+  align-content: end;
+  height: min(17.5rem, 100svh - 7rem);
+  min-height: 15rem;
+  overflow: clip;
+  padding: 0.9rem;
+  border-radius: 0.6rem;
+  /* The light of the planet, brightest where the plates meet */
+  background: radial-gradient(75% 60% at 50% 45%, var(--light), color-mix(in oklab, var(--light) 60%, #05070b));
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--light) 45%, #0000), 0 0.9rem 2rem -0.9rem var(--light);
+}
+
+.moon { --light: #a9c4e6; --ground: #c9ced6; --dark: #4a515e; }
+.mars { --light: #ff7d52; --ground: #d96a43; --dark: #5b1f18; }
+.titan { --light: #f2b544; --ground: #e0a84e; --dark: #5c3a14; }
+
+/* The checkbox covers the card: one click keeps the door open */
+input {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ---------- Behind the door ---------- */
+
+article::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0000 35%, #05070bf2 70%), radial-gradient(circle at 50% 30%, #0000, #05070bcc);
+  opacity: 0; /* while the door is closed, the light is strong */
+  transition: opacity 0.6s;
+}
+
+.planet {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  width: 68%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, #fff6, #0000 38%),
+    radial-gradient(circle at 30% 30%, #0000 45%, #05070bd9 78%),
+    var(--marks, linear-gradient(#0000, #0000)),
+    var(--ground);
+  box-shadow: 0 0 2.5rem -0.5rem var(--light);
+  translate: -50% 18%;
+  scale: 0.8;
+  transition: translate 0.8s cubic-bezier(0.2, 0.8, 0.3, 1), scale 0.8s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+
+.moon .planet {
+  --marks:
+    radial-gradient(circle at 62% 34%, #8d94a0 0 7%, #0000 8%),
+    radial-gradient(circle at 40% 62%, #9aa1ac 0 11%, #0000 12%),
+    radial-gradient(circle at 26% 42%, #a3aab5 0 5%, #0000 6%),
+    radial-gradient(circle at 66% 70%, #959ca8 0 5%, #0000 6%);
+}
+
+.mars .planet {
+  --marks:
+    radial-gradient(28% 7% at 50% 4%, #ffeee4, #0000),
+    radial-gradient(42% 12% at 42% 56%, #8d3827, #0000),
+    radial-gradient(26% 9% at 70% 40%, #a14630, #0000),
+    radial-gradient(30% 8% at 30% 78%, #97402c, #0000);
+}
+
+.titan .planet {
+  --marks: linear-gradient(#f6d592, #dfa148 55%, #b47829); /* only haze */
+}
+
+h2, p {
+  position: relative;
+  margin: 0;
+  opacity: 0;
+  translate: 0 0.8rem;
+  transition: opacity 0.25s, translate 0.25s;
+}
+
+h2 { font-size: 1.35rem; font-weight: 650; line-height: 1.2; }
+p { min-height: 5.5em; font-size: 0.875rem; }
+b { display: block; color: var(--light); }
+
+/* ---------- The door ---------- */
+
+.door, i { position: absolute; inset: 0; }
+.door { z-index: 2; pointer-events: none; }
+
+/* First the edge that catches the light, then the plate itself, a little smaller */
+i {
+  clip-path: var(--shape);
+  background: color-mix(in oklab, var(--light) 55%, #2a303b);
+  transition: translate 0.45s cubic-bezier(0.6, 0, 0.3, 1) var(--close);
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: var(--shape);
+    background:
+      repeating-linear-gradient(var(--way), #ffffff09 0 1px, #0000 1px 4px),
+      linear-gradient(var(--way), #2c3340, #12161e);
+    translate: var(--edge);
+  }
+}
+
+i:nth-child(1) {
+  --shape: polygon(3% 0, 97% 0, 50% 37%);
+  --way: 180deg;
+  --edge: 0 -2px;
+  --out: 0 -40%;
+  --open: 0s;
+  --close: 0.24s;
+}
+
+i:nth-child(2) {
+  --shape: polygon(0 3%, 44.5% 45%, 48.5% 100%, 0 100%);
+  --way: 100deg;
+  --edge: -1.5px 1px;
+  --out: -52% 0;
+  --open: 0.12s;
+  --close: 0.12s;
+}
+
+i:nth-child(3) {
+  --shape: polygon(100% 3%, 55.5% 45%, 51.5% 100%, 100% 100%);
+  --way: 260deg;
+  --edge: 1.5px 1px;
+  --out: 52% 0;
+  --open: 0.24s;
+  --close: 0s;
+}
+
+/* ---------- Open ---------- */
+
+article:has(:checked, :focus-visible) { --is-open: 1; }
+
+@media (hover: hover) {
+  article:hover { --is-open: 1; }
+}
+
+@container style(--is-open: 1) {
+  i { translate: var(--out); transition-delay: var(--open); }
+  .planet { translate: -50% 0; scale: 1; }
+  article::before { opacity: 1; }
+  h2, p { opacity: 1; translate: 0; transition: opacity 0.4s 0.4s, translate 0.5s 0.4s; }
+  p { transition-delay: 0.52s; }
+}
+
+article:has(:focus-visible) { outline: 2px solid #fff; outline-offset: 4px; }
+
+@media (max-width: 26rem) {
+  .cards {
+    grid-template-columns: repeat(3, 12rem);
+    justify-content: start;
+    padding-inline: calc(50% - 6rem);
+    scroll-snap-type: x mandatory;
+  }
+
+  article { scroll-snap-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; }
+}

@@ -165,6 +165,9 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 153 | Menus | [Four horizons](designs/153-four-horizons) | pill from a second copy cut with `clip-path: inset()`, two `@property` numbers with `min()` and `max()`, photo parallax, `:has()`, no JavaScript |
 | 154 | Inputs | [Quiet shelf](designs/154-quiet-shelf) | view transitions with `match-element` and `view-transition-class`, `writing-mode`, books drawn with gradients, small script |
 | 155 | Cards | [Lifted escapes](designs/155-lifted-escapes) | image lift and scale, expanding cards, checkbox pinning with :has(), native popovers, responsive grid, no JavaScript |
+| 156 | Errors | [Off the map](designs/156-off-the-map) | contour lines from an SVG filter with `feTurbulence`, `feComponentTransfer` and `feMorphology`, CSS colors with `flood-color`, trail in a `mask`, no JavaScript |
+| 157 | Cards | [Airlock](designs/157-airlock) | door plates from `clip-path: polygon()`, one style query `@container style()` for the open state, planets from gradients, checkbox, no JavaScript |
+| 158 | Menus | [Curve tabs](designs/158-curve-tabs) | moving outside curves, icon translation, CSS pseudo-elements, accessible vertical tabs, small script |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -314,6 +317,12 @@ Four horizons is inspired by [Modern Navbar Links](https://www.youtube.com/short
 
 Quiet shelf is an original CSS experiment.
 
+Curve tabs is inspired by [Sidebar Tab Navigation Menu using CSS & Javascript](https://www.youtube.com/watch?v=YHK7lEtU4iY) by Online Tutorials, with its own code and inline icons.
+
+Airlock is inspired by [Simple CSS Sci-Fi Card and Hover Effect](https://www.youtube.com/watch?v=ThpW4JfbfLA) by Online Tutorials, with its own code and design.
+
+Off the map is an original CSS experiment.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -327,7 +336,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/156-name/` with its own `index.html` and `style.css`.
+1. Create `designs/159-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 
