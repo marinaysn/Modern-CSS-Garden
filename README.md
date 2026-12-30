@@ -190,6 +190,9 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 178 | Loaders | [Chasing squares](designs/178-chasing-squares) | one `translate` keyframe with rests, negative `animation-delay`, pause with `:has()`, no JavaScript |
 | 179 | Loaders | [Text shimmer](designs/179-text-shimmer) | `background-clip: text`, moving `background-position`, pause with `:has()`, no JavaScript |
 | 180 | Loaders | [Battery charge](designs/180-battery-charge) | `steps()` with `jump-none`, `repeating-linear-gradient()` as a `mask`, `clip-path: inset()`, pause with `:has()`, no JavaScript |
+| 181 | Images | [Image ring](designs/181-image-ring) | SVG `feDisplacementMap` lens with a separate bend for red, green and blue, `clip-path: shape()` with one `--puff` number, polar positions, requestAnimationFrame, script |
+| 183 | Menus | [Canopy glass](designs/183-canopy-glass) | `backdrop-filter`, pointer-following radial gradient, animated `::details-content`, collapsible sidebar, small script |
+| 184 | Textareas | [Midnight typewriter](designs/184-midnight-typewriter) | `feTurbulence` with `feDiffuseLighting` as metal and paper, rough ink with `feDisplacementMap`, `perspective()` keys, `translate` in `ch` units, small script |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -347,9 +350,15 @@ Off the map is an original CSS experiment.
 
 The twenty loaders from Bouncing ball to Battery charge (159 and 162 to 180) are inspired by [20 Amazing CSS Loaders Animation](https://www.youtube.com/shorts/J0p869ovvlc) by CodeByGaurav, with its own code.
 
+Image ring is inspired by [I Put a Magnifying Bubble Inside a Three.js Image Gallery](https://www.youtube.com/watch?v=48Qfm2A5gxo) by Codegrid, with its own code and without Three.js.
+
+Midnight typewriter is an original CSS experiment.
+
 Zellige is an original CSS experiment.
 
 Code sequence is inspired by [Modern OTP Code Input UI](https://www.youtube.com/shorts/28rr0LVaGg4), with its own code and visual design. Verification is local demonstration only.
+
+Canopy glass is inspired by [Glassmorphism Sidebar Menu](https://www.youtube.com/shorts/_bartQYcsOI) by CodeByGaurav, with its own code and visual design. It reuses the CC0 [Forest sunrise](https://commons.wikimedia.org/wiki/File:Forest_sunrise.jpg) photograph by Peter Heeling from Forest reveal.
 
 ## Run it
 
@@ -364,7 +373,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/181-name/` with its own `index.html` and `style.css`.
+1. Create `designs/185-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

@@ -1,0 +1,123 @@
+/*
+  Image ring
+  The script gives every photo a place, a size and one number: --puff, from 0 to 1.
+  CSS turns that number into the bulging edges. An SVG filter bends the picture inside.
+*/
+
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#f7f6f3, #141416);
+  --ink: light-dark(#1d1d20, #f1efea);
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 20rem;
+  overflow: clip;
+}
+
+.ring { position: absolute; inset: 0; }
+
+/* ---------- One photo ---------- */
+
+.ring button {
+  /* Corners move in and the sides curve out, like a cushion */
+  --in: calc(var(--puff, 0) * 7%);
+  --out: calc(var(--puff, 0) * -7%);
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: box-shadow 300ms;
+  clip-path: shape(
+    from var(--in) var(--in),
+    curve to calc(100% - var(--in)) var(--in) with 50% var(--out),
+    curve to calc(100% - var(--in)) calc(100% - var(--in)) with calc(100% - var(--out)) 50%,
+    curve to var(--in) calc(100% - var(--in)) with 50% calc(100% - var(--out)),
+    curve to var(--in) var(--in) with var(--out) 50%
+  );
+
+  &:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+  /* In the middle the photo is flat, so nothing has to be cut and a shadow can show */
+  &.landed {
+    clip-path: none;
+    box-shadow: 0 0.6rem 1.8rem #0005;
+  }
+}
+
+.ring img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ---------- Name and pause ---------- */
+
+.name {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  translate: -50% -50%;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: opacity 200ms;
+}
+
+/* The middle is taken: the name moves to the corner */
+main.taken .name {
+  top: auto;
+  bottom: 0.95rem;
+  left: 1rem;
+  translate: none;
+}
+
+.pause {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.pause input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.pause input:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.lenses { position: absolute; width: 0; height: 0; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The script reads this setting too: the ring stands still and photos don't roll */
+@media (prefers-reduced-motion: reduce) {
+  .pause { display: none; }
+}

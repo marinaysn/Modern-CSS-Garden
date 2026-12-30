@@ -563,6 +563,156 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/183-canopy-glass/index.html" title="Live demo: Canopy glass" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Canopy glass</h2>
+          <p>A frosted-glass sidebar catches the light as your pointer moves. Collapse it into an icon rail, filter the menu, open full-panel Field Notes and Messages, expand Collections, or switch to night mode. Uses <code>backdrop-filter</code>, a radial reflection and animated <code>::details-content</code>.</p>
+          <button type="button" popovertarget="code-183">View code<span class="visually-hidden"> for Canopy glass</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-183" popover aria-labelledby="code-183-title">
+        <header>
+          <h2 id="code-183-title">Canopy glass code</h2>
+          <button type="button" popovertarget="code-183" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class=&quot;scene&quot; data-night=&quot;false&quot;&gt;
+  &lt;aside class=&quot;glass&quot; data-collapsed=&quot;false&quot; aria-label=&quot;Canopy workspace&quot;&gt;
+    &lt;div class=&quot;screen-stage&quot;&gt;
+    &lt;div id=&quot;menu-screen&quot; class=&quot;menu-screen&quot;&gt;
+    &lt;header class=&quot;brand&quot;&gt;
+      &lt;span class=&quot;mark&quot; aria-hidden=&quot;true&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M19 4C9 4 5 8 5 14c0 3 2 5 5 5 6 0 9-6 9-15ZM5 20 15 10&quot;/&gt;&lt;/svg&gt;
+      &lt;/span&gt;
+      &lt;div class=&quot;brand-text&quot;&gt;&lt;strong&gt;Canopy&lt;/strong&gt;&lt;small&gt;Outdoor journal&lt;/small&gt;&lt;/div&gt;
+    &lt;/header&gt;
+
+    &lt;div class=&quot;search&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;10.5&quot; cy=&quot;10.5&quot; r=&quot;6&quot;/&gt;&lt;path d=&quot;m15 15 5 5&quot;/&gt;&lt;/svg&gt;
+      &lt;input type=&quot;search&quot; placeholder=&quot;Find a place&quot; aria-label=&quot;Filter menu&quot;&gt;
+    &lt;/div&gt;
+
+    &lt;nav id=&quot;canopy-nav&quot; aria-label=&quot;Explore&quot;&gt;
+      &lt;p class=&quot;section-title&quot;&gt;Discover&lt;/p&gt;
+      &lt;button class=&quot;item&quot; type=&quot;button&quot; data-view=&quot;Overview&quot; aria-label=&quot;Overview&quot; aria-pressed=&quot;true&quot; title=&quot;Overview&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;3&quot; width=&quot;7&quot; height=&quot;7&quot; rx=&quot;1.5&quot;/&gt;&lt;rect x=&quot;14&quot; y=&quot;3&quot; width=&quot;7&quot; height=&quot;7&quot; rx=&quot;1.5&quot;/&gt;&lt;rect x=&quot;3&quot; y=&quot;14&quot; width=&quot;7&quot; height=&quot;7&quot; rx=&quot;1.5&quot;/&gt;&lt;rect x=&quot;14&quot; y=&quot;14&quot; width=&quot;7&quot; height=&quot;7&quot; rx=&quot;1.5&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;label&quot;&gt;Overview&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;item&quot; type=&quot;button&quot; data-view=&quot;Trails&quot; aria-label=&quot;Trails&quot; aria-pressed=&quot;false&quot; title=&quot;Trails&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 19 9 7l4 7 3-4 5 9ZM9 7l1.5 3&quot;/&gt;&lt;path d=&quot;M3 22h18&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;label&quot;&gt;Trails&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;item&quot; type=&quot;button&quot; data-view=&quot;Field notes&quot; data-panel=&quot;notes-panel&quot; aria-controls=&quot;notes-panel&quot; aria-label=&quot;Field notes, 4 entries&quot; aria-pressed=&quot;false&quot; title=&quot;Field notes&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect x=&quot;5&quot; y=&quot;3&quot; width=&quot;14&quot; height=&quot;18&quot; rx=&quot;2&quot;/&gt;&lt;path d=&quot;M9 8h6M9 12h6M9 16h4&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;label&quot;&gt;Field notes&lt;/span&gt;&lt;span class=&quot;badge&quot; aria-hidden=&quot;true&quot;&gt;4&lt;/span&gt;
+      &lt;/button&gt;
+
+      &lt;p class=&quot;section-title&quot;&gt;Your journal&lt;/p&gt;
+      &lt;button class=&quot;item&quot; type=&quot;button&quot; data-view=&quot;Messages&quot; data-panel=&quot;messages-panel&quot; aria-controls=&quot;messages-panel&quot; aria-label=&quot;Messages, 3 unread&quot; aria-pressed=&quot;false&quot; title=&quot;Messages&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M4 4h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z&quot;/&gt;&lt;path d=&quot;M7 9h10M7 13h7&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;label&quot;&gt;Messages&lt;/span&gt;&lt;span class=&quot;badge&quot; aria-hidden=&quot;true&quot;&gt;3&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;details class=&quot;group&quot; data-group=&quot;Collections&quot;&gt;
+        &lt;summary class=&quot;item&quot; title=&quot;Collections&quot; aria-label=&quot;Collections&quot;&gt;
+          &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m3 7 9-4 9 4-9 4ZM3 12l9 4 9-4M3 17l9 4 9-4&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;label&quot;&gt;Collections&lt;/span&gt;
+          &lt;svg class=&quot;chevron&quot; viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;
+        &lt;/summary&gt;
+        &lt;div class=&quot;children&quot;&gt;
+          &lt;button class=&quot;item&quot; type=&quot;button&quot; data-view=&quot;Woodlands&quot; aria-pressed=&quot;false&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;Woodlands&lt;/button&gt;
+          &lt;button class=&quot;item&quot; type=&quot;button&quot; data-view=&quot;Wildflowers&quot; aria-pressed=&quot;false&quot;&gt;&lt;span class=&quot;dot&quot;&gt;&lt;/span&gt;Wildflowers&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/details&gt;
+      &lt;button class=&quot;item&quot; type=&quot;button&quot; data-view=&quot;Saved places&quot; aria-label=&quot;Saved places&quot; aria-pressed=&quot;false&quot; title=&quot;Saved places&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 4h12v17l-6-4-6 4Z&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;label&quot;&gt;Saved places&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class=&quot;item&quot; type=&quot;button&quot; data-view=&quot;Settings&quot; aria-label=&quot;Settings&quot; aria-pressed=&quot;false&quot; title=&quot;Settings&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;3&quot;/&gt;&lt;path d=&quot;m12 2 1.5 3.5 4-.1 1.4 3.8 3.1 2.8-3.1 2.8-1.4 3.8-4-.1L12 22l-1.5-3.5-4 .1-1.4-3.8L2 12l3.1-2.8 1.4-3.8 4 .1Z&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;label&quot;&gt;Settings&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;p class=&quot;no-results&quot; hidden&gt;No matching places.&lt;/p&gt;
+    &lt;/nav&gt;
+
+    &lt;footer&gt;
+      &lt;button class=&quot;item night&quot; type=&quot;button&quot; aria-label=&quot;Night mode&quot; aria-pressed=&quot;false&quot; title=&quot;Night mode&quot;&gt;
+        &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 16A9 9 0 0 1 8 4a9 9 0 1 0 12 12Z&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;label&quot;&gt;Night mode&lt;/span&gt;&lt;span class=&quot;switch&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;p class=&quot;current&quot; role=&quot;status&quot;&gt;Viewing &lt;strong&gt;Overview&lt;/strong&gt;&lt;/p&gt;
+    &lt;/footer&gt;
+    &lt;/div&gt;
+
+    &lt;section class=&quot;detail-panel&quot; id=&quot;notes-panel&quot; aria-labelledby=&quot;notes-title&quot; data-kind=&quot;note&quot; hidden&gt;
+      &lt;header class=&quot;detail-header&quot;&gt;
+        &lt;button class=&quot;back-to-menu&quot; type=&quot;button&quot; aria-label=&quot;Back to menu&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 6-6 6 6 6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+        &lt;div&gt;&lt;h2 id=&quot;notes-title&quot;&gt;Field notes&lt;/h2&gt;&lt;p&gt;4 journal entries&lt;/p&gt;&lt;/div&gt;
+      &lt;/header&gt;
+      &lt;div class=&quot;panel-content&quot;&gt;
+        &lt;div class=&quot;entries&quot;&gt;
+          &lt;button class=&quot;entry&quot; type=&quot;button&quot; data-body=&quot;Early sunlight reaches the eastern path. The ground is still damp and the air is cool.&quot; aria-pressed=&quot;false&quot;&gt;
+            &lt;span class=&quot;entry-icon&quot; aria-hidden=&quot;true&quot;&gt;O&lt;/span&gt;&lt;span class=&quot;entry-copy&quot;&gt;&lt;strong&gt;Observations&lt;/strong&gt;&lt;small&gt;Early light on the eastern path&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;entry-time&quot;&gt;8m&lt;/span&gt;
+          &lt;/button&gt;
+          &lt;button class=&quot;entry&quot; type=&quot;button&quot; data-body=&quot;Two cardinals near the oak grove, followed by a woodpecker farther along the trail.&quot; aria-pressed=&quot;false&quot;&gt;
+            &lt;span class=&quot;entry-icon&quot; aria-hidden=&quot;true&quot;&gt;B&lt;/span&gt;&lt;span class=&quot;entry-copy&quot;&gt;&lt;strong&gt;Bird sightings&lt;/strong&gt;&lt;small&gt;Cardinals near the oak grove&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;entry-time&quot;&gt;1h&lt;/span&gt;
+          &lt;/button&gt;
+          &lt;button class=&quot;entry&quot; type=&quot;button&quot; data-body=&quot;Sketch the bend in the ridge trail and mark the shaded spot for a rest.&quot; aria-pressed=&quot;false&quot;&gt;
+            &lt;span class=&quot;entry-icon&quot; aria-hidden=&quot;true&quot;&gt;T&lt;/span&gt;&lt;span class=&quot;entry-copy&quot;&gt;&lt;strong&gt;Trail sketches&lt;/strong&gt;&lt;small&gt;A quiet bend in the ridge&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;entry-time&quot;&gt;2h&lt;/span&gt;
+          &lt;/button&gt;
+          &lt;button class=&quot;entry&quot; type=&quot;button&quot; data-body=&quot;Clear skies after a brief morning shower. The western trail is drying.&quot; aria-pressed=&quot;false&quot;&gt;
+            &lt;span class=&quot;entry-icon&quot; aria-hidden=&quot;true&quot;&gt;W&lt;/span&gt;&lt;span class=&quot;entry-copy&quot;&gt;&lt;strong&gt;Weather log&lt;/strong&gt;&lt;small&gt;Clear skies after the rain&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;entry-time&quot;&gt;3h&lt;/span&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;entry-detail&quot; role=&quot;status&quot; hidden&gt;&lt;/p&gt;
+        &lt;button class=&quot;new-entry&quot; type=&quot;button&quot;&gt;+ New note&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;form class=&quot;compose&quot; method=&quot;dialog&quot; hidden&gt;
+        &lt;label for=&quot;new-note&quot;&gt;New note&lt;/label&gt;
+        &lt;textarea id=&quot;new-note&quot; required maxlength=&quot;180&quot; rows=&quot;4&quot; placeholder=&quot;Write a short note…&quot;&gt;&lt;/textarea&gt;
+        &lt;button class=&quot;new-entry&quot; type=&quot;submit&quot;&gt;Add note&lt;/button&gt;
+        &lt;button class=&quot;cancel-compose&quot; type=&quot;button&quot;&gt;Cancel&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+
+    &lt;section class=&quot;detail-panel&quot; id=&quot;messages-panel&quot; aria-labelledby=&quot;messages-title&quot; data-kind=&quot;message&quot; hidden&gt;
+      &lt;header class=&quot;detail-header&quot;&gt;
+        &lt;button class=&quot;back-to-menu&quot; type=&quot;button&quot; aria-label=&quot;Back to menu&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 6-6 6 6 6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+        &lt;div&gt;&lt;h2 id=&quot;messages-title&quot;&gt;Messages&lt;/h2&gt;&lt;p&gt;3 unread messages&lt;/p&gt;&lt;/div&gt;
+      &lt;/header&gt;
+      &lt;div class=&quot;panel-content&quot;&gt;
+        &lt;div class=&quot;entries&quot;&gt;
+          &lt;button class=&quot;entry&quot; type=&quot;button&quot; data-body=&quot;The north trail is clear this morning. See you at the trailhead.&quot; aria-pressed=&quot;false&quot;&gt;
+            &lt;span class=&quot;entry-icon&quot; aria-hidden=&quot;true&quot;&gt;M&lt;/span&gt;&lt;span class=&quot;entry-copy&quot;&gt;&lt;strong&gt;Maya&lt;/strong&gt;&lt;small&gt;The north trail is clear&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;entry-time&quot;&gt;2m&lt;/span&gt;
+          &lt;/button&gt;
+          &lt;button class=&quot;entry&quot; type=&quot;button&quot; data-body=&quot;I added three new bird photographs to our shared woodland collection.&quot; aria-pressed=&quot;false&quot;&gt;
+            &lt;span class=&quot;entry-icon&quot; aria-hidden=&quot;true&quot;&gt;J&lt;/span&gt;&lt;span class=&quot;entry-copy&quot;&gt;&lt;strong&gt;Jonah&lt;/strong&gt;&lt;small&gt;New woodland photographs&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;entry-time&quot;&gt;15m&lt;/span&gt;
+          &lt;/button&gt;
+          &lt;button class=&quot;entry&quot; type=&quot;button&quot; data-body=&quot;Our weekend walk starts at the lake entrance. Bring a notebook if you like.&quot; aria-pressed=&quot;false&quot;&gt;
+            &lt;span class=&quot;entry-icon&quot; aria-hidden=&quot;true&quot;&gt;R&lt;/span&gt;&lt;span class=&quot;entry-copy&quot;&gt;&lt;strong&gt;Riley&lt;/strong&gt;&lt;small&gt;Weekend walk details&lt;/small&gt;&lt;/span&gt;&lt;span class=&quot;entry-time&quot;&gt;1h&lt;/span&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;entry-detail&quot; role=&quot;status&quot; hidden&gt;&lt;/p&gt;
+        &lt;button class=&quot;new-entry&quot; type=&quot;button&quot;&gt;+ New message&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;form class=&quot;compose&quot; method=&quot;dialog&quot; hidden&gt;
+        &lt;label for=&quot;new-message&quot;&gt;New message&lt;/label&gt;
+        &lt;textarea id=&quot;new-message&quot; required maxlength=&quot;180&quot; rows=&quot;4&quot; placeholder=&quot;Write a short draft…&quot;&gt;&lt;/textarea&gt;
+        &lt;button class=&quot;new-entry&quot; type=&quot;submit&quot;&gt;Add draft&lt;/button&gt;
+        &lt;button class=&quot;cancel-compose&quot; type=&quot;button&quot;&gt;Cancel&lt;/button&gt;
+        &lt;p class=&quot;draft-note&quot;&gt;Demo draft only. Nothing is sent.&lt;/p&gt;
+      &lt;/form&gt;
+    &lt;/section&gt;
+
+    &lt;/div&gt;
+
+    &lt;button class=&quot;collapse&quot; type=&quot;button&quot; aria-label=&quot;Collapse sidebar&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;menu-screen&quot; title=&quot;Collapse sidebar&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m14 6-6 6 6 6&quot;/&gt;&lt;/svg&gt;
+    &lt;/button&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/183-canopy-glass/style.css" title="CSS code: Canopy glass" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/183-canopy-glass/script.js" title="JavaScript code: Canopy glass" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/183-canopy-glass">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

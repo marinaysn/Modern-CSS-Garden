@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Midnight typewriter | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="carriage">
+      <div class="paper">
+        <label class="visually-hidden" for="letter">Your letter</label>
+        <textarea id="letter" spellcheck="false" autocomplete="off" maxlength="700">It is past midnight
+and the house is quiet.
+</textarea>
+      </div>
+      <!-- A chrome bar on two arms holds the paper down -->
+      <div class="bail" aria-hidden="true"></div>
+      <div class="roller" aria-hidden="true"></div>
+    </div>
+
+    <div class="machine">
+      <div class="basket" aria-hidden="true"><span class="hammer"></span></div>
+      <div class="guide" aria-hidden="true"></div>
+      <p class="brand" aria-hidden="true">Garden</p>
+      <!-- The keys are for the mouse and for fun, so Tab skips them -->
+      <div class="keys" aria-hidden="true">
+        <div>
+          <button type="button" tabindex="-1" data-key="q">Q</button>
+          <button type="button" tabindex="-1" data-key="w">W</button>
+          <button type="button" tabindex="-1" data-key="e">E</button>
+          <button type="button" tabindex="-1" data-key="r">R</button>
+          <button type="button" tabindex="-1" data-key="t">T</button>
+          <button type="button" tabindex="-1" data-key="y">Y</button>
+          <button type="button" tabindex="-1" data-key="u">U</button>
+          <button type="button" tabindex="-1" data-key="i">I</button>
+          <button type="button" tabindex="-1" data-key="o">O</button>
+          <button type="button" tabindex="-1" data-key="p">P</button>
+        </div>
+        <div>
+          <button type="button" tabindex="-1" data-key="a">A</button>
+          <button type="button" tabindex="-1" data-key="s">S</button>
+          <button type="button" tabindex="-1" data-key="d">D</button>
+          <button type="button" tabindex="-1" data-key="f">F</button>
+          <button type="button" tabindex="-1" data-key="g">G</button>
+          <button type="button" tabindex="-1" data-key="h">H</button>
+          <button type="button" tabindex="-1" data-key="j">J</button>
+          <button type="button" tabindex="-1" data-key="k">K</button>
+          <button type="button" tabindex="-1" data-key="l">L</button>
+        </div>
+        <div>
+          <button type="button" tabindex="-1" data-key="z">Z</button>
+          <button type="button" tabindex="-1" data-key="x">X</button>
+          <button type="button" tabindex="-1" data-key="c">C</button>
+          <button type="button" tabindex="-1" data-key="v">V</button>
+          <button type="button" tabindex="-1" data-key="b">B</button>
+          <button type="button" tabindex="-1" data-key="n">N</button>
+          <button type="button" tabindex="-1" data-key="m">M</button>
+        </div>
+        <div>
+          <button type="button" tabindex="-1" data-key=" " class="space"></button>
+          <button type="button" tabindex="-1" data-key="Enter" class="return">&crarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real ink is never even: this makes the edges rough and some spots lighter -->
+    <svg class="filters" aria-hidden="true">
+      <filter id="ink" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="rough"/>
+        <feDisplacementMap in="SourceGraphic" in2="rough" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="letters"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.13" numOctaves="2" seed="4"/>
+        <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2 0.05"/>
+        <feComposite in="letters" operator="in"/>
+      </filter>
+    </svg>
+  </main>
+</body>
+</html>

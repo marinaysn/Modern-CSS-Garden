@@ -24,6 +24,60 @@
     <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
     <article class="plot">
       <div class="card">
+        <iframe class="tall" src="../designs/181-image-ring/index.html" title="Live demo: Image ring" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Image ring</h2>
+          <p>Twenty photos travel in a circle. Move the pointer along the ring and they puff up, bulge like glass and get rainbow edges. Click one: it rolls into the middle and shows the whole photo while the ring keeps moving. Pick another and it waits until the middle is free. Tab, Enter and Escape work too.</p>
+          <button type="button" popovertarget="code-181">View code<span class="visually-hidden"> for Image ring</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-181" popover aria-labelledby="code-181-title">
+        <header>
+          <h2 id="code-181-title">Image ring code</h2>
+          <button type="button" popovertarget="code-181" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1 class="visually-hidden"&gt;Image ring&lt;/h1&gt;
+  &lt;p class="name" aria-hidden="true"&gt;Pick a photo&lt;/p&gt;
+
+  &lt;div class="ring" role="group" aria-label="Photos"&gt;
+    &lt;button type="button"&gt;&lt;img src="images/sunset.webp" alt="Two at sunset"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/pancakes.webp" alt="Honey pancakes"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/blue-forest.webp" alt="Blue forest"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/umbrella.webp" alt="Yellow umbrella"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/old-posts.webp" alt="Old posts"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/daisy.webp" alt="Purple daisy"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/red-boat.webp" alt="Boat at dusk"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/kitten.webp" alt="Curious kitten"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/green-roof.webp" alt="Green roof"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/liberty.webp" alt="Liberty"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/sheet-music.webp" alt="Sheet music"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/cabin.webp" alt="Cabin fire"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/clouds.webp" alt="Afternoon clouds"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/compass.webp" alt="Compass"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/jump.webp" alt="Three, two, one"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/pizza.webp" alt="Friday pizza"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/stone-heart.webp" alt="Stone heart"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/swing.webp" alt="Evening swing"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/bottle.webp" alt="Message in a bottle"&gt;&lt;/button&gt;
+    &lt;button type="button"&gt;&lt;img src="images/dune.webp" alt="Dune at night"&gt;&lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause ring&lt;/label&gt;
+  &lt;svg class="lenses" aria-hidden="true"&gt;&lt;/svg&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/181-image-ring/style.css" title="CSS code: Image ring" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/181-image-ring/script.js" title="JavaScript code: Image ring" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/181-image-ring">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
         <iframe class="tall" src="../designs/022-foggy-window/index.html" title="Live demo: Foggy window" loading="lazy"></iframe>
         <div class="label">
           <h2>Foggy window</h2>

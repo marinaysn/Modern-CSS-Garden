@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canopy glass | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main class="scene" data-night="false">
+  <aside class="glass" data-collapsed="false" aria-label="Canopy workspace">
+    <div class="screen-stage">
+    <div id="menu-screen" class="menu-screen">
+    <header class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M19 4C9 4 5 8 5 14c0 3 2 5 5 5 6 0 9-6 9-15ZM5 20 15 10"/></svg>
+      </span>
+      <div class="brand-text"><strong>Canopy</strong><small>Outdoor journal</small></div>
+    </header>
+
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg>
+      <input type="search" placeholder="Find a place" aria-label="Filter menu">
+    </div>
+
+    <nav id="canopy-nav" aria-label="Explore">
+      <p class="section-title">Discover</p>
+      <button class="item" type="button" data-view="Overview" aria-label="Overview" aria-pressed="true" title="Overview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="label">Overview</span>
+      </button>
+      <button class="item" type="button" data-view="Trails" aria-label="Trails" aria-pressed="false" title="Trails">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 9 7l4 7 3-4 5 9ZM9 7l1.5 3"/><path d="M3 22h18"/></svg><span class="label">Trails</span>
+      </button>
+      <button class="item" type="button" data-view="Field notes" data-panel="notes-panel" aria-controls="notes-panel" aria-label="Field notes, 4 entries" aria-pressed="false" title="Field notes">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="label">Field notes</span><span class="badge" aria-hidden="true">4</span>
+      </button>
+
+      <p class="section-title">Your journal</p>
+      <button class="item" type="button" data-view="Messages" data-panel="messages-panel" aria-controls="messages-panel" aria-label="Messages, 3 unread" aria-pressed="false" title="Messages">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-5 4v-4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Z"/><path d="M7 9h10M7 13h7"/></svg><span class="label">Messages</span><span class="badge" aria-hidden="true">3</span>
+      </button>
+      <details class="group" data-group="Collections">
+        <summary class="item" title="Collections" aria-label="Collections">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4ZM3 12l9 4 9-4M3 17l9 4 9-4"/></svg><span class="label">Collections</span>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+        </summary>
+        <div class="children">
+          <button class="item" type="button" data-view="Woodlands" aria-pressed="false"><span class="dot"></span>Woodlands</button>
+          <button class="item" type="button" data-view="Wildflowers" aria-pressed="false"><span class="dot"></span>Wildflowers</button>
+        </div>
+      </details>
+      <button class="item" type="button" data-view="Saved places" aria-label="Saved places" aria-pressed="false" title="Saved places">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4Z"/></svg><span class="label">Saved places</span>
+      </button>
+      <button class="item" type="button" data-view="Settings" aria-label="Settings" aria-pressed="false" title="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m12 2 1.5 3.5 4-.1 1.4 3.8 3.1 2.8-3.1 2.8-1.4 3.8-4-.1L12 22l-1.5-3.5-4 .1-1.4-3.8L2 12l3.1-2.8 1.4-3.8 4 .1Z"/></svg><span class="label">Settings</span>
+      </button>
+      <p class="no-results" hidden>No matching places.</p>
+    </nav>
+
+    <footer>
+      <button class="item night" type="button" aria-label="Night mode" aria-pressed="false" title="Night mode">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 16A9 9 0 0 1 8 4a9 9 0 1 0 12 12Z"/></svg><span class="label">Night mode</span><span class="switch" aria-hidden="true"></span>
+      </button>
+      <p class="current" role="status">Viewing <strong>Overview</strong></p>
+    </footer>
+    </div>
+
+    <section class="detail-panel" id="notes-panel" aria-labelledby="notes-title" data-kind="note" hidden>
+      <header class="detail-header">
+        <button class="back-to-menu" type="button" aria-label="Back to menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+        <div><h2 id="notes-title">Field notes</h2><p>4 journal entries</p></div>
+      </header>
+      <div class="panel-content">
+        <div class="entries">
+          <button class="entry" type="button" data-body="Early sunlight reaches the eastern path. The ground is still damp and the air is cool." aria-pressed="false">
+            <span class="entry-icon" aria-hidden="true">O</span><span class="entry-copy"><strong>Observations</strong><small>Early light on the eastern path</small></span><span class="entry-time">8m</span>
+          </button>
+          <button class="entry" type="button" data-body="Two cardinals near the oak grove, followed by a woodpecker farther along the trail." aria-pressed="false">
+            <span class="entry-icon" aria-hidden="true">B</span><span class="entry-copy"><strong>Bird sightings</strong><small>Cardinals near the oak grove</small></span><span class="entry-time">1h</span>
+          </button>
+          <button class="entry" type="button" data-body="Sketch the bend in the ridge trail and mark the shaded spot for a rest." aria-pressed="false">
+            <span class="entry-icon" aria-hidden="true">T</span><span class="entry-copy"><strong>Trail sketches</strong><small>A quiet bend in the ridge</small></span><span class="entry-time">2h</span>
+          </button>
+          <button class="entry" type="button" data-body="Clear skies after a brief morning shower. The western trail is drying." aria-pressed="false">
+            <span class="entry-icon" aria-hidden="true">W</span><span class="entry-copy"><strong>Weather log</strong><small>Clear skies after the rain</small></span><span class="entry-time">3h</span>
+          </button>
+        </div>
+        <p class="entry-detail" role="status" hidden></p>
+        <button class="new-entry" type="button">+ New note</button>
+      </div>
+      <form class="compose" method="dialog" hidden>
+        <label for="new-note">New note</label>
+        <textarea id="new-note" required maxlength="180" rows="4" placeholder="Write a short note…"></textarea>
+        <button class="new-entry" type="submit">Add note</button>
+        <button class="cancel-compose" type="button">Cancel</button>
+      </form>
+    </section>
+
+    <section class="detail-panel" id="messages-panel" aria-labelledby="messages-title" data-kind="message" hidden>
+      <header class="detail-header">
+        <button class="back-to-menu" type="button" aria-label="Back to menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+        <div><h2 id="messages-title">Messages</h2><p>3 unread messages</p></div>
+      </header>
+      <div class="panel-content">
+        <div class="entries">
+          <button class="entry" type="button" data-body="The north trail is clear this morning. See you at the trailhead." aria-pressed="false">
+            <span class="entry-icon" aria-hidden="true">M</span><span class="entry-copy"><strong>Maya</strong><small>The north trail is clear</small></span><span class="entry-time">2m</span>
+          </button>
+          <button class="entry" type="button" data-body="I added three new bird photographs to our shared woodland collection." aria-pressed="false">
+            <span class="entry-icon" aria-hidden="true">J</span><span class="entry-copy"><strong>Jonah</strong><small>New woodland photographs</small></span><span class="entry-time">15m</span>
+          </button>
+          <button class="entry" type="button" data-body="Our weekend walk starts at the lake entrance. Bring a notebook if you like." aria-pressed="false">
+            <span class="entry-icon" aria-hidden="true">R</span><span class="entry-copy"><strong>Riley</strong><small>Weekend walk details</small></span><span class="entry-time">1h</span>
+          </button>
+        </div>
+        <p class="entry-detail" role="status" hidden></p>
+        <button class="new-entry" type="button">+ New message</button>
+      </div>
+      <form class="compose" method="dialog" hidden>
+        <label for="new-message">New message</label>
+        <textarea id="new-message" required maxlength="180" rows="4" placeholder="Write a short draft…"></textarea>
+        <button class="new-entry" type="submit">Add draft</button>
+        <button class="cancel-compose" type="button">Cancel</button>
+        <p class="draft-note">Demo draft only. Nothing is sent.</p>
+      </form>
+    </section>
+
+    </div>
+
+    <button class="collapse" type="button" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="menu-screen" title="Collapse sidebar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+    </button>
+  </aside>
+</main>
+</body>
+</html>

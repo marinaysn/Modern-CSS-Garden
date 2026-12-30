@@ -1,0 +1,323 @@
+/*
+  Midnight typewriter
+  The cursor stays still and the paper moves: every letter of a monospace font is
+  exactly 1ch wide, so the carriage only needs translate: -1ch per letter.
+
+  What makes it look real:
+  - one lamp, upper left. Every highlight and shadow agrees with it.
+  - no flat color. Two SVG noise pictures with feDiffuseLighting give the metal
+    its wrinkled paint and the paper its fibres.
+  - chrome is not grey: it is a mirror, so its gradients jump between dark and light.
+*/
+
+:root {
+  color-scheme: dark;
+  --paint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.42' numOctaves='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='1.6' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='235' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035 0.06' numOctaves='5' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='0.9' lighting-color='%23fff'%3E%3CfeDistantLight azimuth='235' elevation='66'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --chrome: linear-gradient(#fdf6ea, #b9b0a4 18%, #4a4541 42%, #1c1a19 50%, #857c72 62%, #e9dfd0 82%, #6b645c);
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+
+body { margin: 0; background: #0c0908; color: #211c1c; }
+
+main {
+  --letters: 24; /* on one line, the same number as in the script */
+  --line: 1.6em;
+  --key: clamp(1.4rem, 6.6vw, 2.2rem);
+  --strike: max(100svh - 4 * var(--key) - 8.4rem, 6rem); /* the height where the letters land */
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 23rem;
+  overflow: clip;
+  background: radial-gradient(70% 90% at 22% 8%, #5b3a20, #2a1a10 45%, #0c0908 85%);
+  font: 700 1.1rem/1.6 "Courier New", Courier, monospace;
+
+  /* The edge of the lamp light lies over everything */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(85% 100% at 38% 25%, #ffcf8f1f, #0000 45%, #050302a8 100%);
+    pointer-events: none;
+  }
+}
+
+/* ---------- Paper and roller ---------- */
+
+.carriage {
+  position: absolute;
+  top: var(--strike);
+  left: 50%;
+  width: calc(var(--letters) * 1ch + 5rem);
+  margin-left: -2.5rem;
+  /* Cut the paper off behind the roller, so it doesn't show next to the machine */
+  clip-path: inset(-100vh -4rem -2.7rem);
+  translate: calc(var(--column, 0) * -1ch);
+  transition: translate 90ms ease-out;
+
+  &.back { transition: translate 420ms cubic-bezier(0.5, 0, 0.3, 1.08); }
+}
+
+.paper {
+  position: absolute;
+  top: calc(var(--line) * -2.5);
+  width: 100%;
+  padding: calc(var(--line) * 1.5) 2.5rem 0;
+  translate: 0 calc(var(--row, 0) * var(--line) * -1);
+  transition: translate 180ms ease-out;
+  background: var(--fibre), #f3e6cd;
+  background-blend-mode: multiply;
+  box-shadow: 0 0 0.1rem #0008, 0.8rem 0.6rem 2rem #000b;
+}
+
+textarea {
+  display: block;
+  width: calc(var(--letters) * 1ch + 2px);
+  height: calc(var(--line) * max(30, var(--rows, 1) + 1));
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: none;
+  color: #1b1719;
+  caret-color: #7d1f14;
+  font: inherit;
+  white-space: pre;
+  filter: url("#ink");
+}
+
+/* Black rubber: a dull, wide highlight. It also shades the paper that bends over it. */
+.roller {
+  position: absolute;
+  top: 0.3rem;
+  right: -1.4rem;
+  left: -1.4rem;
+  height: 2.5rem;
+  background: linear-gradient(#0e0d0d, #4b4643 16%, #2a2726 34%, #0d0c0c 75%);
+  box-shadow: 0 -0.7rem 0.9rem -0.4rem #1a0f0899;
+
+  /* The knobs: fine grooves over a round shape */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0.1rem;
+    width: 1.7rem;
+    height: 2.3rem;
+    border-radius: 0.25rem;
+    background:
+      linear-gradient(#0009, #fff3 22%, #0000 45%, #000c),
+      repeating-linear-gradient(#0b0a0a 0 1px, #3b3735 1px 3px);
+  }
+
+  &::before { right: 100%; }
+  &::after { left: 100%; }
+}
+
+/* One box draws the bar and its two arms with three gradients.
+   The bar lies in the gap between two lines, so it never covers a letter. */
+.bail {
+  --side: linear-gradient(90deg, #efe4d2, #8d8378 35%, #2b2725 75%, #6d645b);
+  position: absolute;
+  top: calc(var(--line) * -2 - 0.24rem);
+  right: -0.8rem;
+  left: -0.8rem;
+  height: calc(var(--line) * 2 + 0.9rem);
+  border-radius: 0.2rem 0.2rem 0 0;
+  background:
+    var(--chrome) 0 0 / 100% 0.28rem no-repeat,
+    var(--side) 0 0 / 0.24rem 100% no-repeat,
+    var(--side) 100% 0 / 0.24rem 100% no-repeat;
+  filter: drop-shadow(0.1rem 0.3rem 0.15rem #2b190a80);
+  pointer-events: none;
+
+  /* Two small rubber rolls press on the edges of the paper */
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -0.17rem;
+    left: 1.2rem;
+    width: 1.4rem;
+    height: 0.62rem;
+    border-radius: 0.15rem;
+    background: linear-gradient(#151313, #5d5651 25%, #1d1a19 60%, #080707);
+  }
+
+  &::after { right: 1.2rem; left: auto; }
+}
+
+/* ---------- The body ---------- */
+
+.machine {
+  position: absolute;
+  top: calc(var(--strike) + 1.7rem);
+  bottom: 0;
+  left: 50%;
+  width: min(100% - 0.75rem, 35rem);
+  translate: -50%;
+  border-radius: 1.4rem 1.4rem 0 0 / 1.1rem 1.1rem 0 0;
+  background:
+    linear-gradient(100deg, #ffd9a626, #0000 40%),
+    linear-gradient(#5a5351, #2b2827 2.2rem, #1b1918 60%, #0d0c0c),
+    var(--paint);
+  background-blend-mode: screen, multiply;
+  box-shadow:
+    inset 0 0.09rem 0.05rem #ffe9cda6,
+    inset 0 0.5rem 0.7rem -0.4rem #ffe2b84d,
+    0 -0.5rem 1.2rem #000a;
+}
+
+/* The opening where the type bars rest */
+.basket {
+  position: absolute;
+  top: -0.05rem;
+  left: 50%;
+  width: 11rem;
+  height: 2.7rem;
+  overflow: visible;
+  translate: -50%;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 0.3rem 0.3rem 50% 50% / 0.3rem 0.3rem 100% 100%;
+    /* Thin steel bars in a fan: light on one side, dark on the other */
+    background:
+      radial-gradient(60% 100% at 50% 0, #000 22%, #0000 55%),
+      linear-gradient(#000a, #0000 60%),
+      repeating-conic-gradient(from 90deg at 50% -35%, #070606 0 1.1deg, #8e857a 1.5deg, #d9cdbb 1.8deg, #4d4742 2.2deg, #070606 2.8deg 3.3deg);
+    box-shadow:
+      inset 0 0.35rem 0.6rem #000,
+      0 0.07rem 0.04rem #ffe6c44d;
+  }
+}
+
+.hammer {
+  position: absolute;
+  bottom: 0.7rem;
+  left: calc(50% - 0.16rem);
+  width: 0.32rem;
+  height: 3.6rem;
+  border-radius: 0.05rem;
+  background:
+    linear-gradient(#efe5d5, #8a8075) 0 0 / 100% 0.6rem no-repeat,
+    linear-gradient(90deg, #d8cdbd, #5b544e 45%, #171514);
+  transform-origin: bottom;
+  scale: 1 0;
+}
+
+/* The steel plate with a gap: the letters land right above it */
+.guide {
+  position: absolute;
+  top: -1.55rem;
+  left: 50%;
+  width: 4.6rem;
+  height: 1.7rem;
+  translate: -50%;
+  background: linear-gradient(105deg, #f4eadb, #a0968a 22%, #5a534d 48%, #cfc4b3 63%, #6d655d);
+  clip-path: polygon(0 35%, 12% 0, 36% 0, 43% 45%, 57% 45%, 64% 0, 88% 0, 100% 35%, 92% 100%, 8% 100%);
+}
+
+.brand {
+  position: absolute;
+  top: 0.75rem;
+  left: clamp(0.9rem, 5vw, 2rem);
+  margin: 0;
+  color: #c79a55;
+  font: italic 600 clamp(0.75rem, 3vw, 1.05rem)/1 "Palatino Linotype", Palatino, Georgia, serif;
+  letter-spacing: 0.04em;
+  text-shadow: 0 1px 0 #000, 0 -1px 0 #ffe9bd40;
+}
+
+/* ---------- The keys ---------- */
+
+.keys {
+  position: absolute;
+  inset: 3.4rem 0 auto;
+  display: grid;
+  gap: 0.45rem;
+  transform: perspective(38rem) rotateX(24deg); /* the lower rows are closer to you */
+  transform-origin: 50% 0;
+  font: 600 calc(var(--key) * 0.36)/1 "Segoe UI", system-ui, sans-serif;
+
+  div { display: flex; justify-content: center; gap: clamp(0.15rem, 1.1vw, 0.5rem); }
+}
+
+button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--key);
+  height: var(--key);
+  padding: 0;
+  border: calc(var(--key) * 0.075) solid #0000;
+  border-radius: 50%;
+  /* A dark disc inside a chrome ring. The ring mirrors the lamp and the dark room. */
+  background:
+    radial-gradient(circle at 50% 65%, #3a3532, #100e0e 72%) padding-box,
+    conic-gradient(from 300deg, #fff3e0, #a3988b 12%, #37322f 30%, #8d8377 45%, #2a2624 60%, #6d645b 78%, #fff3e0) border-box;
+  box-shadow:
+    inset 0 0.12rem 0.2rem #000,
+    0.08rem 0.32rem 0 -0.06rem #080707,
+    0.25rem 0.6rem 0.5rem #000c;
+  color: #f1e3c8;
+  font: inherit;
+  cursor: pointer;
+  transition: translate 140ms, box-shadow 140ms;
+
+  /* The lamp in the glass */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 4% 12% 48% 8%;
+    border-radius: 50%;
+    background: linear-gradient(160deg, #ffedd06b, #ffedd00d 65%, #0000);
+  }
+
+  /* Down at once, slowly up again */
+  &.down, &:active {
+    translate: 0 0.24rem;
+    box-shadow:
+      inset 0 0.12rem 0.2rem #000,
+      0 0.06rem 0 -0.06rem #080707,
+      0.05rem 0.15rem 0.2rem #000c;
+    transition-duration: 0s;
+  }
+
+  &.space, &.return {
+    border-radius: 0.5rem;
+    background:
+      linear-gradient(#4a4441, #1b1817 45%, #0d0b0b) padding-box,
+      linear-gradient(#a3988b, #2a2624 60%) border-box;
+    border-width: 1px;
+
+    &::after { inset: 6% 2% 62%; border-radius: 0.4rem; }
+  }
+
+  &.space { width: min(50%, 14rem); }
+  &.return { width: calc(var(--key) * 1.7); }
+}
+
+/* A clear sign of where you are writing: the plate at the cursor lights up */
+main:has(textarea:focus-visible) .guide { filter: brightness(1.25) sepia(0.35); }
+
+.filters { position: absolute; width: 0; height: 0; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carriage, .carriage.back, .paper, button { transition: none; }
+}

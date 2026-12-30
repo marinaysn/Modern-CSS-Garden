@@ -19,9 +19,102 @@
     <p>Write a little something and watch what happens.</p>
   </header>
 
-  <main class="garden">
+  <main class="garden roomy">
 
     <!-- To add a design: copy one <article>, then change the folder name, number, title, text and code. -->
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/184-midnight-typewriter/index.html" title="Live demo: Midnight typewriter" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Midnight typewriter</h2>
+          <p>A realistic typewriter under one lamp. The cursor stays still and the paper moves while you type. The wrinkled paint and the paper are SVG noise lit from one side with <code>feDiffuseLighting</code>, and a filter makes the ink uneven. Type on your keyboard or click the glass keys.</p>
+          <button type="button" popovertarget="code-184">View code<span class="visually-hidden"> for Midnight typewriter</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-184" popover aria-labelledby="code-184-title">
+        <header>
+          <h2 id="code-184-title">Midnight typewriter code</h2>
+          <button type="button" popovertarget="code-184" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="carriage"&gt;
+    &lt;div class="paper"&gt;
+      &lt;label class="visually-hidden" for="letter"&gt;Your letter&lt;/label&gt;
+      &lt;textarea id="letter" spellcheck="false" autocomplete="off" maxlength="700"&gt;It is past midnight
+and the house is quiet.
+&lt;/textarea&gt;
+    &lt;/div&gt;
+    &lt;!-- A chrome bar on two arms holds the paper down --&gt;
+    &lt;div class="bail" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;div class="roller" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class="machine"&gt;
+    &lt;div class="basket" aria-hidden="true"&gt;&lt;span class="hammer"&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class="guide" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;p class="brand" aria-hidden="true"&gt;Garden&lt;/p&gt;
+    &lt;!-- The keys are for the mouse and for fun, so Tab skips them --&gt;
+    &lt;div class="keys" aria-hidden="true"&gt;
+      &lt;div&gt;
+        &lt;button type="button" tabindex="-1" data-key="q"&gt;Q&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="w"&gt;W&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="e"&gt;E&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="r"&gt;R&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="t"&gt;T&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="y"&gt;Y&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="u"&gt;U&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="i"&gt;I&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="o"&gt;O&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="p"&gt;P&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;button type="button" tabindex="-1" data-key="a"&gt;A&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="s"&gt;S&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="d"&gt;D&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="f"&gt;F&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="g"&gt;G&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="h"&gt;H&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="j"&gt;J&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="k"&gt;K&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="l"&gt;L&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;button type="button" tabindex="-1" data-key="z"&gt;Z&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="x"&gt;X&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="c"&gt;C&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="v"&gt;V&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="b"&gt;B&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="n"&gt;N&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="m"&gt;M&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;button type="button" tabindex="-1" data-key=" " class="space"&gt;&lt;/button&gt;
+        &lt;button type="button" tabindex="-1" data-key="Enter" class="return"&gt;&amp;crarr;&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- Real ink is never even: this makes the edges rough and some spots lighter --&gt;
+  &lt;svg class="filters" aria-hidden="true"&gt;
+    &lt;filter id="ink" x="0" y="0" width="100%" height="100%"&gt;
+      &lt;feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" result="rough"/&gt;
+      &lt;feDisplacementMap in="SourceGraphic" in2="rough" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="letters"/&gt;
+      &lt;feTurbulence type="fractalNoise" baseFrequency="0.13" numOctaves="2" seed="4"/&gt;
+      &lt;feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2 0.05"/&gt;
+      &lt;feComposite in="letters" operator="in"/&gt;
+    &lt;/filter&gt;
+  &lt;/svg&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/184-midnight-typewriter/style.css" title="CSS code: Midnight typewriter" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/184-midnight-typewriter/script.js" title="JavaScript code: Midnight typewriter" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/184-midnight-typewriter">Open on GitHub</a>
+      </dialog>
+    </article>
+
     <article class="plot">
       <div class="card">
         <iframe class="tall" src="../designs/013-growing-letter/index.html" title="Live demo: Growing letter" loading="lazy"></iframe>
