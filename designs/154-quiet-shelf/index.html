@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiet shelf | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="top">
+      <label>Find a book <input type="search" placeholder="Title, author or topic" autocomplete="off" spellcheck="false"></label>
+      <p role="status"></p>
+    </div>
+
+    <ul>
+      <!-- --w and --h: width and height, --c: color. data-about: the words you can also search for. -->
+      <li style="--w: 2.3; --h: 7.2; --c: #1f3a52" data-by="Herman Melville" data-about="sea whale ship travel">Moby-Dick</li>
+      <li style="--w: 1.7; --h: 6; --c: #b5533c" data-by="Jane Austen" data-about="love england">Emma</li>
+      <li style="--w: 2; --h: 6.6; --c: #2f2a33" data-by="Bram Stoker" data-about="night fear">Dracula</li>
+      <li style="--w: 1.8; --h: 6.3; --c: #567257" data-by="Henry D. Thoreau" data-about="forest nature lake">Walden</li>
+      <li style="--w: 2.5; --h: 7; --c: #8a6a35" data-by="George Eliot" data-about="love england village">Middlemarch</li>
+      <li style="--w: 1.6; --h: 5.6; --c: #d8c9a8" class="pale" data-by="Rudyard Kipling" data-about="travel india">Kim</li>
+      <li style="--w: 1.9; --h: 6.8; --c: #7a2f3b" data-by="Jane Austen" data-about="love sea england">Persuasion</li>
+      <li style="--w: 2.2; --h: 7.3; --c: #3f6d7d" data-by="R. L. Stevenson" data-about="sea ship travel gold">Treasure Island</li>
+      <li style="--w: 1.7; --h: 7.1; --c: #c7a24a" class="pale" data-by="Mary Shelley" data-about="night fear science">Frankenstein</li>
+      <li style="--w: 2; --h: 5.9; --c: #4b4668" data-by="Charlotte Brontë" data-about="love night england">Jane Eyre</li>
+      <li style="--w: 2.4; --h: 7.3; --c: #a8432f" data-by="Homer" data-about="sea ship travel greece">The Odyssey</li>
+      <li style="--w: 1.6; --h: 6.8; --c: #e3ddcf" class="pale" data-by="H. G. Wells" data-about="science travel">Time Machine</li>
+      <li style="--w: 1.9; --h: 6.7; --c: #35574a" data-by="J. M. Barrie" data-about="night sea ship london">Peter Pan</li>
+      <li style="--w: 2.1; --h: 6.7; --c: #27475f" data-by="Jack London" data-about="sea ship travel">The Sea-Wolf</li>
+      <li style="--w: 1.8; --h: 6.9; --c: #93553f" data-by="Johanna Spyri" data-about="nature mountains">Heidi</li>
+      <li style="--w: 1.7; --h: 5.8; --c: #6d7f8c" data-by="Anton Chekhov" data-about="sea bird theatre love">The Seagull</li>
+    </ul>
+
+    <p class="none" hidden>No book like that. Try &ldquo;sea&rdquo;, &ldquo;night&rdquo; or &ldquo;Austen&rdquo;.</p>
+  </main>
+</body>
+</html>

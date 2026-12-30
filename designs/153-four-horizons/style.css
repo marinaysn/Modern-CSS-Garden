@@ -1,0 +1,158 @@
+/*
+  Four horizons
+  Two numbers follow the chosen link: --quick arrives first and --slow comes later.
+  The pill reaches from the smaller one to the bigger one, so it stretches on the way,
+  to the left and to the right, and CSS never has to know the direction.
+  The pill is a second copy of the whole bar, cut with clip-path.
+  That is why every letter changes its color exactly at the edge.
+*/
+
+@property --quick {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --slow {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root { color-scheme: dark; } /* white words on photos, day and night */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #12202b;
+  color: #fff;
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  --view: 0;
+  --quick: var(--view);
+  --slow: var(--view);
+
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: clip;
+  transition:
+    --quick 0.38s cubic-bezier(0.3, 0.8, 0.4, 1),
+    --slow 0.75s cubic-bezier(0.3, 0.9, 0.3, 1);
+
+  &:has(label:nth-of-type(2) :checked) { --view: 1; }
+  &:has(label:nth-of-type(3) :checked) { --view: 2; }
+  &:has(label:nth-of-type(4) :checked) { --view: 3; }
+}
+
+/* ---------- The photos ---------- */
+
+/* Four pages side by side, moved by the slow number */
+.views {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  translate: calc(var(--slow) * -100%);
+}
+
+section {
+  position: relative;
+  display: grid;
+  align-content: end;
+  overflow: clip;
+  padding: 1.5rem clamp(1.25rem, 5vw, 3rem) 6.25rem;
+
+  /* The photo moves less than its page, so it looks far away */
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(#0000 25%, #08131dc9), var(--photo) center / cover;
+    translate: calc((var(--slow) - var(--place)) * 60%);
+  }
+}
+
+.sea { --place: 0; --photo: url("images/sea.webp"); }
+.valley { --place: 1; --photo: url("images/valley.webp"); }
+.forest { --place: 2; --photo: url("images/forest.webp"); }
+.peak { --place: 3; --photo: url("images/peak.webp"); }
+
+h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 6vw, 3.4rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+p { margin: 0.3rem 0 0; }
+
+/* ---------- The bar ---------- */
+
+fieldset {
+  position: absolute;
+  inset: auto 1rem 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 27rem;
+  height: 3.5rem;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 2rem;
+  background: #0c1a26a6;
+  backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: inset 0 0 0 1px #ffffff2e;
+}
+
+legend, input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+label, span {
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+
+label { cursor: pointer; }
+label:hover { text-decoration: underline 2px; text-underline-offset: 0.4em; }
+
+.pill {
+  --gap: 0.3rem;
+
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #fff;
+  color: #10202d;
+  pointer-events: none;
+  /* One link is 25% wide. The pill gets a little thinner while it is stretched. */
+  --stretch: calc(max(var(--quick), var(--slow)) - min(var(--quick), var(--slow)));
+  --thin: calc(var(--gap) + min(var(--stretch), 1) * 0.35rem);
+  clip-path: inset(
+    var(--thin)
+    calc((3 - max(var(--quick), var(--slow))) * 25% + var(--gap))
+    var(--thin)
+    calc(min(var(--quick), var(--slow)) * 25% + var(--gap))
+    round 2rem
+  );
+}
+
+fieldset:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  main { transition: none; }
+}

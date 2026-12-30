@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Four horizons | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="views">
+      <section class="sea"><h2>Down by the sea</h2><p>Salt air and slow mornings.</p></section>
+      <section class="valley"><h2>In the valley</h2><p>Follow the river to the next village.</p></section>
+      <section class="forest"><h2>Under the trees</h2><p>Leave the path, but not for long.</p></section>
+      <section class="peak"><h2>Up on the peak</h2><p>Start early and take a warm coat.</p></section>
+    </div>
+
+    <fieldset>
+      <legend>Choose a view</legend>
+      <label><input type="radio" name="view" checked> Sea</label>
+      <label><input type="radio" name="view"> Valley</label>
+      <label><input type="radio" name="view"> Forest</label>
+      <label><input type="radio" name="view"> Peak</label>
+
+      <!-- The same words again, dark on white. Only the part under the pill is visible. -->
+      <div class="pill" aria-hidden="true"><span>Sea</span><span>Valley</span><span>Forest</span><span>Peak</span></div>
+    </fieldset>
+  </main>
+</body>
+</html>

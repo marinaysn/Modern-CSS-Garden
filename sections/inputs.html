@@ -230,6 +230,58 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/154-quiet-shelf/index.html" title="Live demo: Quiet shelf" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Quiet shelf</h2>
+          <p>Type &ldquo;sea&rdquo; or &ldquo;Austen&rdquo;: the other books leave the shelf, and the rest glide together. The script only hides books. A view transition finds the way from the old place to the new one for each of them.</p>
+          <button type="button" popovertarget="code-154">View code<span class="visually-hidden"> for Quiet shelf</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-154" popover aria-labelledby="code-154-title">
+        <header>
+          <h2 id="code-154-title">Quiet shelf code</h2>
+          <button type="button" popovertarget="code-154" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="top"&gt;
+    &lt;label&gt;Find a book &lt;input type="search" placeholder="Title, author or topic" autocomplete="off" spellcheck="false"&gt;&lt;/label&gt;
+    &lt;p role="status"&gt;&lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;ul&gt;
+    &lt;!-- --w and --h: width and height, --c: color. data-about: the words you can also search for. --&gt;
+    &lt;li style="--w: 2.3; --h: 7.2; --c: #1f3a52" data-by="Herman Melville" data-about="sea whale ship travel"&gt;Moby-Dick&lt;/li&gt;
+    &lt;li style="--w: 1.7; --h: 6; --c: #b5533c" data-by="Jane Austen" data-about="love england"&gt;Emma&lt;/li&gt;
+    &lt;li style="--w: 2; --h: 6.6; --c: #2f2a33" data-by="Bram Stoker" data-about="night fear"&gt;Dracula&lt;/li&gt;
+    &lt;li style="--w: 1.8; --h: 6.3; --c: #567257" data-by="Henry D. Thoreau" data-about="forest nature lake"&gt;Walden&lt;/li&gt;
+    &lt;li style="--w: 2.5; --h: 7; --c: #8a6a35" data-by="George Eliot" data-about="love england village"&gt;Middlemarch&lt;/li&gt;
+    &lt;li style="--w: 1.6; --h: 5.6; --c: #d8c9a8" class="pale" data-by="Rudyard Kipling" data-about="travel india"&gt;Kim&lt;/li&gt;
+    &lt;li style="--w: 1.9; --h: 6.8; --c: #7a2f3b" data-by="Jane Austen" data-about="love sea england"&gt;Persuasion&lt;/li&gt;
+    &lt;li style="--w: 2.2; --h: 7.3; --c: #3f6d7d" data-by="R. L. Stevenson" data-about="sea ship travel gold"&gt;Treasure Island&lt;/li&gt;
+    &lt;li style="--w: 1.7; --h: 7.1; --c: #c7a24a" class="pale" data-by="Mary Shelley" data-about="night fear science"&gt;Frankenstein&lt;/li&gt;
+    &lt;li style="--w: 2; --h: 5.9; --c: #4b4668" data-by="Charlotte Brontë" data-about="love night england"&gt;Jane Eyre&lt;/li&gt;
+    &lt;li style="--w: 2.4; --h: 7.3; --c: #a8432f" data-by="Homer" data-about="sea ship travel greece"&gt;The Odyssey&lt;/li&gt;
+    &lt;li style="--w: 1.6; --h: 6.8; --c: #e3ddcf" class="pale" data-by="H. G. Wells" data-about="science travel"&gt;Time Machine&lt;/li&gt;
+    &lt;li style="--w: 1.9; --h: 6.7; --c: #35574a" data-by="J. M. Barrie" data-about="night sea ship london"&gt;Peter Pan&lt;/li&gt;
+    &lt;li style="--w: 2.1; --h: 6.7; --c: #27475f" data-by="Jack London" data-about="sea ship travel"&gt;The Sea-Wolf&lt;/li&gt;
+    &lt;li style="--w: 1.8; --h: 6.9; --c: #93553f" data-by="Johanna Spyri" data-about="nature mountains"&gt;Heidi&lt;/li&gt;
+    &lt;li style="--w: 1.7; --h: 5.8; --c: #6d7f8c" data-by="Anton Chekhov" data-about="sea bird theatre love"&gt;The Seagull&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;p class="none" hidden&gt;No book like that. Try &amp;ldquo;sea&amp;rdquo;, &amp;ldquo;night&amp;rdquo; or &amp;ldquo;Austen&amp;rdquo;.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/154-quiet-shelf/style.css" title="CSS code: Quiet shelf" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/154-quiet-shelf/script.js" title="JavaScript code: Quiet shelf" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/154-quiet-shelf">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

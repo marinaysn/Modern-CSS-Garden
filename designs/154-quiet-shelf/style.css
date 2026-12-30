@@ -1,0 +1,147 @@
+/*
+  Quiet shelf
+  The script only hides the books that don't fit. Nobody tells the others where to go:
+  the browser takes a picture before and after, and moves every book from its old place
+  to its new one. That is a view transition.
+*/
+
+:root {
+  color-scheme: light dark;
+  --wall: light-dark(#ece7dd, #1c1d20);
+  --shade: light-dark(#ddd5c6, #131416);
+  --ink: light-dark(#26231f, #f0ece4);
+  --soft: light-dark(#645d52, #b1aba0);
+  --field: light-dark(#fffdf8, #2a2b2f);
+  --wood: light-dark(#a47a4e, #6b4c30);
+  --edge: light-dark(#855f39, #4b341f);
+
+  /* Not the whole page, only the books. So you can type while they move. */
+  view-transition-name: none;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 0.75rem;
+  max-width: 34rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: auto;
+  padding: 1rem 1.25rem;
+}
+
+/* ---------- The search field ---------- */
+
+.top {
+  position: relative;
+}
+
+label { font-weight: 600; }
+
+input {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  margin-top: 0.3rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--soft);
+  border-radius: 0.5rem;
+  background: var(--field);
+  color: inherit;
+  font: inherit;
+
+  &::placeholder { color: var(--soft); opacity: 1; }
+  &:focus-visible { outline: 2px solid var(--wood); outline-offset: 2px; }
+}
+
+[role="status"] { position: absolute; inset: 0 0 auto auto; margin: 0; line-height: 1.6; color: var(--soft); font-size: 0.9rem; }
+
+/* ---------- The shelves ---------- */
+
+ul {
+  --row: 8.25rem;
+  --board: 0.6rem;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-content: start;
+  column-gap: 2px;
+  height: calc(var(--row) * 2);
+  margin: 0;
+  padding: 0 0.6rem;
+  list-style: none;
+  /* One wooden board at the end of every row */
+  background: repeating-linear-gradient(
+    var(--shade) 0 calc(var(--row) - var(--board)),
+    var(--wood) 0 calc(var(--row) - 2px),
+    var(--edge) 0 var(--row)
+  );
+}
+
+li {
+  display: grid;
+  place-content: center;
+  width: calc(var(--w) * 1rem);
+  height: calc(var(--h) * 1rem);
+  margin-top: calc(var(--row) - var(--board) - var(--h) * 1rem);
+  margin-bottom: var(--board);
+  border-radius: 3px 3px 1px 1px;
+  /* Light on the round back, and two thin gold lines */
+  background:
+    linear-gradient(#e9cf8f, #e9cf8f) 0 0.45rem / 100% 1px no-repeat,
+    linear-gradient(#e9cf8f, #e9cf8f) 0 calc(100% - 0.45rem) / 100% 1px no-repeat,
+    linear-gradient(90deg, #0005, #fff3 25%, #0000 55%, #0004),
+    var(--c);
+  color: #fff;
+  font: 600 0.72rem/1 Georgia, serif;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+
+  view-transition-name: match-element; /* every book gets its own name */
+  view-transition-class: book;
+
+  &.pale { color: #2a2117; }
+
+  /* Phones: thinner books, so all of them fit on two shelves */
+  @media (max-width: 24rem) { width: calc(var(--w) * 0.92rem); }
+}
+
+.none {
+  position: absolute;
+  inset: auto 2rem 50%;
+  margin: 0;
+  text-align: center;
+}
+
+/* ---------- The moves ---------- */
+
+::view-transition { pointer-events: none; }
+
+::view-transition-group(.book) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+/* Only an old picture: the book leaves. Only a new one: it comes back. */
+::view-transition-old(.book):only-child { animation: leave 0.3s ease-in both; }
+::view-transition-new(.book):only-child { animation: leave 0.45s 0.1s ease-in reverse both; }
+
+@keyframes leave {
+  to { translate: 0 -2.5rem; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

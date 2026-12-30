@@ -480,6 +480,47 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/153-four-horizons/index.html" title="Live demo: Four horizons" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Four horizons</h2>
+          <p>A white pill flows from link to link, and the photo travels with it. The pill is a second copy of the bar, cut with <code>clip-path</code>, so every letter changes its color exactly at the edge. A quick number and a slow one stretch it on the way. No JavaScript.</p>
+          <button type="button" popovertarget="code-153">View code<span class="visually-hidden"> for Four horizons</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-153" popover aria-labelledby="code-153-title">
+        <header>
+          <h2 id="code-153-title">Four horizons code</h2>
+          <button type="button" popovertarget="code-153" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="views"&gt;
+    &lt;section class="sea"&gt;&lt;h2&gt;Down by the sea&lt;/h2&gt;&lt;p&gt;Salt air and slow mornings.&lt;/p&gt;&lt;/section&gt;
+    &lt;section class="valley"&gt;&lt;h2&gt;In the valley&lt;/h2&gt;&lt;p&gt;Follow the river to the next village.&lt;/p&gt;&lt;/section&gt;
+    &lt;section class="forest"&gt;&lt;h2&gt;Under the trees&lt;/h2&gt;&lt;p&gt;Leave the path, but not for long.&lt;/p&gt;&lt;/section&gt;
+    &lt;section class="peak"&gt;&lt;h2&gt;Up on the peak&lt;/h2&gt;&lt;p&gt;Start early and take a warm coat.&lt;/p&gt;&lt;/section&gt;
+  &lt;/div&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;Choose a view&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="view" checked&gt; Sea&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="view"&gt; Valley&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="view"&gt; Forest&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="view"&gt; Peak&lt;/label&gt;
+
+    &lt;!-- The same words again, dark on white. Only the part under the pill is visible. --&gt;
+    &lt;div class="pill" aria-hidden="true"&gt;&lt;span&gt;Sea&lt;/span&gt;&lt;span&gt;Valley&lt;/span&gt;&lt;span&gt;Forest&lt;/span&gt;&lt;span&gt;Peak&lt;/span&gt;&lt;/div&gt;
+  &lt;/fieldset&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/153-four-horizons/style.css" title="CSS code: Four horizons" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/153-four-horizons">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

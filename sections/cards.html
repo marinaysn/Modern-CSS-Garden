@@ -1100,6 +1100,70 @@
       </dialog>
     </article>
 
+    <article class="plot full-row">
+      <div class="card">
+        <iframe class="tall" src="../designs/155-lifted-escapes/index.html" title="Live demo: Lifted escapes" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Lifted escapes</h2>
+          <p>Three photos rise and shrink as their white cards expand to reveal descriptions. Hover or focus to open, tap to pin, and use Read more for a native popover. Responsive layout and reduced-motion support, with no JavaScript.</p>
+          <button type="button" popovertarget="code-155">View code<span class="visually-hidden"> for Lifted escapes</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-155" popover aria-labelledby="code-155-title">
+        <header>
+          <h2 id="code-155-title">Lifted escapes code</h2>
+          <button type="button" popovertarget="code-155" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;h1 class="visually-hidden"&gt;Lifted escapes&lt;/h1&gt;
+    &lt;div class="destinations"&gt;
+      &lt;article class="destination" style="--accent: #008575"&gt;
+        &lt;input class="pin" type="checkbox" aria-label="Keep Alpine air card open"&gt;
+        &lt;img class="photo" src="images/mountains.webp" alt="A snowy mountain rising above a blue valley"&gt;
+        &lt;div class="copy"&gt;
+          &lt;h2&gt;Alpine air&lt;/h2&gt;
+          &lt;div class="details"&gt;&lt;p&gt;Trade the busy streets for open skies, cool air, and a path that keeps climbing.&lt;/p&gt;&lt;button type="button" popovertarget="alpine-details"&gt;Read more&lt;span class="visually-hidden"&gt; about Alpine air&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+      &lt;article class="destination" style="--accent: #ca4975"&gt;
+        &lt;input class="pin" type="checkbox" aria-label="Keep Forest light card open"&gt;
+        &lt;img class="photo" src="images/forest.jpg" alt="Sunlight streaming through a green woodland canopy"&gt;
+        &lt;div class="copy"&gt;
+          &lt;h2&gt;Forest light&lt;/h2&gt;
+          &lt;div class="details"&gt;&lt;p&gt;Follow the light between the trees. Some of the best discoveries happen slowly.&lt;/p&gt;&lt;button type="button" popovertarget="forest-details"&gt;Read more&lt;span class="visually-hidden"&gt; about Forest light&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+      &lt;article class="destination" style="--accent: #007aa6"&gt;
+        &lt;input class="pin" type="checkbox" aria-label="Keep Golden hour card open"&gt;
+        &lt;img class="photo" src="images/sunset.webp" alt="A boat crossing calm water beneath an orange sunset"&gt;
+        &lt;div class="copy"&gt;
+          &lt;h2&gt;Golden hour&lt;/h2&gt;
+          &lt;div class="details"&gt;&lt;p&gt;Let the day settle into the water. There is no hurry to reach the other shore.&lt;/p&gt;&lt;button type="button" popovertarget="sunset-details"&gt;Read more&lt;span class="visually-hidden"&gt; about Golden hour&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/article&gt;
+    &lt;/div&gt;
+    &lt;p class="hint"&gt;Hover to lift. Tap to keep open. Tab and Space work too.&lt;/p&gt;
+    &lt;div class="more" id="alpine-details" popover aria-labelledby="alpine-title"&gt;
+      &lt;h2 id="alpine-title"&gt;Alpine air&lt;/h2&gt;&lt;p&gt;Follow the quiet trail above the valley. Leave time to stop, look back, and enjoy how small the world feels from up here.&lt;/p&gt;
+      &lt;button type="button" popovertarget="alpine-details" popovertargetaction="hide"&gt;Close&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="more" id="forest-details" popover aria-labelledby="forest-title"&gt;
+      &lt;h2 id="forest-title"&gt;Forest light&lt;/h2&gt;&lt;p&gt;A golden beam, a soft trail, and a canopy full of green. This escape is an invitation to wander without watching the clock.&lt;/p&gt;
+      &lt;button type="button" popovertarget="forest-details" popovertargetaction="hide"&gt;Close&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class="more" id="sunset-details" popover aria-labelledby="sunset-title"&gt;
+      &lt;h2 id="sunset-title"&gt;Golden hour&lt;/h2&gt;&lt;p&gt;Watch the last light stretch across the water. A small boat and a calm evening are sometimes all the adventure you need.&lt;/p&gt;
+      &lt;button type="button" popovertarget="sunset-details" popovertargetaction="hide"&gt;Close&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/155-lifted-escapes/style.css" title="CSS code: Lifted escapes" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/155-lifted-escapes">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

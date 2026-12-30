@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lifted escapes | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1 class="visually-hidden">Lifted escapes</h1>
+    <div class="destinations">
+      <article class="destination" style="--accent: #008575">
+        <input class="pin" type="checkbox" aria-label="Keep Alpine air card open">
+        <img class="photo" src="images/mountains.webp" alt="A snowy mountain rising above a blue valley">
+        <div class="copy">
+          <h2>Alpine air</h2>
+          <div class="details"><p>Trade the busy streets for open skies, cool air, and a path that keeps climbing.</p><button type="button" popovertarget="alpine-details">Read more<span class="visually-hidden"> about Alpine air</span></button></div>
+        </div>
+      </article>
+      <article class="destination" style="--accent: #ca4975">
+        <input class="pin" type="checkbox" aria-label="Keep Forest light card open">
+        <img class="photo" src="images/forest.jpg" alt="Sunlight streaming through a green woodland canopy">
+        <div class="copy">
+          <h2>Forest light</h2>
+          <div class="details"><p>Follow the light between the trees. Some of the best discoveries happen slowly.</p><button type="button" popovertarget="forest-details">Read more<span class="visually-hidden"> about Forest light</span></button></div>
+        </div>
+      </article>
+      <article class="destination" style="--accent: #007aa6">
+        <input class="pin" type="checkbox" aria-label="Keep Golden hour card open">
+        <img class="photo" src="images/sunset.webp" alt="A boat crossing calm water beneath an orange sunset">
+        <div class="copy">
+          <h2>Golden hour</h2>
+          <div class="details"><p>Let the day settle into the water. There is no hurry to reach the other shore.</p><button type="button" popovertarget="sunset-details">Read more<span class="visually-hidden"> about Golden hour</span></button></div>
+        </div>
+      </article>
+    </div>
+    <p class="hint">Hover to lift. Tap to keep open. Tab and Space work too.</p>
+    <div class="more" id="alpine-details" popover aria-labelledby="alpine-title">
+      <h2 id="alpine-title">Alpine air</h2><p>Follow the quiet trail above the valley. Leave time to stop, look back, and enjoy how small the world feels from up here.</p>
+      <button type="button" popovertarget="alpine-details" popovertargetaction="hide">Close</button>
+    </div>
+    <div class="more" id="forest-details" popover aria-labelledby="forest-title">
+      <h2 id="forest-title">Forest light</h2><p>A golden beam, a soft trail, and a canopy full of green. This escape is an invitation to wander without watching the clock.</p>
+      <button type="button" popovertarget="forest-details" popovertargetaction="hide">Close</button>
+    </div>
+    <div class="more" id="sunset-details" popover aria-labelledby="sunset-title">
+      <h2 id="sunset-title">Golden hour</h2><p>Watch the last light stretch across the water. A small boat and a calm evening are sometimes all the adventure you need.</p>
+      <button type="button" popovertarget="sunset-details" popovertargetaction="hide">Close</button>
+    </div>
+  </main>
+</body>
+</html>

@@ -162,6 +162,9 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 150 | Backgrounds | [Star map](designs/150-star-map) | stars from `clip-path: polygon()`, random way and turn in custom properties, lines with `atan2()`, `light-dark()`, small script |
 | 151 | Progress Bar | [Flight path](designs/151-flight-path) | `offset-path: shape()` that fits every width, one `@property` number for plane, sky and dots, time from CSS counters with `round()`, small script |
 | 152 | Backgrounds | [Stardust trail](designs/152-stardust-trail) | pointer path interpolation, polygon stars, CSS fade and drift, color input, pause, keyboard drawing, bounded particles |
+| 153 | Menus | [Four horizons](designs/153-four-horizons) | pill from a second copy cut with `clip-path: inset()`, two `@property` numbers with `min()` and `max()`, photo parallax, `:has()`, no JavaScript |
+| 154 | Inputs | [Quiet shelf](designs/154-quiet-shelf) | view transitions with `match-element` and `view-transition-class`, `writing-mode`, books drawn with gradients, small script |
+| 155 | Cards | [Lifted escapes](designs/155-lifted-escapes) | image lift and scale, expanding cards, checkbox pinning with :has(), native popovers, responsive grid, no JavaScript |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -305,6 +308,12 @@ Flight path is an original CSS experiment.
 
 Stardust trail is inspired by [CSS Javascript Animation Effects](https://www.youtube.com/watch?v=-IEVSd9p7X8) by Online Tutorials, with its own code and CSS stars.
 
+Lifted escapes is inspired by [CSS Animated Responsive Cards Hover Effects](https://www.youtube.com/watch?v=udthFXwj69I&t=14s) by Online Tutorials, with its own code and existing project photos. Its woodland photo is [Forest sunrise](https://commons.wikimedia.org/wiki/File:Forest_sunrise.jpg) by Peter Heeling (CC0), reused from Forest reveal.
+
+Four horizons is inspired by [Modern Navbar Links](https://www.youtube.com/shorts/DUG8P-JdVaw) by CodeByGaurav, with its own code and design. It uses photos from Foggy window, Next stop and Next year.
+
+Quiet shelf is an original CSS experiment.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -318,7 +327,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/153-name/` with its own `index.html` and `style.css`.
+1. Create `designs/156-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 
