@@ -286,6 +286,45 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/111-pocket-eclipse">Open on GitHub</a>
       </dialog>
     </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/160-zellige/index.html" title="Live demo: Zellige" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Zellige</h2>
+          <p>A Moroccan tile floor cut by one number. Drag the slider and <code>corner-shape: superellipse()</code> bends every corner, from star to diamond to circle to square, while the inlays and gaps show the opposite shape. A button sends the new cut out in a wave. Needs a recent Chrome or Edge; elsewhere the tiles stay round.</p>
+          <button type="button" popovertarget="code-160">View code<span class="visually-hidden"> for Zellige</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-160" popover aria-labelledby="code-160-title">
+        <header>
+          <h2 id="code-160-title">Zellige code</h2>
+          <button type="button" popovertarget="code-160" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="floor" aria-hidden="true"&gt;&lt;/div&gt;
+
+  &lt;div class="panel"&gt;
+    &lt;h1&gt;&lt;label for="curve"&gt;Cut the tiles&lt;/label&gt;&lt;/h1&gt;
+    &lt;input id="curve" type="range" min="-2.5" max="2.5" step="0.05" value="-1" aria-valuetext="Star"&gt;
+    &lt;div class="cuts" role="group" aria-label="Ready cuts"&gt;
+      &lt;button type="button" value="-1"&gt;Star&lt;/button&gt;
+      &lt;button type="button" value="0"&gt;Diamond&lt;/button&gt;
+      &lt;button type="button" value="1"&gt;Circle&lt;/button&gt;
+      &lt;button type="button" value="2.5"&gt;Square&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p class="fallback"&gt;This browser can&amp;rsquo;t bend corners yet, so the tiles stay round.&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/160-zellige/style.css" title="CSS code: Zellige" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/160-zellige/script.js" title="JavaScript code: Zellige" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/160-zellige">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

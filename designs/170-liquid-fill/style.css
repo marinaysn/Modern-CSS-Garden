@@ -1,0 +1,127 @@
+/*
+  Liquid fill
+  The waves are the corners of a big, slowly turning square with very round corners.
+*/
+
+/* A whole number that CSS can animate. A counter prints it. */
+@property --n {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  color-scheme: dark;
+  --back: #071a30;
+  --front: #eaf6ff;
+  --accent: #3db8ff;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--back);
+  color: var(--front);
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 3.75rem 1rem 1rem;
+}
+
+/* The loader is drawn in em, so this one size changes all of it */
+.stage {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: clamp(1.9rem, 8vmin, 4rem);
+}
+
+.liquid {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 3.8em;
+  height: 3.8em;
+  overflow: clip;
+  background: var(--back);
+  border: 0.14em solid var(--front);
+  border-radius: 50%;
+  animation: count 4s ease-in-out infinite;
+
+  /* The surface is a big, slightly square circle that turns: its corners are the waves */
+  &::before {
+    content: "";
+    position: absolute;
+    top: calc(100% - var(--n) * 1.12%);
+    left: -75%;
+    width: 250%;
+    height: 250%;
+    border-radius: 44%;
+    background: var(--accent);
+    animation: turn 2.5s linear infinite;
+  }
+
+  /* Difference keeps blue on dark blue, and turns blue on blue into black */
+  b {
+    position: relative;
+    color: var(--accent);
+    font-size: 0.9em;
+    mix-blend-mode: difference;
+  }
+}
+
+.liquid b::before {
+  counter-reset: n var(--n);
+  content: counter(n) "%";
+}
+
+@keyframes count {
+  0%, 5% { --n: 0; }
+  85%, 100% { --n: 100; }
+}
+
+@keyframes turn { to { rotate: 1turn; } }
+
+/* ---------- Pause and reduced motion ---------- */
+
+.pause {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.pause input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--front); cursor: pointer; }
+.pause input:focus-visible { outline: 2px solid var(--front); outline-offset: 3px; }
+.motion-note { display: none; margin: 0; font-size: 0.8rem; }
+
+main:has(#pause:checked) .stage *,
+main:has(#pause:checked) .stage *::before,
+main:has(#pause:checked) .stage *::after {
+  animation-play-state: paused;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after { animation-play-state: paused !important; }
+  .liquid { animation-delay: -2s; } /* stop on a frame that shows the loader */
+  .pause { display: none; }
+  .motion-note { display: block; }
+}

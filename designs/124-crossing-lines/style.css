@@ -1,4 +1,3 @@
-/* marina */
 * { box-sizing: border-box; }
 
 body {
@@ -106,4 +105,3 @@ h1 {
   .social::before,
   .social::after { transition: none; }
 }
-/* end marina */

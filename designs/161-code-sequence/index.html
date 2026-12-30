@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Code sequence | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main>
+  <form class="verification" method="dialog" data-state="idle">
+    <div class="emblem" aria-hidden="true"><span></span><span></span><span></span></div>
+    <h1>Enter verification code</h1>
+    <p class="intro">Try the demo code <strong>781234</strong>.</p>
+    <label for="code">Six-digit code</label>
+    <div class="sequence">
+      <div class="cells" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <input id="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" required aria-describedby="status">
+    </div>
+    <div class="progress" aria-hidden="true"><span></span></div>
+    <p id="status" role="status">Enter or paste six digits.</p>
+    <button class="verify" type="submit" disabled>Verify code</button>
+    <button class="reset" type="button">Start over</button>
+    <p class="note">Local demo only. Nothing is sent or saved.</p>
+  </form>
+</main>
+</body>
+</html>

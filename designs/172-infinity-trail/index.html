@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Infinity trail | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="loader" role="status">
+      <span class="visually-hidden">Loading</span>
+      <div class="stage" aria-hidden="true">
+        <svg class="infinity" viewBox="0 0 60 30">
+          <path d="M30 15C38 3 56 3 56 15S38 27 30 15 4 3 4 15 22 27 30 15"/>
+          <path pathLength="100" d="M30 15C38 3 56 3 56 15S38 27 30 15 4 3 4 15 22 27 30 15"/>
+        </svg>
+      </div>
+    </div>
+    <label class="pause"><input id="pause" type="checkbox"> Pause animation</label>
+    <p class="motion-note">Reduced motion: a still picture.</p>
+  </main>
+</body>
+</html>

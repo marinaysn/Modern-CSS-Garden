@@ -1,0 +1,103 @@
+/*
+  Gradient ring
+  A conic gradient makes the tail and a mask cuts out the middle.
+*/
+
+:root {
+  color-scheme: dark;
+  --back: #210d15;
+  --front: #ffe6ea;
+  --accent: #ff5674;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--back);
+  color: var(--front);
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 3.75rem 1rem 1rem;
+}
+
+/* The loader is drawn in em, so this one size changes all of it */
+.stage {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: clamp(1.9rem, 8vmin, 4rem);
+}
+
+.ring {
+  --thick: 0.34em;
+  position: relative;
+  width: 3.8em;
+  height: 3.8em;
+  animation: turn 1.1s linear infinite;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(#0000 8%, var(--accent));
+    mask: radial-gradient(closest-side, #0000 calc(100% - var(--thick) - 1px), #000 calc(100% - var(--thick)));
+  }
+
+  /* A gradient can't have a round end, so a dot sits on it */
+  &::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - var(--thick) / 2);
+    width: var(--thick);
+    height: var(--thick);
+    border-radius: 50%;
+    background: var(--accent);
+  }
+}
+
+@keyframes turn { to { rotate: 1turn; } }
+
+/* ---------- Pause and reduced motion ---------- */
+
+.pause {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.pause input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--front); cursor: pointer; }
+.pause input:focus-visible { outline: 2px solid var(--front); outline-offset: 3px; }
+.motion-note { display: none; margin: 0; font-size: 0.8rem; }
+
+main:has(#pause:checked) .stage *,
+main:has(#pause:checked) .stage *::before,
+main:has(#pause:checked) .stage *::after {
+  animation-play-state: paused;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after { animation-play-state: paused !important; }
+  .pause { display: none; }
+  .motion-note { display: block; }
+}

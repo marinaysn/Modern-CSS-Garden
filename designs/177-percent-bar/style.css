@@ -1,0 +1,111 @@
+/*
+  Percent bar
+  One animated whole number draws the bar and prints the percent.
+*/
+
+/* A whole number that CSS can animate. A counter prints it. */
+@property --n {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  color-scheme: dark;
+  --back: #231610;
+  --front: #fff0e2;
+  --accent: #ff9d42;
+  --track: color-mix(in srgb, var(--front) 18%, var(--back));
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--back);
+  color: var(--front);
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 3.75rem 1rem 1rem;
+}
+
+/* The loader is drawn in em, so this one size changes all of it */
+.stage {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: clamp(1.9rem, 8vmin, 4rem);
+}
+
+.percent {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 0.35em;
+  width: 8em;
+  animation: count 4s ease-in-out infinite;
+
+  span { font-size: 0.75em; white-space: nowrap; }
+  b { font-variant-numeric: tabular-nums; }
+
+  i {
+    grid-column: 1 / -1;
+    height: 0.35em;
+    border-radius: 1em;
+    background: linear-gradient(var(--accent) 0 0) 0 0 / calc(var(--n) * 1%) 100% no-repeat var(--track);
+  }
+}
+
+.percent b::before {
+  counter-reset: n var(--n);
+  content: counter(n) "%";
+}
+
+@keyframes count {
+  0%, 5% { --n: 0; }
+  85%, 100% { --n: 100; }
+}
+
+/* ---------- Pause and reduced motion ---------- */
+
+.pause {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.pause input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--front); cursor: pointer; }
+.pause input:focus-visible { outline: 2px solid var(--front); outline-offset: 3px; }
+.motion-note { display: none; margin: 0; font-size: 0.8rem; }
+
+main:has(#pause:checked) .stage *,
+main:has(#pause:checked) .stage *::before,
+main:has(#pause:checked) .stage *::after {
+  animation-play-state: paused;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after { animation-play-state: paused !important; }
+  .percent { animation-delay: -2s; } /* stop on a frame that shows the loader */
+  .pause { display: none; }
+  .motion-note { display: block; }
+}

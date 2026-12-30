@@ -1,0 +1,114 @@
+/*
+  Orbit loader
+  The rings turn, not the dots. Each dot is fixed to the top of its own ring.
+*/
+
+:root {
+  color-scheme: dark;
+  --back: #0e0c2a;
+  --front: #fff6e0;
+  --accent: #ffb454;
+  --track: color-mix(in srgb, var(--front) 18%, var(--back));
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--back);
+  color: var(--front);
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 3.75rem 1rem 1rem;
+}
+
+/* The loader is drawn in em, so this one size changes all of it */
+.stage {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: clamp(1.9rem, 8vmin, 4rem);
+}
+
+.orbit {
+  display: grid;
+  place-items: center;
+
+  > *, &::before { grid-area: 1 / 1; border-radius: 50%; }
+
+  &::before {
+    content: "";
+    width: 0.8em;
+    height: 0.8em;
+    background: var(--front);
+  }
+
+  i {
+    --size: calc(2em + var(--i) * 1.2em);
+    position: relative;
+    width: var(--size);
+    height: var(--size);
+    border: 1px solid var(--track);
+    animation: turn calc(0.9s + var(--i) * 0.6s) linear infinite;
+    animation-delay: calc(var(--i) * -0.5s);
+  }
+
+  i::before {
+    content: "";
+    position: absolute;
+    top: -0.25em;
+    left: calc(50% - 0.25em);
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  i:nth-child(2)::before { background: #7fd4ff; }
+  i:nth-child(3)::before { background: #ff7d9c; }
+}
+
+@keyframes turn { to { rotate: 1turn; } }
+
+/* ---------- Pause and reduced motion ---------- */
+
+.pause {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.pause input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--front); cursor: pointer; }
+.pause input:focus-visible { outline: 2px solid var(--front); outline-offset: 3px; }
+.motion-note { display: none; margin: 0; font-size: 0.8rem; }
+
+main:has(#pause:checked) .stage *,
+main:has(#pause:checked) .stage *::before,
+main:has(#pause:checked) .stage *::after {
+  animation-play-state: paused;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after { animation-play-state: paused !important; }
+  .pause { display: none; }
+  .motion-note { display: block; }
+}

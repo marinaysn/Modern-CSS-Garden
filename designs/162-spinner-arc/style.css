@@ -1,0 +1,97 @@
+/*
+  Spinner arc
+  The circle turns at a steady speed while its dash grows and shrinks.
+*/
+
+:root {
+  color-scheme: dark;
+  --back: #10162e;
+  --front: #e6ebff;
+  --accent: #6d8dff;
+  --track: color-mix(in srgb, var(--front) 18%, var(--back));
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--back);
+  color: var(--front);
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 3.75rem 1rem 1rem;
+}
+
+/* The loader is drawn in em, so this one size changes all of it */
+.stage {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: clamp(1.9rem, 8vmin, 4rem);
+}
+
+.arc {
+  width: 3.4em;
+  animation: turn 1.6s linear infinite;
+
+  circle { fill: none; stroke: var(--track); stroke-width: 3; }
+
+  circle + circle {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    animation: stretch 1.6s ease-in-out infinite;
+  }
+}
+
+/* pathLength="100" on the circle: the dash is a percentage of the way around */
+@keyframes stretch {
+  from { stroke-dasharray: 8 92; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 70 30; stroke-dashoffset: -20; }
+  to { stroke-dasharray: 8 92; stroke-dashoffset: -100; }
+}
+
+@keyframes turn { to { rotate: 1turn; } }
+
+/* ---------- Pause and reduced motion ---------- */
+
+.pause {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.pause input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--front); cursor: pointer; }
+.pause input:focus-visible { outline: 2px solid var(--front); outline-offset: 3px; }
+.motion-note { display: none; margin: 0; font-size: 0.8rem; }
+
+main:has(#pause:checked) .stage *,
+main:has(#pause:checked) .stage *::before,
+main:has(#pause:checked) .stage *::after {
+  animation-play-state: paused;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after { animation-play-state: paused !important; }
+  .arc circle + circle { animation-delay: -0.4s; } /* stop on a frame that shows the loader */
+  .pause { display: none; }
+  .motion-note { display: block; }
+}

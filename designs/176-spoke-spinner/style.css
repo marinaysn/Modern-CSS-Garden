@@ -1,0 +1,94 @@
+/*
+  Spoke spinner
+  Nothing turns here. Twelve spokes fade one after another.
+*/
+
+:root {
+  color-scheme: dark;
+  --back: #131a0e;
+  --front: #f0fbe0;
+  --accent: #a8e44c;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--back);
+  color: var(--front);
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 3.75rem 1rem 1rem;
+}
+
+/* The loader is drawn in em, so this one size changes all of it */
+.stage {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: clamp(1.9rem, 8vmin, 4rem);
+}
+
+.spokes {
+  position: relative;
+  width: 3.6em;
+  height: 3.6em;
+
+  i {
+    position: absolute;
+    left: calc(50% - 0.12em);
+    width: 0.24em;
+    height: 1.05em;
+    border-radius: 1em;
+    background: var(--accent);
+    transform-origin: 50% 1.8em;
+    rotate: calc(var(--i) * 30deg);
+    animation: fade 1.2s linear infinite;
+    animation-delay: calc(var(--i) * 100ms - 1.2s);
+  }
+}
+
+@keyframes fade { to { opacity: 0.12; } }
+
+/* ---------- Pause and reduced motion ---------- */
+
+.pause {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.pause input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--front); cursor: pointer; }
+.pause input:focus-visible { outline: 2px solid var(--front); outline-offset: 3px; }
+.motion-note { display: none; margin: 0; font-size: 0.8rem; }
+
+main:has(#pause:checked) .stage *,
+main:has(#pause:checked) .stage *::before,
+main:has(#pause:checked) .stage *::after {
+  animation-play-state: paused;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after { animation-play-state: paused !important; }
+  .pause { display: none; }
+  .motion-note { display: block; }
+}

@@ -1,0 +1,112 @@
+/*
+  Battery charge
+  Two copies of the same four cells: pale ones below, dark ones uncovered in steps.
+*/
+
+:root {
+  color-scheme: light;
+  --back: #45d98a;
+  --front: #06301d;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--back);
+  color: var(--front);
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 3.75rem 1rem 1rem;
+}
+
+/* The loader is drawn in em, so this one size changes all of it */
+.stage {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: clamp(1.9rem, 8vmin, 4rem);
+}
+
+.battery {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 5em;
+  height: 2.4em;
+  border: 0.15em solid var(--front);
+  border-radius: 0.45em;
+
+  &::before,
+  &::after {
+    --cells: repeating-linear-gradient(90deg, #000 0 21.25%, #0000 0 26.25%);
+    content: "";
+    position: absolute;
+    inset: 0.18em;
+    background: var(--front);
+    mask: var(--cells);
+  }
+
+  /* The same four cells twice: pale ones below, black ones uncovered in steps */
+  &::before { opacity: 0.14; }
+  &::after { animation: charge 3s steps(5, jump-none) infinite; }
+
+  svg {
+    z-index: 1;
+    width: 1.5em;
+    overflow: visible;
+    fill: var(--back);
+    stroke: var(--front);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+}
+
+@keyframes charge {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* ---------- Pause and reduced motion ---------- */
+
+.pause {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.pause input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--front); cursor: pointer; }
+.pause input:focus-visible { outline: 2px solid var(--front); outline-offset: 3px; }
+.motion-note { display: none; margin: 0; font-size: 0.8rem; }
+
+main:has(#pause:checked) .stage *,
+main:has(#pause:checked) .stage *::before,
+main:has(#pause:checked) .stage *::after {
+  animation-play-state: paused;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after { animation-play-state: paused !important; }
+  .battery::after { animation-delay: -1.6s; } /* stop on a frame that shows the loader */
+  .pause { display: none; }
+  .motion-note { display: block; }
+}

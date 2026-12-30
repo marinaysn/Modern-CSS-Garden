@@ -1,0 +1,105 @@
+/*
+  Indeterminate bar
+  The bar is always full width. clip-path shows only a part of it,
+  so the ends stay round while the part grows and shrinks.
+*/
+
+:root {
+  color-scheme: light;
+  --back: #eaf2ff;
+  --front: #15305f;
+  --accent: #2f6fed;
+  --track: color-mix(in srgb, var(--front) 18%, var(--back));
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--back);
+  color: var(--front);
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 3.75rem 1rem 1rem;
+}
+
+/* The loader is drawn in em, so this one size changes all of it */
+.stage {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: clamp(1.9rem, 8vmin, 4rem);
+}
+
+.upload {
+  width: 7.5em;
+  font-weight: 600;
+  text-align: center;
+
+  i {
+    display: block;
+    height: 0.3em;
+    margin-top: 0.4em;
+    border-radius: 1em;
+    background: var(--track);
+  }
+
+  i::before {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    animation: sweep 1.3s ease-in-out infinite;
+  }
+}
+
+/* Cut from the right first, then from the left: the bar stretches and catches up */
+@keyframes sweep {
+  from { clip-path: inset(0 100% 0 0 round 1em); }
+  50% { clip-path: inset(0 25% 0 20% round 1em); }
+  to { clip-path: inset(0 0 0 100% round 1em); }
+}
+
+/* ---------- Pause and reduced motion ---------- */
+
+.pause {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.pause input { width: 1rem; height: 1rem; margin: 0; accent-color: var(--front); cursor: pointer; }
+.pause input:focus-visible { outline: 2px solid var(--front); outline-offset: 3px; }
+.motion-note { display: none; margin: 0; font-size: 0.8rem; }
+
+main:has(#pause:checked) .stage *,
+main:has(#pause:checked) .stage *::before,
+main:has(#pause:checked) .stage *::after {
+  animation-play-state: paused;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after { animation-play-state: paused !important; }
+  .upload i::before { animation-delay: -0.5s; } /* stop on a frame that shows the loader */
+  .pause { display: none; }
+  .motion-note { display: block; }
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zellige | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="floor" aria-hidden="true"></div>
+
+    <div class="panel">
+      <h1><label for="curve">Cut the tiles</label></h1>
+      <input id="curve" type="range" min="-2.5" max="2.5" step="0.05" value="-1" aria-valuetext="Star">
+      <div class="cuts" role="group" aria-label="Ready cuts">
+        <button type="button" value="-1">Star</button>
+        <button type="button" value="0">Diamond</button>
+        <button type="button" value="1">Circle</button>
+        <button type="button" value="2.5">Square</button>
+      </div>
+      <p class="fallback">This browser can&rsquo;t bend corners yet, so the tiles stay round.</p>
+    </div>
+  </main>
+</body>
+</html>

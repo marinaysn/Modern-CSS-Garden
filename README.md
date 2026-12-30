@@ -168,6 +168,28 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 156 | Errors | [Off the map](designs/156-off-the-map) | contour lines from an SVG filter with `feTurbulence`, `feComponentTransfer` and `feMorphology`, CSS colors with `flood-color`, trail in a `mask`, no JavaScript |
 | 157 | Cards | [Airlock](designs/157-airlock) | door plates from `clip-path: polygon()`, one style query `@container style()` for the open state, planets from gradients, checkbox, no JavaScript |
 | 158 | Menus | [Curve tabs](designs/158-curve-tabs) | moving outside curves, icon translation, CSS pseudo-elements, accessible vertical tabs, small script |
+| 159 | Loaders | [Bouncing ball](designs/159-bouncing-ball) | `animation-direction: alternate` with `ease-out` as gravity, `scale` squash, shadow in a pseudo-element, pause with `:has()`, no JavaScript |
+| 160 | Sliders | [Zellige](designs/160-zellige) | `corner-shape: superellipse()` with one `@property` number, opposite shapes with `calc()`, `oklch(from …)` glaze, wave from `transition` delays, small script |
+| 161 | Password Check | [Code sequence](designs/161-code-sequence) | Single native OTP input, CSS Grid, animated `@property` progress, replayable shake, radial-gradient success ripple and staggered checkmarks |
+| 162 | Loaders | [Spinner arc](designs/162-spinner-arc) | SVG `pathLength`, animated `stroke-dasharray` and `stroke-dashoffset`, rotation, pause with `:has()`, no JavaScript |
+| 163 | Loaders | [Bouncing dots](designs/163-bouncing-dots) | one shared keyframe, staggered `animation-delay`, `translate`, pause with `:has()`, no JavaScript |
+| 164 | Loaders | [Pulse rings](designs/164-pulse-rings) | `scale` and `opacity`, negative `animation-delay`, elements stacked in one grid cell, pause with `:has()`, no JavaScript |
+| 165 | Loaders | [Indeterminate bar](designs/165-indeterminate-bar) | animated `clip-path: inset()` with `round`, pause with `:has()`, no JavaScript |
+| 166 | Loaders | [Skeleton shimmer](designs/166-skeleton-shimmer) | one element, six `mask` layers, moving `background-position`, pause with `:has()`, no JavaScript |
+| 167 | Loaders | [Orbit loader](designs/167-orbit) | sizes and speeds from one `--i` number with `calc()`, rotation, pseudo-elements, pause with `:has()`, no JavaScript |
+| 168 | Loaders | [Equalizer bars](designs/168-equalizer-bars) | animated `height`, uneven delays with `calc()`, `:nth-child()`, pause with `:has()`, no JavaScript |
+| 169 | Loaders | [Square morph](designs/169-square-morph) | animated `border-radius` and `rotate`, pause with `:has()`, no JavaScript |
+| 170 | Loaders | [Liquid fill](designs/170-liquid-fill) | `@property` integer with a CSS counter, turning `border-radius` shape, `mix-blend-mode: difference`, pause with `:has()`, no JavaScript |
+| 171 | Loaders | [Dot grid wave](designs/171-dot-grid-wave) | CSS grid, diagonal `animation-delay`, `scale` and `opacity`, pause with `:has()`, no JavaScript |
+| 172 | Loaders | [Infinity trail](designs/172-infinity-trail) | SVG `pathLength`, `stroke-dasharray`, animated `stroke-dashoffset`, pause with `:has()`, no JavaScript |
+| 173 | Loaders | [Flipping square](designs/173-flipping-square) | `perspective()`, `rotateX()` and `rotateY()` in one keyframe, pause with `:has()`, no JavaScript |
+| 174 | Loaders | [Gradient ring](designs/174-gradient-ring) | `conic-gradient()`, radial `mask`, round head in a pseudo-element, pause with `:has()`, no JavaScript |
+| 175 | Loaders | [Typing dots](designs/175-typing-dots) | staggered `animation-delay`, `translate` and `opacity`, `clip-path` bubble tail, pause with `:has()`, no JavaScript |
+| 176 | Loaders | [Spoke spinner](designs/176-spoke-spinner) | `rotate` with `calc()` around a far `transform-origin`, staggered fade, pause with `:has()`, no JavaScript |
+| 177 | Loaders | [Percent bar](designs/177-percent-bar) | `@property` integer, CSS counter, gradient `background-size`, pause with `:has()`, no JavaScript |
+| 178 | Loaders | [Chasing squares](designs/178-chasing-squares) | one `translate` keyframe with rests, negative `animation-delay`, pause with `:has()`, no JavaScript |
+| 179 | Loaders | [Text shimmer](designs/179-text-shimmer) | `background-clip: text`, moving `background-position`, pause with `:has()`, no JavaScript |
+| 180 | Loaders | [Battery charge](designs/180-battery-charge) | `steps()` with `jump-none`, `repeating-linear-gradient()` as a `mask`, `clip-path: inset()`, pause with `:has()`, no JavaScript |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -323,6 +345,12 @@ Airlock is inspired by [Simple CSS Sci-Fi Card and Hover Effect](https://www.you
 
 Off the map is an original CSS experiment.
 
+The twenty loaders from Bouncing ball to Battery charge (159 and 162 to 180) are inspired by [20 Amazing CSS Loaders Animation](https://www.youtube.com/shorts/J0p869ovvlc) by CodeByGaurav, with its own code.
+
+Zellige is an original CSS experiment.
+
+Code sequence is inspired by [Modern OTP Code Input UI](https://www.youtube.com/shorts/28rr0LVaGg4), with its own code and visual design. Verification is local demonstration only.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -336,7 +364,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/159-name/` with its own `index.html` and `style.css`.
+1. Create `designs/181-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

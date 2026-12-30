@@ -757,6 +757,714 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/074-stair-loader">Open on GitHub</a>
       </dialog>
     </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/159-bouncing-ball/index.html" title="Live demo: Bouncing ball" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Bouncing ball</h2>
+          <p>An orange ball bounces and squashes a little when it lands, while its shadow shrinks and grows. Only the way up is animated; <code>alternate</code> plays it backwards for the fall. No JavaScript.</p>
+          <button type="button" popovertarget="code-159">View code<span class="visually-hidden"> for Bouncing ball</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-159" popover aria-labelledby="code-159-title">
+        <header>
+          <h2 id="code-159-title">Bouncing ball code</h2>
+          <button type="button" popovertarget="code-159" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="ball"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/159-bouncing-ball/style.css" title="CSS code: Bouncing ball" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/159-bouncing-ball">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/162-spinner-arc/index.html" title="Live demo: Spinner arc" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Spinner arc</h2>
+          <p>A blue arc stretches, shrinks and chases itself around a dark track. The circle turns steadily while <code>stroke-dasharray</code> changes the length of the arc. No JavaScript.</p>
+          <button type="button" popovertarget="code-162">View code<span class="visually-hidden"> for Spinner arc</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-162" popover aria-labelledby="code-162-title">
+        <header>
+          <h2 id="code-162-title">Spinner arc code</h2>
+          <button type="button" popovertarget="code-162" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;svg class="arc" viewBox="0 0 40 40"&gt;
+        &lt;circle cx="20" cy="20" r="17"/&gt;
+        &lt;circle cx="20" cy="20" r="17" pathLength="100"/&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/162-spinner-arc/style.css" title="CSS code: Spinner arc" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/162-spinner-arc">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/163-bouncing-dots/index.html" title="Live demo: Bouncing dots" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Bouncing dots</h2>
+          <p>Three dots hop one after another, the middle one in pink. They share one keyframe and only start at different times. No JavaScript.</p>
+          <button type="button" popovertarget="code-163">View code<span class="visually-hidden"> for Bouncing dots</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-163" popover aria-labelledby="code-163-title">
+        <header>
+          <h2 id="code-163-title">Bouncing dots code</h2>
+          <button type="button" popovertarget="code-163" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="dots"&gt;
+        &lt;i style="--i: 0"&gt;&lt;/i&gt;
+        &lt;i style="--i: 1"&gt;&lt;/i&gt;
+        &lt;i style="--i: 2"&gt;&lt;/i&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/163-bouncing-dots/style.css" title="CSS code: Bouncing dots" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/163-bouncing-dots">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/164-pulse-rings/index.html" title="Live demo: Pulse rings" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Pulse rings</h2>
+          <p>Thin rings spread out from a beating mint dot and fade away. Three equal rings share one keyframe, a third of the time apart. No JavaScript.</p>
+          <button type="button" popovertarget="code-164">View code<span class="visually-hidden"> for Pulse rings</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-164" popover aria-labelledby="code-164-title">
+        <header>
+          <h2 id="code-164-title">Pulse rings code</h2>
+          <button type="button" popovertarget="code-164" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="pulse"&gt;
+        &lt;i style="--i: 0"&gt;&lt;/i&gt;
+        &lt;i style="--i: 1"&gt;&lt;/i&gt;
+        &lt;i style="--i: 2"&gt;&lt;/i&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/164-pulse-rings/style.css" title="CSS code: Pulse rings" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/164-pulse-rings">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/165-indeterminate-bar/index.html" title="Live demo: Indeterminate bar" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Indeterminate bar</h2>
+          <p>A blue bar stretches across the track and catches up with itself, for when you don&rsquo;t know how long it takes. <code>clip-path: inset()</code> cuts it, so its ends stay round. No JavaScript.</p>
+          <button type="button" popovertarget="code-165">View code<span class="visually-hidden"> for Indeterminate bar</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-165" popover aria-labelledby="code-165-title">
+        <header>
+          <h2 id="code-165-title">Indeterminate bar code</h2>
+          <button type="button" popovertarget="code-165" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="upload"&gt;Uploading&amp;hellip;&lt;i&gt;&lt;/i&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/165-indeterminate-bar/style.css" title="CSS code: Indeterminate bar" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/165-indeterminate-bar">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/166-skeleton-shimmer/index.html" title="Live demo: Skeleton shimmer" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Skeleton shimmer</h2>
+          <p>Pale violet shapes hold the place of a post while a soft light passes over them. It is one empty <code>div</code>: a <code>mask</code> cuts the circle and the lines, so one light crosses them all together. No JavaScript.</p>
+          <button type="button" popovertarget="code-166">View code<span class="visually-hidden"> for Skeleton shimmer</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-166" popover aria-labelledby="code-166-title">
+        <header>
+          <h2 id="code-166-title">Skeleton shimmer code</h2>
+          <button type="button" popovertarget="code-166" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="skeleton"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/166-skeleton-shimmer/style.css" title="CSS code: Skeleton shimmer" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/166-skeleton-shimmer">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/167-orbit/index.html" title="Live demo: Orbit loader" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Orbit loader</h2>
+          <p>Three small colored planets circle a pale sun, each at its own speed. The dots stand still on their rings; it is the rings that turn. No JavaScript.</p>
+          <button type="button" popovertarget="code-167">View code<span class="visually-hidden"> for Orbit loader</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-167" popover aria-labelledby="code-167-title">
+        <header>
+          <h2 id="code-167-title">Orbit loader code</h2>
+          <button type="button" popovertarget="code-167" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="orbit"&gt;
+        &lt;i style="--i: 0"&gt;&lt;/i&gt;
+        &lt;i style="--i: 1"&gt;&lt;/i&gt;
+        &lt;i style="--i: 2"&gt;&lt;/i&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/167-orbit/style.css" title="CSS code: Orbit loader" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/167-orbit">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/168-equalizer-bars/index.html" title="Live demo: Equalizer bars" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Equalizer bars</h2>
+          <p>Nine green bars jump like music. Each delay is the bar&rsquo;s number times itself, so the wave never looks regular. No JavaScript.</p>
+          <button type="button" popovertarget="code-168">View code<span class="visually-hidden"> for Equalizer bars</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-168" popover aria-labelledby="code-168-title">
+        <header>
+          <h2 id="code-168-title">Equalizer bars code</h2>
+          <button type="button" popovertarget="code-168" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="bars"&gt;
+        &lt;i style="--i: 0"&gt;&lt;/i&gt;
+        &lt;i style="--i: 1"&gt;&lt;/i&gt;
+        &lt;i style="--i: 2"&gt;&lt;/i&gt;
+        &lt;i style="--i: 3"&gt;&lt;/i&gt;
+        &lt;i style="--i: 4"&gt;&lt;/i&gt;
+        &lt;i style="--i: 5"&gt;&lt;/i&gt;
+        &lt;i style="--i: 6"&gt;&lt;/i&gt;
+        &lt;i style="--i: 7"&gt;&lt;/i&gt;
+        &lt;i style="--i: 8"&gt;&lt;/i&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/168-equalizer-bars/style.css" title="CSS code: Equalizer bars" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/168-equalizer-bars">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/169-square-morph/index.html" title="Live demo: Square morph" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Square morph</h2>
+          <p>A plum square turns, melts into a circle and comes back on a coral page. One element and one keyframe. No JavaScript.</p>
+          <button type="button" popovertarget="code-169">View code<span class="visually-hidden"> for Square morph</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-169" popover aria-labelledby="code-169-title">
+        <header>
+          <h2 id="code-169-title">Square morph code</h2>
+          <button type="button" popovertarget="code-169" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="morph"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/169-square-morph/style.css" title="CSS code: Square morph" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/169-square-morph">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/170-liquid-fill/index.html" title="Live demo: Liquid fill" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Liquid fill</h2>
+          <p>A glass circle fills with blue water while the percent counts up. The waves are the corners of a big turning shape, and the number turns black exactly where the water covers it. No JavaScript.</p>
+          <button type="button" popovertarget="code-170">View code<span class="visually-hidden"> for Liquid fill</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-170" popover aria-labelledby="code-170-title">
+        <header>
+          <h2 id="code-170-title">Liquid fill code</h2>
+          <button type="button" popovertarget="code-170" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="liquid"&gt;&lt;b&gt;&lt;/b&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/170-liquid-fill/style.css" title="CSS code: Liquid fill" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/170-liquid-fill">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/171-dot-grid-wave/index.html" title="Live demo: Dot grid wave" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Dot grid wave</h2>
+          <p>Twelve violet dots shrink and grow in a wave that runs from corner to corner. Each delay is the column plus the row. No JavaScript.</p>
+          <button type="button" popovertarget="code-171">View code<span class="visually-hidden"> for Dot grid wave</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-171" popover aria-labelledby="code-171-title">
+        <header>
+          <h2 id="code-171-title">Dot grid wave code</h2>
+          <button type="button" popovertarget="code-171" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="grid"&gt;
+        &lt;i style="--i: 0"&gt;&lt;/i&gt;
+        &lt;i style="--i: 1"&gt;&lt;/i&gt;
+        &lt;i style="--i: 2"&gt;&lt;/i&gt;
+        &lt;i style="--i: 3"&gt;&lt;/i&gt;
+        &lt;i style="--i: 1"&gt;&lt;/i&gt;
+        &lt;i style="--i: 2"&gt;&lt;/i&gt;
+        &lt;i style="--i: 3"&gt;&lt;/i&gt;
+        &lt;i style="--i: 4"&gt;&lt;/i&gt;
+        &lt;i style="--i: 2"&gt;&lt;/i&gt;
+        &lt;i style="--i: 3"&gt;&lt;/i&gt;
+        &lt;i style="--i: 4"&gt;&lt;/i&gt;
+        &lt;i style="--i: 5"&gt;&lt;/i&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/171-dot-grid-wave/style.css" title="CSS code: Dot grid wave" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/171-dot-grid-wave">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/172-infinity-trail/index.html" title="Live demo: Infinity trail" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Infinity trail</h2>
+          <p>A purple trail runs along an infinity sign without ever stopping. A single dash moves along an SVG path. No JavaScript.</p>
+          <button type="button" popovertarget="code-172">View code<span class="visually-hidden"> for Infinity trail</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-172" popover aria-labelledby="code-172-title">
+        <header>
+          <h2 id="code-172-title">Infinity trail code</h2>
+          <button type="button" popovertarget="code-172" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;svg class="infinity" viewBox="0 0 60 30"&gt;
+        &lt;path d="M30 15C38 3 56 3 56 15S38 27 30 15 4 3 4 15 22 27 30 15"/&gt;
+        &lt;path pathLength="100" d="M30 15C38 3 56 3 56 15S38 27 30 15 4 3 4 15 22 27 30 15"/&gt;
+      &lt;/svg&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/172-infinity-trail/style.css" title="CSS code: Infinity trail" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/172-infinity-trail">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/173-flipping-square/index.html" title="Live demo: Flipping square" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Flipping square</h2>
+          <p>A turquoise square flips forward, then sideways, with a short rest in between. No JavaScript.</p>
+          <button type="button" popovertarget="code-173">View code<span class="visually-hidden"> for Flipping square</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-173" popover aria-labelledby="code-173-title">
+        <header>
+          <h2 id="code-173-title">Flipping square code</h2>
+          <button type="button" popovertarget="code-173" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="flip"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/173-flipping-square/style.css" title="CSS code: Flipping square" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/173-flipping-square">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/174-gradient-ring/index.html" title="Live demo: Gradient ring" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Gradient ring</h2>
+          <p>A ring of rose light fades into the dark behind its bright head. A gradient can&rsquo;t have a round end, so a small dot sits on it. No JavaScript.</p>
+          <button type="button" popovertarget="code-174">View code<span class="visually-hidden"> for Gradient ring</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-174" popover aria-labelledby="code-174-title">
+        <header>
+          <h2 id="code-174-title">Gradient ring code</h2>
+          <button type="button" popovertarget="code-174" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="ring"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/174-gradient-ring/style.css" title="CSS code: Gradient ring" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/174-gradient-ring">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/175-typing-dots/index.html" title="Live demo: Typing dots" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Typing dots</h2>
+          <p>A chat bubble with three dots, for when somebody is writing back. The dots lift and darken in turn, then rest. No JavaScript.</p>
+          <button type="button" popovertarget="code-175">View code<span class="visually-hidden"> for Typing dots</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-175" popover aria-labelledby="code-175-title">
+        <header>
+          <h2 id="code-175-title">Typing dots code</h2>
+          <button type="button" popovertarget="code-175" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="typing"&gt;
+        &lt;i style="--i: 0"&gt;&lt;/i&gt;
+        &lt;i style="--i: 1"&gt;&lt;/i&gt;
+        &lt;i style="--i: 2"&gt;&lt;/i&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/175-typing-dots/style.css" title="CSS code: Typing dots" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/175-typing-dots">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/176-spoke-spinner/index.html" title="Live demo: Spoke spinner" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Spoke spinner</h2>
+          <p>Twelve lime spokes light up in a circle. Nothing really turns: each spoke fades a twelfth of the time after the one before. No JavaScript.</p>
+          <button type="button" popovertarget="code-176">View code<span class="visually-hidden"> for Spoke spinner</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-176" popover aria-labelledby="code-176-title">
+        <header>
+          <h2 id="code-176-title">Spoke spinner code</h2>
+          <button type="button" popovertarget="code-176" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="spokes"&gt;
+        &lt;i style="--i: 0"&gt;&lt;/i&gt;
+        &lt;i style="--i: 1"&gt;&lt;/i&gt;
+        &lt;i style="--i: 2"&gt;&lt;/i&gt;
+        &lt;i style="--i: 3"&gt;&lt;/i&gt;
+        &lt;i style="--i: 4"&gt;&lt;/i&gt;
+        &lt;i style="--i: 5"&gt;&lt;/i&gt;
+        &lt;i style="--i: 6"&gt;&lt;/i&gt;
+        &lt;i style="--i: 7"&gt;&lt;/i&gt;
+        &lt;i style="--i: 8"&gt;&lt;/i&gt;
+        &lt;i style="--i: 9"&gt;&lt;/i&gt;
+        &lt;i style="--i: 10"&gt;&lt;/i&gt;
+        &lt;i style="--i: 11"&gt;&lt;/i&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/176-spoke-spinner/style.css" title="CSS code: Spoke spinner" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/176-spoke-spinner">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/177-percent-bar/index.html" title="Live demo: Percent bar" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Percent bar</h2>
+          <p>An amber bar fills while the number counts to 100. Both read one animated CSS number, so they always agree, without a script. No JavaScript.</p>
+          <button type="button" popovertarget="code-177">View code<span class="visually-hidden"> for Percent bar</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-177" popover aria-labelledby="code-177-title">
+        <header>
+          <h2 id="code-177-title">Percent bar code</h2>
+          <button type="button" popovertarget="code-177" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="percent"&gt;&lt;span&gt;Exporting video&lt;/span&gt;&lt;b&gt;&lt;/b&gt;&lt;i&gt;&lt;/i&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/177-percent-bar/style.css" title="CSS code: Percent bar" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/177-percent-bar">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/178-chasing-squares/index.html" title="Live demo: Chasing squares" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Chasing squares</h2>
+          <p>Three colored squares chase each other around four places, and one place is always free. They share one lap; the one in front leaves a little earlier. No JavaScript.</p>
+          <button type="button" popovertarget="code-178">View code<span class="visually-hidden"> for Chasing squares</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-178" popover aria-labelledby="code-178-title">
+        <header>
+          <h2 id="code-178-title">Chasing squares code</h2>
+          <button type="button" popovertarget="code-178" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="chase"&gt;
+        &lt;i style="--i: 0"&gt;&lt;/i&gt;
+        &lt;i style="--i: 1"&gt;&lt;/i&gt;
+        &lt;i style="--i: 2"&gt;&lt;/i&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/178-chasing-squares/style.css" title="CSS code: Chasing squares" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/178-chasing-squares">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/179-text-shimmer/index.html" title="Live demo: Text shimmer" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Text shimmer</h2>
+          <p>A mint light slides through the word Loading. The letters are transparent and show a moving gradient behind them. No JavaScript.</p>
+          <button type="button" popovertarget="code-179">View code<span class="visually-hidden"> for Text shimmer</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-179" popover aria-labelledby="code-179-title">
+        <header>
+          <h2 id="code-179-title">Text shimmer code</h2>
+          <button type="button" popovertarget="code-179" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="shimmer"&gt;Loading&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/179-text-shimmer/style.css" title="CSS code: Text shimmer" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/179-text-shimmer">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/180-battery-charge/index.html" title="Live demo: Battery charge" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Battery charge</h2>
+          <p>A green battery fills one cell at a time around a lightning bolt. <code>steps()</code> makes the cells jump instead of slide. No JavaScript.</p>
+          <button type="button" popovertarget="code-180">View code<span class="visually-hidden"> for Battery charge</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-180" popover aria-labelledby="code-180-title">
+        <header>
+          <h2 id="code-180-title">Battery charge code</h2>
+          <button type="button" popovertarget="code-180" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="loader" role="status"&gt;
+    &lt;span class="visually-hidden"&gt;Loading&lt;/span&gt;
+    &lt;div class="stage" aria-hidden="true"&gt;
+      &lt;div class="battery"&gt;
+        &lt;svg viewBox="0 0 20 24"&gt;
+          &lt;path d="M12 2 3 14h6l-1 8 9-12h-6z"/&gt;
+        &lt;/svg&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;label class="pause"&gt;&lt;input id="pause" type="checkbox"&gt; Pause animation&lt;/label&gt;
+  &lt;p class="motion-note"&gt;Reduced motion: a still picture.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/180-battery-charge/style.css" title="CSS code: Battery charge" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/180-battery-charge">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>
