@@ -1,0 +1,179 @@
+/*
+  Flight path
+  One number, --p, goes from 0 (Lisbon) to 1 (Reykjavik). It moves the plane, lights
+  the dots, sets the sun, and CSS counts the time and the altitude from it.
+  The path is an offset-path with shape(). Its places are percentages,
+  so the curve fits every width. An SVG path could not do that.
+*/
+
+@property --p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root {
+  color-scheme: dark; /* the sky brings its own light */
+  --panel: #141a33;
+  --quiet: #b4bddb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--panel);
+  color: #fff;
+  font: 0.95rem/1.35 system-ui, sans-serif;
+}
+
+main {
+  /* 0 by day, 1 at night. The evening is in the middle. */
+  --night: clamp(0, (var(--p) - 0.2) * 1.5, 1);
+  --evening: calc(1 - abs(var(--p) - 0.55) * 2);
+
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  max-width: 44rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: auto;
+}
+
+h1 {
+  grid-area: 1 / 1;
+  z-index: 1;
+  margin: 0;
+  padding: 1.1rem 1.25rem 0;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+
+/* ---------- The sky ---------- */
+
+.sky {
+  position: relative;
+  grid-area: 1 / 1 / 3 / 2;
+  min-height: 12rem;
+  overflow: clip;
+  background: linear-gradient(
+    color-mix(in oklab, #0c1130 calc(var(--night) * 100%), #2a6296),
+    color-mix(in oklab, #222a5c calc(var(--night) * 100%), #4d8dbb) 62%,
+    color-mix(in oklab, #ff9e6b calc(max(var(--evening), 0) * 75%), color-mix(in oklab, #2f3768 calc(var(--night) * 100%), #8fc0de))
+  );
+
+  /* Clouds far away: they drift against the plane */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 45% -60% 0 0;
+    background:
+      radial-gradient(9rem 1.1rem at 12% 60%, #fff5, #0000 70%),
+      radial-gradient(7rem 0.8rem at 34% 30%, #fff4, #0000 70%),
+      radial-gradient(11rem 1.2rem at 58% 72%, #fff5, #0000 70%),
+      radial-gradient(8rem 0.9rem at 84% 42%, #fff4, #0000 70%);
+    opacity: calc(1 - var(--night) * 0.6);
+    translate: calc(var(--p) * -35%);
+  }
+
+  b { position: absolute; bottom: 0.75rem; letter-spacing: 0.06em; }
+  b:first-of-type { left: 1.25rem; }
+  b:last-of-type { right: 1.25rem; }
+}
+
+/* The plane and all the dots use the same path, each one at its own place on it */
+.plane, i {
+  position: absolute;
+  offset-path: shape(from 11% 78%, curve to 89% 78% with 24% 12% / 76% 12%);
+}
+
+i {
+  /* --at is the place of this dot. Behind the plane: 1. In front of it: 0. */
+  --behind: clamp(0, (var(--p) - var(--at)) * 60, 1);
+
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #fff;
+  offset-distance: calc(var(--at) * 99.9%); /* at 100% it jumps back to the start */
+  opacity: calc(0.4 + var(--behind) * 0.6);
+  /* transform and not scale: scale would also make the path bigger */
+  transform: scale(calc(0.75 + var(--behind) * 0.5));
+}
+
+.plane {
+  width: 2.5rem;
+  height: 2.5rem;
+  fill: #fff;
+  offset-distance: calc(var(--p) * 99.9%);
+  filter: drop-shadow(0 3px 5px #0006);
+}
+
+/* ---------- The numbers ---------- */
+
+dl {
+  /* The whole flight takes 255 minutes */
+  --minutes: calc((1 - var(--p)) * 255);
+  --hours: round(down, var(--minutes) / 60, 1);
+  /* Up in the first part, down in the last one, and level in between */
+  --high: clamp(0, min(var(--p), 1 - var(--p)) * 5.5, 1);
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem 1.25rem 0;
+}
+
+dt { color: var(--quiet); font-size: 0.8rem; }
+
+dd {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A counter needs whole numbers. round() makes them. */
+.left::before {
+  counter-reset: h var(--hours) m round(down, var(--minutes) - var(--hours) * 60, 1);
+  content: counter(h) " h " counter(m, decimal-leading-zero) " min";
+}
+
+.high::before {
+  counter-reset: m round(var(--high) * 11300, 100);
+  content: counter(m) " m";
+}
+
+/* ---------- The controls ---------- */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem 1.1rem;
+}
+
+[type="range"] {
+  flex: 1;
+  min-width: 0;
+  height: 2.75rem;
+  margin: 0;
+  accent-color: #ffb183;
+  cursor: pointer;
+}
+
+button {
+  width: 5.5rem;
+  min-height: 2.75rem;
+  border: 1px solid #ffffff57;
+  border-radius: 2rem;
+  background: none;
+  color: inherit;
+  font: 600 0.9rem system-ui, sans-serif;
+  cursor: pointer;
+
+  &:hover { background: #ffffff1a; }
+}
+
+:is(button, input):focus-visible { outline: 2px solid #ffb183; outline-offset: 2px; }

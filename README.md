@@ -151,6 +151,17 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 139 | Buttons | [Ticket punch](designs/139-ticket-punch) | @property length, repeating radial mask, tear-away transform, stamp transition, aria-pressed, small script |
 | 140 | Effects | [Spotlight notes](designs/140-spotlight-notes) | radial-gradient overlay, local pointer coordinates, keyboard movement, size range, checkbox toggle, small script |
 | 141 | Login Pages | [Diagonal login](designs/141-diagonal-login) | lower-corner hinges, rotate and skew transforms, staggered form reveal, inert panels, focus management, local form demo |
+| 142 | Lists | [Coral choices](designs/142-coral-choices) | native radio group, :has(), circular clip-path fill, custom indicator, focus-visible, reduced motion, no JavaScript |
+| 143 | Buttons | [Prism launch](designs/143-prism-launch) | layered gradient border, diagonal shine, hover lift, active scale, keyboard focus, reduced motion, no JavaScript |
+| 144 | Password Check | [Black silk](designs/144-black-silk) | canvas silk from bent waves and two lamps, `mix-blend-mode: multiply` dye, one `@property` color for silk, field and bar, a check for easy passwords, small script |
+| 145 | Lists | [Concert season](designs/145-concert-season) | `scroll-state(stuck: top)` and `scroll-state(scrollable: bottom)` container queries, sticky months, `clip-path` bar, no JavaScript |
+| 146 | Cards | [Social portrait](designs/146-social-portrait) | @property animated portrait ring, coral hover styles, semantic statistics, native contact popover, reduced motion, no JavaScript |
+| 147 | Login Pages | [Golden ribbon login](designs/147-golden-ribbon-login) | ribbons from one SVG path and one `@property` number, `clip-path` halves behind and in front of the glass, sparks on `offset-path: border-box`, small script |
+| 148 | Textareas | [Red pencil](designs/148-red-pencil) | CSS Custom Highlight API with `::highlight()`, `contenteditable="plaintext-only"`, small script |
+| 149 | Text effects | [Forest reveal](designs/149-forest-reveal) | sticky scene, scroll-driven circle clip, photo text, requestAnimationFrame, responsive radius, reduced motion |
+| 150 | Backgrounds | [Star map](designs/150-star-map) | stars from `clip-path: polygon()`, random way and turn in custom properties, lines with `atan2()`, `light-dark()`, small script |
+| 151 | Progress Bar | [Flight path](designs/151-flight-path) | `offset-path: shape()` that fits every width, one `@property` number for plane, sky and dots, time from CSS counters with `round()`, small script |
+| 152 | Backgrounds | [Stardust trail](designs/152-stardust-trail) | pointer path interpolation, polygon stars, CSS fade and drift, color input, pause, keyboard drawing, bounded particles |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -272,6 +283,28 @@ Spotlight notes is inspired by [Spotlight Effect using CSS & Javascript](https:/
 
 Diagonal login is inspired by [Modern Login & Signup Form UI](https://www.youtube.com/shorts/F8g1SVoJKHc) by CodeByGaurav, with its own code and responsive layout.
 
+Coral choices is inspired by [Amazing Custom Radio Button](https://www.youtube.com/watch?v=ik7r3QqZhUg&t=11s) by DarkCode, with its own code.
+
+Prism launch is inspired by [Modern Button Design - Simple Yet Powerful!](https://www.youtube.com/watch?v=5ySY33epzcQ&t=24s) by Online Tutorials, with its own code.
+
+Social portrait is inspired by [Amazing Profile Card Using Only HTML & CSS](https://www.youtube.com/shorts/OUjklv3bawA) by DarkCode, with its own code. It reuses Elena’s portrait from Neon portraits and the mountain photo from Greetings from.
+
+Black silk is inspired by [Password Strength Checker Using HTML, CSS & JavaScript](https://www.youtube.com/watch?v=e7er2jHNlTc) by CodeByGaurav, with its own code and design.
+
+Concert season is an original CSS experiment.
+
+Golden ribbon login is inspired by [Modern Login Form UI](https://www.youtube.com/shorts/CygPI8tULyw) by CodeByGaurav, with its own code and design.
+
+Red pencil is an original CSS experiment.
+
+Forest reveal is inspired by [Javascript Scroll Animation](https://www.youtube.com/watch?v=b1K62QlQdMU) by Online Tutorials, with its own code. The photograph is [Forest sunrise](https://commons.wikimedia.org/wiki/File:Forest_sunrise.jpg) by Peter Heeling, available under [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+
+Star map is inspired by [CSS Javascript Animation Effects](https://www.youtube.com/watch?v=-IEVSd9p7X8) by Online Tutorials, with its own code and design.
+
+Flight path is an original CSS experiment.
+
+Stardust trail is inspired by [CSS Javascript Animation Effects](https://www.youtube.com/watch?v=-IEVSd9p7X8) by Online Tutorials, with its own code and CSS stars.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -285,7 +318,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/142-name/` with its own `index.html` and `style.css`.
+1. Create `designs/153-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

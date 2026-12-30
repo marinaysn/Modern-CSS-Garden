@@ -1,0 +1,156 @@
+/*
+  Concert season
+  position: sticky keeps the month at the top, but CSS never knew if it was
+  stuck at this moment. Now it can ask: @container scroll-state(stuck: top).
+  The same question with (scrollable: bottom) shows and hides "More below".
+  A browser that doesn't know this still gets normal sticky months. No JavaScript.
+*/
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f1f2f6, #13151d);
+  --ink: light-dark(#1b2030, #eceef5);
+  --quiet: light-dark(#565d70, #a3a9ba);
+  --line: light-dark(#cdd1dc, #323747);
+  --wine: light-dark(#7d1d3a, #8f2747);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 0.9rem/1.4 system-ui, sans-serif;
+}
+
+/* This element scrolls. scroll-state lets everything inside ask about it. */
+main {
+  container: season / scroll-state;
+  height: 100vh;
+  height: 100svh;
+  padding: 0 max(1.25rem, 50% - 15rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+
+  &:focus-visible { outline: 3px solid var(--wine); outline-offset: -3px; }
+}
+
+header { padding: 1.5rem 0 1rem; }
+
+h1 {
+  max-width: 11ch;
+  margin: 0;
+  font: 400 2.1rem/1.05 Georgia, serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+header p { max-width: 32ch; margin: 0.6rem 0 0; color: var(--quiet); }
+
+/* ---------- The month ---------- */
+
+/* The box that sticks is the one that can be asked. It can't style itself, only what is inside.
+   Its height never changes: a box that shrinks when stuck would push the page and flicker. */
+.month {
+  container-type: scroll-state;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-inline: -1.25rem;
+}
+
+h2 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 3.25rem;
+  margin: 0;
+  padding-inline: 1.25rem;
+  background: var(--page);
+  font: 400 1.9rem/1 Georgia, serif;
+  transition: color 0.35s, font-size 0.35s, letter-spacing 0.35s;
+
+  /* A thin line under the month. It grows up and becomes the wine-red bar. */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--wine);
+    clip-path: inset(calc(100% - 1px) 1.25rem 0);
+    transition: clip-path 0.35s;
+  }
+
+  &::after {
+    content: "Harbour Hall" / "";
+    margin-left: auto;
+    font: 0.75rem system-ui, sans-serif;
+    opacity: 0;
+    translate: 0 0.6rem;
+    transition: opacity 0.35s, translate 0.35s;
+  }
+}
+
+/* z-index: -1 above needs its own little world */
+h2 { isolation: isolate; }
+
+@container scroll-state(stuck: top) {
+  h2 {
+    color: #fff;
+    font-size: 1.15rem;
+    letter-spacing: 0.02em;
+
+    &::before { clip-path: inset(0); }
+    &::after { opacity: 1; translate: 0; }
+  }
+}
+
+/* ---------- The evenings ---------- */
+
+ol { margin: 0; padding: 0.25rem 0 1.75rem; list-style: none; }
+
+li {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+
+  &:last-child { border-bottom: 0; }
+}
+
+time {
+  grid-row: span 2;
+  font: 1.5rem/1.1 Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+b { font-weight: 600; }
+span { color: var(--quiet); }
+
+/* ---------- More below ---------- */
+
+.more {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  place-items: end center;
+  height: 4rem;
+  margin: -4rem -1.25rem 0;
+  padding-bottom: 0.7rem;
+  background: linear-gradient(#0000, var(--page) 50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+
+  span { color: var(--ink); font-size: 0.8rem; font-weight: 600; }
+}
+
+@container season scroll-state(scrollable: bottom) {
+  .more { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; }
+}

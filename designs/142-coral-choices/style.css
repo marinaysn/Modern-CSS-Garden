@@ -1,0 +1,85 @@
+:root { color-scheme: dark; --paper: #2f363c; --coral: #e86f5b; --ink: #f4f5f5; }
+* { box-sizing: border-box; }
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main { width: min(100%, 28rem); padding: 1.5rem; text-align: center; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { width: 100%; margin-bottom: 2rem; padding: 0; font: 400 1.6rem/1.2 Georgia, serif; }
+
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 0.6rem;
+  border: 2px solid #d7dddf;
+  border-radius: 0.3rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.35s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The color spreads from the radio rather than appearing all at once. */
+.option::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--coral);
+  clip-path: circle(0% at 25% 50%);
+  transition: clip-path 0.4s ease;
+}
+
+.option input {
+  appearance: none;
+  flex: 0 0 1rem;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.option:has(:checked) { border-color: var(--coral); }
+.option:has(:checked)::before { clip-path: circle(150% at 25% 50%); }
+.option input:checked { background: transparent; }
+.option input:focus { outline: none; }
+.option:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 5px; }
+.option:has(:focus-visible) input { box-shadow: 0 0 0 2px var(--paper); }
+p { margin: 1.5rem 0 0; color: #c0c9cd; font-size: 0.75rem; }
+
+@media (max-width: 20rem) {
+  .choices { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .option, .option::before, .option input { transition: none; }
+}

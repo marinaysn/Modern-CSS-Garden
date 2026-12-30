@@ -1052,6 +1052,54 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/146-social-portrait/index.html" title="Live demo: Social portrait" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Social portrait</h2>
+          <p>A dark profile card with a turning pastel portrait ring, coral social accents, a contact button, and a light statistics footer. Contact controls open a native popover. Existing project photos set the scene.</p>
+          <button type="button" popovertarget="code-146">View code<span class="visually-hidden"> for Social portrait</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-146" popover aria-labelledby="code-146-title">
+        <header>
+          <h2 id="code-146-title">Social portrait code</h2>
+          <button type="button" popovertarget="code-146" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+    &lt;article class="profile" aria-labelledby="profile-name"&gt;
+      &lt;div class="identity"&gt;
+        &lt;div class="avatar"&gt;&lt;img src="images/elena.webp" width="480" height="600" alt="Elena smiling in a café"&gt;&lt;/div&gt;
+        &lt;h1 id="profile-name"&gt;Elena Rivers&lt;/h1&gt;
+        &lt;p class="role"&gt;Developer &amp;amp; Designer&lt;/p&gt;
+        &lt;div class="socials" role="group" aria-label="Social contact previews"&gt;
+          &lt;button type="button" popovertarget="contact" aria-label="Facebook contact preview"&gt;&lt;span class="facebook" aria-hidden="true"&gt;f&lt;/span&gt;&lt;/button&gt;
+          &lt;button type="button" popovertarget="contact" aria-label="Twitter contact preview"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M21 6a7 7 0 0 1-2 .5A3.5 3.5 0 0 0 20.5 4a7 7 0 0 1-2.3.9A3.5 3.5 0 0 0 12.3 8a10 10 0 0 1-7.2-3.7 3.5 3.5 0 0 0 1.1 4.6A3.5 3.5 0 0 1 4.6 8.5a3.5 3.5 0 0 0 2.8 3.5 3.5 3.5 0 0 1-1.6.1 3.5 3.5 0 0 0 3.3 2.4A7 7 0 0 1 4 16a10 10 0 0 0 15.3-8.5A7 7 0 0 0 21 6z"/&gt;&lt;/svg&gt;&lt;/button&gt;
+          &lt;button type="button" popovertarget="contact" aria-label="GitHub contact preview"&gt;&lt;svg class="github" viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M9 20v-3c-4 1-4-2-6-2m12 5v-3c0-1-.2-1.5-.7-2 3-.3 5.7-1.4 5.7-5a4 4 0 0 0-1.2-3c.2-.8.2-2-.3-3L15 5a13 13 0 0 0-6 0L5.5 4c-.5 1-.5 2.2-.3 3A4 4 0 0 0 4 10c0 3.6 2.7 4.7 5.7 5-.5.5-.7 1-.7 2"/&gt;&lt;/svg&gt;&lt;/button&gt;
+          &lt;button type="button" popovertarget="contact" aria-label="YouTube contact preview"&gt;&lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;rect x="2" y="5" width="20" height="14" rx="4"/&gt;&lt;path class="play" d="m10 9 6 3-6 3z"/&gt;&lt;/svg&gt;&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;button class="contact-button" type="button" popovertarget="contact"&gt;Contact me&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;dl class="stats"&gt;
+        &lt;div&gt;&lt;dt&gt;Posts&lt;/dt&gt;&lt;dd&gt;120&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Following&lt;/dt&gt;&lt;dd&gt;127&lt;/dd&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;dt&gt;Followers&lt;/dt&gt;&lt;dd&gt;120K&lt;/dd&gt;&lt;/div&gt;
+      &lt;/dl&gt;
+    &lt;/article&gt;
+    &lt;div class="contact" id="contact" popover aria-labelledby="contact-title"&gt;
+      &lt;h2 id="contact-title"&gt;Hello from Elena.&lt;/h2&gt;
+      &lt;p&gt;A friendly profile demo.&lt;br&gt;hello@example.com&lt;/p&gt;
+      &lt;button type="button" popovertarget="contact" popovertargetaction="hide"&gt;Close&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/146-social-portrait/style.css" title="CSS code: Social portrait" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/146-social-portrait">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

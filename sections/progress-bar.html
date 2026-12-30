@@ -165,6 +165,51 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/047-tea-time">Open on GitHub</a>
       </dialog>
     </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="taller" src="../designs/151-flight-path/index.html" title="Live demo: Flight path" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Flight path</h2>
+          <p>A plane flies from Lisbon to Reykjav&iacute;k while the evening turns into night. One number, <code>--p</code>, moves the plane, colors the sky and counts the time. The curve is an <code>offset-path</code> with <code>shape()</code>, so it fits every width.</p>
+          <button type="button" popovertarget="code-151">View code<span class="visually-hidden"> for Flight path</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-151" popover aria-labelledby="code-151-title">
+        <header>
+          <h2 id="code-151-title">Flight path code</h2>
+          <button type="button" popovertarget="code-151" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1&gt;Lisbon to Reykjavík&lt;/h1&gt;
+
+  &lt;div class="sky" aria-hidden="true"&gt;
+    &lt;!-- the script adds the dots of the path here --&gt;
+    &lt;div class="plane"&gt;&lt;svg viewBox="0 0 48 48"&gt;&lt;path d="M46 24c0-2-2-3.200-5-3.200H30L18 4h-5l6 16.800H9.500L5 15H1l3 9-3 9h4l4.500-5.800H19L13 44h5l12-16.800h11c3 0 5-1.200 5-3.200Z"/&gt;&lt;/svg&gt;&lt;/div&gt;
+    &lt;b&gt;LIS&lt;/b&gt;
+    &lt;b&gt;KEF&lt;/b&gt;
+  &lt;/div&gt;
+
+  &lt;dl aria-hidden="true"&gt;
+    &lt;div&gt;&lt;dt&gt;Time left&lt;/dt&gt;&lt;dd class="left"&gt;&lt;/dd&gt;&lt;/div&gt;
+    &lt;div&gt;&lt;dt&gt;Altitude&lt;/dt&gt;&lt;dd class="high"&gt;&lt;/dd&gt;&lt;/div&gt;
+  &lt;/dl&gt;
+
+  &lt;div class="controls"&gt;
+    &lt;input type="range" min="0" max="255" value="0" aria-label="Flight progress"&gt;
+    &lt;button type="button"&gt;Pause&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/151-flight-path/style.css" title="CSS code: Flight path" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/151-flight-path/script.js" title="JavaScript code: Flight path" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/151-flight-path">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

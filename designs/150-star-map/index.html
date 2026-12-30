@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Star map | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <div class="sky" aria-hidden="true"></div> <!-- the script adds the stars here -->
+
+    <h1>Star map</h1>
+    <p>Move to draw your own constellation.</p>
+
+    <form>
+      <input type="radio" name="color" value="gold" aria-label="Gold" checked>
+      <input type="radio" name="color" value="ice" aria-label="Ice blue">
+      <input type="radio" name="color" value="rose" aria-label="Rose">
+      <input type="radio" name="color" value="mint" aria-label="Mint">
+      <label><input type="checkbox"> Pause</label>
+    </form>
+  </main>
+</body>
+</html>

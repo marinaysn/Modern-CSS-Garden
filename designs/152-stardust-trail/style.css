@@ -1,0 +1,41 @@
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0c1010; color: #e5f3e9; font: 1rem/1.5 system-ui, sans-serif; }
+
+.field {
+  position: relative;
+  min-height: 20rem;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+  touch-action: none;
+  background: radial-gradient(ellipse at 50% 45%, #11201955, transparent 70%);
+}
+
+.particles { position: absolute; inset: 0; pointer-events: none; }
+.star { position: absolute; width: var(--size); height: var(--size); margin: calc(var(--size) / -2); color: var(--color); filter: drop-shadow(0 0 0.45rem currentColor); animation: sparkle 1.6s ease-out both; pointer-events: none; }
+.star::before { content: ""; position: absolute; inset: 0; background: currentColor; clip-path: polygon(50% 0, 61% 34%, 98% 36%, 69% 58%, 79% 94%, 50% 73%, 21% 94%, 31% 58%, 2% 36%, 39% 34%); }
+
+@keyframes sparkle {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.3); }
+  12% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--turn)) scale(0.1); }
+}
+
+.field:has(#pause:checked) .star { animation-play-state: paused; }
+.field:focus-visible { outline: 2px solid #a9ecc0; outline-offset: -5px; }
+header { position: absolute; right: 1.5rem; bottom: 5.25rem; left: 1.5rem; pointer-events: none; }
+h1 { margin: 0; font: italic 400 clamp(1.8rem, 5vw, 3.2rem)/1.15 Georgia, serif; }
+header p { margin: 0.65rem 0 0; color: #b1c9bb; font-size: 0.75rem; }
+
+.controls { position: absolute; right: 1rem; bottom: 1rem; left: 1rem; display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 1rem; min-height: 2.5rem; }
+.controls label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; cursor: pointer; }
+.controls input { margin: 0; accent-color: #a9ecc0; }
+.color input { width: 2rem; height: 1.75rem; padding: 0.15rem; border: 1px solid #668474; border-radius: 0.3rem; background: #16211b; cursor: pointer; }
+.clear { min-height: 2.25rem; padding: 0.35rem 0.9rem; border: 1px solid #668474; border-radius: 2rem; background: #16211b; color: #e5f3e9; font: 0.75rem/1.4 system-ui, sans-serif; cursor: pointer; }
+.clear:hover { background: #294335; }
+.controls :is(input,button):focus-visible { outline: 2px solid #a9ecc0; outline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .star { animation: none; opacity: 0.8; }
+}

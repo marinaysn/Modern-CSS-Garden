@@ -1,0 +1,232 @@
+/*
+  Golden ribbon login
+  A ribbon is one path drawn six times: the long lines are thin, the short ones
+  thick, and all end at the same point, --head. Moving that one number flies the ribbon.
+  The upper half of the orbit is drawn behind the card and the lower half
+  in front of it. That is all it takes to look 3D.
+*/
+
+@property --head {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: -0.05;
+}
+
+:root {
+  color-scheme: dark;
+  --gold: #ffd08a;
+  --ink: #fbf3ec;
+  --quiet: #cdbcc1;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at 50% 40%, #3b1c2c, #170b12 70%);
+  color: var(--ink);
+  font: 0.95rem/1.4 system-ui, sans-serif;
+}
+
+/* Everything lies in the same grid cell, one on top of the other */
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 1rem;
+  overflow: clip;
+
+  > * { grid-area: 1 / 1; }
+}
+
+/* ---------- The card ---------- */
+
+.card {
+  position: relative;
+  display: grid;
+  width: min(100%, 19.5rem);
+  border: 1px solid #ffffff2e;
+  border-radius: 1.4rem;
+  background: linear-gradient(150deg, #ffffff24, #ffffff0d);
+  backdrop-filter: blur(9px);
+  box-shadow: 0 1.5rem 3rem #0007;
+  transition: border-color 0.5s, box-shadow 0.8s;
+
+  > :is(form, .done) { grid-area: 1 / 1; }
+
+  .in & {
+    border-color: var(--gold);
+    box-shadow: 0 0 2.2rem #ffb85c59, inset 0 0 1.6rem #ffb85c26;
+    transition-delay: 0.7s;
+  }
+}
+
+form {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.6rem;
+
+  > * {
+    transition: opacity 0.35s, translate 0.35s;
+    transition-delay: calc(0.25s + sibling-index() * 0.05s);
+  }
+
+  /* The fields leave while the ribbons fly */
+  .in & > * {
+    opacity: 0;
+    translate: 0 -0.6rem;
+  }
+}
+
+h1, h2 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+h2:focus { outline: none; }
+
+label { display: grid; gap: 0.3rem; font-size: 0.85rem; }
+
+input {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #ffffff38;
+  border-radius: 0.6rem;
+  background: #1c0d15a6;
+  color: inherit;
+  font: 1rem/1.3 system-ui, sans-serif;
+
+  &::placeholder { color: #ab989f; }
+  &:focus-visible { border-color: var(--gold); outline: 1px solid var(--gold); }
+}
+
+form p { margin: -0.2rem 0 0; color: var(--quiet); font-size: 0.8rem; text-align: center; }
+
+button {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 2rem;
+  background: linear-gradient(100deg, #ffdca6, #f7a978);
+  color: #34151f;
+  font: 650 1rem system-ui, sans-serif;
+  cursor: pointer;
+
+  &:hover { filter: brightness(1.07); }
+  &:active { scale: 0.98; }
+  &:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+}
+
+/* ---------- The ribbons ---------- */
+
+.ribbons {
+  position: relative;
+  width: 600px;
+  height: 440px;
+  margin: -5rem 0; /* it may be bigger than the page, but it must not make it scroll */
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--gold);
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 7px #ff9d4a);
+
+  .one { transform: rotate(-24deg); }
+  .two { transform: rotate(24deg) scaleX(-1); stroke: #ffb596; }
+
+  /* The last frame stays, and there the whole ribbon has already passed */
+  .in & g { animation: fly 1.7s cubic-bezier(0.4, 0.1, 0.6, 0.9) both; }
+  .in & .two { animation-delay: 0.14s; }
+}
+
+@keyframes fly { to { --head: 1.45; } }
+
+/* A dash of the length --long that ends at --head */
+#ribbon use {
+  --long: 0.4;
+  stroke-width: 1;
+  stroke-dasharray: var(--long) 9;
+  stroke-dashoffset: calc(var(--long) - var(--head));
+
+  &:nth-child(2) { --long: 0.33; stroke-width: 2.2; }
+  &:nth-child(3) { --long: 0.26; stroke-width: 3.6; }
+  &:nth-child(4) { --long: 0.19; stroke-width: 5; }
+  &:nth-child(5) { --long: 0.12; stroke-width: 6.5; }
+  &:nth-child(6) { --long: 0.05; stroke-width: 7.5; stroke: #fff6e4; }
+}
+
+/* ---------- You're in ---------- */
+
+.done {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.75rem;
+  padding-top: 5.9rem; /* as much as the words need, so the circle is in the middle */
+
+  svg { width: 5.5rem; overflow: visible; }
+
+  circle {
+    fill: var(--gold);
+    scale: 0;
+    transition: scale 0.25s;
+  }
+
+  path {
+    fill: none;
+    stroke: #34151f;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 2;
+    stroke-dashoffset: 1.1; /* a little more than 1 hides the round end too */
+    transition: stroke-dashoffset 0s;
+  }
+
+  h2, button { opacity: 0; translate: 0 0.8rem; transition: opacity 0.2s, translate 0.2s; }
+
+  button {
+    min-height: 2.4rem;
+    padding-inline: 1.2rem;
+    border: 1px solid #ffffff52;
+    background: none;
+    color: inherit;
+    font-size: 0.9rem;
+  }
+
+  /* The ribbons end in the middle, and the circle grows out of them */
+  .in & {
+    circle { scale: 1; transition: scale 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) 1.15s; }
+    path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.35s 1.5s; }
+    h2, button { opacity: 1; translate: 0; transition: opacity 0.5s 1.6s, translate 0.5s 1.6s; }
+    button { transition-delay: 1.75s; }
+  }
+}
+
+.done circle { transform-origin: 40px 40px; }
+
+/* ---------- The sparks ---------- */
+
+/* offset-path: border-box puts every spark on the edge of the card and turns it
+   outwards. After that, "up" means "away from the card", also in the corners. */
+.spark {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #ffe3b3;
+  offset-path: border-box;
+  offset-distance: var(--at);
+  opacity: 0;
+  pointer-events: none;
+
+  .in & { animation: spark var(--time) ease-out calc(0.6s + var(--wait)); }
+}
+
+@keyframes spark {
+  0% { opacity: 0; transform: none; }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--side), calc(var(--far) * -1)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, .in * { transition-duration: 0s !important; transition-delay: 0s !important; }
+  .ribbons, .spark { display: none; }
+}

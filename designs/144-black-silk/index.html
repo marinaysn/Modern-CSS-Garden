@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Black silk | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main data-score="0">
+    <canvas class="silk" width="200" height="138" aria-hidden="true"></canvas>
+
+    <!-- method="dialog" sends nothing: this is only a demo -->
+    <form method="dialog">
+      <h1>Password strength</h1>
+      <p>Smooth out the silk.</p>
+
+      <div class="field">
+        <input type="password" placeholder="Enter a password" aria-label="New password" autocomplete="new-password" aria-describedby="rules">
+        <button type="button" aria-pressed="false" aria-label="Show password">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M2 12 Q12 1.5 22 12 Q12 22.5 2 12Z"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path class="slash" pathLength="1" d="M4 20 L20 4"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="word" role="status">Nothing typed yet</p>
+
+      <ul id="rules">
+        <li>Lowercase letter</li>
+        <li>Uppercase letter</li>
+        <li>Number</li>
+        <li>Symbol, like #</li>
+        <li>12 characters</li>
+        <li>Hard to guess</li>
+      </ul>
+    </form>
+  </main>
+</body>
+</html>

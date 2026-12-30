@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golden ribbon login | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <!-- The far half of both ribbons: it lies behind the card -->
+    <svg class="ribbons" viewBox="-300 -220 600 440" aria-hidden="true">
+      <defs>
+        <!-- Half circles that get smaller and end in the middle -->
+        <path id="orbit" pathLength="1" d="M-232 0 A232 100 0 0 1 232 0 A232 100 0 0 1 -232 0 A200 86 0 0 1 168 0 A124 54 0 0 1 -80 0 A40 18 0 0 1 0 0"/>
+        <!-- Six lines, each one shorter and thicker: together they are a tail -->
+        <g id="ribbon">
+          <use href="#orbit"/><use href="#orbit"/><use href="#orbit"/>
+          <use href="#orbit"/><use href="#orbit"/><use href="#orbit"/>
+        </g>
+        <clipPath id="far"><rect x="-300" y="-200" width="600" height="200"/></clipPath>
+        <clipPath id="near"><rect x="-300" y="0" width="600" height="200"/></clipPath>
+      </defs>
+      <g class="one"><use href="#ribbon" clip-path="url(#far)"/></g>
+      <g class="two"><use href="#ribbon" clip-path="url(#far)"/></g>
+    </svg>
+
+    <div class="card">
+      <!-- The demo sends nothing -->
+      <form>
+        <h1>Sign in</h1>
+        <label>Email <input type="email" name="email" placeholder="you@example.com" autocomplete="username" required></label>
+        <label>Password <input type="password" name="password" placeholder="6 characters or more" autocomplete="current-password" minlength="6" required></label>
+        <button type="submit">Sign in</button>
+        <p>Demo only. Make up a password.</p>
+      </form>
+
+      <div class="done" inert>
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <circle cx="40" cy="40" r="38"/>
+          <path pathLength="1" d="M25 41 L36 52 L56 30"/>
+        </svg>
+        <h2 tabindex="-1">You're in</h2>
+        <button type="button">Sign out</button>
+      </div>
+    </div>
+
+    <!-- The near half: it lies in front of the card -->
+    <svg class="ribbons" viewBox="-300 -220 600 440" aria-hidden="true">
+      <g class="one"><use href="#ribbon" clip-path="url(#near)"/></g>
+      <g class="two"><use href="#ribbon" clip-path="url(#near)"/></g>
+    </svg>
+  </main>
+</body>
+</html>

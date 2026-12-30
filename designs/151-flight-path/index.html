@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flight path | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Lisbon to Reykjavík</h1>
+
+    <div class="sky" aria-hidden="true">
+      <!-- the script adds the dots of the path here -->
+      <div class="plane"><svg viewBox="0 0 48 48"><path d="M46 24c0-2-2-3.200-5-3.200H30L18 4h-5l6 16.800H9.500L5 15H1l3 9-3 9h4l4.500-5.800H19L13 44h5l12-16.800h11c3 0 5-1.200 5-3.200Z"/></svg></div>
+      <b>LIS</b>
+      <b>KEF</b>
+    </div>
+
+    <dl aria-hidden="true">
+      <div><dt>Time left</dt><dd class="left"></dd></div>
+      <div><dt>Altitude</dt><dd class="high"></dd></div>
+    </dl>
+
+    <div class="controls">
+      <input type="range" min="0" max="255" value="0" aria-label="Flight progress">
+      <button type="button">Pause</button>
+    </div>
+  </main>
+</body>
+</html>

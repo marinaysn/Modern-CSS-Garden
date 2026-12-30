@@ -1,0 +1,95 @@
+/*
+  Red pencil
+  The marks are not in the HTML. The script only tells the browser
+  "from this letter to that letter" and gives the places a name.
+  CSS paints them with ::highlight(name). No <span> is added,
+  so the cursor, the text and copy and paste stay exactly as they were.
+*/
+
+:root {
+  color-scheme: light dark;
+  --desk: light-dark(#d9dee3, #14181c);
+  --paper: light-dark(#fff, #21272d);
+  --ink: light-dark(#1f262d, #eaeef1);
+  --quiet: light-dark(#55606a, #a8b3bc);
+  --red: light-dark(#c8202f, #ff7a80);
+  --marker: light-dark(#dcebf7, #2f465a);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font: 0.9rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 34rem);
+  height: 100vh;
+  height: 100svh;
+  max-height: 32rem;
+  margin: auto;
+  padding: 1rem;
+}
+
+h1 { margin: 0 0 0.6rem; font-size: 1rem; }
+
+.page {
+  flex: 1;
+  min-height: 0;
+  padding: 1.1rem 1.25rem;
+  overflow-y: auto;
+  border: 1px solid light-dark(#b9c2ca, #46515b);
+  border-radius: 0.5rem;
+  background: var(--paper);
+  font: 1.05rem/1.75 Georgia, serif;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  caret-color: var(--red);
+
+  &:focus-visible { outline: 2px solid var(--red); outline-offset: 1px; }
+
+  &:empty::before { content: "Write a note" / ""; color: var(--quiet); }
+}
+
+/* ---------- The marks ---------- */
+
+::highlight(extra) {
+  color: var(--red);
+  text-decoration: line-through 2px var(--red);
+}
+
+::highlight(long) { background-color: var(--marker); }
+
+/* ---------- Under the page ---------- */
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+}
+
+p { margin: 0; color: var(--quiet); }
+
+button {
+  flex: none;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: light-dark(#b81c2a, #ff8a8f);
+  color: light-dark(#fff, #2b0a0d);
+  font: 600 0.9rem system-ui, sans-serif;
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:disabled { opacity: 0; cursor: default; }
+  &:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+}

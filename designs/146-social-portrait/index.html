@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Social portrait | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <article class="profile" aria-labelledby="profile-name">
+      <div class="identity">
+        <div class="avatar"><img src="images/elena.webp" width="480" height="600" alt="Elena smiling in a café"></div>
+        <h1 id="profile-name">Elena Rivers</h1>
+        <p class="role">Developer &amp; Designer</p>
+        <div class="socials" role="group" aria-label="Social contact previews">
+          <button type="button" popovertarget="contact" aria-label="Facebook contact preview"><span class="facebook" aria-hidden="true">f</span></button>
+          <button type="button" popovertarget="contact" aria-label="Twitter contact preview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 6a7 7 0 0 1-2 .5A3.5 3.5 0 0 0 20.5 4a7 7 0 0 1-2.3.9A3.5 3.5 0 0 0 12.3 8a10 10 0 0 1-7.2-3.7 3.5 3.5 0 0 0 1.1 4.6A3.5 3.5 0 0 1 4.6 8.5a3.5 3.5 0 0 0 2.8 3.5 3.5 3.5 0 0 1-1.6.1 3.5 3.5 0 0 0 3.3 2.4A7 7 0 0 1 4 16a10 10 0 0 0 15.3-8.5A7 7 0 0 0 21 6z"/></svg></button>
+          <button type="button" popovertarget="contact" aria-label="GitHub contact preview"><svg class="github" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 20v-3c-4 1-4-2-6-2m12 5v-3c0-1-.2-1.5-.7-2 3-.3 5.7-1.4 5.7-5a4 4 0 0 0-1.2-3c.2-.8.2-2-.3-3L15 5a13 13 0 0 0-6 0L5.5 4c-.5 1-.5 2.2-.3 3A4 4 0 0 0 4 10c0 3.6 2.7 4.7 5.7 5-.5.5-.7 1-.7 2"/></svg></button>
+          <button type="button" popovertarget="contact" aria-label="YouTube contact preview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path class="play" d="m10 9 6 3-6 3z"/></svg></button>
+        </div>
+        <button class="contact-button" type="button" popovertarget="contact">Contact me</button>
+      </div>
+      <dl class="stats">
+        <div><dt>Posts</dt><dd>120</dd></div>
+        <div><dt>Following</dt><dd>127</dd></div>
+        <div><dt>Followers</dt><dd>120K</dd></div>
+      </dl>
+    </article>
+    <div class="contact" id="contact" popover aria-labelledby="contact-title">
+      <h2 id="contact-title">Hello from Elena.</h2>
+      <p>A friendly profile demo.<br>hello@example.com</p>
+      <button type="button" popovertarget="contact" popovertargetaction="hide">Close</button>
+    </div>
+  </main>
+</body>
+</html>

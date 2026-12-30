@@ -218,6 +218,77 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/150-star-map/index.html" title="Live demo: Star map" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Star map</h2>
+          <p>Move over the sky: small stars fall out of your pointer, and big ones stay and join into a constellation. Leave it alone, and it draws the Plough, Cassiopeia and Orion. The script only says where a star is born. One CSS animation throws it, turns it and lets it fade.</p>
+          <button type="button" popovertarget="code-150">View code<span class="visually-hidden"> for Star map</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-150" popover aria-labelledby="code-150-title">
+        <header>
+          <h2 id="code-150-title">Star map code</h2>
+          <button type="button" popovertarget="code-150" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="sky" aria-hidden="true"&gt;&lt;/div&gt; &lt;!-- the script adds the stars here --&gt;
+
+  &lt;h1&gt;Star map&lt;/h1&gt;
+  &lt;p&gt;Move to draw your own constellation.&lt;/p&gt;
+
+  &lt;form&gt;
+    &lt;input type="radio" name="color" value="gold" aria-label="Gold" checked&gt;
+    &lt;input type="radio" name="color" value="ice" aria-label="Ice blue"&gt;
+    &lt;input type="radio" name="color" value="rose" aria-label="Rose"&gt;
+    &lt;input type="radio" name="color" value="mint" aria-label="Mint"&gt;
+    &lt;label&gt;&lt;input type="checkbox"&gt; Pause&lt;/label&gt;
+  &lt;/form&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/150-star-map/style.css" title="CSS code: Star map" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/150-star-map/script.js" title="JavaScript code: Star map" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/150-star-map">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/152-stardust-trail/index.html" title="Live demo: Stardust trail" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Stardust trail</h2>
+          <p>Glowing five-point stars follow your pointer, drift, and fade away. Choose a color, pause the trail, or clear it. Arrow keys draw too; reduced motion leaves a still trail with a fixed particle limit.</p>
+          <button type="button" popovertarget="code-152">View code<span class="visually-hidden"> for Stardust trail</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-152" popover aria-labelledby="code-152-title">
+        <header>
+          <h2 id="code-152-title">Stardust trail code</h2>
+          <button type="button" popovertarget="code-152" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="field" tabindex="0" aria-label="Star trail drawing area. Move your pointer or use the arrow keys to draw stars."&gt;
+    &lt;div class="particles" aria-hidden="true"&gt;&lt;/div&gt;
+    &lt;header&gt;&lt;h1&gt;Leave a little light.&lt;/h1&gt;&lt;p&gt;Move or drag. Try the arrow keys.&lt;/p&gt;&lt;/header&gt;
+    &lt;div class="controls"&gt;
+      &lt;label class="color"&gt;Color &lt;input type="color" id="color" value="#19e875" aria-label="Star color"&gt;&lt;/label&gt;
+      &lt;label&gt;&lt;input type="checkbox" id="pause"&gt; Pause&lt;/label&gt;
+      &lt;button class="clear" type="button"&gt;Clear&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/152-stardust-trail/style.css" title="CSS code: Stardust trail" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/152-stardust-trail/script.js" title="JavaScript code: Stardust trail" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/152-stardust-trail">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

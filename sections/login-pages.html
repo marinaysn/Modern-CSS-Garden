@@ -84,6 +84,74 @@
 
     <article class="plot">
       <div class="card">
+        <iframe class="taller" src="../designs/147-golden-ribbon-login/index.html" title="Live demo: Golden ribbon login" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Golden ribbon login</h2>
+          <p>Sign in, and two ribbons of light fly around the card and end in a check mark. Each one is a single path drawn six times and moved by one number, <code>--head</code>. Half of it lies behind the glass and half in front, so it looks 3D.</p>
+          <button type="button" popovertarget="code-147">View code<span class="visually-hidden"> for Golden ribbon login</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-147" popover aria-labelledby="code-147-title">
+        <header>
+          <h2 id="code-147-title">Golden ribbon login code</h2>
+          <button type="button" popovertarget="code-147" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;!-- The far half of both ribbons: it lies behind the card --&gt;
+  &lt;svg class="ribbons" viewBox="-300 -220 600 440" aria-hidden="true"&gt;
+    &lt;defs&gt;
+      &lt;!-- Half circles that get smaller and end in the middle --&gt;
+      &lt;path id="orbit" pathLength="1" d="M-232 0 A232 100 0 0 1 232 0 A232 100 0 0 1 -232 0 A200 86 0 0 1 168 0 A124 54 0 0 1 -80 0 A40 18 0 0 1 0 0"/&gt;
+      &lt;!-- Six lines, each one shorter and thicker: together they are a tail --&gt;
+      &lt;g id="ribbon"&gt;
+        &lt;use href="#orbit"/&gt;&lt;use href="#orbit"/&gt;&lt;use href="#orbit"/&gt;
+        &lt;use href="#orbit"/&gt;&lt;use href="#orbit"/&gt;&lt;use href="#orbit"/&gt;
+      &lt;/g&gt;
+      &lt;clipPath id="far"&gt;&lt;rect x="-300" y="-200" width="600" height="200"/&gt;&lt;/clipPath&gt;
+      &lt;clipPath id="near"&gt;&lt;rect x="-300" y="0" width="600" height="200"/&gt;&lt;/clipPath&gt;
+    &lt;/defs&gt;
+    &lt;g class="one"&gt;&lt;use href="#ribbon" clip-path="url(#far)"/&gt;&lt;/g&gt;
+    &lt;g class="two"&gt;&lt;use href="#ribbon" clip-path="url(#far)"/&gt;&lt;/g&gt;
+  &lt;/svg&gt;
+
+  &lt;div class="card"&gt;
+    &lt;!-- The demo sends nothing --&gt;
+    &lt;form&gt;
+      &lt;h1&gt;Sign in&lt;/h1&gt;
+      &lt;label&gt;Email &lt;input type="email" name="email" placeholder="you@example.com" autocomplete="username" required&gt;&lt;/label&gt;
+      &lt;label&gt;Password &lt;input type="password" name="password" placeholder="6 characters or more" autocomplete="current-password" minlength="6" required&gt;&lt;/label&gt;
+      &lt;button type="submit"&gt;Sign in&lt;/button&gt;
+      &lt;p&gt;Demo only. Make up a password.&lt;/p&gt;
+    &lt;/form&gt;
+
+    &lt;div class="done" inert&gt;
+      &lt;svg viewBox="0 0 80 80" aria-hidden="true"&gt;
+        &lt;circle cx="40" cy="40" r="38"/&gt;
+        &lt;path pathLength="1" d="M25 41 L36 52 L56 30"/&gt;
+      &lt;/svg&gt;
+      &lt;h2 tabindex="-1"&gt;You're in&lt;/h2&gt;
+      &lt;button type="button"&gt;Sign out&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;!-- The near half: it lies in front of the card --&gt;
+  &lt;svg class="ribbons" viewBox="-300 -220 600 440" aria-hidden="true"&gt;
+    &lt;g class="one"&gt;&lt;use href="#ribbon" clip-path="url(#near)"/&gt;&lt;/g&gt;
+    &lt;g class="two"&gt;&lt;use href="#ribbon" clip-path="url(#near)"/&gt;&lt;/g&gt;
+  &lt;/svg&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/147-golden-ribbon-login/style.css" title="CSS code: Golden ribbon login" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/147-golden-ribbon-login/script.js" title="JavaScript code: Golden ribbon login" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/147-golden-ribbon-login">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
         <iframe class="taller" src="../designs/088-lamp-login/index.html" title="Live demo: Lamp login" loading="lazy"></iframe>
         <div class="label">
           <h2>Lamp login</h2>
@@ -373,6 +441,7 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/098-shy-frog-login">Open on GitHub</a>
       </dialog>
     </article>
+
   </main>
 </body>
 </html>

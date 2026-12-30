@@ -97,6 +97,38 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/148-red-pencil/index.html" title="Live demo: Red pencil" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Red pencil</h2>
+          <p>Write a note, and a red pencil crosses out the words you don&rsquo;t need. Long sentences get a marker. <code>::highlight()</code> paints the text without adding any HTML to it, and one button cuts the extra words.</p>
+          <button type="button" popovertarget="code-148">View code<span class="visually-hidden"> for Red pencil</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-148" popover aria-labelledby="code-148-title">
+        <header>
+          <h2 id="code-148-title">Red pencil code</h2>
+          <button type="button" popovertarget="code-148" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1 id="title"&gt;Your note&lt;/h1&gt;
+  &lt;div class="page" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-labelledby="title" aria-describedby="marks" spellcheck="false"&gt;I just wanted to say that the trip was really very good. We basically walked all day, and in the evening we sat by the lake and talked until the fire went out and nobody wanted to go back to the car. Let's do it again.&lt;/div&gt;
+  &lt;div class="foot"&gt;
+    &lt;p id="marks" role="status"&gt;Write something. The pencil reads along.&lt;/p&gt;
+    &lt;button type="button" disabled&gt;Cut them&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/148-red-pencil/style.css" title="CSS code: Red pencil" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/148-red-pencil/script.js" title="JavaScript code: Red pencil" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/148-red-pencil">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

@@ -1,0 +1,36 @@
+:root { color-scheme: dark; scrollbar-width: thin; scrollbar-color: #00a5f4 #222; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #222; font: 1rem/1.5 system-ui, sans-serif; }
+.journey { height: 240vh; height: 240svh; }
+
+.scene {
+  --radius: 0px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.base, .reveal { position: absolute; inset: 0; display: grid; place-items: center; }
+.base { background: #222; color: #00a5f4; }
+
+/* Both words share the same typography and alignment, so their edges stay identical. */
+.word { display: block; width: 100%; margin: 0; font: 900 26vw/1 Arial, Helvetica, sans-serif; letter-spacing: -0.055em; text-align: center; }
+.reveal { background: #fff; clip-path: circle(var(--radius) at 0 50%); }
+.photo-word { background: url(images/forest-sunrise.jpg) center 25% / cover; background-clip: text; -webkit-background-clip: text; color: transparent; }
+
+.instructions { position: absolute; z-index: 1; right: 1rem; bottom: 1rem; left: 1rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+.instructions p, .reset { margin: 0; padding: 0.5rem 0.75rem; border: 1px solid #71838e70; border-radius: 2rem; background: #161e24eb; color: #f1f6fa; font: 0.65rem/1.4 system-ui, sans-serif; }
+.reset { min-height: 2.25rem; cursor: pointer; }
+.reset:hover { background: #31404b; }
+.reset:focus-visible { outline: 2px solid #00a5f4; outline-offset: 4px; }
+.still { display: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .journey { height: 100vh; height: 100svh; }
+  .motion, .reset { display: none; }
+  .still { display: inline; }
+}

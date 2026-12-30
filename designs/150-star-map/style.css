@@ -1,0 +1,142 @@
+/*
+  Star map
+  The script only says where a star is born, and rolls the dice for its size and way.
+  CSS moves it, turns it and lets it fade. When its animation ends, the script removes it.
+  A line is a thin box: as long as the way between two stars, and turned towards the next one.
+*/
+
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#f4f1e8, #0b1024);
+  --glow: light-dark(#fffdf7, #1c2750);
+  --ink: light-dark(#1d2747, #eef1fb);
+  --grid: light-dark(#1d274714, #a9b8f014);
+
+  --gold: light-dark(#a86a00, #ffd27a);
+  --ice: light-dark(#1f6fb0, #9fd8ff);
+  --rose: light-dark(#b8385f, #ffa9bf);
+  --mint: light-dark(#157a5c, #93ecc6);
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+main {
+  --star: var(--gold);
+
+  position: relative;
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  gap: 0.4rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  overflow: clip;
+  /* The rings of an old star map, all around a pole outside the page */
+  background:
+    repeating-radial-gradient(circle at 78% -12%, #0000 0 5.9rem, var(--grid) 5.95rem 6rem),
+    radial-gradient(circle at 70% 25%, var(--glow), #0000 65%),
+    var(--page);
+  color: var(--ink);
+  font: 1rem/1.4 system-ui, sans-serif;
+  touch-action: pan-y;
+
+  &:has([value="ice"]:checked) { --star: var(--ice); }
+  &:has([value="rose"]:checked) { --star: var(--rose); }
+  &:has([value="mint"]:checked) { --star: var(--mint); }
+}
+
+/* ---------- The stars ---------- */
+
+.sky { position: absolute; inset: 0; pointer-events: none; }
+
+i {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+}
+
+/* Four points: far out on the axes, close to the middle in between */
+.dust, .fixed {
+  width: var(--size);
+  aspect-ratio: 1;
+  margin: calc(var(--size) / -2);
+  background: var(--star);
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+}
+
+/* Small stars fall out of the pointer and fly away */
+.dust { animation: fall var(--time) cubic-bezier(0.15, 0.6, 0.5, 1) both; }
+
+@keyframes fall {
+  0% { scale: 0; }
+  20% { scale: 1; opacity: 1; }
+  100% { translate: var(--dx) var(--dy); rotate: var(--turn); scale: 0.4; opacity: 0; }
+}
+
+/* Big ones stay for a while and hold the lines */
+.fixed { animation: stay 7s both; }
+
+@keyframes stay {
+  0% { scale: 0; rotate: -90deg; }
+  6% { scale: 1.35; }
+  10%, 75% { scale: 1; rotate: 0deg; opacity: 1; }
+  100% { scale: 0.3; opacity: 0; }
+}
+
+.line {
+  width: var(--long);
+  height: 1px;
+  background: var(--star);
+  transform-origin: 0 50%;
+  rotate: var(--angle);
+  animation: join 7s both;
+}
+
+@keyframes join {
+  0% { scale: 0 1; opacity: 0.75; }
+  7%, 70% { scale: 1; opacity: 0.6; }
+  100% { scale: 1; opacity: 0; }
+}
+
+main:has([type="checkbox"]:checked) i { animation-play-state: paused; }
+
+/* ---------- On top of the sky ---------- */
+
+h1, p { position: relative; margin: 0; pointer-events: none; }
+
+h1 {
+  font: 400 clamp(2.4rem, 7vw, 4.2rem)/1 Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+}
+
+[type="radio"] {
+  appearance: none;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--swatch);
+  cursor: pointer;
+
+  &[value="gold"] { --swatch: var(--gold); }
+  &[value="ice"] { --swatch: var(--ice); }
+  &[value="rose"] { --swatch: var(--rose); }
+  &[value="mint"] { --swatch: var(--mint); }
+
+  &:checked { box-shadow: 0 0 0 3px var(--page), 0 0 0 5px var(--swatch); }
+}
+
+label { display: flex; align-items: center; gap: 0.4rem; margin-left: 0.5rem; cursor: pointer; }
+[type="checkbox"] { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--star); }
+input:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }

@@ -357,6 +357,41 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/149-forest-reveal/index.html" title="Live demo: Forest reveal" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Forest reveal</h2>
+          <p>Scroll inside the preview: a white circle grows from the left and turns blue lettering into a woodland photograph. Two aligned words and one circular clip keep the reveal precise. Scroll back to reverse it.</p>
+          <button type="button" popovertarget="code-149">View code<span class="visually-hidden"> for Forest reveal</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-149" popover aria-labelledby="code-149-title">
+        <header>
+          <h2 id="code-149-title">Forest reveal code</h2>
+          <button type="button" popovertarget="code-149" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main class="journey"&gt;
+    &lt;div class="scene"&gt;
+      &lt;div class="base"&gt;&lt;h1 class="word"&gt;Forest&lt;/h1&gt;&lt;/div&gt;
+      &lt;div class="reveal" aria-hidden="true"&gt;&lt;span class="word photo-word"&gt;Forest&lt;/span&gt;&lt;/div&gt;
+      &lt;div class="instructions"&gt;
+        &lt;p&gt;&lt;span class="motion"&gt;Scroll to reveal ↓&lt;/span&gt;&lt;span class="still"&gt;A little closer to nature.&lt;/span&gt;&lt;/p&gt;
+        &lt;button class="reset" type="button"&gt;Back to start ↑&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;p class="visually-hidden"&gt;Scrolling expands a white circle from the left, revealing a woodland photograph inside the word Forest.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/149-forest-reveal/style.css" title="CSS code: Forest reveal" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/149-forest-reveal/script.js" title="JavaScript code: Forest reveal" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/149-forest-reveal">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>
