@@ -193,6 +193,10 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 181 | Images | [Image ring](designs/181-image-ring) | SVG `feDisplacementMap` lens with a separate bend for red, green and blue, `clip-path: shape()` with one `--puff` number, polar positions, requestAnimationFrame, script |
 | 183 | Menus | [Canopy glass](designs/183-canopy-glass) | `backdrop-filter`, pointer-following radial gradient, animated `::details-content`, collapsible sidebar, small script |
 | 184 | Textareas | [Midnight typewriter](designs/184-midnight-typewriter) | `feTurbulence` with `feDiffuseLighting` as metal and paper, rough ink with `feDisplacementMap`, `perspective()` keys, `translate` in `ch` units, small script |
+| 185 | Buttons | [Backlit glass](designs/185-backlit-glass) | `backdrop-filter`, a `::before` gem that grows and turns, `corner-shape: bevel`, `color-mix()`, no script |
+| 186 | Backgrounds | [Sunlit pool](designs/186-sunlit-pool) | WebGL 2, light rays bent by waves (caustics), refraction, mipmap blur, script |
+| 187 | Images | [Behind the veil](designs/187-behind-the-veil) | `:checked`, sibling selectors, animated `filter: blur()`, native checkbox, no JavaScript |
+| 188 | Images | [Split exposure](designs/188-split-exposure) | `clip-path: polygon()`, shared `min()` and `calc()` endpoints, `backdrop-filter`, CSS color grades, native range, small script |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -360,6 +364,14 @@ Code sequence is inspired by [Modern OTP Code Input UI](https://www.youtube.com/
 
 Canopy glass is inspired by [Glassmorphism Sidebar Menu](https://www.youtube.com/shorts/_bartQYcsOI) by CodeByGaurav, with its own code and visual design. It reuses the CC0 [Forest sunrise](https://commons.wikimedia.org/wiki/File:Forest_sunrise.jpg) photograph by Peter Heeling from Forest reveal.
 
+Backlit glass is inspired by [CSS Glowing Glassmorphism Button Hover Effects 02](https://www.youtube.com/watch?v=uy_CWEn3weo) by Online Tutorials, with its own code and visual design.
+
+Sunlit pool is an original WebGL experiment.
+
+Behind the veil is inspired by [Cover and Uncover an image Using Only HTML & CSS](https://www.youtube.com/watch?v=iH2ZJNRCgOY&t=15s) by DarkCode, with its own code and visual design. It reuses the cabin image from Next stop.
+
+Split exposure is an original CSS experiment. It reuses the mountain valley photograph from Next stop.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -373,7 +385,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/185-name/` with its own `index.html` and `style.css`.
+1. Create `designs/189-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

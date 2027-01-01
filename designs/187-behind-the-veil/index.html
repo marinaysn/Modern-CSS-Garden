@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Behind the veil | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <figure class="photo-card">
+    <input class="reveal-toggle" type="checkbox" id="reveal-photo" aria-label="Reveal image" aria-describedby="warning">
+    <img class="photo" src="../103-next-stop/images/cabin.webp" alt="A warmly lit woodland cabin with a fire pit in the snow">
+    <figcaption class="veil" id="warning">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 3l18 18M10 10a3 3 0 0 0 4 4M9 5.5A11 11 0 0 1 22 12a13 13 0 0 1-3.5 4M6.5 7A14 14 0 0 0 2 12a11 11 0 0 0 14 6"/>
+      </svg>
+      <strong>Hidden image</strong>
+      <p>This photo is covered until you choose to reveal it.</p>
+    </figcaption>
+    <label class="toggle-label" for="reveal-photo">
+      <span class="show" aria-hidden="true">Reveal image</span>
+      <span class="hide" aria-hidden="true">Cover image</span>
+      <span class="arrow" aria-hidden="true">↓</span>
+    </label>
+  </figure>
+</main>
+</body>
+</html>

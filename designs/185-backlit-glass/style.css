@@ -1,0 +1,137 @@
+/*
+  Backlit glass
+  Each button has two layers: a small glowing gem (::before) and a sheet of frosted
+  glass over it (the span). backdrop-filter on the glass blurs the gem behind it,
+  so the part of the gem outside the glass stays sharp.
+  On hover the gem turns, grows to the size of the button, and lights all of it.
+*/
+
+:root { color-scheme: dark; }
+
+*, ::before, ::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: radial-gradient(120% 90% at 50% 0, #2b2431, #17131c 55%, #0d0b11) #0d0b11;
+}
+
+main {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 2.5rem 2.25rem;
+  max-width: 40rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: auto;
+  padding: 2rem 1rem;
+}
+
+button {
+  position: relative;
+  isolation: isolate; /* keeps the gem (z-index: -1) inside its own button */
+  width: 10.5rem;
+  height: 3.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 2rem;
+  background: none;
+  color: #fff;
+  font: 500 1.05rem/1 "Segoe UI", system-ui, sans-serif;
+  cursor: pointer;
+  transition: scale 0.2s;
+}
+
+/* ---------- The gem ---------- */
+
+button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: var(--size);
+  height: var(--size);
+  margin: auto;
+  border-radius: var(--cut);
+  rotate: var(--turn, 0deg);
+  background: radial-gradient(circle at 50% 35%, color-mix(in oklab, var(--gem), white 5%), var(--gem) 65%);
+  box-shadow:
+    0 0 0.4rem var(--gem),
+    0 0 1.2rem color-mix(in srgb, var(--gem) 70%, #0000),
+    0 0 3.2rem color-mix(in srgb, var(--gem) 55%, #0000);
+  transition:
+    width 0.5s cubic-bezier(0.3, 1.3, 0.5, 1),
+    height 0.5s cubic-bezier(0.3, 1.3, 0.5, 1),
+    rotate 0.5s,
+    border-radius 0.5s,
+    corner-shape 0.5s;
+}
+
+.ruby     { --gem: #cf0839; --cut: 50%; --size: 4.5rem; }
+.sapphire { --gem: #0860d0; --cut: 0.5rem; --turn: 45deg; --size: 3.6rem; }
+.emerald  { --gem: #007a40; --cut: 1.3rem; --size: 4.4rem; }
+
+/* An emerald cut has straight corners. Browsers without corner-shape show round ones. */
+.emerald::before { corner-shape: bevel; }
+
+/* ---------- The glass ---------- */
+
+span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  border: 1px solid #ffffff2e;
+  border-top-color: #ffffff70;
+  border-radius: inherit;
+  background: linear-gradient(#ffffff12, #ffffff08);
+  backdrop-filter: blur(9px);
+  box-shadow: 0 1rem 1.6rem -0.6rem #000a;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 3px #0009;
+  transition: letter-spacing 0.5s;
+
+  /* A slanted reflection. It runs over the glass on hover. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 45%;
+    background: linear-gradient(90deg, #ffffff30, #ffffff05);
+    transform: skewX(-35deg) translateX(-35%);
+    transition: transform 0.6s;
+  }
+}
+
+/* ---------- Hover and keyboard focus ---------- */
+
+button:is(:hover, :focus-visible) {
+  &::before {
+    width: 100%;
+    height: 100%;
+    border-radius: 2rem;
+    corner-shape: round;
+    rotate: 0deg;
+  }
+
+  span { letter-spacing: 0.14em; }
+  span::after { transform: skewX(-35deg) translateX(290%); }
+}
+
+button:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+button:active { scale: 0.96; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; }
+}

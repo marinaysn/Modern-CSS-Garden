@@ -391,6 +391,97 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/187-behind-the-veil/index.html" title="Live demo: Behind the veil" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Behind the veil</h2>
+          <p>A covered photo becomes clear with a click, and can be hidden again. A native checkbox controls the blur, the warning and the button text. No JavaScript. This is a visual cover, not a security mechanism.</p>
+          <button type="button" popovertarget="code-187">View code<span class="visually-hidden"> for Behind the veil</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-187" popover aria-labelledby="code-187-title">
+        <header>
+          <h2 id="code-187-title">Behind the veil code</h2>
+          <button type="button" popovertarget="code-187" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;figure class=&quot;photo-card&quot;&gt;
+    &lt;input class=&quot;reveal-toggle&quot; type=&quot;checkbox&quot; id=&quot;reveal-photo&quot; aria-label=&quot;Reveal image&quot; aria-describedby=&quot;warning&quot;&gt;
+    &lt;img class=&quot;photo&quot; src=&quot;../103-next-stop/images/cabin.webp&quot; alt=&quot;A warmly lit woodland cabin with a fire pit in the snow&quot;&gt;
+    &lt;figcaption class=&quot;veil&quot; id=&quot;warning&quot;&gt;
+      &lt;svg viewBox=&quot;0 0 24 24&quot; aria-hidden=&quot;true&quot;&gt;
+        &lt;path d=&quot;M3 3l18 18M10 10a3 3 0 0 0 4 4M9 5.5A11 11 0 0 1 22 12a13 13 0 0 1-3.5 4M6.5 7A14 14 0 0 0 2 12a11 11 0 0 0 14 6&quot;/&gt;
+      &lt;/svg&gt;
+      &lt;strong&gt;Hidden image&lt;/strong&gt;
+      &lt;p&gt;This photo is covered until you choose to reveal it.&lt;/p&gt;
+    &lt;/figcaption&gt;
+    &lt;label class=&quot;toggle-label&quot; for=&quot;reveal-photo&quot;&gt;
+      &lt;span class=&quot;show&quot; aria-hidden=&quot;true&quot;&gt;Reveal image&lt;/span&gt;
+      &lt;span class=&quot;hide&quot; aria-hidden=&quot;true&quot;&gt;Cover image&lt;/span&gt;
+      &lt;span class=&quot;arrow&quot; aria-hidden=&quot;true&quot;&gt;↓&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/figure&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/187-behind-the-veil/style.css" title="CSS code: Behind the veil" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/187-behind-the-veil">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/188-split-exposure/index.html" title="Live demo: Split exposure" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Split exposure</h2>
+          <p>Drag a diagonal glass edge to compare the original photograph with three cinematic color grades. The glass strips and <code>clip-path</code> share the same two calculated endpoints. A native range input moves the edge.</p>
+          <button type="button" popovertarget="code-188">View code<span class="visually-hidden"> for Split exposure</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-188" popover aria-labelledby="code-188-title">
+        <header>
+          <h2 id="code-188-title">Split exposure code</h2>
+          <button type="button" popovertarget="code-188" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;section class=&quot;lab&quot; aria-labelledby=&quot;title&quot;&gt;
+    &lt;header&gt;
+      &lt;h1 id=&quot;title&quot;&gt;Split exposure&lt;/h1&gt;
+      &lt;p&gt;Drag the glass across the photograph.&lt;/p&gt;
+    &lt;/header&gt;
+
+    &lt;div class=&quot;stage&quot;&gt;
+      &lt;img class=&quot;original&quot; src=&quot;../103-next-stop/images/valley.webp&quot; alt=&quot;Snow-covered mountain peaks above a blue alpine valley&quot;&gt;
+      &lt;div class=&quot;graded&quot; aria-hidden=&quot;true&quot;&gt;
+        &lt;img src=&quot;../103-next-stop/images/valley.webp&quot; alt=&quot;&quot;&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;edge&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+      &lt;span class=&quot;tag before&quot; aria-hidden=&quot;true&quot;&gt;Original&lt;/span&gt;
+      &lt;span class=&quot;tag after&quot; aria-hidden=&quot;true&quot;&gt;Amber&lt;/span&gt;
+      &lt;span class=&quot;handle&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;‹&lt;/span&gt;&lt;span&gt;›&lt;/span&gt;&lt;/span&gt;
+      &lt;input class=&quot;compare&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;100&quot; value=&quot;48&quot; aria-label=&quot;Image comparison&quot;&gt;
+    &lt;/div&gt;
+
+    &lt;fieldset class=&quot;grades&quot;&gt;
+      &lt;legend&gt;Color grade&lt;/legend&gt;
+      &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;grade&quot; value=&quot;amber&quot; checked&gt;&lt;span class=&quot;swatch amber&quot;&gt;&lt;/span&gt;Amber&lt;/label&gt;
+      &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;grade&quot; value=&quot;aurora&quot;&gt;&lt;span class=&quot;swatch aurora&quot;&gt;&lt;/span&gt;Aurora&lt;/label&gt;
+      &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;grade&quot; value=&quot;silver&quot;&gt;&lt;span class=&quot;swatch silver&quot;&gt;&lt;/span&gt;Silver&lt;/label&gt;
+    &lt;/fieldset&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/188-split-exposure/style.css" title="CSS code: Split exposure" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/188-split-exposure/script.js" title="JavaScript code: Split exposure" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/188-split-exposure">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

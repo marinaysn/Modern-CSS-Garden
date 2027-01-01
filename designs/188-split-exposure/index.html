@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Split exposure | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main>
+  <section class="lab" aria-labelledby="title">
+    <header>
+      <h1 id="title">Split exposure</h1>
+      <p>Drag the glass across the photograph.</p>
+    </header>
+
+    <div class="stage">
+      <img class="original" src="../103-next-stop/images/valley.webp" alt="Snow-covered mountain peaks above a blue alpine valley">
+      <div class="graded" aria-hidden="true">
+        <img src="../103-next-stop/images/valley.webp" alt="">
+      </div>
+      <div class="edge" aria-hidden="true"></div>
+      <span class="tag before" aria-hidden="true">Original</span>
+      <span class="tag after" aria-hidden="true">Amber</span>
+      <span class="handle" aria-hidden="true"><span>‹</span><span>›</span></span>
+      <input class="compare" type="range" min="0" max="100" value="48" aria-label="Image comparison">
+    </div>
+
+    <fieldset class="grades">
+      <legend>Color grade</legend>
+      <label><input type="radio" name="grade" value="amber" checked><span class="swatch amber"></span>Amber</label>
+      <label><input type="radio" name="grade" value="aurora"><span class="swatch aurora"></span>Aurora</label>
+      <label><input type="radio" name="grade" value="silver"><span class="swatch silver"></span>Silver</label>
+    </fieldset>
+  </section>
+</main>
+</body>
+</html>

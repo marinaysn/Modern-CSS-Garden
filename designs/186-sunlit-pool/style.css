@@ -1,0 +1,66 @@
+/*
+  Sunlit pool
+  The water is drawn by script.js on the canvas. CSS lays it out behind the page.
+  Without WebGL the gradient below stays: still a pool, only without the light.
+*/
+
+:root { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #1f7f97;
+  color: #fff;
+  font: 1rem/1.3 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  position: relative;
+  display: grid;
+  align-items: end;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+  background: linear-gradient(#3fb3c2, #12667f);
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y; /* a finger can still scroll the page */
+}
+
+.bar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  pointer-events: none; /* the water under the bar still feels the pointer */
+}
+
+h1 {
+  flex: 1 1 10rem;
+  margin: 0;
+  font: italic 400 1.5rem/1.2 "Palatino Linotype", Palatino, Georgia, serif;
+  text-shadow: 0 0 0.3rem #04303d, 0 0 0.9rem #04303d, 0 0 1.4rem #04303d;
+}
+
+button {
+  padding: 0.55rem 1rem;
+  border: 1px solid #ffffff59;
+  border-radius: 2rem;
+  background: #06384ae0;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+button:hover { background: #0a4c63; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }

@@ -1,0 +1,231 @@
+/* Split exposure: two copies of one photograph, separated by a movable glass edge. */
+
+:root {
+  font: 100%/1.4 system-ui, sans-serif;
+  color-scheme: dark;
+  background: #15191d;
+  color: #f2f3f2;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+main {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: radial-gradient(ellipse at 35% 0%, #323b43, #15191d 75%);
+}
+
+.lab {
+  --grade: sepia(.85) saturate(1.5) hue-rotate(-13deg) contrast(1.07) brightness(1.06);
+  --glass: #ffd095;
+  width: min(100%, 34rem);
+  padding: clamp(.7rem, 3vw, 1rem);
+  border: 1px solid #ffffff22;
+  border-radius: 1rem;
+  background: #1b2127;
+  box-shadow: 0 .9rem 2.6rem #05090d82;
+}
+
+.lab:has(input[value="aurora"]:checked) {
+  --grade: hue-rotate(-32deg) saturate(1.35) contrast(1.1) brightness(1.04);
+  --glass: #a5f5df;
+}
+
+.lab:has(input[value="silver"]:checked) {
+  --grade: grayscale(1) contrast(1.2) brightness(1.05);
+  --glass: #dce8f2;
+}
+
+header { margin-bottom: .65rem; }
+h1 { margin: 0; font-size: 1.1rem; letter-spacing: -.025em; }
+header p { margin: .18rem 0 0; color: #c2cbd1; font-size: .76rem; }
+
+.stage {
+  --split: 48%;
+  --lean: min(7%, var(--split), calc(100% - var(--split)));
+  --top: calc(var(--split) + var(--lean));
+  --bottom: calc(var(--split) - var(--lean));
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: .65rem;
+  background: #34485d;
+  user-select: none;
+}
+
+.stage img, .graded, .edge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stage img { display: block; object-fit: cover; pointer-events: none; }
+
+.graded {
+  clip-path: polygon(var(--top) 0, 100% 0, 100% 100%, var(--bottom) 100%);
+}
+
+.graded img {
+  filter: var(--grade);
+  transition: filter .3s ease;
+}
+
+/* The three diagonal strips share exactly the same two endpoints. */
+.edge {
+  pointer-events: none;
+  background: linear-gradient(180deg, #ffffffbb, var(--glass), #ffffff88);
+  clip-path: polygon(
+    calc(var(--top) - 1px) 0, calc(var(--top) + 1px) 0,
+    calc(var(--bottom) + 1px) 100%, calc(var(--bottom) - 1px) 100%
+  );
+}
+
+.stage::before, .stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.stage::before {
+  background: color-mix(in srgb, var(--glass) 18%, transparent);
+  backdrop-filter: blur(2px) brightness(1.1);
+  clip-path: polygon(var(--top) 0, calc(var(--top) + 7px) 0,
+    calc(var(--bottom) + 7px) 100%, var(--bottom) 100%);
+}
+
+.stage::after {
+  background: #07101838;
+  clip-path: polygon(calc(var(--top) - 5px) 0, var(--top) 0,
+    var(--bottom) 100%, calc(var(--bottom) - 5px) 100%);
+}
+
+.tag {
+  position: absolute;
+  z-index: 2;
+  top: .55rem;
+  padding: .25rem .5rem;
+  border: 1px solid #ffffff45;
+  border-radius: .35rem;
+  background: #15202bd9;
+  color: #fff;
+  font-size: .68rem;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.before { left: .55rem; }
+.after { right: .55rem; color: var(--glass); }
+
+.handle {
+  position: absolute;
+  z-index: 3;
+  left: clamp(1.4rem, var(--split), calc(100% - 1.4rem));
+  top: 50%;
+  translate: -50% -50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .32rem;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid #ffffffad;
+  border-radius: 50%;
+  background: #18232f90;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 .25rem 1rem #07131b77, 0 0 0 3px #ffffff25;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: #fff;
+  pointer-events: none;
+  transition: box-shadow .2s;
+}
+
+.compare {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  opacity: 0;
+  border: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.compare::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+.compare::-webkit-slider-thumb { -webkit-appearance: none; width: 1px; height: 100%; background: transparent; }
+.compare::-moz-range-track { height: 100%; background: transparent; }
+.compare::-moz-range-thumb { width: 1px; height: 100%; border: 0; background: transparent; }
+
+.stage:has(.compare:focus-visible) { outline: 3px solid var(--glass); outline-offset: 3px; }
+.stage:has(.compare:is(:active, :hover)) .handle { box-shadow: 0 .25rem 1rem #07131b77, 0 0 0 4px #ffffff45; }
+
+.grades {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .4rem;
+  padding: 0;
+  margin: .7rem 0 0;
+  border: 0;
+  min-width: 0;
+}
+
+.grades legend { padding: 0; margin: 0 0 .35rem; color: #c2cbd1; font-size: .68rem; }
+
+.grades label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .28rem;
+  position: relative;
+  padding: .45rem .25rem;
+  border: 1px solid #ffffff24;
+  border-radius: .5rem;
+  background: #ffffff06;
+  font-size: .73rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+
+.grades input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.grades label:has(input:checked) { border-color: var(--glass); background: color-mix(in srgb, var(--glass) 13%, #1b2127); }
+.grades label:has(input:focus-visible) { outline: 2px solid var(--glass); outline-offset: 2px; }
+.grades label:hover { background: #ffffff14; }
+
+.swatch { width: .85rem; height: .85rem; flex-shrink: 0; border-radius: 50%; border: 1px solid #ffffff55; }
+.amber { background: linear-gradient(135deg, #ffd59b, #9a4e2f); }
+.aurora { background: linear-gradient(135deg, #a1f9d3, #2d6d9b); }
+.silver { background: linear-gradient(135deg, #e7eef4, #41464e); }
+
+@media (max-width: 20rem) {
+  .grades label { font-size: .68rem; }
+  .swatch { width: .68rem; height: .68rem; }
+}
+
+@media (max-height: 25rem) and (min-width: 28rem) {
+  .lab { width: min(100%, 27rem); }
+  .stage { aspect-ratio: 16 / 9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
