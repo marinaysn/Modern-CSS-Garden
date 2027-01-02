@@ -325,6 +325,108 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/160-zellige">Open on GitHub</a>
       </dialog>
     </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/190-pinhole/index.html" title="Live demo: Pinhole" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Pinhole</h2>
+          <p>Scroll inside the card: each photo opens from a small hole in the middle until it fills the screen. Scrolling changes one <code>@property</code> radius in <code>clip-path: circle()</code>. No JavaScript.</p>
+          <button type="button" popovertarget="code-190">View code<span class="visually-hidden"> for Pinhole</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-190" popover aria-labelledby="code-190-title">
+        <header>
+          <h2 id="code-190-title">Pinhole code</h2>
+          <button type="button" popovertarget="code-190" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Pinhole&lt;/h1&gt;
+    &lt;p&gt;Scroll to open the lens&lt;/p&gt;
+  &lt;/header&gt;
+
+  &lt;figure style="--n: 0"&gt;
+    &lt;img src="../103-next-stop/images/peak.webp" alt="The last sun on a snowy peak above dark clouds"&gt;
+    &lt;figcaption&gt;Last sun&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure style="--n: 1"&gt;
+    &lt;img src="../103-next-stop/images/clouds.webp" alt="Blue mountain ridges under a sea of clouds"&gt;
+    &lt;figcaption&gt;Above it all&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure style="--n: 2"&gt;
+    &lt;img src="../103-next-stop/images/cabin.webp" alt="A lit cabin in a winter forest, with chairs around a fire"&gt;
+    &lt;figcaption&gt;Fire&amp;rsquo;s on&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure style="--n: 3"&gt;
+    &lt;img src="../103-next-stop/images/wall.webp" alt="A wall of rock with snow on its edges, in evening light"&gt;
+    &lt;figcaption&gt;The long wall&lt;/figcaption&gt;
+  &lt;/figure&gt;
+  &lt;figure style="--n: 4"&gt;
+    &lt;img src="../103-next-stop/images/valley.webp" alt="A sharp white summit in a clear blue sky"&gt;
+    &lt;figcaption&gt;Clear morning&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/190-pinhole/style.css" title="CSS code: Pinhole" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/190-pinhole">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/194-turning-view/index.html" title="Live demo: Turning view" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Turning view</h2>
+          <p>Use the arrows, the dots or a swipe: the photos swing in 3D as they pass through the frame, and their colors light the room. The browser scrolls with <code>scroll-snap</code>, and a <code>view-timeline</code> turns each photo.</p>
+          <button type="button" popovertarget="code-194">View code<span class="visually-hidden"> for Turning view</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-194" popover aria-labelledby="code-194-title">
+        <header>
+          <h2 id="code-194-title">Turning view code</h2>
+          <button type="button" popovertarget="code-194" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;!-- The same photos, blurred: they light the room --&gt;
+  &lt;div class="glow" aria-hidden="true"&gt;
+    &lt;img src="../181-image-ring/images/dune.webp" alt=""&gt;
+    &lt;img src="../181-image-ring/images/red-boat.webp" alt=""&gt;
+    &lt;img src="../181-image-ring/images/blue-forest.webp" alt=""&gt;
+    &lt;img src="../103-next-stop/images/wall.webp" alt=""&gt;
+    &lt;img src="../153-four-horizons/images/sea.webp" alt=""&gt;
+  &lt;/div&gt;
+
+  &lt;section class="frame" aria-label="Photos"&gt;
+    &lt;ul tabindex="0" aria-label="Photos, scroll sideways"&gt;
+      &lt;li&gt;&lt;img src="../181-image-ring/images/dune.webp" alt="Two people carrying baskets over a dune, in front of a deep blue sky"&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;img src="../181-image-ring/images/red-boat.webp" alt="Four people in a small boat on red water at sunset"&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;img src="../181-image-ring/images/blue-forest.webp" alt="A family walking under tall trees in blue morning mist"&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;img src="../103-next-stop/images/wall.webp" alt="A wall of rock with snow on its edges, in evening light"&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;img src="../153-four-horizons/images/sea.webp" alt="Two rows of old wooden posts going out into a calm sea"&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;button class="back" type="button" aria-label="Previous photo" disabled&gt;&lt;/button&gt;
+    &lt;button class="next" type="button" aria-label="Next photo"&gt;&lt;/button&gt;
+    &lt;nav aria-label="Choose a photo"&gt;
+      &lt;button type="button" aria-label="Over the dune" aria-current="true"&gt;&lt;/button&gt;
+      &lt;button type="button" aria-label="Red water"&gt;&lt;/button&gt;
+      &lt;button type="button" aria-label="Under tall trees"&gt;&lt;/button&gt;
+      &lt;button type="button" aria-label="Evening wall"&gt;&lt;/button&gt;
+      &lt;button type="button" aria-label="Low tide"&gt;&lt;/button&gt;
+    &lt;/nav&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/194-turning-view/style.css" title="CSS code: Turning view" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/194-turning-view/script.js" title="JavaScript code: Turning view" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/194-turning-view">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

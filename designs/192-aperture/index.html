@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aperture | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <fieldset class="camera">
+    <legend>Aperture</legend>
+
+    <div class="lens" aria-hidden="true">
+      <div class="rim">
+        <div class="glass">
+          <div class="iris">
+            <div class="opening"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings">
+      <label>
+        <input type="radio" name="aperture" value="2">
+        <span>f/2</span>
+      </label>
+      <label>
+        <input type="radio" name="aperture" value="5.6" checked>
+        <span>f/5.6</span>
+      </label>
+      <label>
+        <input type="radio" name="aperture" value="16">
+        <span>f/16</span>
+      </label>
+    </div>
+    <div class="meter" aria-hidden="true">
+      <span>Less depth of field</span>
+      <span>More</span>
+    </div>
+    <p class="caption">
+      <span class="wide">Wide open · More light</span>
+      <span class="balanced">Balanced · Moderate light</span>
+      <span class="narrow">Stopped down · Less light</span>
+    </p>
+  </fieldset>
+</main>
+</body>
+</html>

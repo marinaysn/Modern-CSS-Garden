@@ -282,6 +282,67 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/192-aperture/index.html" title="Live demo: Aperture" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Aperture</h2>
+          <p>A miniature camera lens with an animated eight-sided iris and a sliding aperture selector. Native radio inputs use <code>:has()</code> to animate a registered percentage and angle, shared by a rotating metal pattern and a calculated <code>clip-path</code>. Pure CSS.</p>
+          <button type="button" popovertarget="code-192">View code<span class="visually-hidden"> for Aperture</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-192" popover aria-labelledby="code-192-title">
+        <header>
+          <h2 id="code-192-title">Aperture code</h2>
+          <button type="button" popovertarget="code-192" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;fieldset class=&quot;camera&quot;&gt;
+    &lt;legend&gt;Aperture&lt;/legend&gt;
+
+    &lt;div class=&quot;lens&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;div class=&quot;rim&quot;&gt;
+        &lt;div class=&quot;glass&quot;&gt;
+          &lt;div class=&quot;iris&quot;&gt;
+            &lt;div class=&quot;opening&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;settings&quot;&gt;
+      &lt;label&gt;
+        &lt;input type=&quot;radio&quot; name=&quot;aperture&quot; value=&quot;2&quot;&gt;
+        &lt;span&gt;f/2&lt;/span&gt;
+      &lt;/label&gt;
+      &lt;label&gt;
+        &lt;input type=&quot;radio&quot; name=&quot;aperture&quot; value=&quot;5.6&quot; checked&gt;
+        &lt;span&gt;f/5.6&lt;/span&gt;
+      &lt;/label&gt;
+      &lt;label&gt;
+        &lt;input type=&quot;radio&quot; name=&quot;aperture&quot; value=&quot;16&quot;&gt;
+        &lt;span&gt;f/16&lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;meter&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;span&gt;Less depth of field&lt;/span&gt;
+      &lt;span&gt;More&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;p class=&quot;caption&quot;&gt;
+      &lt;span class=&quot;wide&quot;&gt;Wide open &#183; More light&lt;/span&gt;
+      &lt;span class=&quot;balanced&quot;&gt;Balanced &#183; Moderate light&lt;/span&gt;
+      &lt;span class=&quot;narrow&quot;&gt;Stopped down &#183; Less light&lt;/span&gt;
+    &lt;/p&gt;
+  &lt;/fieldset&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/192-aperture/style.css" title="CSS code: Aperture" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/192-aperture">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

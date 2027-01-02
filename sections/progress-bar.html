@@ -22,6 +22,40 @@
   <main class="garden">
     <article class="plot">
       <div class="card">
+        <iframe class="tall" src="../designs/191-slow-burn/index.html" title="Live demo: Slow burn" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Slow burn</h2>
+          <p>A sheet of paper burns away as the progress grows, with a glowing edge, ash and a little smoke. Drag the slider to burn it yourself. Drawn with a WebGL shader.</p>
+          <button type="button" popovertarget="code-191">View code<span class="visually-hidden"> for Slow burn</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-191" popover aria-labelledby="code-191-title">
+        <header>
+          <h2 id="code-191-title">Slow burn code</h2>
+          <button type="button" popovertarget="code-191" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;canvas aria-hidden="true"&gt;&lt;/canvas&gt;
+  &lt;div class="sheet" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;div class="panel"&gt;
+    &lt;h1&gt;&lt;label for="burn"&gt;Slow burn&lt;/label&gt;&lt;/h1&gt;
+    &lt;output for="burn"&gt;0%&lt;/output&gt;
+    &lt;input id="burn" type="range" min="0" max="100" step="0.1" value="0"&gt;
+    &lt;button type="button"&gt;Pause&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/191-slow-burn/style.css" title="CSS code: Slow burn" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/191-slow-burn/script.js" title="JavaScript code: Slow burn" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/191-slow-burn">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
         <iframe class="taller" src="../designs/023-garden-progress/index.html" title="Live demo: Garden progress" loading="lazy"></iframe>
         <div class="label">
           <h2>Garden progress</h2>
@@ -209,7 +243,6 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/151-flight-path">Open on GitHub</a>
       </dialog>
     </article>
-
   </main>
 </body>
 </html>

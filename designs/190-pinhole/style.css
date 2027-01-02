@@ -1,0 +1,119 @@
+/*
+  The page is long, but the photos don't move: they lie on top of each other.
+  Scrolling only changes --r, the radius of the round hole each photo is seen through.
+*/
+
+@property --r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #f1eee8;
+  color: #23211e;
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100vh;
+  height: 100svh;
+  padding: clamp(1rem, 4vmin, 2.5rem);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 6vmin, 3rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+header p { margin: 0; text-align: center; }
+
+/* Without scroll animations, or with reduced motion, each photo slides over the last one */
+figure {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  margin: 0;
+  overflow: hidden;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 5rem clamp(1rem, 4vmin, 2.5rem) clamp(1rem, 4vmin, 2.5rem);
+  background: linear-gradient(transparent, #0009);
+  color: #fff;
+  font-size: clamp(1.5rem, 6vmin, 3rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main {
+      --step: 125vh; /* scrolling for one photo: 100vh to open, 25vh to look at it */
+      height: calc(5 * var(--step) + 100vh);
+    }
+
+    header, figure { position: fixed; inset: 0; }
+
+    figure {
+      clip-path: circle(var(--r));
+      animation: open linear both;
+      animation-timeline: scroll(root);
+      animation-range: calc(var(--n) * var(--step)) calc(var(--n) * var(--step) + 100vh);
+    }
+
+    /* The first lens is already a little open */
+    figure:first-of-type { --from: 32vmin; }
+
+    /* The photo starts close and moves back while the lens opens */
+    img {
+      animation: back linear both;
+      animation-timeline: scroll(root);
+      animation-range: inherit;
+    }
+
+    /* The glass rim, just inside the edge of the hole */
+    figure::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle,
+        transparent calc(var(--r) - 1.1rem),
+        #0003 calc(var(--r) - .4rem),
+        #fff9 calc(var(--r) - 2px),
+        #fff calc(var(--r) - 1px));
+    }
+  }
+}
+
+/* hypot() is the distance from the middle to a corner */
+@keyframes open {
+  from { --r: var(--from, 0px); }
+  to { --r: calc(hypot(50vw, 50vh) + 1.2rem); }
+}
+
+@keyframes back {
+  from { scale: 1.5; }
+}

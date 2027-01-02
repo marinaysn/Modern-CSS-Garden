@@ -1,0 +1,67 @@
+/* The fire is drawn in script.js. The empty .sheet only says where the paper lies. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0d0a09;
+  color: #f0e3d0;
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  --wide: min(88vw, 54rem);
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(1.5rem, 8vh, 4rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 1rem 0;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sheet {
+  width: var(--wide);
+  aspect-ratio: 4;
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: .5rem 1rem;
+  width: min(var(--wide), 24rem);
+}
+
+h1 { margin: 0; font-size: 1rem; font-weight: 600; }
+output { font-variant-numeric: tabular-nums; text-align: right; }
+
+input {
+  width: 100%;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: #ff7a2e;
+  cursor: pointer;
+}
+
+button {
+  min-width: 6.5rem;
+  padding: .5rem 1rem;
+  border: 1px solid #f0e3d055;
+  border-radius: .4rem;
+  background: #1c1512;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover { border-color: #ff7a2e; }
+:focus-visible { outline: 2px solid #ffb27d; outline-offset: 3px; }

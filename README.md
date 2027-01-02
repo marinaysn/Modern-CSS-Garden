@@ -197,6 +197,13 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 186 | Backgrounds | [Sunlit pool](designs/186-sunlit-pool) | WebGL 2, light rays bent by waves (caustics), refraction, mipmap blur, script |
 | 187 | Images | [Behind the veil](designs/187-behind-the-veil) | `:checked`, sibling selectors, animated `filter: blur()`, native checkbox, no JavaScript |
 | 188 | Images | [Split exposure](designs/188-split-exposure) | `clip-path: polygon()`, shared `min()` and `calc()` endpoints, `backdrop-filter`, CSS color grades, native range, small script |
+| 189 | Images | [Postcard deck](designs/189-postcard-deck) | overlapping flex items, negative margins, general sibling selector (`~`), `translate`, `:has()`, no JavaScript |
+| 190 | Sliders | [Pinhole](designs/190-pinhole) | `animation-timeline: scroll()`, an animated `@property` radius in `clip-path: circle()`, `hypot()`, `animation-range` per photo, no JavaScript |
+| 191 | Progress Bar | [Slow burn](designs/191-slow-burn) | WebGL 2 shader with layered noise, text in a canvas texture, native range, script |
+| 192 | Inputs | [Aperture](designs/192-aperture) | `@property` percentage and angle, `clip-path: polygon()`, `repeating-conic-gradient()`, native radio inputs, `:has()`, no JavaScript |
+| 193 | Images | [Threaded photographs](designs/193-threaded-photographs) | CSS strip offsets with container units, randomized transforms, `aria-pressed`, staggered transitions, small script |
+| 194 | Sliders | [Turning view](designs/194-turning-view) | 3D turn with `view-timeline`, `timeline-scope` for the light behind, `scroll-snap`, small script |
+| 195 | Text effects | [Raking light](designs/195-raking-light) | WebGL 2 shader with ray-marched shadows, distance field as the depth of the letters, editable word, script |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -372,6 +379,20 @@ Behind the veil is inspired by [Cover and Uncover an image Using Only HTML & CSS
 
 Split exposure is an original CSS experiment. It reuses the mountain valley photograph from Next stop.
 
+Postcard deck is inspired by [CSS Image Hover Effect | HTML & CSS](https://www.youtube.com/watch?v=NqgcPW8uLuA&t=8s) by DarkCode, with its own code and visual design. It reuses photographs from Next stop.
+
+Pinhole is inspired by [Scroll based Slider using CSS & Javascript](https://www.youtube.com/watch?v=0BYBmfj1uXQ) by Online Tutorials, with its own code and without JavaScript. It reuses photographs from Next stop.
+
+Slow burn is an original WebGL experiment.
+
+Aperture is an original CSS experiment.
+
+Threaded photographs is inspired by [Unbelievable Awesome Image Effects using CSS & Javascript](https://www.youtube.com/watch?v=ed-O20GD1ds&t=35s) by Online Tutorials, with its own code and visual design. It reuses photographs from Next stop.
+
+Turning view is inspired by [Animated Images Slider Using Swiper.js](https://www.youtube.com/watch?v=uFBPXDWXOJs&t=14s) by DarkCode, with its own code and without Swiper.js. It reuses photographs from Image ring, Next stop and Four horizons.
+
+Raking light is an original WebGL experiment.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -385,7 +406,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/189-name/` with its own `index.html` and `style.css`.
+1. Create `designs/196-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

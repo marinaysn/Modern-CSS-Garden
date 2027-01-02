@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turning view | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <!-- The same photos, blurred: they light the room -->
+    <div class="glow" aria-hidden="true">
+      <img src="../181-image-ring/images/dune.webp" alt="">
+      <img src="../181-image-ring/images/red-boat.webp" alt="">
+      <img src="../181-image-ring/images/blue-forest.webp" alt="">
+      <img src="../103-next-stop/images/wall.webp" alt="">
+      <img src="../153-four-horizons/images/sea.webp" alt="">
+    </div>
+
+    <section class="frame" aria-label="Photos">
+      <ul tabindex="0" aria-label="Photos, scroll sideways">
+        <li><img src="../181-image-ring/images/dune.webp" alt="Two people carrying baskets over a dune, in front of a deep blue sky"></li>
+        <li><img src="../181-image-ring/images/red-boat.webp" alt="Four people in a small boat on red water at sunset"></li>
+        <li><img src="../181-image-ring/images/blue-forest.webp" alt="A family walking under tall trees in blue morning mist"></li>
+        <li><img src="../103-next-stop/images/wall.webp" alt="A wall of rock with snow on its edges, in evening light"></li>
+        <li><img src="../153-four-horizons/images/sea.webp" alt="Two rows of old wooden posts going out into a calm sea"></li>
+      </ul>
+      <button class="back" type="button" aria-label="Previous photo" disabled></button>
+      <button class="next" type="button" aria-label="Next photo"></button>
+      <nav aria-label="Choose a photo">
+        <button type="button" aria-label="Over the dune" aria-current="true"></button>
+        <button type="button" aria-label="Red water"></button>
+        <button type="button" aria-label="Under tall trees"></button>
+        <button type="button" aria-label="Evening wall"></button>
+        <button type="button" aria-label="Low tide"></button>
+      </nav>
+    </section>
+  </main>
+</body>
+</html>

@@ -392,6 +392,37 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/195-raking-light/index.html" title="Live demo: Raking light" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Raking light</h2>
+          <p>Letters carved into limestone. Move the pointer or the slider, and the lamp moves with real shadows inside the letters. Type your own word to carve it. Drawn with a WebGL shader.</p>
+          <button type="button" popovertarget="code-195">View code<span class="visually-hidden"> for Raking light</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-195" popover aria-labelledby="code-195-title">
+        <header>
+          <h2 id="code-195-title">Raking light code</h2>
+          <button type="button" popovertarget="code-195" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1 class="visually-hidden"&gt;Raking light&lt;/h1&gt;
+  &lt;canvas aria-hidden="true"&gt;&lt;/canvas&gt;
+  &lt;form&gt;
+    &lt;label&gt;Carve &lt;input id="word" type="text" value="Lumen" maxlength="14" autocomplete="off" spellcheck="false"&gt;&lt;/label&gt;
+    &lt;label&gt;Light &lt;input id="light" type="range" min="0" max="100" value="24"&gt;&lt;/label&gt;
+  &lt;/form&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/195-raking-light/style.css" title="CSS code: Raking light" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/195-raking-light/script.js" title="JavaScript code: Raking light" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/195-raking-light">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

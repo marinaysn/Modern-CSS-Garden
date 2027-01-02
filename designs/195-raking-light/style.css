@@ -1,0 +1,73 @@
+/* The stone is drawn in script.js. This is only the page around it. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #17130f;
+  color: #f3e9da;
+  font: 1rem/1.4 system-ui, sans-serif;
+}
+
+main {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 15rem;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+form {
+  position: absolute;
+  inset: auto 0 clamp(.75rem, 4vh, 2rem);
+  display: flex;
+  gap: .5rem 1.25rem;
+  width: min(100% - 1.5rem, 30rem);
+  margin: auto;
+  padding: .6rem 1rem;
+  border-radius: .5rem;
+  background: #17130fe0;
+}
+
+label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: .6rem;
+  min-width: 0;
+}
+
+input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 2rem;
+  margin: 0;
+  font: inherit;
+}
+
+#word {
+  border: 0;
+  border-bottom: 1px solid #f3e9da80;
+  background: none;
+  color: inherit;
+}
+
+#light { accent-color: #e9b872; cursor: pointer; }
+
+:focus-visible { outline: 2px solid #e9b872; outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

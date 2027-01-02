@@ -1,0 +1,243 @@
+@property --opening {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 27%;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 18deg;
+}
+
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  background: light-dark(#e8e8e4, #202321);
+  color: light-dark(#292e2a, #f0f2eb);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 10px;
+}
+
+main {
+  width: min(100%, 340px);
+}
+
+.camera {
+  --opening: 27%;
+  --angle: 18deg;
+  --position: 1;
+  --ease: cubic-bezier(.22, .7, .22, 1);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 12px 0 0;
+  border: 0;
+  text-align: center;
+  transition: --opening 650ms var(--ease), --angle 650ms var(--ease);
+}
+
+.camera:has(input[value="2"]:checked) {
+  --opening: 43%;
+  --angle: -9deg;
+  --position: 0;
+}
+
+.camera:has(input[value="16"]:checked) {
+  --opening: 10%;
+  --angle: 48deg;
+  --position: 2;
+}
+
+legend {
+  margin-inline: auto;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 650;
+  letter-spacing: .04em;
+}
+
+.lens {
+  position: relative;
+  --lens-size: min(68vw, 208px, max(100px, calc(100svh - 200px)));
+  width: var(--lens-size);
+  height: var(--lens-size);
+  margin: 0 auto 14px;
+  padding: 9px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#171a1a 0deg 1deg, #5c6160 1deg 2deg, #252929 2deg 3deg);
+  box-shadow: 0 15px 24px #0004, 0 1px 2px #000b, inset 0 0 0 2px #828887;
+}
+
+.rim {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 11%;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle, transparent 62%, #a2a9a666 63% 64%, #161b1a 65% 68%, transparent 69%),
+    conic-gradient(from -45deg, #67706e, #161c1b, #485250, #a1a6a4, #222928, #67706e);
+  box-shadow: inset 0 0 0 2px #101413, inset 0 0 10px #000;
+}
+
+.glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 6%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: conic-gradient(from 35deg, #4b8c8b, #121e23, #0b1113, #755d8b, #1b3c43, #4b8c8b);
+  box-shadow: 0 0 0 3px #0b1010, inset 0 0 8px 2px #020707;
+}
+
+.iris {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #101a1d;
+  isolation: isolate;
+  box-shadow: inset 0 0 13px #000;
+}
+
+/* Eight brushed-metal sectors rotate together as the aperture changes. */
+.iris::before {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  border-radius: 50%;
+  rotate: var(--angle);
+  background:
+    radial-gradient(circle, transparent 37%, #0009 100%),
+    repeating-conic-gradient(from 8deg, #111719 0deg 1deg, #697374 2deg, #3e484b 7deg, #262f32 41deg, #151c1e 45deg);
+  box-shadow: inset 0 0 8px #000;
+}
+
+.opening {
+  position: absolute;
+  inset: 0;
+  rotate: var(--angle);
+  clip-path: polygon(
+    calc(50% - var(--opening) * .4142) calc(50% - var(--opening)),
+    calc(50% + var(--opening) * .4142) calc(50% - var(--opening)),
+    calc(50% + var(--opening)) calc(50% - var(--opening) * .4142),
+    calc(50% + var(--opening)) calc(50% + var(--opening) * .4142),
+    calc(50% + var(--opening) * .4142) calc(50% + var(--opening)),
+    calc(50% - var(--opening) * .4142) calc(50% + var(--opening)),
+    calc(50% - var(--opening)) calc(50% + var(--opening) * .4142),
+    calc(50% - var(--opening)) calc(50% - var(--opening) * .4142)
+  );
+  background:
+    radial-gradient(ellipse at 35% 28%, #a3d8d6aa 0, #648f9b40 12%, transparent 32%),
+    radial-gradient(ellipse at 67% 76%, #43335e 0, transparent 40%),
+    radial-gradient(circle, #17383b, #030a0c 74%);
+}
+
+.glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(145deg, #a3dfd225, transparent 38% 68%, #bda5f014);
+  box-shadow: inset 0 0 16px #0008;
+}
+
+.settings {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: light-dark(#d4d8d4, #151918);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 4px #0002;
+}
+
+.settings::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 4px auto 4px 4px;
+  width: calc((100% - 16px) / 3);
+  border-radius: 8px;
+  background: light-dark(#fff, #414a46);
+  box-shadow: 0 2px 6px #0002;
+  translate: calc(var(--position) * (100% + 4px)) 0;
+  transition: translate 500ms var(--ease);
+}
+
+.settings label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 42px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.settings input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.settings label:has(:focus-visible) {
+  outline: 2px solid light-dark(#155e56, #9de3d1);
+  outline-offset: -2px;
+}
+
+.settings label:has(:checked) span {
+  font-weight: 700;
+}
+
+.meter {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 2px 0;
+  font-size: 10px;
+  color: light-dark(#59645e, #bac4be);
+}
+
+.caption {
+  font-size: 12px;
+  margin: 12px 0 0;
+  color: light-dark(#35574d, #add8c9);
+}
+
+.caption span {
+  display: none;
+}
+
+.camera:has(input[value="2"]:checked) .wide,
+.camera:has(input[value="5.6"]:checked) .balanced,
+.camera:has(input[value="16"]:checked) .narrow {
+  display: inline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camera, .settings::before {
+    transition: none;
+  }
+}

@@ -482,6 +482,100 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/189-postcard-deck/index.html" title="Live demo: Postcard deck" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Postcard deck</h2>
+          <p>Overlapping travel photographs lift on hover while the following cards slide aside. A negative margin creates the deck, and the general sibling selector (<code>~</code>) spreads it open. No JavaScript.</p>
+          <button type="button" popovertarget="code-189">View code<span class="visually-hidden"> for Postcard deck</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-189" popover aria-labelledby="code-189-title">
+        <header>
+          <h2 id="code-189-title">Postcard deck code</h2>
+          <button type="button" popovertarget="code-189" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1&gt;Postcard deck&lt;/h1&gt;
+  &lt;div class=&quot;deck&quot; aria-label=&quot;Travel photographs&quot;&gt;
+    &lt;div class=&quot;card&quot; tabindex=&quot;0&quot;&gt;
+      &lt;figure class=&quot;postcard&quot;&gt;
+        &lt;img src=&quot;../103-next-stop/images/peak.webp&quot; alt=&quot;A rugged mountain peak&quot;&gt;
+        &lt;figcaption&gt;Highlands&lt;/figcaption&gt;
+      &lt;/figure&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot; tabindex=&quot;0&quot;&gt;
+      &lt;figure class=&quot;postcard&quot;&gt;
+        &lt;img src=&quot;../103-next-stop/images/boat.webp&quot; alt=&quot;A boat on the water&quot;&gt;
+        &lt;figcaption&gt;Still waters&lt;/figcaption&gt;
+      &lt;/figure&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot; tabindex=&quot;0&quot;&gt;
+      &lt;figure class=&quot;postcard&quot;&gt;
+        &lt;img src=&quot;../103-next-stop/images/cabin.webp&quot; alt=&quot;A warm cabin in a snowy landscape&quot;&gt;
+        &lt;figcaption&gt;Winter retreat&lt;/figcaption&gt;
+      &lt;/figure&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot; tabindex=&quot;0&quot;&gt;
+      &lt;figure class=&quot;postcard&quot;&gt;
+        &lt;img src=&quot;../103-next-stop/images/valley.webp&quot; alt=&quot;An alpine valley surrounded by mountain peaks&quot;&gt;
+        &lt;figcaption&gt;Blue valley&lt;/figcaption&gt;
+      &lt;/figure&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;p&gt;Hover or tap a photograph to lift it from the deck.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/189-postcard-deck/style.css" title="CSS code: Postcard deck" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/189-postcard-deck">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/193-threaded-photographs/index.html" title="Live demo: Threaded photographs" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Threaded photographs</h2>
+          <p>Each photograph is sliced into 110 narrow, randomly rotated strips. Click to rebuild it, then click again to scatter it. Container units align the original crop while CSS transitions move the fragments into place.</p>
+          <button type="button" popovertarget="code-193">View code<span class="visually-hidden"> for Threaded photographs</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-193" popover aria-labelledby="code-193-title">
+        <header>
+          <h2 id="code-193-title">Threaded photographs code</h2>
+          <button type="button" popovertarget="code-193" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1&gt;Threaded photographs&lt;/h1&gt;
+  &lt;p&gt;Click a tangle to put the photograph back together.&lt;/p&gt;
+  &lt;div class=&quot;gallery&quot;&gt;
+    &lt;button class=&quot;tile&quot; type=&quot;button&quot; aria-label=&quot;Restore mountain peak&quot; aria-pressed=&quot;false&quot; disabled&gt;
+      &lt;img class=&quot;photo&quot; src=&quot;../103-next-stop/images/peak.webp&quot; alt=&quot;&quot;&gt;
+      &lt;span class=&quot;strips&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class=&quot;tile&quot; type=&quot;button&quot; aria-label=&quot;Restore blue valley&quot; aria-pressed=&quot;false&quot; disabled&gt;
+      &lt;img class=&quot;photo&quot; src=&quot;../103-next-stop/images/valley.webp&quot; alt=&quot;&quot;&gt;
+      &lt;span class=&quot;strips&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;/button&gt;
+    &lt;button class=&quot;tile&quot; type=&quot;button&quot; aria-label=&quot;Restore winter cabin&quot; aria-pressed=&quot;false&quot; disabled&gt;
+      &lt;img class=&quot;photo&quot; src=&quot;../103-next-stop/images/cabin.webp&quot; alt=&quot;&quot;&gt;
+      &lt;span class=&quot;strips&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/193-threaded-photographs/style.css" title="CSS code: Threaded photographs" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/193-threaded-photographs/script.js" title="JavaScript code: Threaded photographs" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/193-threaded-photographs">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>
