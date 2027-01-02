@@ -206,6 +206,16 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 195 | Text effects | [Raking light](designs/195-raking-light) | WebGL 2 shader with ray-marched shadows, distance field as the depth of the letters, editable word, script |
 | 196 | Cards | [Corner bloom](designs/196-corner-bloom) | a growing disc with the same gradient as its card, one style query `@container style()` for the open state, `:has()` with a checkbox, no JavaScript |
 | 197 | Images | [Cyanotype](designs/197-cyanotype) | canvas brush with separate bristles, blue print with `globalCompositeOperation`, paper from `feTurbulence` and `feDiffuseLighting`, script |
+| 198 | Cards | [Indigo cards](designs/198-indigo-cards) | gradient pseudo-element opacity, `currentColor` CSS icons, `:has()`, native checkboxes, no JavaScript |
+| 199 | Errors | [Light painting](designs/199-light-painting) | canvas ribbons on Catmull-Rom curves, glow from shrunken copies, mirrored water in strips, pointer painting, script |
+| 200 | Inputs | [Floor call](designs/200-floor-call) | CSS gradient mechanics, custom-property travel distance and duration, sequenced door transitions, asynchronous floor requests, small script |
+| 201 | Cards | [Loose orbits](designs/201-loose-orbits) | turning rings from eight-value `border-radius`, `mix-blend-mode: screen`, container units, `:has()` with a checkbox, no JavaScript |
+| 202 | Cards | [Open window](designs/202-open-window) | aligned image layers, `clip-path: inset()`, animated opacity, `:has()`, native checkboxes, no JavaScript |
+| 203 | Cards | [Paper curl](designs/203-paper-curl) | registered `@property` number, gradient highlights, angled blurred shadow, `:has()`, native checkboxes, no JavaScript |
+| 204 | Backgrounds | [Soap film](designs/204-soap-film) | WebGL 2 flow kept in a floating point texture, thin-film interference color per wavelength, pointer stirring, script |
+| 205 | Cards | [Any width](designs/205-any-width) | three layouts with `@container`, photos and panels moved by the View Transitions API, `view-transition-class`, small script |
+| 206 | Textareas | [Sealed note](designs/206-sealed-note) | `clip-path: polygon()`, envelope flap with `rotateX()`, sequenced transitions, `inert`, small script |
+| 207 | Cards | [After hours team](designs/207-after-hours-team) | two-color gradient border, blurred glow, `grid-template-rows: 0fr` to `1fr`, image filters, native checkboxes, no JavaScript |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -399,6 +409,26 @@ Corner bloom is inspired by the first effect in [Top CSS and jQuery Effects | Au
 
 Cyanotype is an original canvas experiment. It reuses photographs from Four horizons, Image ring and Next stop.
 
+Indigo cards is inspired by [Css Box Hover Effects](https://www.youtube.com/watch?v=8VyrTKHhlk8) by Amazing Techno Tutorials, with its own code and visual design.
+
+Floor call is an original CSS experiment.
+
+Light painting is an original canvas experiment. It reuses the mountain photograph from Next stop.
+
+Loose orbits is inspired by [CSS3 Creative Div Box Design | CSS Animation Effects](https://www.youtube.com/watch?v=Gempe3O_yZk) by Online Tutorials, with its own code and design.
+
+Open window is inspired by [CSS Image Hover Overlay Effect](https://www.youtube.com/watch?v=zq0sziaurb4) by Divinector, with its own code and visual design. It reuses photographs from Next stop.
+
+Paper curl is inspired by [Content Box Hover with Box Shadow Effect](https://www.youtube.com/watch?v=xATz4QILYJ4) by Divinector, with its own code and visual design.
+
+Soap film is an original WebGL experiment.
+
+Any width is inspired by [CSS3 Responsive Card UI Design Using Media Queries](https://www.youtube.com/watch?v=rcmZvWW5tAM) by Online Tutorials, with its own code and design. It reuses photographs from Weekend plans, Fairy light photos and Image ring.
+
+Sealed note is an original CSS experiment.
+
+After hours team is inspired by [Responsive Card UI Design With Hover Effects](https://www.youtube.com/watch?v=RPFfpG0SvV0) by Online Tutorials, with its own code and visual design. It reuses portraits from Shine team cards.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -412,7 +442,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/198-name/` with its own `index.html` and `style.css`.
+1. Create `designs/208-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

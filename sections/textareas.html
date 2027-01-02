@@ -222,6 +222,44 @@ and the house is quiet.
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/206-sealed-note/index.html" title="Live demo: Sealed note" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Sealed note</h2>
+          <p>Type a note, fold the paper into an envelope, and watch the flap close and the wax seal appear. A 3D flip, clipped paper shapes and sequenced CSS transitions create the illusion. Open it again to recover your text; nothing is sent.</p>
+          <button type="button" popovertarget="code-206">View code<span class="visually-hidden"> for Sealed note</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-206" popover aria-labelledby="code-206-title">
+        <header>
+          <h2 id="code-206-title">Sealed note code</h2>
+          <button type="button" popovertarget="code-206" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main data-state=&quot;open&quot;&gt;
+  &lt;h1&gt;Sealed note&lt;/h1&gt;
+  &lt;div class=&quot;stage&quot;&gt;
+    &lt;div class=&quot;envelope-back&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;flap&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;letter&quot; id=&quot;letter&quot;&gt;
+      &lt;label for=&quot;message&quot;&gt;A note for later&lt;/label&gt;
+      &lt;textarea id=&quot;message&quot; placeholder=&quot;Write something worth keeping...&quot; spellcheck=&quot;true&quot;&gt;&lt;/textarea&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;pocket&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;span class=&quot;seal&quot; aria-hidden=&quot;true&quot;&gt;✦&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; aria-expanded=&quot;true&quot; aria-controls=&quot;letter&quot;&gt;Fold note&lt;/button&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/206-sealed-note/style.css" title="CSS code: Sealed note" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/206-sealed-note/script.js" title="JavaScript code: Sealed note" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/206-sealed-note">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

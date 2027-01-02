@@ -1,0 +1,122 @@
+:root {
+  color-scheme: light dark;
+  background: light-dark(#eeeae2, #272c29);
+  font-family: system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  padding: 16px 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 18px);
+  width: min(100%, 760px);
+}
+
+.card {
+  --inset: 50%;
+  --caption: 1;
+  --ease: cubic-bezier(.22, .65, .3, 1);
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 5 / 4;
+  margin: 0;
+  overflow: hidden;
+  border: 2px solid light-dark(#c6c7bb, #5c665f);
+  border-radius: 5px;
+  background: #202925;
+  box-shadow: 0 4px 12px #0003;
+}
+
+.card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.base {
+  filter: brightness(.30) saturate(.65);
+}
+
+.reveal {
+  clip-path: inset(var(--inset));
+  transition: clip-path 520ms var(--ease);
+}
+
+figcaption {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12%;
+  text-align: center;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(12px, 3.2vw, 22px);
+  line-height: 1.2;
+  opacity: var(--caption);
+  transition: opacity 240ms ease;
+  pointer-events: none;
+}
+
+figcaption::before {
+  content: "";
+  position: absolute;
+  inset: 10%;
+  border: 1px solid #fff9;
+  pointer-events: none;
+}
+
+.card:has(input:checked, input:focus-visible) {
+  --inset: 0%;
+  --caption: 0;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    --inset: 0%;
+    --caption: 0;
+  }
+}
+
+.card:has(input:focus-visible) {
+  outline: 2px solid light-dark(#3c796a, #9de2cb);
+  outline-offset: 4px;
+}
+
+.card input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+@media (max-width: 270px) {
+  main {
+    grid-template-columns: 1fr;
+    max-width: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, figcaption {
+    transition: none;
+  }
+}

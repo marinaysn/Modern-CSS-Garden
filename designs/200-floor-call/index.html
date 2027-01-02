@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Floor call | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>Floor call</h1>
+  <div class="lift">
+    <div class="building" aria-hidden="true">
+      <div class="levels"><span>4</span><span>3</span><span>2</span><span>1</span></div>
+      <div class="shaft">
+        <div class="car open">
+          <div class="cabin">
+            <span class="door left"></span>
+            <span class="door right"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="panel" aria-label="Elevator floor selector">
+      <div class="display" aria-hidden="true">
+        <span class="direction"></span>
+        <span class="number">1</span>
+      </div>
+      <div class="buttons">
+        <button type="button" data-floor="3" aria-label="Floor 4" aria-pressed="false">4</button>
+        <button type="button" data-floor="2" aria-label="Floor 3" aria-pressed="false">3</button>
+        <button type="button" data-floor="1" aria-label="Floor 2" aria-pressed="false">2</button>
+        <button type="button" data-floor="0" aria-label="Floor 1" aria-pressed="true">1</button>
+      </div>
+    </section>
+  </div>
+  <p class="status" role="status">Floor 1 · Doors open</p>
+</main>
+</body>
+</html>

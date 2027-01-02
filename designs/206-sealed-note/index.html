@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sealed note | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main data-state="open">
+  <h1>Sealed note</h1>
+  <div class="stage">
+    <div class="envelope-back" aria-hidden="true"></div>
+    <div class="flap" aria-hidden="true"></div>
+    <div class="letter" id="letter">
+      <label for="message">A note for later</label>
+      <textarea id="message" placeholder="Write something worth keeping..." spellcheck="true"></textarea>
+    </div>
+    <div class="pocket" aria-hidden="true"></div>
+    <span class="seal" aria-hidden="true">✦</span>
+  </div>
+  <button type="button" aria-expanded="true" aria-controls="letter">Fold note</button>
+</main>
+</body>
+</html>

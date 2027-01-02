@@ -343,6 +343,60 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/200-floor-call/index.html" title="Live demo: Floor call" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Floor call</h2>
+          <p>A working miniature elevator. Choose a floor and the doors slide shut, the cabin moves, and the doors open at the destination. CSS custom properties control travel distance and duration; a small script queues the latest floor request.</p>
+          <button type="button" popovertarget="code-200">View code<span class="visually-hidden"> for Floor call</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-200" popover aria-labelledby="code-200-title">
+        <header>
+          <h2 id="code-200-title">Floor call code</h2>
+          <button type="button" popovertarget="code-200" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1&gt;Floor call&lt;/h1&gt;
+  &lt;div class=&quot;lift&quot;&gt;
+    &lt;div class=&quot;building&quot; aria-hidden=&quot;true&quot;&gt;
+      &lt;div class=&quot;levels&quot;&gt;&lt;span&gt;4&lt;/span&gt;&lt;span&gt;3&lt;/span&gt;&lt;span&gt;2&lt;/span&gt;&lt;span&gt;1&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;shaft&quot;&gt;
+        &lt;div class=&quot;car open&quot;&gt;
+          &lt;div class=&quot;cabin&quot;&gt;
+            &lt;span class=&quot;door left&quot;&gt;&lt;/span&gt;
+            &lt;span class=&quot;door right&quot;&gt;&lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;section class=&quot;panel&quot; aria-label=&quot;Elevator floor selector&quot;&gt;
+      &lt;div class=&quot;display&quot; aria-hidden=&quot;true&quot;&gt;
+        &lt;span class=&quot;direction&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;number&quot;&gt;1&lt;/span&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;buttons&quot;&gt;
+        &lt;button type=&quot;button&quot; data-floor=&quot;3&quot; aria-label=&quot;Floor 4&quot; aria-pressed=&quot;false&quot;&gt;4&lt;/button&gt;
+        &lt;button type=&quot;button&quot; data-floor=&quot;2&quot; aria-label=&quot;Floor 3&quot; aria-pressed=&quot;false&quot;&gt;3&lt;/button&gt;
+        &lt;button type=&quot;button&quot; data-floor=&quot;1&quot; aria-label=&quot;Floor 2&quot; aria-pressed=&quot;false&quot;&gt;2&lt;/button&gt;
+        &lt;button type=&quot;button&quot; data-floor=&quot;0&quot; aria-label=&quot;Floor 1&quot; aria-pressed=&quot;true&quot;&gt;1&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;status&quot; role=&quot;status&quot;&gt;Floor 1 &#183; Doors open&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/200-floor-call/style.css" title="CSS code: Floor call" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/200-floor-call/script.js" title="JavaScript code: Floor call" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/200-floor-call">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

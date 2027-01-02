@@ -1,0 +1,207 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  color: light-dark(#35433f, #e2e8e5);
+  background: light-dark(#e6eae7, #202b29);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
+
+main {
+  width: min(100%, 350px);
+}
+
+h1 {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  margin: 0 0 14px;
+}
+
+.lift {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(94px, 40%);
+  gap: clamp(12px, 4vw, 22px);
+  align-items: center;
+}
+
+.building {
+  height: clamp(168px, calc(100svh - 108px), 246px);
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  border: 1px solid #76817b;
+  border-radius: 8px;
+  overflow: hidden;
+  background: light-dark(#b9c2bc, #414d49);
+  box-shadow: 0 5px 16px #0002;
+}
+
+.levels {
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.levels span {
+  display: grid;
+  place-items: center;
+  border-bottom: 1px solid #6b77717a;
+}
+
+.levels span:last-child {
+  border-bottom: 0;
+}
+
+.shaft {
+  position: relative;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(to top, #88928a55 0 1px, transparent 1px 25%),
+    linear-gradient(90deg, transparent 20%, #89948c66 20% 22%, transparent 22% 78%, #89948c66 78% 80%, transparent 80%),
+    linear-gradient(90deg, #192321, #344440 45%, #26322e 80%, #16201e);
+  box-shadow: inset 3px 0 8px #0006;
+}
+
+.car {
+  --floor: 0;
+  --travel: 750ms;
+  position: absolute;
+  inset: auto 7% 0;
+  height: 25%;
+  padding: 5px;
+  transform: translateY(calc(var(--floor) * -100%));
+  transition: transform var(--travel) cubic-bezier(.5, .05, .45, 1);
+  border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(135deg, #c6ccc9, #6a7a75 25%, #a5b1ac 52%, #596963);
+  box-shadow: 0 3px 7px #0008, inset 0 0 0 1px #dfe4e1;
+}
+
+.cabin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #3c4d45;
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, #0005, transparent 35% 65%, #0007),
+    linear-gradient(to bottom, #fbeac4 0 8%, #a28f6e 10%, #c9bf9c 20% 70%, #796e55 71% 100%);
+  box-shadow: inset 0 0 7px #382d1d;
+}
+
+.door {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  background: repeating-linear-gradient(90deg, #a0aaa6 0 1px, #c0c8c4 2px 3px, #aebbb5 4px 6px);
+  transition: transform 260ms ease-in-out;
+}
+
+.door.left {
+  left: 0;
+  border-right: 1px solid #5d6d66;
+}
+
+.door.right {
+  right: 0;
+}
+
+.car.open .left {
+  transform: translateX(-100%);
+}
+
+.car.open .right {
+  transform: translateX(100%);
+}
+
+.panel {
+  padding: 12px 10px;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #bac4bf, #e1e6e3 45%, #a3b0a8);
+  box-shadow: inset 0 0 0 1px #edf3ed, 0 6px 16px #0003;
+}
+
+.display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 44px;
+  background: #172621;
+  color: #b6efbe;
+  border: 2px solid #78847c;
+  border-radius: 5px;
+  box-shadow: inset 0 2px 6px #0009;
+  font: 700 27px ui-monospace, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 7px #95e6ab75;
+}
+
+.direction {
+  width: 10px;
+  font-size: 12px;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 12px;
+  justify-items: center;
+}
+
+.buttons button {
+  width: min(100%, 42px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #687a70;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 23%, #f8fbf8, #aebdb4 85%);
+  box-shadow: inset 0 0 0 3px #dce4de, 0 2px 4px #0005;
+  color: #30433a;
+  font: 650 15px system-ui, sans-serif;
+  cursor: pointer;
+  transition: box-shadow 160ms, background-color 160ms;
+}
+
+.buttons button[aria-pressed="true"] {
+  border-color: #37774c;
+  background: radial-gradient(circle at 35% 23%, #f1fff1, #b6d9b9 85%);
+  box-shadow: inset 0 0 0 3px #9ddba4, 0 0 9px #64cf7d, 0 2px 4px #0005;
+}
+
+.buttons button:active {
+  transform: scale(.94);
+}
+
+.buttons button:focus-visible {
+  outline: 2px solid #28573c;
+  outline-offset: 3px;
+}
+
+.status {
+  margin: 14px 0 0;
+  min-height: 1.4em;
+  text-align: center;
+  font-size: 12px;
+  color: light-dark(#4b6054, #b8cfc1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .car, .door, .buttons button {
+    transition: none;
+  }
+}

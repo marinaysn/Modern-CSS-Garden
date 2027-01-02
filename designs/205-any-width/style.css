@@ -1,0 +1,268 @@
+/*
+  The cards never ask how wide the window is. They ask how wide their frame is,
+  with container queries, and choose one of three layouts.
+  The View Transitions API moves every photo and every panel to its new place.
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f3f1ec;
+  color: #fff;
+  font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 1rem 1rem 3rem;
+}
+
+/* ---------- Buttons for the width ---------- */
+
+.sizes {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 1;
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  border-radius: 2rem;
+  background: #1c1d20;
+  box-shadow: 0 0.4rem 1.2rem #0003;
+  view-transition-name: sizes;
+}
+
+.sizes button {
+  min-height: 2.25rem;
+  padding: 0.25rem 1rem;
+  border: 0;
+  border-radius: 2rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.sizes button:hover {
+  background: #ffffff26;
+}
+
+.sizes button[aria-pressed="true"] {
+  background: #fff;
+  color: #1c1d20;
+}
+
+/* ---------- Frame ---------- */
+
+.frame {
+  container-type: inline-size;
+  width: min(100%, 58rem);
+}
+
+.frame[data-width="medium"] {
+  width: min(100%, 24rem);
+}
+
+.frame[data-width="narrow"] {
+  width: min(100%, 16rem);
+}
+
+/* ---------- One column: this is where every card begins ---------- */
+
+.cards {
+  display: grid;
+  gap: 1.25rem;
+}
+
+article {
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+article > div {
+  padding: 1.25rem 1rem;
+  background: var(--panel);
+  text-align: center;
+}
+
+h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+summary {
+  display: inline-block;
+  margin-top: 0.9rem;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid #ffffffb3;
+  font-size: 0.85rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary:hover {
+  background: #fff;
+  color: var(--panel);
+}
+
+details p {
+  margin-top: 0.75rem;
+}
+
+/* ---------- Two columns ---------- */
+
+@container (18rem <= width < 25rem) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+  }
+}
+
+/* ---------- Side by side, with the photo over the edge of the panel ---------- */
+
+@container (width >= 25rem) {
+  .cards {
+    gap: clamp(1.5rem, 6cqi, 3.5rem);
+  }
+
+  article {
+    grid-template: 1fr / repeat(12, 1fr);
+    align-items: center;
+  }
+
+  img {
+    z-index: 1;
+    grid-area: 1 / 1 / 2 / 8;
+    /* The panel is as tall as the row, so this margin makes it taller than the photo */
+    margin-block: clamp(0.75rem, 3.5cqi, 2rem);
+    aspect-ratio: 5 / 4;
+    box-shadow: 0 0.6rem 1.6rem #0004;
+  }
+
+  article > div {
+    grid-area: 1 / 7 / 2 / 13;
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    align-self: stretch;
+    /* The text begins after the photo ends */
+    padding: 1rem clamp(0.75rem, 3cqi, 2rem) 1rem calc(8.34cqi + clamp(0.75rem, 3cqi, 2rem));
+    text-align: start;
+  }
+
+  article:nth-child(even) {
+    img {
+      grid-area: 1 / 6 / 2 / 13;
+    }
+
+    > div {
+      grid-area: 1 / 1 / 2 / 7;
+      justify-items: end;
+      padding-inline: clamp(0.75rem, 3cqi, 2rem) calc(8.34cqi + clamp(0.75rem, 3cqi, 2rem));
+      text-align: end;
+    }
+  }
+
+  h2 {
+    font-size: clamp(1.1rem, 3.6cqi, 2rem);
+  }
+
+  p {
+    font-size: clamp(0.85rem, 2cqi, 1.1rem);
+  }
+}
+
+/* ---------- From one layout to the next ---------- */
+
+article:nth-child(1) { img { view-transition-name: photo-1; } > div { view-transition-name: panel-1; } }
+article:nth-child(2) { img { view-transition-name: photo-2; } > div { view-transition-name: panel-2; } }
+article:nth-child(3) { img { view-transition-name: photo-3; } > div { view-transition-name: panel-3; } }
+article:nth-child(4) { img { view-transition-name: photo-4; } > div { view-transition-name: panel-4; } }
+
+img {
+  view-transition-class: photo;
+}
+
+article > div {
+  view-transition-class: panel;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.6, 0, 0.1, 1);
+}
+
+/* The photo keeps its proportions and is cropped on the way, instead of stretched */
+::view-transition-group(.photo) {
+  overflow: clip;
+}
+
+::view-transition-old(.photo),
+::view-transition-new(.photo) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+::view-transition-group(.panel) {
+  overflow: clip;
+}
+
+::view-transition-old(.panel),
+::view-transition-new(.panel) {
+  width: 100%;
+  height: 100%;
+}
+
+::view-transition-group(.photo) {
+  z-index: 1;
+}
+
+::view-transition-group(sizes) {
+  z-index: 2;
+}
+
+:is(button, summary):focus-visible {
+  outline: 3px solid #e0932f;
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,203 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  background: light-dark(#f5f5fa, #20212e);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2.8vw, 24px);
+  width: min(100%, 680px);
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: clamp(152px, 32vw, 210px);
+  padding: clamp(9px, 3vw, 24px);
+  border: 1px solid light-dark(#e0def5, #45435e);
+  border-radius: 14px;
+  background: light-dark(#fff, #2d2c40);
+  color: light-dark(#514c95, #c5c3fa);
+  box-shadow: 0 5px 18px light-dark(#6655b82b, #08071c65), 0 0 5px #7772c529;
+  transition: color 300ms ease, border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(138deg, #4d35bd, #445bd2 70%, #5368d7);
+  opacity: 0;
+  transition: opacity 340ms ease;
+}
+
+.card:has(input:checked),
+.card:has(input:focus-visible) {
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 8px 20px #4033a830;
+}
+
+.card:has(input:checked)::before,
+.card:has(input:focus-visible)::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 8px 20px #4033a830;
+  }
+
+  .card:hover::before {
+    opacity: 1;
+  }
+}
+
+.card:has(input:focus-visible) {
+  outline: 2px solid light-dark(#4d35bd, #bcb8ff);
+  outline-offset: 4px;
+}
+
+.card input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.icon {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin-bottom: 14px;
+  border: 2px solid currentColor;
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+}
+
+.calendar {
+  border-radius: 4px;
+  background: linear-gradient(currentColor, currentColor) 0 7px / 100% 2px no-repeat;
+}
+
+.calendar::before {
+  width: 2px;
+  height: 7px;
+  top: -5px;
+  left: 6px;
+  border-radius: 1px;
+  background: currentColor;
+  box-shadow: 12px 0 currentColor;
+}
+
+.calendar::after {
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  top: 13px;
+  left: 5px;
+  box-shadow: 6px 0 currentColor, 12px 0 currentColor, 0 6px currentColor, 6px 6px currentColor, 12px 6px currentColor;
+}
+
+.clock {
+  border-radius: 50%;
+}
+
+.clock::before {
+  width: 2px;
+  height: 10px;
+  background: currentColor;
+  top: 4px;
+  left: 12px;
+  border-radius: 2px;
+}
+
+.clock::after {
+  width: 8px;
+  height: 2px;
+  background: currentColor;
+  top: 12px;
+  left: 13px;
+  transform-origin: left center;
+  rotate: 32deg;
+  border-radius: 2px;
+}
+
+.checklist {
+  border-radius: 4px;
+  background: repeating-linear-gradient(to bottom, currentColor 0 2px, transparent 2px 7px) 13px 6px / 9px 16px no-repeat;
+}
+
+.checklist::before,
+.checklist::after {
+  width: 6px;
+  height: 3px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  left: 4px;
+  rotate: -45deg;
+}
+
+.checklist::before {
+  top: 5px;
+}
+
+.checklist::after {
+  top: 13px;
+}
+
+h2 {
+  font-size: clamp(14px, 3.4vw, 19px);
+  font-weight: 650;
+  margin: 0 0 7px;
+}
+
+p {
+  font-size: clamp(11px, 2.5vw, 14px);
+  line-height: 1.4;
+  margin: 0;
+}
+
+@media (max-width: 270px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card::before {
+    transition: none;
+  }
+}

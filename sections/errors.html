@@ -190,6 +190,41 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/199-light-painting/index.html" title="Live demo: Light painting" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Light painting</h2>
+          <p>A 404 page as a photo with a long exposure: a light writes the numbers over a mountain lake, and the water mirrors them. Move the pointer to paint your own light. Drawn on a canvas.</p>
+          <button type="button" popovertarget="code-199">View code<span class="visually-hidden"> for Light painting</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-199" popover aria-labelledby="code-199-title">
+        <header>
+          <h2 id="code-199-title">Light painting code</h2>
+          <button type="button" popovertarget="code-199" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;div class="land" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;canvas aria-hidden="true"&gt;&lt;/canvas&gt;
+  &lt;div class="text"&gt;
+    &lt;h1&gt;&lt;span class="visually-hidden"&gt;Error 404: &lt;/span&gt;This page was never here&lt;/h1&gt;
+    &lt;p&gt;But the night is long. Draw something with the light.&lt;/p&gt;
+    &lt;div class="tools"&gt;
+      &lt;a href="../../index.html" target="_top"&gt;Back to the garden&lt;/a&gt;
+      &lt;button type="button"&gt;Paint it again&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/199-light-painting/style.css" title="CSS code: Light painting" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/199-light-painting/script.js" title="JavaScript code: Light painting" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/199-light-painting">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

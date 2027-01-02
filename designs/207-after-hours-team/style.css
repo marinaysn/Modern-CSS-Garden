@@ -1,0 +1,179 @@
+:root {
+  color-scheme: dark;
+  background: #080d19;
+  color: #f4f7fa;
+  font-family: system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 20px 16px;
+  background: radial-gradient(ellipse at center, #111c2c, #080d19 75%);
+}
+
+main {
+  --gap: clamp(12px, 4vw, 30px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  container-type: inline-size;
+  width: min(100%, 650px);
+}
+
+.slot {
+  display: grid;
+  place-items: center;
+  min-height: calc((100cqw - var(--gap) * 2) / 3 + 60px);
+}
+
+.card {
+  --light: .38;
+  --caption-size: 0fr;
+  --caption-opacity: 0;
+  --glow: .48;
+  --delay: 0ms;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin: 0;
+  padding: 2px;
+  border-radius: 6px;
+  background: linear-gradient(38deg, var(--first), #192637 39%, #192637 60%, var(--second));
+}
+
+.mint {
+  --first: #22c4df;
+  --second: #9bdf60;
+}
+
+.coral {
+  --first: #f8bd5d;
+  --second: #ee5e99;
+}
+
+.iris {
+  --first: #389eff;
+  --second: #a578ff;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -2px;
+  border-radius: inherit;
+  background: inherit;
+  filter: blur(13px);
+  opacity: var(--glow);
+  transition: opacity 350ms ease;
+  pointer-events: none;
+}
+
+.surface {
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #182236 0 50%, #131c2e 50%);
+  padding: 5px 5px 0;
+}
+
+.surface img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 35%;
+  filter: brightness(var(--light)) saturate(calc(.7 + var(--light) * .3));
+  transition: filter 450ms ease;
+}
+
+figcaption {
+  display: grid;
+  grid-template-rows: var(--caption-size);
+  text-align: center;
+  opacity: var(--caption-opacity);
+  transition: grid-template-rows 450ms cubic-bezier(.22, .7, .25, 1),
+              opacity 240ms ease var(--delay);
+}
+
+.caption-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+figcaption strong,
+figcaption span {
+  display: block;
+}
+
+figcaption strong {
+  margin-top: 8px;
+  font-size: clamp(12px, 2.8vw, 17px);
+  font-weight: 650;
+}
+
+figcaption span {
+  margin: 3px 2px 8px;
+  color: #bec8dc;
+  font-size: clamp(9px, 2vw, 12px);
+  line-height: 1.25;
+}
+
+.card:has(input:checked, input:focus-visible) {
+  --light: 1;
+  --caption-size: 1fr;
+  --caption-opacity: 1;
+  --glow: .85;
+  --delay: 160ms;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    --light: 1;
+    --caption-size: 1fr;
+    --caption-opacity: 1;
+    --glow: .85;
+    --delay: 160ms;
+  }
+}
+
+.card input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.card:has(input:focus-visible) {
+  outline: 2px solid #e6f4ff;
+  outline-offset: 5px;
+}
+
+@media (max-width: 270px) {
+  main {
+    grid-template-columns: 1fr;
+    max-width: 180px;
+  }
+
+  .slot {
+    min-height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::before, .surface img, figcaption {
+    transition: none;
+  }
+}

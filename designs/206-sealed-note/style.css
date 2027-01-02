@@ -1,0 +1,205 @@
+:root {
+  color-scheme: light dark;
+  background: light-dark(#e8e3d9, #2c2a27);
+  color: light-dark(#62483f, #e5d1bc);
+  font-family: system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
+
+main {
+  width: min(100%, 310px);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font: 400 22px Georgia, serif;
+}
+
+.stage {
+  --height: clamp(210px, calc(100svh - 116px), 264px);
+  --pocket: 106px;
+  --crease: calc(var(--height) - var(--pocket));
+  --ease: cubic-bezier(.24, .7, .25, 1);
+  position: relative;
+  isolation: isolate;
+  height: var(--height);
+  perspective: 800px;
+}
+
+.envelope-back,
+.pocket,
+.flap {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--pocket);
+}
+
+.envelope-back {
+  z-index: 0;
+  border-radius: 4px;
+  background: linear-gradient(150deg, #aa745c, #7d4d3e);
+  box-shadow: 0 9px 18px #43221638;
+}
+
+.flap {
+  z-index: 1;
+  height: calc(var(--pocket) * .78);
+  top: var(--crease);
+  bottom: auto;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: center top;
+  transform: rotateX(180deg);
+  background: linear-gradient(180deg, #cfa18a, #b67e66);
+  transition: transform 330ms var(--ease);
+}
+
+.letter {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 5%;
+  width: 90%;
+  height: calc(var(--crease) + 8px);
+  padding: 14px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 3px 3px 0 0;
+  color: #62483f;
+  background: #fff8e9;
+  box-shadow: 0 0 12px #54341f33;
+  transform-origin: center top;
+  transition: transform 490ms var(--ease) 280ms;
+}
+
+.letter label {
+  font: 400 16px Georgia, serif;
+  text-align: left;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  padding: 0 0 0 10px;
+  resize: none;
+  border: 0;
+  border-left: 1px solid #c49787;
+  outline: none;
+  color: #59443d;
+  caret-color: #924c44;
+  background: repeating-linear-gradient(transparent 0 23px, #b7a58b57 23px 24px);
+  font: 14px / 24px Georgia, serif;
+}
+
+textarea::placeholder {
+  color: #8b786b;
+}
+
+textarea:focus-visible {
+  outline: 2px solid #a66657;
+  outline-offset: 3px;
+}
+
+.pocket {
+  z-index: 3;
+  overflow: hidden;
+  border-radius: 0 0 4px 4px;
+  clip-path: polygon(0 0, 50% 49%, 100% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(152deg, #d9aa91 0 49.5%, transparent 50%),
+    linear-gradient(208deg, #c8957d 0 49.5%, transparent 50%),
+    #e5b79e;
+}
+
+.pocket::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 100%, 50% 34%, 100% 100%);
+  background: linear-gradient(180deg, #d3a18a, #e7bca6);
+}
+
+.seal {
+  position: absolute;
+  z-index: 5;
+  top: calc(var(--crease) + var(--pocket) * .56);
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 48% 52% 51% 49%;
+  color: #efb8a3;
+  background:
+    radial-gradient(circle, transparent 48%, #db957e75 50% 53%, transparent 56%),
+    radial-gradient(circle at 33% 28%, #b85d57, #793634);
+  box-shadow: 0 2px 6px #4d211b66, inset 0 0 4px #f6b3aa60;
+  translate: -50% -50%;
+  scale: .65;
+  opacity: 0;
+  transition: opacity 170ms ease, scale 170ms ease;
+  pointer-events: none;
+}
+
+main[data-state="closed"] .letter {
+  transform: translateY(calc(var(--crease) + 6px)) scale(.91, .48);
+  transition-delay: 0ms;
+}
+
+main[data-state="closed"] .flap {
+  z-index: 4;
+  transform: rotateX(0deg);
+  transition-delay: 440ms;
+}
+
+main[data-state="closed"] .seal {
+  opacity: 1;
+  scale: 1;
+  transition-delay: 750ms;
+}
+
+button {
+  min-width: 122px;
+  min-height: 38px;
+  margin-top: 16px;
+  padding: 8px 18px;
+  border: 1px solid light-dark(#a47b6d, #b48e7e);
+  border-radius: 7px;
+  background: light-dark(#f7eee0, #4a3b34);
+  color: light-dark(#70493b, #f1d8c5);
+  font: 600 13px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+button:hover {
+  background: light-dark(#eddfcd, #5b463e);
+}
+
+button:focus-visible {
+  outline: 2px solid light-dark(#91584a, #f4c9af);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter, .flap, .seal,
+  main[data-state="closed"] .letter,
+  main[data-state="closed"] .flap,
+  main[data-state="closed"] .seal {
+    transition: none;
+  }
+}

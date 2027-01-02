@@ -1,0 +1,206 @@
+/*
+  Every card has three uneven rings. Each one is a box with eight different corner
+  sizes, and it turns at its own speed, so the outline never repeats.
+  On hover the rings fill with three colors, and the light adds up where they overlap.
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b0a10;
+  color: #fff;
+  font: 1rem/1.45 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  display: flex;
+  flex-wrap: wrap;
+  place-content: center;
+  align-items: center;
+  gap: clamp(1rem, 6vw, 5rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 2rem 1rem;
+  overflow: hidden;
+}
+
+article {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(11.5rem, 40vw, 23rem);
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+
+.iris {
+  --line: #c9c6ff;
+  --one: #2420ad;
+  --two: #4a1786;
+  --three: #064a78;
+}
+
+.amber {
+  --line: #ffd3a6;
+  --one: #7d220a;
+  --two: #7a0f3a;
+  --three: #523000;
+}
+
+/* ---------- Rings ---------- */
+
+i {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1.5px solid var(--line);
+  animation: turn 16s linear infinite;
+}
+
+i::before {
+  content: "";
+  position: absolute;
+  inset: -1.5px;
+  border-radius: inherit;
+  background: var(--fill);
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+/* The light of the three colors adds up */
+i {
+  mix-blend-mode: screen;
+}
+
+i:nth-child(1) {
+  --fill: var(--one);
+  border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+}
+
+i:nth-child(2) {
+  --fill: var(--two);
+  border-radius: 41% 44% 56% 59% / 38% 62% 63% 37%;
+  animation-duration: 11s;
+  animation-direction: reverse;
+}
+
+i:nth-child(3) {
+  --fill: var(--three);
+  border-radius: 57% 43% 45% 55% / 60% 42% 58% 40%;
+  animation-duration: 23s;
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+article:is(:hover, :has(:checked, :focus-visible)) {
+  i {
+    border-color: #0000;
+    transition: border-color 0.6s;
+  }
+
+  i::before {
+    opacity: 0.9;
+  }
+}
+
+/* ---------- Text ---------- */
+
+div {
+  display: grid;
+  justify-items: center;
+  width: 68%;
+  text-align: center;
+}
+
+h2 {
+  margin: 0 0 0.35em;
+  font-size: clamp(1.15rem, 8cqi, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* The sentence and the notes share one place */
+p,
+ul {
+  grid-area: 2 / 1;
+  align-self: center;
+  margin: 0;
+  padding: 0;
+  font-size: clamp(0.82rem, 4.6cqi, 1.05rem);
+  list-style: none;
+  transition: 0.35s;
+  transition-property: opacity, translate, visibility;
+}
+
+ul,
+article:has(:checked) p {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 0.5rem;
+}
+
+article:has(:checked) ul {
+  visibility: visible;
+  opacity: 1;
+  translate: 0;
+}
+
+label {
+  position: relative;
+  margin-top: clamp(0.6rem, 5cqi, 1.25rem);
+  padding: 0.4rem 1.1rem;
+  border: 1.5px solid var(--line);
+  border-radius: 2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+
+label:hover,
+label:has(:checked) {
+  border-color: #fff;
+  background: #fff;
+  color: #16121f;
+}
+
+label:has(:focus-visible) {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  i {
+    animation-play-state: paused;
+  }
+
+  p,
+  ul {
+    transition: none;
+  }
+}

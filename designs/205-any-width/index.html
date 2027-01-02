@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Any width | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1 class="visually-hidden">Four good afternoons</h1>
+
+    <div class="sizes" role="group" aria-label="Width of the cards">
+      <button type="button" data-width="wide" aria-pressed="true">Wide</button>
+      <button type="button" data-width="medium" aria-pressed="false">Medium</button>
+      <button type="button" data-width="narrow" aria-pressed="false">Narrow</button>
+    </div>
+
+    <div class="frame">
+      <div class="cards">
+        <article style="--panel: #6a3d10">
+          <img src="images/read.webp" alt="A woman in a yellow checked dress reading between bookshelves">
+          <div>
+            <h2>The quiet shelf</h2>
+            <p>Pick a book by its cover. Nobody will ever know.</p>
+            <details>
+              <summary>Read more</summary>
+              <p>The window seat is free after three.</p>
+            </details>
+          </div>
+        </article>
+
+        <article style="--panel: #1d4568">
+          <img src="images/friends.webp" alt="Four friends arm in arm in a wheat field, seen from behind">
+          <div>
+            <h2>The long field</h2>
+            <p>Walk until the town is smaller than your hand.</p>
+            <details>
+              <summary>Read more</summary>
+              <p>Bring bread. Somebody always gets hungry.</p>
+            </details>
+          </div>
+        </article>
+
+        <article style="--panel: #33363d">
+          <img src="images/umbrella.webp" alt="One yellow umbrella among many gray ones in the sky">
+          <div>
+            <h2>The one in yellow</h2>
+            <p>Rain is only boring when everyone wears gray.</p>
+            <details>
+              <summary>Read more</summary>
+              <p>The best puddles are behind the station.</p>
+            </details>
+          </div>
+        </article>
+
+        <article style="--panel: #7d2c1b">
+          <img src="images/swing.webp" alt="A woman on a swing in front of a low sun over the sea">
+          <div>
+            <h2>The last swing</h2>
+            <p>Higher, until your shoes touch the sun.</p>
+            <details>
+              <summary>Read more</summary>
+              <p>It sets at nine. Nobody has to be home.</p>
+            </details>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

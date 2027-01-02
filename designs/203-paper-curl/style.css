@@ -1,0 +1,136 @@
+@property --curl {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  background: light-dark(#dedfda, #303735);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 18px 12px;
+}
+
+main {
+  width: min(100%, 740px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(9px, 3vw, 24px);
+}
+
+.note {
+  --curl: 1;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  transition: --curl 380ms cubic-bezier(.22, .75, .25, 1);
+}
+
+.note::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 4% 2% 34%;
+  height: 20%;
+  background: #142b2d99;
+  border-radius: 45%;
+  transform-origin: left center;
+  transform: translateY(calc(var(--curl) * 5px)) rotate(calc(var(--curl) * 5deg));
+  filter: blur(5px);
+  opacity: var(--curl);
+}
+
+.sheet {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(144px, 31vw, 205px);
+  padding: clamp(10px, 3vw, 24px);
+  border-radius: 4px;
+  background: #65d8e1;
+  color: #163b45;
+  box-shadow: 0 1px 2px #13384030;
+}
+
+.sheet::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 55%, #e8ffff10 65%, #ecffff80 88%, #f7ffffe8);
+  opacity: var(--curl);
+}
+
+.sheet::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset -2px 0 0 #fff7;
+  opacity: var(--curl);
+}
+
+.note:has(input:checked, input:focus-visible) {
+  --curl: 0;
+}
+
+@media (hover: hover) {
+  .note:hover {
+    --curl: 0;
+  }
+}
+
+.note:has(input:focus-visible) {
+  outline: 2px solid light-dark(#155e65, #a8f7fb);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.note input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+h2 {
+  overflow-wrap: anywhere;
+  font-size: clamp(12px, 2.8vw, 19px);
+  line-height: 1.2;
+  font-weight: 750;
+  margin: 0 0 10px;
+}
+
+p {
+  font-size: clamp(10px, 2.2vw, 13px);
+  line-height: 1.55;
+  margin: 0;
+}
+
+@media (max-width: 290px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note {
+    transition: none;
+  }
+}

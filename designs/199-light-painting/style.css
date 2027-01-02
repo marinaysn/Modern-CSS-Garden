@@ -1,0 +1,121 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #04060c;
+  color: #fff;
+  font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+/* The water begins at --shore */
+main {
+  --shore: 62%;
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 22rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* One photo twice: the second one is upside down in the lake */
+.land {
+  position: absolute;
+  inset: 0;
+  opacity: calc(0.5 + 0.5 * var(--lit, 0));
+}
+
+.land::before,
+.land::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 calc(100% - var(--shore));
+  background: url("images/peak.webp") 50% 60% / cover;
+  filter: brightness(0.5) saturate(1.2);
+}
+
+.land::after {
+  top: var(--shore);
+  bottom: auto;
+  height: var(--shore);
+  scale: 1 -1;
+  filter: brightness(0.28) saturate(1.2) blur(3px);
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: plus-lighter;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.text {
+  position: absolute;
+  right: 0;
+  bottom: clamp(1rem, 6vh, 4rem);
+  left: 0;
+  padding: 0 1rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.15rem, 3.4vmin, 2rem);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+p {
+  margin: 0.25rem 0 1rem;
+  color: #c9d3e6;
+  font-size: clamp(0.85rem, 2vmin, 1.05rem);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+a,
+button {
+  display: inline-grid;
+  place-items: center;
+  min-height: 2.5rem;
+  padding: 0.3rem 1.15rem;
+  border: 1px solid #ffffff66;
+  border-radius: 2rem;
+  background: #04060c80;
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+a:hover,
+button:hover {
+  background: #ffffff26;
+}
+
+:is(a, button):focus-visible {
+  outline: 2px solid #ffc27a;
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
