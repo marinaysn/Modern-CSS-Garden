@@ -204,6 +204,8 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 193 | Images | [Threaded photographs](designs/193-threaded-photographs) | CSS strip offsets with container units, randomized transforms, `aria-pressed`, staggered transitions, small script |
 | 194 | Sliders | [Turning view](designs/194-turning-view) | 3D turn with `view-timeline`, `timeline-scope` for the light behind, `scroll-snap`, small script |
 | 195 | Text effects | [Raking light](designs/195-raking-light) | WebGL 2 shader with ray-marched shadows, distance field as the depth of the letters, editable word, script |
+| 196 | Cards | [Corner bloom](designs/196-corner-bloom) | a growing disc with the same gradient as its card, one style query `@container style()` for the open state, `:has()` with a checkbox, no JavaScript |
+| 197 | Images | [Cyanotype](designs/197-cyanotype) | canvas brush with separate bristles, blue print with `globalCompositeOperation`, paper from `feTurbulence` and `feDiffuseLighting`, script |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -393,6 +395,10 @@ Turning view is inspired by [Animated Images Slider Using Swiper.js](https://www
 
 Raking light is an original WebGL experiment.
 
+Corner bloom is inspired by the first effect in [Top CSS and jQuery Effects | August 2019](https://www.youtube.com/watch?v=Jly-SCQ-Smw) by Online Tutorials, with its own code and design.
+
+Cyanotype is an original canvas experiment. It reuses photographs from Four horizons, Image ring and Next stop.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -406,7 +412,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/196-name/` with its own `index.html` and `style.css`.
+1. Create `designs/198-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyanotype | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1 class="visually-hidden">Cyanotype</h1>
+    <div class="paper">
+      <svg aria-hidden="true">
+        <filter id="grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.09 0.11" numOctaves="5" seed="4"/>
+          <feDiffuseLighting surfaceScale="1.1" lighting-color="#fffaf0">
+            <feDistantLight azimuth="225" elevation="62"/>
+          </feDiffuseLighting>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#grain)"/>
+      </svg>
+      <canvas width="1200" height="800" role="img" aria-label="A blue photographic print on watercolor paper"></canvas>
+      <p>Brush across the paper</p>
+    </div>
+    <div class="tools">
+      <button type="button" id="brush">Brush for me</button>
+      <button type="button" id="fresh">New sheet</button>
+    </div>
+  </main>
+</body>
+</html>

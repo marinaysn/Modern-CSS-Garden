@@ -1215,6 +1215,72 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/196-corner-bloom/index.html" title="Live demo: Corner bloom" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Corner bloom</h2>
+          <p>Point at a card, or tap it to keep it open: the small disc grows until it fills the card, and the story takes the place of the picture. The disc has the same gradient as the card, so at full size it disappears. No JavaScript.</p>
+          <button type="button" popovertarget="code-196">View code<span class="visually-hidden"> for Corner bloom</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-196" popover aria-labelledby="code-196-title">
+        <header>
+          <h2 id="code-196-title">Corner bloom code</h2>
+          <button type="button" popovertarget="code-196" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1 class="visually-hidden"&gt;Three ways to spend a day by the sea&lt;/h1&gt;
+
+  &lt;article class="dawn"&gt;
+    &lt;input type="checkbox" aria-label="Keep Dawn swim open"&gt;
+    &lt;svg viewBox="0 0 64 64" aria-hidden="true"&gt;
+      &lt;path d="M18 34a14 14 0 0 1 28 0M32 8v6M10.8 16.8l4.2 4.2M53.2 16.8l-4.2 4.2M4 34h6M54 34h6"/&gt;
+      &lt;path d="M6 44q6.5-6 13 0t13 0 13 0 13 0M14 54q6-5 12 0t12 0 12 0"/&gt;
+    &lt;/svg&gt;
+    &lt;h2&gt;Dawn swim&lt;/h2&gt;
+    &lt;div class="bloom" aria-hidden="true"&gt;More&lt;/div&gt;
+    &lt;div class="story"&gt;
+      &lt;p&gt;The water is warmer than the air, and the beach is still yours.&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;5:40&lt;/b&gt; Bring a towel and a flask of tea.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+
+  &lt;article class="noon"&gt;
+    &lt;input type="checkbox" aria-label="Keep Noon sail open"&gt;
+    &lt;svg viewBox="0 0 64 64" aria-hidden="true"&gt;
+      &lt;path d="M31 6v38M31 8c12 9 17 20 18 32H31M26 16c-3 10-8 18-14 24h14z"/&gt;
+      &lt;path d="M8 46h48c-3 7-7 11-13 11H20c-6 0-10-4-12-11z"/&gt;
+    &lt;/svg&gt;
+    &lt;h2&gt;Noon sail&lt;/h2&gt;
+    &lt;div class="bloom" aria-hidden="true"&gt;More&lt;/div&gt;
+    &lt;div class="story"&gt;
+      &lt;p&gt;Two hours along the cliffs, and the wind does most of the work.&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;12:15&lt;/b&gt; Bring a hat that fits well.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+
+  &lt;article class="night"&gt;
+    &lt;input type="checkbox" aria-label="Keep Night walk open"&gt;
+    &lt;svg viewBox="0 0 64 64" aria-hidden="true"&gt;
+      &lt;path d="M46 37A20 20 0 1 1 27 10a16 16 0 0 0 19 27z"/&gt;
+      &lt;path d="M46 10v10M41 15h10M55 26v6M52 29h6M8 57h48"/&gt;
+    &lt;/svg&gt;
+    &lt;h2&gt;Night walk&lt;/h2&gt;
+    &lt;div class="bloom" aria-hidden="true"&gt;More&lt;/div&gt;
+    &lt;div class="story"&gt;
+      &lt;p&gt;Low tide, flat sand, and a path of moonlight that follows you home.&lt;/p&gt;
+      &lt;p&gt;&lt;b&gt;22:30&lt;/b&gt; Bring shoes you can carry.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/article&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/196-corner-bloom/style.css" title="CSS code: Corner bloom" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/196-corner-bloom">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

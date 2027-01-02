@@ -576,6 +576,49 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/197-cyanotype/index.html" title="Live demo: Cyanotype" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Cyanotype</h2>
+          <p>A photo print from the 1840s. Brush the yellow-green coat across the paper, and the sun turns it into a blue photo. Every stroke is drawn as 60 bristles on a canvas.</p>
+          <button type="button" popovertarget="code-197">View code<span class="visually-hidden"> for Cyanotype</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-197" popover aria-labelledby="code-197-title">
+        <header>
+          <h2 id="code-197-title">Cyanotype code</h2>
+          <button type="button" popovertarget="code-197" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1 class="visually-hidden"&gt;Cyanotype&lt;/h1&gt;
+  &lt;div class="paper"&gt;
+    &lt;svg aria-hidden="true"&gt;
+      &lt;filter id="grain" x="0" y="0" width="100%" height="100%"&gt;
+        &lt;feTurbulence type="fractalNoise" baseFrequency="0.09 0.11" numOctaves="5" seed="4"/&gt;
+        &lt;feDiffuseLighting surfaceScale="1.1" lighting-color="#fffaf0"&gt;
+          &lt;feDistantLight azimuth="225" elevation="62"/&gt;
+        &lt;/feDiffuseLighting&gt;
+      &lt;/filter&gt;
+      &lt;rect width="100%" height="100%" filter="url(#grain)"/&gt;
+    &lt;/svg&gt;
+    &lt;canvas width="1200" height="800" role="img" aria-label="A blue photographic print on watercolor paper"&gt;&lt;/canvas&gt;
+    &lt;p&gt;Brush across the paper&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="tools"&gt;
+    &lt;button type="button" id="brush"&gt;Brush for me&lt;/button&gt;
+    &lt;button type="button" id="fresh"&gt;New sheet&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/197-cyanotype/style.css" title="CSS code: Cyanotype" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/197-cyanotype/script.js" title="JavaScript code: Cyanotype" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/197-cyanotype">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>
