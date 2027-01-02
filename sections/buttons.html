@@ -635,6 +635,93 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/213-soft-signal/index.html" title="Live demo: Soft signal" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Soft signal</h2>
+          <p>Two neumorphic radio buttons change from raised circles to recessed surfaces when selected. Their CSS-drawn check and cross icons glow, with layered shadows fading between the two states. Native radio controls, no JavaScript.</p>
+          <button type="button" popovertarget="code-213">View code<span class="visually-hidden"> for Soft signal</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-213" popover aria-labelledby="code-213-title">
+        <header>
+          <h2 id="code-213-title">Soft signal code</h2>
+          <button type="button" popovertarget="code-213" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1 id=&quot;question&quot;&gt;Enable notifications?&lt;/h1&gt;
+  &lt;div class=&quot;choices&quot; role=&quot;radiogroup&quot; aria-labelledby=&quot;question&quot;&gt;
+    &lt;label class=&quot;choice&quot;&gt;
+      &lt;input type=&quot;radio&quot; name=&quot;notification&quot; value=&quot;yes&quot; aria-label=&quot;Yes&quot;&gt;
+      &lt;span class=&quot;icon check&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;/label&gt;
+    &lt;label class=&quot;choice&quot;&gt;
+      &lt;input type=&quot;radio&quot; name=&quot;notification&quot; value=&quot;no&quot; aria-label=&quot;No&quot;&gt;
+      &lt;span class=&quot;icon cross&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/213-soft-signal/style.css" title="CSS code: Soft signal" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/213-soft-signal">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/215-soft-press/index.html" title="Live demo: Soft press" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Soft press</h2>
+          <p>Buttons made from the same clay as the page: only light and shadow show them. They sink when you point at them and go all the way down when pressed. The lamp follows your pointer, and there are five colors.</p>
+          <button type="button" popovertarget="code-215">View code<span class="visually-hidden"> for Soft press</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-215" popover aria-labelledby="code-215-title">
+        <header>
+          <h2 id="code-215-title">Soft press code</h2>
+          <button type="button" popovertarget="code-215" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1 class="visually-hidden"&gt;Soft press&lt;/h1&gt;
+
+  &lt;button class="soft" type="button"&gt;&lt;span&gt;Press me softly&lt;/span&gt;&lt;/button&gt;
+
+  &lt;div class="row"&gt;
+    &lt;label class="soft"&gt;
+      &lt;input type="checkbox" aria-label="Like"&gt;
+      &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M12 20C5 15 3 12 3 8.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 9 1.8C21 12 19 15 12 20z"/&gt;&lt;/svg&gt;
+    &lt;/label&gt;
+    &lt;label class="soft"&gt;
+      &lt;input type="checkbox" aria-label="Save" checked&gt;
+      &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M6 4h12v16l-6-4.5L6 20z"/&gt;&lt;/svg&gt;
+    &lt;/label&gt;
+    &lt;label class="soft"&gt;
+      &lt;input type="checkbox" aria-label="Remind me"&gt;
+      &lt;svg viewBox="0 0 24 24" aria-hidden="true"&gt;&lt;path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 1.5h-15zM10 21h4"/&gt;&lt;/svg&gt;
+    &lt;/label&gt;
+  &lt;/div&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend class="visually-hidden"&gt;Color of the clay&lt;/legend&gt;
+    &lt;label style="--dot: #dfeaf6"&gt;&lt;input type="radio" name="clay" value="sky" aria-label="Sky" checked&gt;&lt;/label&gt;
+    &lt;label style="--dot: #ecd9c2"&gt;&lt;input type="radio" name="clay" value="sand" aria-label="Sand"&gt;&lt;/label&gt;
+    &lt;label style="--dot: #c6d8c4"&gt;&lt;input type="radio" name="clay" value="sage" aria-label="Sage"&gt;&lt;/label&gt;
+    &lt;label style="--dot: #efcfd2"&gt;&lt;input type="radio" name="clay" value="rose" aria-label="Rose"&gt;&lt;/label&gt;
+    &lt;label style="--dot: #3a3f52"&gt;&lt;input type="radio" name="clay" value="night" aria-label="Night"&gt;&lt;/label&gt;
+  &lt;/fieldset&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/215-soft-press/style.css" title="CSS code: Soft press" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/215-soft-press/script.js" title="JavaScript code: Soft press" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/215-soft-press">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

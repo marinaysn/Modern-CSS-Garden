@@ -1,0 +1,214 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  color: light-dark(#29384b, #e7eef7);
+  background: light-dark(#eef1f5, #19232e);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+}
+
+main {
+  --start: 25%;
+  --end: 75%;
+  --accent: light-dark(#287fbd, #6cc5f1);
+  --muted: light-dark(#66768a, #a2b5cb);
+  width: min(100%, 420px);
+  padding: clamp(12px, 3.5vw, 22px);
+  border: 1px solid light-dark(#d9e2ec, #394a5a);
+  border-radius: 15px;
+  background: light-dark(#fff, #243343);
+  box-shadow: 0 9px 24px #1526381a;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 17px;
+  font-weight: 650;
+  margin: 0;
+}
+
+.period {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 15px;
+}
+
+.total output {
+  font-size: 29px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.total span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.chart {
+  position: relative;
+  height: clamp(84px, calc(100svh - 180px), 138px);
+  border-bottom: 1px solid light-dark(#d5dfe8, #435468);
+  background: repeating-linear-gradient(to top, transparent 0 calc(25% - 1px), light-dark(#e8edf3, #354453) calc(25% - 1px) 25%);
+  isolation: isolate;
+}
+
+.selection {
+  position: absolute;
+  z-index: 0;
+  inset: 0 calc(100% - var(--end)) 0 var(--start);
+  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  border-inline: 1px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  pointer-events: none;
+}
+
+.bars {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(3px, 1vw, 6px);
+  padding-inline: 3px;
+}
+
+.bar {
+  height: calc(var(--value) * 2%);
+  border-radius: 4px 4px 0 0;
+  background: light-dark(#cbd7e4, #4b5e72);
+  transition: background-color 160ms ease;
+}
+
+.bar.selected {
+  background: var(--accent);
+}
+
+.months {
+  margin-top: 7px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.months span {
+  justify-self: center;
+}
+
+.months span:nth-child(1) { grid-column: 1; }
+.months span:nth-child(2) { grid-column: 4; }
+.months span:nth-child(3) { grid-column: 7; }
+.months span:nth-child(4) { grid-column: 10; }
+.months span:nth-child(5) { grid-column: 12; }
+
+.brush {
+  position: relative;
+  height: 36px;
+  margin-top: 9px;
+  --thumb-width: 24px;
+}
+
+.track {
+  position: absolute;
+  inset: 13px 0;
+  border-radius: 5px;
+  background: light-dark(#e2e8ef, #3a4b5d);
+  overflow: hidden;
+}
+
+.track span {
+  position: absolute;
+  inset: 0 calc(100% - var(--end)) 0 var(--start);
+  background: var(--accent);
+}
+
+.brush input {
+  position: absolute;
+  top: 0;
+  left: calc(var(--thumb-width) / -2);
+  width: calc(100% + var(--thumb-width));
+  height: 36px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  outline: none;
+  pointer-events: none;
+}
+
+.brush input::-webkit-slider-runnable-track {
+  height: 30px;
+  background: transparent;
+}
+
+.brush input::-moz-range-track {
+  height: 30px;
+  background: transparent;
+}
+
+.brush input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb-width);
+  height: 30px;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  background:
+    repeating-linear-gradient(90deg, var(--accent) 0 1px, transparent 1px 4px) center / 9px 11px no-repeat,
+    light-dark(#fff, #30495c);
+  box-shadow: 0 2px 6px #182b4050;
+  pointer-events: auto;
+  cursor: ew-resize;
+}
+
+.brush input::-moz-range-thumb {
+  width: calc(var(--thumb-width) - 2px);
+  height: 28px;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  background:
+    repeating-linear-gradient(90deg, var(--accent) 0 1px, transparent 1px 4px) center / 9px 11px no-repeat,
+    light-dark(#fff, #30495c);
+  box-shadow: 0 2px 6px #182b4050;
+  pointer-events: auto;
+  cursor: ew-resize;
+}
+
+.brush input:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.brush input:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}

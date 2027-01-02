@@ -1609,6 +1609,144 @@
       </dialog>
     </article>
 
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/209-quarter-turn-team/index.html" title="Live demo: Quarter turn team" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Quarter turn team</h2>
+          <p>A photograph and its profile share two adjacent faces of a 3D prism. Hover to make a 90-degree turn with <code>rotateX()</code>, revealing the biography. A shared half-depth keeps both faces aligned. Tap to keep the profile open. Pure CSS.</p>
+          <button type="button" popovertarget="code-209">View code<span class="visually-hidden"> for Quarter turn team</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-209" popover aria-labelledby="code-209-title">
+        <header>
+          <h2 id="code-209-title">Quarter turn team code</h2>
+          <button type="button" popovertarget="code-209" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1&gt;Meet the team&lt;/h1&gt;
+  &lt;div class=&quot;team&quot;&gt;
+    &lt;article class=&quot;card robin&quot;&gt;
+      &lt;div class=&quot;prism&quot;&gt;
+        &lt;div class=&quot;face photo&quot;&gt;&lt;img src=&quot;../036-meet-the-team/images/robin.webp&quot; alt=&quot;Robin&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;face bio&quot;&gt;
+          &lt;h2&gt;Robin&lt;/h2&gt;
+          &lt;strong&gt;Front-end engineer&lt;/strong&gt;
+          &lt;p&gt;Brings ideas to life through clean, accessible interfaces.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;input type=&quot;checkbox&quot; aria-label=&quot;Keep Robin&#39;s profile visible&quot;&gt;
+    &lt;/article&gt;
+
+    &lt;article class=&quot;card alex&quot;&gt;
+      &lt;div class=&quot;prism&quot;&gt;
+        &lt;div class=&quot;face photo&quot;&gt;&lt;img src=&quot;../036-meet-the-team/images/alex.webp&quot; alt=&quot;Alex&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;face bio&quot;&gt;
+          &lt;h2&gt;Alex&lt;/h2&gt;
+          &lt;strong&gt;Data engineer&lt;/strong&gt;
+          &lt;p&gt;Turns complex data into reliable, useful information.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;input type=&quot;checkbox&quot; aria-label=&quot;Keep Alex&#39;s profile visible&quot;&gt;
+    &lt;/article&gt;
+
+    &lt;article class=&quot;card sam&quot;&gt;
+      &lt;div class=&quot;prism&quot;&gt;
+        &lt;div class=&quot;face photo&quot;&gt;&lt;img src=&quot;../036-meet-the-team/images/sam.webp&quot; alt=&quot;Sam&quot;&gt;&lt;/div&gt;
+        &lt;div class=&quot;face bio&quot;&gt;
+          &lt;h2&gt;Sam&lt;/h2&gt;
+          &lt;strong&gt;Automation engineer&lt;/strong&gt;
+          &lt;p&gt;Builds tools that make everyday work a little easier.&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;input type=&quot;checkbox&quot; aria-label=&quot;Keep Sam&#39;s profile visible&quot;&gt;
+    &lt;/article&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/209-quarter-turn-team/style.css" title="CSS code: Quarter turn team" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/209-quarter-turn-team">Open on GitHub</a>
+      </dialog>
+    </article>
+
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/210-kitchen-tickets/index.html" title="Live demo: Kitchen tickets" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Kitchen tickets</h2>
+          <p>Three dark dishes. Point at one, and it lights up and moves up while the order slides out from behind it, on paper with a torn edge. Tap to keep it open. No JavaScript.</p>
+          <button type="button" popovertarget="code-210">View code<span class="visually-hidden"> for Kitchen tickets</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-210" popover aria-labelledby="code-210-title">
+        <header>
+          <h2 id="code-210-title">Kitchen tickets code</h2>
+          <button type="button" popovertarget="code-210" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;h1 class="visually-hidden"&gt;Open orders&lt;/h1&gt;
+
+  &lt;article&gt;
+    &lt;div class="ticket"&gt;
+      &lt;p&gt;Table 4 &lt;time&gt;19:42&lt;/time&gt;&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Pancakes &lt;b&gt;9.00&lt;/b&gt;&lt;/li&gt;
+        &lt;li&gt;Raspberries &lt;b&gt;2.50&lt;/b&gt;&lt;/li&gt;
+        &lt;li&gt;Maple syrup &lt;b&gt;1.50&lt;/b&gt;&lt;/li&gt;
+        &lt;li class="total"&gt;Total &lt;b&gt;13.00&lt;/b&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div class="dish"&gt;
+      &lt;img src="images/pancakes.webp" alt="Syrup running over a stack of pancakes with raspberries"&gt;
+      &lt;h2&gt;Pancakes&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;input type="checkbox" aria-label="Keep the ticket for Pancakes open"&gt;
+  &lt;/article&gt;
+
+  &lt;article&gt;
+    &lt;div class="ticket"&gt;
+      &lt;p&gt;Table 9 &lt;time&gt;19:47&lt;/time&gt;&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Pizza &lt;b&gt;12.00&lt;/b&gt;&lt;/li&gt;
+        &lt;li&gt;Olives &lt;b&gt;1.50&lt;/b&gt;&lt;/li&gt;
+        &lt;li&gt;Extra cheese &lt;b&gt;2.00&lt;/b&gt;&lt;/li&gt;
+        &lt;li class="total"&gt;Total &lt;b&gt;15.50&lt;/b&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div class="dish"&gt;
+      &lt;img src="images/pizza.webp" alt="A pizza with melted cheese"&gt;
+      &lt;h2&gt;Pizza&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;input type="checkbox" aria-label="Keep the ticket for Pizza open"&gt;
+  &lt;/article&gt;
+
+  &lt;article&gt;
+    &lt;div class="ticket"&gt;
+      &lt;p&gt;Table 2 &lt;time&gt;19:53&lt;/time&gt;&lt;/p&gt;
+      &lt;ul&gt;
+        &lt;li&gt;Salmon &lt;b&gt;18.00&lt;/b&gt;&lt;/li&gt;
+        &lt;li&gt;Side salad &lt;b&gt;4.00&lt;/b&gt;&lt;/li&gt;
+        &lt;li&gt;Lemon &lt;b&gt;0.50&lt;/b&gt;&lt;/li&gt;
+        &lt;li class="total"&gt;Total &lt;b&gt;22.50&lt;/b&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;div class="dish"&gt;
+      &lt;img src="images/salmon.webp" alt="A plate of salmon"&gt;
+      &lt;h2&gt;Salmon&lt;/h2&gt;
+    &lt;/div&gt;
+    &lt;input type="checkbox" aria-label="Keep the ticket for Salmon open"&gt;
+  &lt;/article&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/210-kitchen-tickets/style.css" title="CSS code: Kitchen tickets" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/210-kitchen-tickets">Open on GitHub</a>
+      </dialog>
+    </article>
   </main>
 </body>
 </html>

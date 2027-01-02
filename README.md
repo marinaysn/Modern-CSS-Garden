@@ -216,6 +216,15 @@ The front page lists the sections alphabetically: areas, backgrounds, buttons, c
 | 205 | Cards | [Any width](designs/205-any-width) | three layouts with `@container`, photos and panels moved by the View Transitions API, `view-transition-class`, small script |
 | 206 | Textareas | [Sealed note](designs/206-sealed-note) | `clip-path: polygon()`, envelope flap with `rotateX()`, sequenced transitions, `inert`, small script |
 | 207 | Cards | [After hours team](designs/207-after-hours-team) | two-color gradient border, blurred glow, `grid-template-rows: 0fr` to `1fr`, image filters, native checkboxes, no JavaScript |
+| 208 | Lists | [Gliding queue](designs/208-gliding-queue) | View Transitions API with stable row names, DOM sorting, animated segmented control, reduced-motion fallback, small script |
+| 209 | Cards | [Quarter turn team](designs/209-quarter-turn-team) | 90-degree `rotateX()`, two adjacent 3D faces, shared `translateZ()` depth, native checkboxes, no JavaScript |
+| 210 | Cards | [Kitchen tickets](designs/210-kitchen-tickets) | two layers in one grid cell that slide apart, torn paper from a `conic-gradient()` mask, `:has()` with a checkbox, no JavaScript |
+| 211 | Password Check | [Ferrofluid](designs/211-ferrofluid) | WebGL 2 net of points lifted into hexagonal spikes, mirrored studio lamps, spring movement, a check for easy passwords, script |
+| 212 | Sliders | [Activity brush](designs/212-activity-brush) | two overlapping native range inputs, custom thumbs, CSS selection window, dynamic total, range constraint logic, small script |
+| 213 | Buttons | [Soft signal](designs/213-soft-signal) | neumorphic raised and inset shadows, opacity transitions, `drop-shadow()`, CSS icons, native radio buttons, no JavaScript |
+| 214 | Scrollbars | [Descent](designs/214-descent) | a vertical range input as the scrollbar, WebGL 2 water with light rays and marine snow, daylight that loses red first, keyboard, script |
+| 215 | Buttons | [Soft press](designs/215-soft-press) | one `@property` number behind four `box-shadow` layers, a lamp that follows the pointer, `color-mix()`, colors with `:has()`, small script |
+| 216 | Errors | [Link restored](designs/216-link-restored) | CSS gradients for cable hardware, width transition, animated signal and ripple, local state sequencing, small script |
 
 Stair loader is inspired by [Stair Loading CSS Animation](https://www.youtube.com/watch?v=f-MXxR6JT_8) by Amazing Techno Tutorials, with its own code and design.
 
@@ -429,6 +438,24 @@ Sealed note is an original CSS experiment.
 
 After hours team is inspired by [Responsive Card UI Design With Hover Effects](https://www.youtube.com/watch?v=RPFfpG0SvV0) by Online Tutorials, with its own code and visual design. It reuses portraits from Shine team cards.
 
+Gliding queue is an original CSS experiment.
+
+Quarter turn team is inspired by [3d perspective team section design](https://www.youtube.com/watch?v=1p12B-qcmj8&t=10s) by Divinector, with its own code and visual design. It reuses portraits from Meet the team.
+
+Kitchen tickets is inspired by [CSS Card Hover Effects | Html & CSS](https://www.youtube.com/watch?v=EZqhWu8GJ6U) by Online Tutorials, with its own code and design. It reuses photographs from The Flip Side.
+
+Ferrofluid is an original WebGL experiment.
+
+Activity brush is an original CSS experiment with sample activity data.
+
+Soft signal is inspired by [CSS Neumorphism Radio Buttons UI Design](https://www.youtube.com/watch?v=sJcAgWkjMt4) by Online Tutorials, with its own code and visual design.
+
+Descent is an original WebGL experiment.
+
+Soft press is inspired by [CSS Neumorphism Button Hover Effects | CSS3 Soft Button UI](https://www.youtube.com/watch?v=rvFlpssSj2c) by Online Tutorials, with its own code and design.
+
+Link restored is an original CSS experiment and simulates a connection locally.
+
 ## Run it
 
 Open `index.html` in a browser. Each design also opens on its own from its folder.
@@ -442,7 +469,7 @@ Open `index.html` in a browser. Each design also opens on its own from its folde
 
 ## Add a design
 
-1. Create `designs/208-name/` with its own `index.html` and `style.css`.
+1. Create `designs/217-name/` with its own `index.html` and `style.css`.
 2. In the section page (for example `sections/buttons.html`), copy one `<article>` and change the folder name, number (`code-001`), title, text and HTML code. The popup reads the CSS straight from the design's `style.css`.
 3. Update the design count on the front page, and add a row to the table above.
 

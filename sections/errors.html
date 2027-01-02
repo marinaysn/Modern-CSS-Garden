@@ -225,6 +225,46 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/199-light-painting">Open on GitHub</a>
       </dialog>
     </article>
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/216-link-restored/index.html" title="Live demo: Link restored" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Link restored</h2>
+          <p>A disconnected cable plugs itself back in, sends a signal pulse down the wire, and changes the error message to success. CSS gradients draw the hardware and a small script coordinates the local demo states.</p>
+          <button type="button" popovertarget="code-216">View code<span class="visually-hidden"> for Link restored</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-216" popover aria-labelledby="code-216-title">
+        <header>
+          <h2 id="code-216-title">Link restored code</h2>
+          <button type="button" popovertarget="code-216" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main data-state=&quot;disconnected&quot;&gt;
+  &lt;div class=&quot;scene&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;div class=&quot;assembly left&quot;&gt;
+      &lt;div class=&quot;wire&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;plug&quot;&gt;&lt;span class=&quot;contact&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;assembly right&quot;&gt;
+      &lt;div class=&quot;wire&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;socket&quot;&gt;&lt;span class=&quot;light&quot;&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;ripple&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;h1 role=&quot;status&quot;&gt;Connection interrupted&lt;/h1&gt;
+  &lt;p class=&quot;description&quot;&gt;The link is temporarily disconnected.&lt;/p&gt;
+  &lt;button type=&quot;button&quot;&gt;Reconnect&lt;/button&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/216-link-restored/style.css" title="CSS code: Link restored" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/216-link-restored/script.js" title="JavaScript code: Link restored" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/216-link-restored">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

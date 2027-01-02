@@ -1,0 +1,134 @@
+/*
+  The browser scrolls the page. Its own scrollbar is hidden, and a vertical range input
+  takes its place, so the lamp also works with the keyboard and with a screen reader.
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #020a12;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  color: #fff;
+  font: 1rem/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+main {
+  position: relative;
+}
+
+section {
+  display: grid;
+  align-content: center;
+  height: 100vh;
+  height: 100svh;
+  padding: 1rem 6.5rem 1rem clamp(1.25rem, 8vw, 7rem);
+}
+
+h2 {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 5.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  text-shadow: 0 0 1.5rem #00304c80;
+}
+
+p {
+  max-width: 24rem;
+  margin: 0.75rem 0 0;
+  font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+  text-shadow: 0 0 0.75rem #00304ccc;
+}
+
+/* ---------- The rope and the lamp ---------- */
+
+.rope {
+  --lamp: 2.75rem;
+  position: fixed;
+  inset: 1rem 1.25rem 1rem auto;
+  width: var(--lamp);
+}
+
+.rope::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--lamp) / 2) calc(50% - 0.5px);
+  background: #ffffff73;
+}
+
+input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: none;
+  writing-mode: vertical-lr;
+  appearance: none;
+  cursor: grab;
+}
+
+input:active {
+  cursor: grabbing;
+}
+
+/* Two rules, because a browser drops a rule when it does not know one of the names */
+input::-webkit-slider-thumb {
+  width: var(--lamp);
+  height: var(--lamp);
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(#fff 12%, #fff3cf 20%, #ffd98a66 36%, #ffd98a00 70%);
+  appearance: none;
+}
+
+input::-moz-range-thumb {
+  width: var(--lamp);
+  height: var(--lamp);
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(#fff 12%, #fff3cf 20%, #ffd98a66 36%, #ffd98a00 70%);
+}
+
+input:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 2rem;
+}
+
+output {
+  position: absolute;
+  top: calc(var(--lamp) / 2 + var(--part, 0) * (100% - var(--lamp)));
+  right: calc(100% + 0.25rem);
+  translate: 0 -50%;
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 0.5rem #00304c;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,163 @@
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#e0e8eb, #102831);
+  --light: light-dark(#f7fdff, #1b3741);
+  --shadow: light-dark(#abbcc3, #081a21);
+  --ink: light-dark(#355c65, #a0b9bf);
+  --inactive: light-dark(#72888d, #789096);
+  --signal: light-dark(#087d88, #48fff0);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 18px;
+}
+
+main {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(16px, 4vw, 32px);
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(17px, 4vw, 23px);
+  font-weight: 600;
+  margin: 0;
+}
+
+.choices {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.choice {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: clamp(52px, 14vw, 63px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--inactive);
+  cursor: pointer;
+  transition: color 220ms ease;
+}
+
+.choice::before,
+.choice::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  transition: opacity 240ms ease;
+}
+
+.choice::before {
+  box-shadow: -4px -4px 9px var(--light), 5px 5px 10px var(--shadow);
+}
+
+.choice::after {
+  box-shadow: inset 4px 4px 8px var(--shadow), inset -3px -3px 7px var(--light);
+  opacity: 0;
+}
+
+.choice:has(input:checked) {
+  color: var(--signal);
+}
+
+.choice:has(input:checked)::before {
+  opacity: 0;
+}
+
+.choice:has(input:checked)::after {
+  opacity: 1;
+}
+
+.choice input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice:has(input:focus-visible) {
+  outline: 2px solid var(--signal);
+  outline-offset: 5px;
+}
+
+.icon {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 24px;
+  transition: filter 220ms ease, scale 220ms ease;
+  pointer-events: none;
+}
+
+.icon::before,
+.icon::after {
+  content: "";
+  position: absolute;
+}
+
+.check::before {
+  width: 17px;
+  height: 9px;
+  left: 3px;
+  top: 5px;
+  border-bottom: 4px solid currentColor;
+  border-left: 4px solid currentColor;
+  border-radius: 1px;
+  rotate: -45deg;
+}
+
+.cross::before,
+.cross::after {
+  width: 20px;
+  height: 4px;
+  top: 10px;
+  left: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  rotate: 45deg;
+}
+
+.cross::after {
+  rotate: -45deg;
+}
+
+.choice:has(input:checked) .icon {
+  scale: .94;
+  filter: drop-shadow(0 0 4px var(--signal)) drop-shadow(0 0 9px color-mix(in srgb, var(--signal) 60%, transparent));
+}
+
+.choice:has(input:active) .icon {
+  scale: .84;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choice, .choice::before, .choice::after, .icon {
+    transition: none;
+  }
+}

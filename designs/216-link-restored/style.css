@@ -1,0 +1,254 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  background: light-dark(#e9edf0, #1a252e);
+  color: light-dark(#2d3c4a, #e7eef4);
+  --muted: light-dark(#647484, #a2b5c4);
+  --green: light-dark(#19866a, #55e6ab);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 14px;
+}
+
+main {
+  width: min(100%, 350px);
+  text-align: center;
+}
+
+.scene {
+  --gap: 46px;
+  height: 112px;
+  position: relative;
+  isolation: isolate;
+  margin-bottom: 16px;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse, light-dark(#ffffff99, #33455488), transparent 70%),
+    light-dark(#dce4e9, #202f3b);
+}
+
+.assembly {
+  position: absolute;
+  top: 50%;
+  height: 36px;
+  translate: 0 -50%;
+}
+
+.left {
+  left: 0;
+  width: calc(50% - var(--gap) / 2);
+  transition: width 520ms cubic-bezier(.26, .78, .26, 1);
+}
+
+.right {
+  left: calc(50% + var(--gap) / 2);
+  right: 0;
+  z-index: 2;
+}
+
+.wire {
+  position: absolute;
+  top: 50%;
+  height: 9px;
+  translate: 0 -50%;
+  border-radius: 3px;
+  background: linear-gradient(to bottom, #8b9ba4, #455866 45%, #344651 60%, #627584);
+  box-shadow: 0 3px 5px #0002;
+  overflow: hidden;
+}
+
+.left .wire {
+  left: 0;
+  right: 42px;
+}
+
+.right .wire {
+  left: 42px;
+  right: 0;
+}
+
+.wire::after {
+  content: "";
+  position: absolute;
+  inset: 2px 0;
+  background: linear-gradient(90deg, transparent, var(--green), transparent);
+  translate: -100% 0;
+  opacity: 0;
+}
+
+.plug,
+.socket {
+  position: absolute;
+  top: 2px;
+  width: 46px;
+  height: 32px;
+  border-radius: 5px;
+  border: 1px solid #4c606d;
+  background: linear-gradient(160deg, #94a6af, #536c78 48%, #405461 70%, #758995);
+  box-shadow: 0 3px 6px #0004, inset 0 1px 0 #c6d7dd88;
+}
+
+.plug {
+  right: 0;
+}
+
+.plug::before {
+  content: "";
+  position: absolute;
+  inset: 6px 9px 6px 5px;
+  background: repeating-linear-gradient(90deg, #263b4544 0 2px, transparent 2px 5px);
+  border-radius: 2px;
+}
+
+.contact {
+  position: absolute;
+  top: 6px;
+  left: 100%;
+  width: 13px;
+  height: 18px;
+  border: 1px solid #6b726d;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(#f0d6a0, #b9985b 35%, #e2c58d 65%, #977b49);
+}
+
+.socket {
+  left: 0;
+}
+
+.socket::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 0;
+  width: 7px;
+  border-radius: 0 2px 2px 0;
+  background: #243943;
+  box-shadow: inset -2px 0 2px #141c21;
+}
+
+.light {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  top: 12px;
+  right: 10px;
+  background: #e4a15b;
+  box-shadow: 0 0 6px #eaa15e88;
+  transition: background-color 220ms, box-shadow 220ms;
+}
+
+.ripple {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: calc(50% + var(--gap) / 2);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--green);
+  translate: -50% -50%;
+  scale: .5;
+  opacity: 0;
+  pointer-events: none;
+}
+
+main:is([data-state="connecting"], [data-state="connected"]) .left {
+  width: calc(50% + var(--gap) / 2 - 5px);
+}
+
+main[data-state="connected"] .light {
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+}
+
+main[data-state="connected"] .wire::after {
+  animation: signal 850ms ease-out both;
+}
+
+main[data-state="connected"] .right .wire::after {
+  animation-delay: 220ms;
+}
+
+main[data-state="connected"] .ripple {
+  animation: pulse 680ms ease-out both;
+}
+
+@keyframes signal {
+  0% { translate: -100% 0; opacity: 0; }
+  20% { opacity: 1; }
+  75% { opacity: .8; }
+  100% { translate: 100% 0; opacity: 0; }
+}
+
+@keyframes pulse {
+  0% { scale: .55; opacity: .8; }
+  100% { scale: 2.7; opacity: 0; }
+}
+
+h1 {
+  font-size: clamp(18px, 4.5vw, 24px);
+  font-weight: 650;
+  margin: 0 0 6px;
+}
+
+.description {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+button {
+  min-width: 132px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 7px;
+  background: light-dark(#28586b, #a4d0de);
+  color: light-dark(#fff, #18323c);
+  font: 600 13px system-ui, sans-serif;
+  cursor: pointer;
+  transition: background-color 180ms ease, scale 180ms ease;
+}
+
+button:enabled:active {
+  scale: .96;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+
+main[data-state="connected"] button {
+  background: light-dark(#e1e8e9, #334954);
+  color: light-dark(#385561, #eef6f7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .left, .light, button {
+    transition: none;
+  }
+
+  main[data-state="connected"] .wire::after,
+  main[data-state="connected"] .ripple {
+    animation: none;
+  }
+}

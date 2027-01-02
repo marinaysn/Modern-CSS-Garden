@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity brush | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Build activity</h1>
+    <output class="period" for="start end">Apr – Sep</output>
+  </header>
+  <div class="total"><output id="total" for="start end">212</output> <span>runs in range</span></div>
+
+  <div class="visual" aria-hidden="true">
+    <div class="chart">
+      <div class="selection"></div>
+      <div class="bars">
+        <span class="bar" style="--value: 18" data-count="18"></span>
+        <span class="bar" style="--value: 24" data-count="24"></span>
+        <span class="bar" style="--value: 14" data-count="14"></span>
+        <span class="bar selected" style="--value: 31" data-count="31"></span>
+        <span class="bar selected" style="--value: 45" data-count="45"></span>
+        <span class="bar selected" style="--value: 23" data-count="23"></span>
+        <span class="bar selected" style="--value: 38" data-count="38"></span>
+        <span class="bar selected" style="--value: 47" data-count="47"></span>
+        <span class="bar selected" style="--value: 28" data-count="28"></span>
+        <span class="bar" style="--value: 32" data-count="32"></span>
+        <span class="bar" style="--value: 50" data-count="50"></span>
+        <span class="bar" style="--value: 36" data-count="36"></span>
+      </div>
+    </div>
+    <div class="months"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span><span>Dec</span></div>
+  </div>
+
+  <div class="brush" role="group" aria-label="Select a range of months">
+    <div class="track" aria-hidden="true"><span></span></div>
+    <input id="start" type="range" min="0" max="12" value="3" aria-label="Start month" aria-valuetext="April">
+    <input id="end" type="range" min="0" max="12" value="9" aria-label="End month" aria-valuetext="September">
+  </div>
+</main>
+</body>
+</html>

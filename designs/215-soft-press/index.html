@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soft press | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1 class="visually-hidden">Soft press</h1>
+
+    <button class="soft" type="button"><span>Press me softly</span></button>
+
+    <div class="row">
+      <label class="soft">
+        <input type="checkbox" aria-label="Like">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 3 12 3 8.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 9 1.8C21 12 19 15 12 20z"/></svg>
+      </label>
+      <label class="soft">
+        <input type="checkbox" aria-label="Save" checked>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-6-4.5L6 20z"/></svg>
+      </label>
+      <label class="soft">
+        <input type="checkbox" aria-label="Remind me">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 1.5h-15zM10 21h4"/></svg>
+      </label>
+    </div>
+
+    <fieldset>
+      <legend class="visually-hidden">Color of the clay</legend>
+      <label style="--dot: #dfeaf6"><input type="radio" name="clay" value="sky" aria-label="Sky" checked></label>
+      <label style="--dot: #ecd9c2"><input type="radio" name="clay" value="sand" aria-label="Sand"></label>
+      <label style="--dot: #c6d8c4"><input type="radio" name="clay" value="sage" aria-label="Sage"></label>
+      <label style="--dot: #efcfd2"><input type="radio" name="clay" value="rose" aria-label="Rose"></label>
+      <label style="--dot: #3a3f52"><input type="radio" name="clay" value="night" aria-label="Night"></label>
+    </fieldset>
+  </main>
+</body>
+</html>

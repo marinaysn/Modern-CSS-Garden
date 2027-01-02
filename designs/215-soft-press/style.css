@@ -1,0 +1,210 @@
+/*
+  Everything is made of one piece of clay: the buttons have the color of the page,
+  and only light and shadow show them.
+  --up is 1 when a button stands out and 0 when it is pressed in. It drives all four shadows,
+  so the button really sinks, instead of jumping from one shadow to another.
+  --x and --y say where the lamp is (from -1 to 1). script.js moves it with the pointer.
+*/
+
+@property --up {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@property --x {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: -0.7;
+}
+
+@property --y {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: -0.7;
+}
+
+@property --clay {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #dfeaf6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  --clay: #dfeaf6;
+  --light: #fff;
+  --dark: #8ea6c3;
+  --ink: #3c5f86;
+  --lit: #1273d6;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: clamp(1.5rem, 6vmin, 3.25rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 1.5rem 1rem;
+  /* A little more light on the side of the lamp */
+  background:
+    radial-gradient(circle at calc(50% + var(--x) * 55%) calc(50% + var(--y) * 55%), color-mix(in srgb, var(--light) 45%, #0000), #0000 75%),
+    var(--clay);
+  color: var(--ink);
+  transition: --x 0.35s ease-out, --y 0.35s ease-out, --clay 0.5s;
+}
+
+main:has([value="sand"]:checked) { --clay: #ecd9c2; --light: #fffaf0; --dark: #b2906a; --ink: #75502b; --lit: #b04a06; }
+main:has([value="sage"]:checked) { --clay: #c6d8c4; --light: #f4fff0; --dark: #7d9a7d; --ink: #35573a; --lit: #1c6f35; }
+main:has([value="rose"]:checked) { --clay: #efcfd2; --light: #fff6f4; --dark: #bd8891; --ink: #84414f; --lit: #c11247; }
+main:has([value="night"]:checked) { --clay: #3a3f52; --light: #626a88; --dark: #15171f; --ink: #d3daee; --lit: #7fd4ff; }
+
+/* ---------- Clay ---------- */
+
+.soft {
+  --far: 0.7rem;
+  /* The shadow falls away from the lamp, and the light edge faces it */
+  --sx: calc(var(--x) * -1 * var(--far));
+  --sy: calc(var(--y) * -1 * var(--far));
+  --in: calc(1 - var(--up));
+  position: relative;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10rem;
+  background: var(--clay);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  box-shadow:
+    calc(var(--sx) * var(--up)) calc(var(--sy) * var(--up)) calc(1.3rem * var(--up)) color-mix(in srgb, var(--dark) calc(75% * var(--up)), #0000),
+    calc(var(--sx) * -1 * var(--up)) calc(var(--sy) * -1 * var(--up)) calc(1.3rem * var(--up)) color-mix(in srgb, var(--light) calc(95% * var(--up)), #0000),
+    inset calc(var(--sx) * 0.6 * var(--in)) calc(var(--sy) * 0.6 * var(--in)) calc(0.7rem * var(--in)) color-mix(in srgb, var(--dark) calc(85% * var(--in)), #0000),
+    inset calc(var(--sx) * -0.6 * var(--in)) calc(var(--sy) * -0.6 * var(--in)) calc(0.7rem * var(--in)) color-mix(in srgb, var(--light) calc(95% * var(--in)), #0000);
+  transition: --up 0.35s;
+}
+
+/* What lies on the clay gets a little smaller as it goes down */
+.soft > :is(span, svg) {
+  scale: calc(0.94 + 0.06 * var(--up));
+}
+
+button.soft {
+  min-width: min(17rem, 80vw);
+  padding: 1.35rem 2.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .soft:hover {
+    --up: 0.25;
+  }
+}
+
+.soft:is(:active, :has(:checked)) {
+  --up: 0;
+}
+
+/* ---------- Round ones stay down ---------- */
+
+.row {
+  display: flex;
+  gap: clamp(1.25rem, 5vmin, 2.25rem);
+}
+
+.row .soft {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+svg {
+  width: 1.75rem;
+  fill: #0000;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: fill 0.3s, stroke 0.3s, filter 0.3s;
+}
+
+.row .soft:has(:checked) svg {
+  fill: color-mix(in srgb, var(--lit) 30%, #0000);
+  stroke: var(--lit);
+  filter: drop-shadow(0 0 0.4rem color-mix(in srgb, var(--lit) 55%, #0000));
+}
+
+input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* ---------- Five colors ---------- */
+
+fieldset {
+  display: flex;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+fieldset label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+}
+
+fieldset label::before {
+  content: "";
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--dot);
+  transition: scale 0.25s;
+}
+
+fieldset label:has(:checked)::before {
+  scale: 1.35;
+}
+
+:is(.soft, fieldset label):is(:focus-visible, :has(:focus-visible)) {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+fieldset label:has(:focus-visible) {
+  outline-offset: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main,
+  .soft,
+  svg {
+    transition: none;
+  }
+}

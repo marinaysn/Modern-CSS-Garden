@@ -1,0 +1,236 @@
+/*
+  The dish and the ticket are the same size and lie in the same place, the ticket behind.
+  When a card opens, each one moves half of its height: the dish up, the ticket down.
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #1a1918 radial-gradient(circle at 50% 0, #34302c, #151413 70%) fixed;
+  color: #fff;
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  --tall: clamp(10.5rem, 24vw, 14.5rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 18rem));
+  place-content: center;
+  gap: clamp(0.6rem, 2.5vw, 2rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: calc(var(--tall) / 2 + 1rem) clamp(0.75rem, 3vw, 2rem);
+}
+
+article {
+  position: relative;
+  display: grid;
+  height: var(--tall);
+}
+
+.dish,
+.ticket {
+  grid-area: 1 / 1;
+  transition: translate 0.55s cubic-bezier(0.3, 1.15, 0.5, 1);
+}
+
+/* ---------- Dish: dark until somebody looks ---------- */
+
+.dish {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  box-shadow: 0 0.5rem 1.25rem #0008;
+}
+
+.dish > * {
+  grid-area: 1 / 1;
+}
+
+img {
+  width: 100%;
+  height: var(--tall);
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.32);
+  scale: 1.12;
+  transition: filter 0.5s, scale 0.8s;
+}
+
+h2 {
+  position: relative;
+  align-self: end;
+  margin: 0;
+  padding: 2rem 0.9rem 0.7rem;
+  background: linear-gradient(#0000, #000b);
+  color: #b9b3ab;
+  font-size: clamp(1rem, 2.4vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.2;
+  transition: color 0.5s;
+}
+
+/* ---------- Ticket: thermal paper with a torn edge ---------- */
+
+.ticket {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  overflow: hidden;
+  margin-inline: clamp(0.25rem, 1vw, 0.75rem);
+  padding: 1rem clamp(0.6rem, 1.6vw, 1.1rem) 0.9rem;
+  background: linear-gradient(#b9b3a6, #f6f2e9 1.1rem);
+  color: #2b2927;
+  font: clamp(0.72rem, 1.5vw, 0.95rem) / 1.3 Consolas, "Courier New", monospace;
+  /* Teeth at the bottom, a full sheet above them */
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / 0.6rem 0.3rem repeat-x,
+    linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 0.29rem) no-repeat;
+  opacity: 0;
+  transition-property: translate, opacity;
+}
+
+.ticket p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 0;
+  padding-bottom: 0.5em;
+  border-bottom: 1px dashed #2b292780;
+}
+
+ul {
+  display: grid;
+  align-content: space-between;
+  gap: 0.3em;
+  margin: 0.6em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5em;
+}
+
+b {
+  font-weight: 400;
+}
+
+.total {
+  margin-top: 0.25em;
+  padding-top: 0.5em;
+  border-top: 1px dashed #2b292780;
+  font-size: 1.15em;
+}
+
+.total,
+.total b {
+  font-weight: 700;
+}
+
+/* ---------- Open ---------- */
+
+input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+article:is(:hover, :has(:checked, :focus-visible)) {
+  z-index: 1;
+
+  .dish {
+    translate: 0 -50%;
+  }
+
+  .ticket {
+    translate: 0 50%;
+    opacity: 1;
+  }
+
+  img {
+    filter: none;
+    scale: 1;
+  }
+
+  h2 {
+    color: #fff;
+  }
+
+  /* The whole open card can be pressed */
+  input {
+    inset: -50% 0;
+    height: 200%;
+  }
+}
+
+article:has(:focus-visible) .dish {
+  outline: 3px solid #ffb45c;
+  outline-offset: 3px;
+}
+
+/* On a phone the cards stand under each other, and every one keeps room for its ticket */
+@media (width < 26rem) {
+  main {
+    grid-template-columns: minmax(0, 18rem);
+    gap: 1.25rem;
+    padding-block: 1.25rem;
+  }
+
+  article {
+    height: auto;
+  }
+
+  .dish {
+    height: var(--tall);
+  }
+
+  .ticket {
+    height: 0;
+    padding-block: 0;
+    transition: height 0.55s, padding 0.55s, opacity 0.55s;
+  }
+
+  article:is(:hover, :has(:checked, :focus-visible)) {
+    .dish {
+      translate: none;
+    }
+
+    .ticket {
+      height: calc(var(--tall) * 2);
+      padding-block: calc(var(--tall) + 1rem) 0.9rem;
+      translate: none;
+    }
+
+    input {
+      inset: 0;
+      height: 100%;
+    }
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dish,
+  .ticket,
+  img,
+  h2 {
+    transition: none !important;
+  }
+}

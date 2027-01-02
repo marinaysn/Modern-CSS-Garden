@@ -439,6 +439,63 @@
       </dialog>
     </article>
 
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/208-gliding-queue/index.html" title="Live demo: Gliding queue" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Gliding queue</h2>
+          <p>A release task list that glides into a new order when you sort it. Stable <code>view-transition-name</code> values animate the real DOM rows, and native radio controls slide a selection indicator. Includes a non-animated fallback for reduced motion.</p>
+          <button type="button" popovertarget="code-208">View code<span class="visually-hidden"> for Gliding queue</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-208" popover aria-labelledby="code-208-title">
+        <header>
+          <h2 id="code-208-title">Gliding queue code</h2>
+          <button type="button" popovertarget="code-208" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Release queue&lt;/h1&gt;
+    &lt;span&gt;4 tasks&lt;/span&gt;
+  &lt;/header&gt;
+
+  &lt;fieldset class=&quot;sorting&quot;&gt;
+    &lt;legend&gt;Sort by&lt;/legend&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;sort&quot; value=&quot;priority&quot; checked&gt;&lt;span&gt;Priority&lt;/span&gt;&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;sort&quot; value=&quot;effort&quot;&gt;&lt;span&gt;Time&lt;/span&gt;&lt;/label&gt;
+    &lt;label&gt;&lt;input type=&quot;radio&quot; name=&quot;sort&quot; value=&quot;name&quot;&gt;&lt;span&gt;Name&lt;/span&gt;&lt;/label&gt;
+  &lt;/fieldset&gt;
+
+  &lt;div class=&quot;columns&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;span&gt;Task&lt;/span&gt;&lt;span&gt;Priority&lt;/span&gt;&lt;span&gt;Time&lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;ul class=&quot;queue&quot; aria-label=&quot;Release tasks&quot;&gt;
+    &lt;li class=&quot;task&quot; data-priority=&quot;1&quot; data-effort=&quot;45&quot; style=&quot;view-transition-name: task-login&quot;&gt;
+      &lt;strong&gt;Fix sign-in&lt;/strong&gt;&lt;span class=&quot;priority high&quot;&gt;High&lt;/span&gt;&lt;span class=&quot;time&quot;&gt;45 min&lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;task&quot; data-priority=&quot;2&quot; data-effort=&quot;25&quot; style=&quot;view-transition-name: task-review&quot;&gt;
+      &lt;strong&gt;Review API&lt;/strong&gt;&lt;span class=&quot;priority medium&quot;&gt;Medium&lt;/span&gt;&lt;span class=&quot;time&quot;&gt;25 min&lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;task&quot; data-priority=&quot;3&quot; data-effort=&quot;15&quot; style=&quot;view-transition-name: task-notes&quot;&gt;
+      &lt;strong&gt;Release notes&lt;/strong&gt;&lt;span class=&quot;priority low&quot;&gt;Low&lt;/span&gt;&lt;span class=&quot;time&quot;&gt;15 min&lt;/span&gt;
+    &lt;/li&gt;
+    &lt;li class=&quot;task&quot; data-priority=&quot;3&quot; data-effort=&quot;60&quot; style=&quot;view-transition-name: task-dashboard&quot;&gt;
+      &lt;strong&gt;Polish dashboard&lt;/strong&gt;&lt;span class=&quot;priority low&quot;&gt;Low&lt;/span&gt;&lt;span class=&quot;time&quot;&gt;60 min&lt;/span&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p class=&quot;sr-only&quot; role=&quot;status&quot; id=&quot;sort-status&quot;&gt;Sorted by priority.&lt;/p&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/208-gliding-queue/style.css" title="CSS code: Gliding queue" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/208-gliding-queue/script.js" title="JavaScript code: Gliding queue" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/208-gliding-queue">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>

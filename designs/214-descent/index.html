@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Descent | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas aria-hidden="true"></canvas>
+
+  <main>
+    <h1 class="visually-hidden">Descent</h1>
+    <section>
+      <h2>Surface</h2>
+      <p>Scroll, or take the lamp on the right and pull it down.</p>
+    </section>
+    <section>
+      <h2>Twilight</h2>
+      <p>200 meters. Too little light for plants. Red is long gone, blue is all that is left.</p>
+    </section>
+    <section>
+      <h2>Midnight</h2>
+      <p>1,000 meters. The last daylight ends here. From now on, animals make their own.</p>
+    </section>
+    <section>
+      <h2>The abyss</h2>
+      <p>4,000 meters. Close to freezing, and quiet. What falls past you is called marine snow.</p>
+    </section>
+    <section>
+      <h2>Challenger Deep</h2>
+      <p>About 10,935 meters. No place in the sea is deeper. The way home is up.</p>
+    </section>
+  </main>
+
+  <div class="rope">
+    <input type="range" min="0" max="1000" value="0" step="1" aria-label="Depth">
+    <output aria-hidden="true">0 m</output>
+  </div>
+</body>
+</html>

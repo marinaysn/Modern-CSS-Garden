@@ -1,0 +1,164 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  background: light-dark(#e9e5e1, #252729);
+  color: light-dark(#393d42, #f2efeb);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: 20px 12px;
+}
+
+main {
+  --card-height: clamp(140px, 26vw, 174px);
+  width: min(100%, 760px);
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(19px, 4vw, 25px);
+  font-weight: 600;
+  margin: 0 0 24px;
+}
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2.5vw, 20px);
+}
+
+.card {
+  --turn: 0deg;
+  --half: calc(var(--card-height) / 2);
+  --accent: #657c6b;
+  --portrait: 88%;
+  position: relative;
+  height: var(--card-height);
+  perspective: 680px;
+  cursor: pointer;
+}
+
+.alex {
+  --accent: #52788c;
+  --portrait: 62%;
+}
+
+.sam {
+  --accent: #987466;
+  --portrait: 82%;
+}
+
+.prism {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(-1 * var(--half))) rotateX(var(--turn));
+  transition: transform 610ms cubic-bezier(.28, .72, .26, 1);
+  pointer-events: none;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  border-radius: 3px;
+  box-shadow: 0 5px 12px #0003;
+}
+
+.photo {
+  transform: translateZ(var(--half));
+  background: #262a2b;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--portrait) center;
+}
+
+/* The adjacent face is one quarter turn beneath the photograph. */
+.bio {
+  transform: rotateX(-90deg) translateZ(var(--half));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: clamp(8px, 2.7vw, 20px);
+  color: light-dark(#25343b, #eef2ee);
+  background: light-dark(#fffdf8, #333e40);
+  border-top: 3px solid var(--accent);
+}
+
+h2 {
+  margin: 0;
+  font: 500 clamp(15px, 3.5vw, 23px) Georgia, serif;
+}
+
+.bio strong {
+  font-size: clamp(10px, 2.25vw, 13px);
+  font-weight: 650;
+}
+
+.bio p {
+  margin: 5px 0 0;
+  font-size: clamp(10px, 2.1vw, 12px);
+  line-height: 1.4;
+}
+
+.card:has(input:checked, input:focus-visible) {
+  --turn: 90deg;
+}
+
+@media (hover: hover) {
+  .card:hover {
+    --turn: 90deg;
+  }
+}
+
+.card input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.card:has(input:focus-visible) {
+  outline: 2px solid light-dark(#35675c, #addecf);
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+@media (max-width: 310px) {
+  main {
+    --card-height: 150px;
+    max-width: 210px;
+  }
+
+  .team {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prism {
+    transition: none;
+  }
+}

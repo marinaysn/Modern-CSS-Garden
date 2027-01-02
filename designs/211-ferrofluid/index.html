@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ferrofluid | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <canvas aria-hidden="true"></canvas>
+    <!-- method="dialog" sends nothing: this is only a demo -->
+    <form method="dialog">
+      <label for="password">New password</label>
+      <div class="field">
+        <input id="password" type="password" autocomplete="new-password" spellcheck="false" aria-describedby="status">
+        <button type="button">Show</button>
+      </div>
+      <p id="status" role="status">The magnet is only playing. Type a password to take over.</p>
+    </form>
+  </main>
+</body>
+</html>

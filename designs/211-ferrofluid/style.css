@@ -1,0 +1,113 @@
+@property --glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #ff5a36;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0b0c0f;
+  color: #fff;
+  font: 1rem/1.4 "Segoe UI", system-ui, sans-serif;
+}
+
+main {
+  position: relative;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  height: 100vh;
+  height: 100svh;
+  min-height: 21rem;
+  overflow: clip;
+  background: radial-gradient(circle at 50% 35%, #2b2f38, #0b0c0f 70%);
+}
+
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* script.js sets --glow to the color of the lamps */
+form {
+  position: relative;
+  width: min(100% - 2rem, 25rem);
+  margin-bottom: clamp(1rem, 6vh, 4rem);
+  transition: --glow 0.6s;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.field {
+  display: flex;
+  border: 1px solid #ffffff59;
+  border-bottom: 2px solid var(--glow);
+  border-radius: 0.6rem;
+  background: #0b0c0fcc;
+}
+
+.field:focus-within {
+  border-color: var(--glow);
+  box-shadow: 0 0 0 1px var(--glow);
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.1rem;
+}
+
+button {
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: #d5d9e2;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+button:hover {
+  color: #fff;
+}
+
+button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -4px;
+}
+
+p {
+  min-height: 2.8em;
+  margin: 0.5rem 0 0;
+  color: #d5d9e2;
+  font-size: 0.9rem;
+}
+
+/* Little height: the form stays clear of the liquid */
+@media (height < 27rem) {
+  form {
+    margin-bottom: 0.6rem;
+  }
+
+  p {
+    min-height: 1.4em;
+    margin-top: 0.35rem;
+  }
+}

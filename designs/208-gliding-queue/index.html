@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gliding queue | Modern CSS Garden</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Release queue</h1>
+    <span>4 tasks</span>
+  </header>
+
+  <fieldset class="sorting">
+    <legend>Sort by</legend>
+    <label><input type="radio" name="sort" value="priority" checked><span>Priority</span></label>
+    <label><input type="radio" name="sort" value="effort"><span>Time</span></label>
+    <label><input type="radio" name="sort" value="name"><span>Name</span></label>
+  </fieldset>
+
+  <div class="columns" aria-hidden="true">
+    <span>Task</span><span>Priority</span><span>Time</span>
+  </div>
+
+  <ul class="queue" aria-label="Release tasks">
+    <li class="task" data-priority="1" data-effort="45" style="view-transition-name: task-login">
+      <strong>Fix sign-in</strong><span class="priority high">High</span><span class="time">45 min</span>
+    </li>
+    <li class="task" data-priority="2" data-effort="25" style="view-transition-name: task-review">
+      <strong>Review API</strong><span class="priority medium">Medium</span><span class="time">25 min</span>
+    </li>
+    <li class="task" data-priority="3" data-effort="15" style="view-transition-name: task-notes">
+      <strong>Release notes</strong><span class="priority low">Low</span><span class="time">15 min</span>
+    </li>
+    <li class="task" data-priority="3" data-effort="60" style="view-transition-name: task-dashboard">
+      <strong>Polish dashboard</strong><span class="priority low">Low</span><span class="time">60 min</span>
+    </li>
+  </ul>
+  <p class="sr-only" role="status" id="sort-status">Sorted by priority.</p>
+</main>
+</body>
+</html>

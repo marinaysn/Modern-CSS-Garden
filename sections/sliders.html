@@ -427,6 +427,64 @@
         <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/194-turning-view">Open on GitHub</a>
       </dialog>
     </article>
+    <article class="plot">
+      <div class="card">
+        <iframe class="tall" src="../designs/212-activity-brush/index.html" title="Live demo: Activity brush" loading="lazy"></iframe>
+        <div class="label">
+          <h2>Activity brush</h2>
+          <p>A dual-handle range selector for a dashboard chart. Drag either handle to choose months, highlight the selected bars, and calculate their total. Two native range inputs share a track and CSS custom properties position the selection window.</p>
+          <button type="button" popovertarget="code-212">View code<span class="visually-hidden"> for Activity brush</span></button>
+        </div>
+      </div>
+
+      <dialog class="code" id="code-212" popover aria-labelledby="code-212-title">
+        <header>
+          <h2 id="code-212-title">Activity brush code</h2>
+          <button type="button" popovertarget="code-212" popovertargetaction="hide" autofocus>Close</button>
+        </header>
+        <h3>HTML</h3>
+        <pre><code>&lt;main&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Build activity&lt;/h1&gt;
+    &lt;output class=&quot;period&quot; for=&quot;start end&quot;&gt;Apr – Sep&lt;/output&gt;
+  &lt;/header&gt;
+  &lt;div class=&quot;total&quot;&gt;&lt;output id=&quot;total&quot; for=&quot;start end&quot;&gt;212&lt;/output&gt; &lt;span&gt;runs in range&lt;/span&gt;&lt;/div&gt;
+
+  &lt;div class=&quot;visual&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;div class=&quot;chart&quot;&gt;
+      &lt;div class=&quot;selection&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;bars&quot;&gt;
+        &lt;span class=&quot;bar&quot; style=&quot;--value: 18&quot; data-count=&quot;18&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;bar&quot; style=&quot;--value: 24&quot; data-count=&quot;24&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;bar&quot; style=&quot;--value: 14&quot; data-count=&quot;14&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;bar selected&quot; style=&quot;--value: 31&quot; data-count=&quot;31&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;bar selected&quot; style=&quot;--value: 45&quot; data-count=&quot;45&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;bar selected&quot; style=&quot;--value: 23&quot; data-count=&quot;23&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;bar selected&quot; style=&quot;--value: 38&quot; data-count=&quot;38&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;bar selected&quot; style=&quot;--value: 47&quot; data-count=&quot;47&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;bar selected&quot; style=&quot;--value: 28&quot; data-count=&quot;28&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;bar&quot; style=&quot;--value: 32&quot; data-count=&quot;32&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;bar&quot; style=&quot;--value: 50&quot; data-count=&quot;50&quot;&gt;&lt;/span&gt;
+        &lt;span class=&quot;bar&quot; style=&quot;--value: 36&quot; data-count=&quot;36&quot;&gt;&lt;/span&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;months&quot;&gt;&lt;span&gt;Jan&lt;/span&gt;&lt;span&gt;Apr&lt;/span&gt;&lt;span&gt;Jul&lt;/span&gt;&lt;span&gt;Oct&lt;/span&gt;&lt;span&gt;Dec&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class=&quot;brush&quot; role=&quot;group&quot; aria-label=&quot;Select a range of months&quot;&gt;
+    &lt;div class=&quot;track&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;input id=&quot;start&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;12&quot; value=&quot;3&quot; aria-label=&quot;Start month&quot; aria-valuetext=&quot;April&quot;&gt;
+    &lt;input id=&quot;end&quot; type=&quot;range&quot; min=&quot;0&quot; max=&quot;12&quot; value=&quot;9&quot; aria-label=&quot;End month&quot; aria-valuetext=&quot;September&quot;&gt;
+  &lt;/div&gt;
+&lt;/main&gt;</code></pre>
+        <h3>CSS</h3>
+        <iframe src="../designs/212-activity-brush/style.css" title="CSS code: Activity brush" loading="lazy"></iframe>
+        <h3>JavaScript</h3>
+        <iframe src="../designs/212-activity-brush/script.js" title="JavaScript code: Activity brush" loading="lazy"></iframe>
+        <a href="https://github.com/marinaysn/Modern-CSS-Garden/tree/main/designs/212-activity-brush">Open on GitHub</a>
+      </dialog>
+    </article>
+
   </main>
 </body>
 </html>
